@@ -1447,6 +1447,12 @@ the icon entirely. Toggling hasFeedback may replace an Input or TextArea wrapper
 and lose focus. In Mentions, it may also replace the text field and close the
 suggestion list. A custom Input in AutoComplete can show both icons.
 
+After [strict hydration](../../tests/browser/tree-select/tree-select-surface-hydration.spec.ts),
+changing the status or icon keeps the current editor. Toggling
+`hasFeedback` preserves the InputPassword, InputNumber and Select
+editors. InputSearch replaces its input, and the compact group restores
+focus to the replacement.
+
 ### useFormItemStatus
 
 Use `useFormItemStatus()` to read field state in a custom component. Call it

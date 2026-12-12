@@ -50,3 +50,15 @@ export const feedbackControlSamples: readonly FeedbackControlSample[] = [
     nameless: true
   }
 ];
+
+/** Uses the same live feedback profile during SSR and strict hydration. */
+export function feedbackHydrationSample(control: string | null) {
+  const suffix = control === 'password' || control === 'search' ? 'live' : 'live-feedback';
+  const id = `${control}-${suffix}`;
+  const sample = feedbackControlSamples.find(entry => entry.id === id);
+  if (!sample) {
+    throw new Error(`Unknown feedback hydration profile ${id}`);
+  }
+
+  return sample;
+}

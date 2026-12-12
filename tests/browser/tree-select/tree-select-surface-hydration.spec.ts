@@ -224,7 +224,7 @@ test('TreeSelect hydrates custom Form feedback in place and keeps its field duri
   await expect(page.locator('[class*="-item-feedback-icon"]')).toHaveCount(0);
 });
 
-for (const control of ['input', 'textarea', 'number', 'select']) {
+for (const control of ['input', 'textarea', 'number', 'select', 'password', 'search']) {
   test(`${control} hydrates Form feedback in place and preserves focus during status updates`, async ({ page }) => {
     const module = await server.ssrLoadModule(fileURLToPath(new URL(
       '../fixtures/form-feedback-control-hydration.server.ts', import.meta.url
@@ -254,6 +254,30 @@ for (const control of ['input', 'textarea', 'number', 'select']) {
     await expect(input).toBeFocused();
     expect(await page.evaluate(() => window.formFeedbackControlHydration!.input
       === document.querySelector('[aria-label="Feedback field"]'))).toBe(true);
+
+    const action = page.getByRole('combobox', { name: 'Feedback action', exact: true });
+    const apply = page.getByRole('button', { name: 'Apply feedback action', exact: true });
+    const toggle = action.getByRole('option', { name: 'toggle-feedback', exact: true }).first();
+    const toggleIndex = await toggle.evaluate((option: HTMLOptionElement) => option.value);
+    await action.selectOption(toggleIndex);
+
+    const retainsEditor = ['number', 'select', 'password'].includes(control);
+    for (const enabled of [false, true]) {
+      const previous = await input.elementHandle();
+      await apply.dispatchEvent('click');
+
+      await expect(page.locator('[data-custom-feedback]')).toHaveCount(enabled ? 1 : 0);
+      expect(await input.evaluate((node, old) => node === old, previous)).toBe(retainsEditor);
+      // SpaceCompact restores focus to the replacement InputSearch field.
+      if (retainsEditor || control === 'search') {
+        await expect(input).toBeFocused();
+      }
+      else {
+        await expect(input).not.toBeFocused();
+      }
+    }
+
+    await expect(page.locator('[data-custom-feedback]')).toHaveText('local 0 error');
     await page.evaluate(() => window.formFeedbackControlHydration!.dispose());
 
     await expect(input).toHaveCount(0);
