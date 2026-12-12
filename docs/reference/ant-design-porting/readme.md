@@ -10,7 +10,8 @@ and agreed scope. A candidate entry is pending a scope decision. [Coverage summa
 [Intentional differences from Ant Design React](../ant-design-differences.md) explains
 the decisions behind the public Svelte API and selected behavior corrections.
 The [0.2.1 migration review](./review-0.2.1.md) classifies all 202 open entries
-and links each finding to evidence.
+and links each finding to evidence. The [follow-up](./verification-0.2.1.md)
+records the fixes, final comparisons and remaining differences.
 
 ## Project priorities
 
