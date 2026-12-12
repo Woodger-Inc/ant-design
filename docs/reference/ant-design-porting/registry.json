@@ -33331,14 +33331,16 @@
         {
           "id": "popup-container-svg-clip-opaque",
           "title": "Projected SVG clips with glyphs, external resources, or ambiguous instance bounds",
-          "state": "partial",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "docs/reference/components/drawer.md",
             "src/lib/dialog/dialog-ancestor-clip.dom.ts",
-            "src/lib/dialog/dialog-svg-clip.dom.ts"
+            "src/lib/dialog/dialog-svg-clip.dom.ts",
+            "src/lib/dialog/dialog-svg-projection.dom.ts",
+            "tests/browser/dialog/dialog-svg-clip.spec.ts"
           ],
-          "note": "The browser resolves authored SVG clips in affine planes. Two matching captures reuse the ancestor-svg-perspective layout with a userSpaceOnUse text clip at (97, 210), font size 150px, text Drawer. The React mask excludes (234, 247), where the native mask is still hit. SVG text and external outlines remain open under perspective. Computed radii and ambiguous bounds can still differ in unions, nested clips, instances extending beyond the border and browsers without usable SVG intersection tests."
+          "note": "Ant Design React 6.6.8 excludes (234, 247) and dismisses at (250, 165) with the perspective Drawer text clip at (97, 210), size 150px. The same checks cover live ink, focus, selection and external SVGs with both unit systems. The native dialog projects bounded affine samples of opaque browser clips and keeps direct text runs in its active SVG. Very steep perspective, text paths and external shapes outside the source box remain limits. See the Drawer guide for ambiguous instance bounds."
         },
         {
           "id": "component-theme",
@@ -34124,7 +34126,7 @@
         {
           "id": "modal-local-container-layout",
           "title": "Fixed containing block geometry and opaque SVG clips in a local Modal",
-          "state": "partial",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "docs/reference/components/modal.md",
@@ -34133,9 +34135,11 @@
             "tests/browser/fixtures/ant-design-modal-local-layout-capture.mjs",
             "tests/browser/modal/modal-local-layout.spec.ts",
             "tests/browser/modal/modal-layout-hydration.spec.ts",
-            "tests/reference/ant-design-modal-local-layout-reference.json"
+            "tests/reference/ant-design-modal-local-layout-reference.json",
+            "src/lib/dialog/dialog-svg-projection.dom.ts",
+            "tests/browser/dialog/dialog-svg-clip.spec.ts"
           ],
-          "note": "Two matching React 6.6.8 captures compare the panel box, mask paint and physical dismissal for viewport, inline and portaled containers, top placement, rotation, perspective, CSS zoom, and intrinsic height. The native dialog projects into the fixed containing block. A live host move and resize update percentage widths and the mask, and removing the transform returns the panel to the viewport. The browser checks retain the same editor, focus and selection, including a strictly hydrated portal. Ancestor clipping and tall content scrolling have separate evidence. Projected SVG outlines opaque to the shared clip reader retain the same limits as Drawer."
+          "note": "Two matching React 6.6.8 captures compare the panel box, mask paint and physical dismissal for viewport, inline and portaled containers, top placement, rotation, perspective, CSS zoom, and intrinsic height. The native dialog projects into the fixed containing block. A live host move and resize update percentage widths and the mask, and removing the transform returns the panel to the viewport. The browser checks retain the same editor, focus and selection, including a strictly hydrated portal. Ancestor clipping and tall content scrolling have separate evidence. Under perspective, a local Modal keeps the selected draft at (234, 247) and closes at (250, 165), matching 6.6.8 for direct SVG text and the two external clip units. The same projection limits as Drawer apply."
         },
         {
           "id": "modal-local-scrolling",

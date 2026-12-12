@@ -20,7 +20,9 @@ import {
   unprojectDialogClipPoint,
   type DialogClipBox
 } from './dialog-overflow.engine';
-import { createDialogSVGClipReader, findDialogSVGClip } from './dialog-svg-clip.dom';
+import {
+  createDialogSVGClipReader, findDialogSVGClip, readDialogSVGText
+} from './dialog-svg-clip.dom';
 
 interface AncestorClip {
   node: HTMLElement;
@@ -124,6 +126,19 @@ export function createDialogAncestorClipReader(
     /** Keeps native SVG clipping where possible and maps local outlines across CSS planes. */
     function readSVG(clip: { url: string; }): DialogClipLayer | undefined {
       const resource = findDialogSVGClip(node, view, clip.url);
+      const text = resource && readDialogSVGText(view, resource, border);
+      if (text) {
+        // Keep the native resource alongside the active labels for a union with other shapes.
+        return {
+          url: clip.url,
+          extent: text.mixed ? border : text.extent,
+          sourcePlane,
+          dialogPlane,
+          text,
+          reference: text.mixed ? border : undefined
+        };
+      }
+
       if (affine && resource
         && resource.clipPathUnits.baseVal === view.SVGUnitTypes.SVG_UNIT_TYPE_USERSPACEONUSE) {
         const extent = getDialogClipCoverage(node.ownerDocument, sourcePlane) ?? border;
@@ -135,6 +150,19 @@ export function createDialogAncestorClipReader(
 
       // An opaque URL can be delegated to an affine SVG element in the browser.
       if (affine) return dialogCSSClipLayer(clip, border, border, affine);
+      if (resource === null) return;
+
+      // An external URL does not expose its units. Resolve it once against the original box.
+      const absolute = resource?.clipPathUnits.baseVal
+        === view.SVGUnitTypes.SVG_UNIT_TYPE_USERSPACEONUSE;
+      const extent = absolute ? getDialogClipCoverage(node.ownerDocument, sourcePlane) : border;
+      return {
+        url: clip.url,
+        extent: extent ?? border,
+        sourcePlane,
+        dialogPlane,
+        reference: absolute ? undefined : border
+      };
     }
   }
 

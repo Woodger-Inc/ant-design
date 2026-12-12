@@ -376,6 +376,71 @@ function transformValues(value: string) {
   return value && value !== 'none' ? value.split(' ') : [];
 }
 
+/** Captures text layout without copying event attributes, document IDs or unrelated SVG content. */
+export function readDialogSVGText(
+  view: DialogWindow, resource: SVGClipPathElement, border: DialogClipBox
+) {
+  const children = [...resource.children].filter(child => child instanceof view.SVGTextElement);
+  if (!children.length || children.some(child => child.querySelector('textPath'))) return;
+
+  const map = definitionMapping(view, resource, { box: border, matrix: new view.DOMMatrix() });
+  if (!map) return;
+
+  const points: PopupPlanePoint[] = [];
+  const labels = [];
+  for (const child of children) {
+    const matrix = child.getCTM();
+    if (!matrix) return;
+
+    const transform = map.multiply(matrix);
+    const corners = dialogClipCorners(geometryBounds(child));
+    points.push(...corners.map(point => mapPoint(transform, point)));
+    labels.push({ transform: transform.toString(), content: readTextRun(view, child) });
+  }
+
+  const extent = dialogClipBounds(points);
+  if (!extent) return;
+  return {
+    extent,
+    labels,
+    clip: view.getComputedStyle(resource).clipPath,
+    mixed: children.length !== resource.childElementCount
+  };
+}
+
+interface TextRun {
+  attributes: [string, string][];
+  styles: [string, string][];
+  children: (string | TextRun)[];
+}
+
+/** Retains inherited typography and positioned tspan runs when the original tree becomes inert. */
+function readTextRun(view: DialogWindow, element: SVGTextPositioningElement): TextRun {
+  const attributes: [string, string][] = [];
+  for (const key of ['x', 'y', 'dx', 'dy', 'rotate', 'textLength', 'lengthAdjust']) {
+    const value = element.getAttribute(key);
+    if (value !== null) attributes.push([key, value]);
+  }
+
+  const style = view.getComputedStyle(element);
+  const styles: [string, string][] = [];
+  for (const key of [
+    'font-family', 'font-size', 'font-weight', 'font-style', 'font-stretch', 'font-variant',
+    'letter-spacing', 'word-spacing', 'white-space', 'direction', 'writing-mode', 'text-anchor',
+    'dominant-baseline', 'alignment-baseline', 'baseline-shift', 'text-transform', 'visibility',
+    'display', 'clip-path', 'clip-rule', 'pointer-events'
+  ]) {
+    styles.push([key, style.getPropertyValue(key)]);
+  }
+
+  const children: TextRun['children'] = [];
+  for (const node of element.childNodes) {
+    if (node instanceof view.Text) children.push(node.data);
+    else if (node instanceof view.SVGTSpanElement) children.push(readTextRun(view, node));
+  }
+  return { attributes, styles, children };
+}
+
 /** Reads all visible shapes; opaque SVG children leave the resource to the native fallback. */
 function readClipGeometry(view: DialogWindow, resource: SVGClipPathElement, map: DOMMatrix) {
   const shapes: ClipGeometry[] = [];

@@ -16,6 +16,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 - Upload keeps actions on the intended file when a picture card or circle is
   too small to fit its controls.
+- Drawer and Modal respect SVG text and external clip paths on perspective
+  containers. Clicking outside the clip preserves the focused editor and selection.
 
 ## [0.2.1]
 

@@ -135,7 +135,9 @@ Both mask surfaces keep the same fade as the host changes. Editing a clip
 or scrolling a parent preserves the dialog and its editor. The native focus
 barrier remains active until close. A reused SVG ellipse follows CSS changes
 to its center and radii under perspective, including at a 45° rotation.
-The [same measurement limits as Drawer](drawer.md) apply to compound clips.
+[Direct SVG text and external clips](../../../tests/browser/dialog/dialog-svg-clip.spec.ts)
+also follow the projected mask. The [same measurement limits as Drawer](drawer.md)
+apply to compound clips and perspective.
 [React measurements](../../../tests/reference/ant-design-modal-ancestor-clip-reference.json) ·
 [Chromium](../../../tests/browser/modal/modal-ancestor-clip.spec.ts)
 
