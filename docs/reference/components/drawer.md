@@ -312,6 +312,11 @@ resolved node. Client content mounts in its first selected host.
 If the owner creates a new destination with `open`, Drawer can
 replace a provisional panel before presenting the native dialog.
 Hydration moves the existing server panel and keeps its fields.
+Changing the host inside `afterOpenChange(true)` happens after that
+first opening has finished. Both React and Svelte create a new panel
+and report one opening in each host. The new panel owns focus and
+Escape restores the original opener.
+[Hydration and replacement](../../../tests/browser/drawer/drawer-focus-hydration.spec.ts) ·
 [Container timing](../../../tests/browser/drawer/drawer-container-timing.spec.ts) ·
 [First mount measurements](../../../tests/reference/ant-design-popup-mount-host-observation.json) ·
 [Prop update comparison](../../../tests/browser/dialog/dialog-container-update.spec.ts) ·
