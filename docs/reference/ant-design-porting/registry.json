@@ -10962,8 +10962,8 @@
         },
         {
           "id": "extended-api",
-          "title": "Time mode and remaining events",
-          "state": "partial",
+          "title": "Time mode and adapter events across calendar switches",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "src/lib/picker/DatePicker.svelte",
@@ -10974,7 +10974,7 @@
             "tests/browser/picker/generated-picker-hydration.spec.ts",
             "tests/package/picker/generated-picker.ssr.test.ts"
           ],
-          "note": "Одиночный picker=time у корневого DatePicker сверён с фабричным TimePicker по значениям, оформлению и порядку событий. Переключение календаря и часов сохраняет объект даты и редактор. Native calendar сохраняет info.source. Strict hydration в штатном контейнере сохраняет редактор и колонки открытой панели. Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d: подтвердить час, сменить picker с time на date, открыть поле. React дважды передаёт undefined в locale.format с обязательным строковым форматом, после исключения поле размонтируется. Контроль Dayjs открывает календарь, а Native с пользовательским адаптером сохраняет редактор и открывает нужную панель. Отдельные последовательности событий расширенного API требуют сверки."
+          "note": "Одиночный picker=time у корневого DatePicker сверён с фабричным TimePicker по значениям, оформлению и порядку событий. Переключение календаря и часов сохраняет объект даты и редактор. Native calendar сохраняет info.source. Strict hydration в штатном контейнере сохраняет редактор и колонки открытой панели. Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d: подтвердить час, сменить picker с time на date, открыть поле. React дважды передаёт undefined в locale.format с обязательным строковым форматом, после исключения поле размонтируется. Контроль Dayjs открывает календарь, а Native с пользовательским адаптером сохраняет редактор и открывает нужную панель. The strict adapter trace agrees through clock confirmation. The independent Dayjs control confirms the following visibility sequence and accepted time across a calendar visit. Native clearing reports empty strings and calendar source=time."
         },
         {
           "id": "multiple-time-selection",
@@ -11053,16 +11053,19 @@
         },
         {
           "id": "global-parity",
-          "title": "Remaining trigger geometry and render differences",
-          "state": "partial",
+          "title": "Portal geometry during authored motion and panel retention",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "docs/reference/components/date-picker.md",
             "tests/reference/ant-design-picker-popup-retention-reference.json",
             "tests/reference/ant-design-picker-document-plane-reference.json",
-            "tests/reference/ant-design-picker-retained-render-reference.json"
+            "tests/reference/ant-design-picker-retained-render-reference.json",
+            "tests/browser/picker/picker-portal-motion.spec.ts",
+            "tests/reference/ant-design-picker-portal-motion-reference.json",
+            "tests/browser/picker/picker-retained-render.spec.ts"
           ],
-          "note": "Токены, prefix, семантика, геометрия и фазы CSS перенесены отдельными этапами. Геометрия портала по умолчанию проверена при CSS zoom, transform и прокрутке высокой панели. Посещённая панель остаётся в DOM после leave, при начальном open гидратируется скрытая оболочка. Сверенные границы обновления закрытой панели описаны в popup-retained-render. Остаются различия алгоритма позиционирования, в том числе с пользовательскими переходами. Замкнутые реактивные значения смонтированных Svelte snippets сохраняют собственный жизненный цикл."
+          "note": "Токены, prefix, семантика, геометрия и фазы CSS перенесены отдельными этапами. Геометрия портала по умолчанию проверена при CSS zoom, transform и прокрутке высокой панели. Посещённая панель остаётся в DOM после leave, при начальном open гидратируется скрытая оболочка. Сверенные границы обновления закрытой панели описаны в popup-retained-render. The bottomLeft trigger at 92vh flips to topLeft before the authored fade, with the same panel through leave. Rotated range offsets and RTL arrows use the remeasured layout throughout motion. Separate traces cover clock transitions and retained hidden content. Замкнутые реактивные значения смонтированных Svelte snippets сохраняют собственный жизненный цикл."
         },
         {
           "id": "component-config",

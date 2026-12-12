@@ -7,7 +7,8 @@ export const pickerPortalMotionProfiles = [
   { sample: 'date-scale', name: 'author-fade', end: 'animationend' },
   { sample: 'range-rotation', name: 'author-fade', end: 'animationend' },
   { sample: 'time-scale', name: 'author-dissolve', end: 'transitionend' },
-  { sample: 'time-range-rtl', name: 'author-dissolve', end: 'transitionend' }
+  { sample: 'time-range-rtl', name: 'author-dissolve', end: 'transitionend' },
+  { sample: 'plain', name: 'author-fade', end: 'animationend' }
 ] as const;
 
 export type PickerPortalMotionProfile = (typeof pickerPortalMotionProfiles)[number];
@@ -45,6 +46,13 @@ export async function observePickerPortalMotion(page: Page, profile: PickerPorta
   const editors = page.locator('.picker-portal-stage .ant-picker input');
   const editor = profile.sample === 'time-range-rtl' ? editors.last() : editors.first();
   const panel = page.locator('.picker-portal-target > .motion-audit-popup');
+  if (profile.sample === 'plain') {
+    // Leave insufficient space below a bottomLeft trigger throughout both motion phases.
+    await page.locator('.picker-portal-stage').evaluate((stage: HTMLElement) => {
+      stage.style.top = '92vh';
+    });
+  }
+
   await editor.click();
   await page.evaluate(advanceTreeSelectMotionFrames, 10);
   const original = await panel.elementHandle();

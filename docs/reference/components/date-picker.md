@@ -1017,8 +1017,12 @@ beside controls. SSR also checks `defaultOpen`, and browser
 tests check the shared prefix update.
 [Default styling comparison](../../../tests/browser/config-provider/prefix-default-styling.spec.ts)
 
-The registry tracks remaining events and upstream popup
-lifecycle. [Porting registry](../ant-design-porting/status.md)
+When a generated picker changes from time to date and back, opening
+and dismissing the calendar keeps the accepted time and editor.
+The [adapter comparison](../../../tests/browser/picker/generated-picker.spec.ts)
+uses the strict React adapter through confirmation and the Day.js
+control for the subsequent visit. React passes an undefined format
+to the strict adapter on calendar reopen, which removes the editor.
 
 ### Panel placement
 
@@ -1088,7 +1092,9 @@ An explicit `undefined` or empty string turns off the named transition.
 `ConfigProvider.theme.token.motion` set to `false` skips the active
 animation after preparing the panel.
 
-The range panels use their remeasured offsets throughout these effects.
+A field near the bottom of the viewport can flip from `bottomLeft` to
+`topLeft` before a custom fade starts. It keeps that placement through
+leave. The range panels use their remeasured offsets throughout these effects.
 The Ant Design 6.6.8 motion captures record a position change after appearance
 for the rotated and RTL range panels. The separate portal measurements show
 the range offsets after layout.
