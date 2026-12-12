@@ -152,7 +152,9 @@ rules receive the selected start as `from`.
 [Now and Today measurements](../../../tests/reference/ant-design-picker-current-time-reference.json)
 
 While the popup closes, the calendar keeps the displayed endpoint and
-its `disabledDate` context. Selecting a week number preserves `info.from`
+its `disabledDate` context. Replacing the rule while closed updates the
+calendar cells and Today or Now immediately. The confirmation and time
+columns refresh on reopen. Selecting a week number preserves `info.from`
 during closing. Pressing a masked field does not revalidate the hidden
 calendar before it opens.
 

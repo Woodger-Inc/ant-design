@@ -1010,21 +1010,20 @@
     );
   }
 
-  /** Keep the rule and its range together while the previous calendar is closing or hidden. */
+  /** A retained calendar uses the current rule with the endpoint and range it still displays. */
   function capturePanelDisabled() {
     const index = active;
     const other = calendar[index ^ 1];
     const locked = blocked[index ^ 1];
     const locale = lang.locale;
-    const rule = disabledDate?.bind(callbackOwner);
-    const reference = rule ? panelReference : undefined;
+    const reference = panelReference;
 
     return (date: DateType, info: { type: DatePickerCalendarMode; }) => {
       if (crossesLockedBoundary(date, index, info.type, other, locked, locale)) {
         return true;
       }
 
-      return Boolean(rule?.(date, { ...info, from: reference }));
+      return Boolean(disabledDate?.call(callbackOwner, date, { ...info, from: reference }));
     };
   }
 
