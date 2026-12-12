@@ -560,6 +560,12 @@ stays visible in place of the placeholder or selected label. Blur and
 repeated opening requests preserve the filter. When the list opens,
 keyboard navigation starts in the filtered results.
 
+When selecting a result with controlled search, `onChange` precedes
+`onSelect`. The suffix still receives the owner's query after close.
+A single selector displays the selected label without the extra
+`onSearch('')` that React 6.6.8 sends on close.
+[Controlled search across all three modes](../../../tests/browser/select/select-query-owner.spec.ts)
+
 In a closed searchable single field, plain Enter and Space each request
 opening twice, once from the editor and once as the key event bubbles.
 Inserting a space also triggers the usual input request. An inherited
@@ -1227,10 +1233,11 @@ that value remains valid. Clear clears pending search and reports
 `onSearch('')`, except when clearing at `maxCount`, and creates no tag.
 The owner still controls search. React defers closing via MessageChannel.
 A quick Escape and Enter can select the original option with spaces.
-Enter after close completes trims input. Svelte retains immediate
-updates to the open state and first-option selection in uncontrolled mode. Both React
-observations are retained in the manifest and tags tests alongside
-the earlier raw reference.
+Enter after close completes trims input in React. Svelte updates the
+open state immediately. With the first option active in uncontrolled mode,
+both timings select the original text, including spaces. The suffix reports
+the query until selection clears it.
+[Immediate and settled key sequences](../../../tests/browser/select/select-query-owner.spec.ts)
 
 Disabling the focused editor keeps the pending tag in the query. The next
 ordinary blur after re-enabling the editor submits it. Ant Design 6.6.8

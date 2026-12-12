@@ -6930,11 +6930,19 @@
         },
         {
           "id": "extended-api",
-          "title": "Remaining render hooks and semantic and configuration APIs",
-          "state": "partial",
+          "title": "Search callbacks, render hooks and semantic options",
+          "state": "supported",
           "requiredForV1": false,
-          "evidence": [],
-          "note": "FieldNames/generic raw OptionType, semantic-popup-surface, option-label-render и icon-rendering подключены. Components root/input подключены в component-renderers. Popup motion покрыт в popup-motion, выравнивание в popup-placement, tokenSeparators в multiline-paste, maxCount и tag limits в inherited-limits. Остаются различия callback/search. String value сохраняется; исходный AutoComplete исключает labelInValue и optionLabelProp. Deprecated dataSource/Option children/dropdown aliases и option.props getter не переносятся."
+          "evidence": [
+            "src/lib/auto-complete/AutoComplete.svelte",
+            "tests/reference/ant-design-auto-complete-query-owner-observation.json",
+            "tests/browser/auto-complete/auto-complete-query-owner.spec.ts",
+            "tests/browser/auto-complete/auto-complete-controlled-query.spec.ts",
+            "tests/browser/auto-complete/auto-complete-multiline-paste.spec.ts",
+            "tests/browser/auto-complete/auto-complete-close.spec.ts",
+            "tests/browser/auto-complete/auto-complete-null-value.spec.ts"
+          ],
+          "note": "FieldNames/generic raw OptionType, semantic-popup-surface, option-label-render и icon-rendering подключены. Components root/input подключены в component-renderers. Popup motion покрыт в popup-motion, выравнивание в popup-placement, tokenSeparators в multiline-paste, maxCount и tag limits в inherited-limits. String value сохраняется; исходный AutoComplete исключает labelInValue и optionLabelProp. Deprecated dataSource/Option children/dropdown aliases и option.props getter не переносятся. The edit retains its original change and search callbacks. A following open request reads the updated owner. Controlled text, nullable values, multiline paste and dismissal are checked separately."
         },
         {
           "id": "provider-search",
@@ -16723,7 +16731,7 @@
         {
           "id": "native-empty-zero-and-close",
           "title": "Visible numeric empty content and immediate native open-state updates",
-          "state": "partial",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "src/lib/select/Select.svelte",
@@ -16736,20 +16744,24 @@
             "tests/browser/select/select-tags.spec.ts",
             "tests/browser/fixtures/ant-design-select-icons-tags-enter-reference.json",
             "tests/browser/fixtures/ant-design-select-icons-tags-enter-immediate-reference.json",
-            "tests/browser/fixtures/ant-design-select-icons-tags-enter-immediate-repeat-reference.json"
+            "tests/browser/fixtures/ant-design-select-icons-tags-enter-immediate-repeat-reference.json",
+            "tests/browser/select/select-query-owner.spec.ts"
           ],
-          "note": "Для отдельного разбора: raw UMD 6.6.8 скрывает пустой dropdown при notFoundContent=0, хотя [0] отображается; Source useOpen проверяет falsy content. Native сохраняет число 0 и общий RenderEmptyContent. Null/false/empty string следуют source hiding. React закрывает через MessageChannel и временно lock-ит options. Native сразу обновляет состояние закрытия. Визуальная фаза leave описана в popup-motion. Непосредственный Escape/Enter неуправляемого Native tags сохраняет прежний выбор первого активного варианта; controlled open получает Source input-submit до onInputKeyDown. Два новых actual Original 4-owner протокола с/без междействийного drain подтверждают различие: settled pair byte-identical, immediate pair сохраняет реальную raw-vs-trimmed race одного metadata owner; все полные записи сохранены."
+          "note": "raw UMD 6.6.8 скрывает пустой dropdown при notFoundContent=0, хотя [0] отображается; Source useOpen проверяет falsy content. Native сохраняет число 0 и общий RenderEmptyContent. Null/false/empty string следуют source hiding. React закрывает через MessageChannel и временно lock-ит options. Native сразу обновляет состояние закрытия. Визуальная фаза leave описана в popup-motion. Непосредственный Escape/Enter неуправляемого Native tags сохраняет прежний выбор первого активного варианта; controlled open получает Source input-submit до onInputKeyDown. Два новых actual Original 4-owner протокола с/без междействийного drain подтверждают различие: settled pair byte-identical, immediate pair сохраняет реальную raw-vs-trimmed race одного metadata owner; все полные записи сохранены. The public suffix and selection callbacks keep the same space-padded first option with or without an intervening task. React can trim the settled submission and request opening twice. Numeric zero stays visible in both scalar and array form."
         },
         {
           "id": "extended-api",
-          "title": "Remaining render, semantic, and configuration APIs",
-          "state": "partial",
+          "title": "Controlled search callbacks, render hooks and semantic options",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "src/lib/select/select.types.ts",
-            "src/lib/select/Select.svelte"
+            "src/lib/select/Select.svelte",
+            "tests/browser/select/select-query-owner.spec.ts",
+            "tests/browser/select/select-search-release.spec.ts",
+            "tests/browser/select/select-composition.spec.ts"
           ],
-          "note": "FieldNames/groups/raw OptionType, selected-value codec с labelInValue/optionLabelProp/labelRender, semantic-popup-surface и icon-rendering реализованы отдельными этапами. Components root/input реализованы в component-renderers. Popup motion покрыт в popup-motion, выравнивание в popup-placement. Остаются различия callback/search. Native binding/onValueChange, формы и согласованные адаптации сохраняются; deprecated props не возвращаются."
+          "note": "FieldNames/groups/raw OptionType, selected-value codec с labelInValue/optionLabelProp/labelRender, semantic-popup-surface и icon-rendering реализованы отдельными этапами. Components root/input реализованы в component-renderers. Popup motion покрыт в popup-motion, выравнивание в popup-placement. Native binding/onValueChange, формы и согласованные адаптации сохраняются; deprecated props не возвращаются. In single, multiple and tags mode the selection reports change before select and keeps the controlled query on close. Single mode displays the selected label without emitting a synthetic empty search."
         },
         {
           "id": "popup-motion",
