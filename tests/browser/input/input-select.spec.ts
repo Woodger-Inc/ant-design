@@ -130,8 +130,10 @@ test('Select supports search, disabled matches and empty search results', async 
   await expect(select).toHaveAttribute('aria-expanded', 'false');
 });
 
-test('Select dismisses on Escape, Tab and outside pointer interaction', async ({ page }) => {
+test('Select handles Escape, Tab confirmation, focus traversal and outside clicks', async ({ page }) => {
   const select = page.getByLabel('Plain select', { exact: true });
+  const field = page.locator('#input-select-select-fixture');
+  const clear = field.getByRole('button', { name: 'Очистить', exact: true });
 
   await select.click();
   await select.press('Escape');
@@ -139,17 +141,26 @@ test('Select dismisses on Escape, Tab and outside pointer interaction', async ({
   await expect(select).toHaveAttribute('aria-expanded', 'false');
   await expect(select).toBeFocused();
 
+  await page.keyboard.press('Tab');
+  await expect(clear).toBeFocused();
+
   await select.click();
-  await select.press('Tab');
+  const alpha = page.getByRole('option', { name: 'Alpha', exact: true });
+  await expect(alpha).toHaveAttribute('aria-selected', 'true');
+  const activeId = await alpha.getAttribute('id');
+  if (!activeId) throw new Error('Missing the active option ID');
+  await expect(select).toHaveAttribute('aria-activedescendant', activeId);
+
+  // Even an already selected option consumes the first Tab while the list is open.
+  await page.keyboard.press('Tab');
 
   await expect(select).toHaveAttribute('aria-expanded', 'false');
-  await expect(
-    page.locator('#input-select-select-fixture').getByRole(
-      'button',
-      { name: 'Очистить', exact: true }
-    )
-  )
-    .toBeFocused();
+  await expect(select).toBeFocused();
+  await expect(select).toHaveValue('Alpha');
+  await expect(field.getByLabel('Selected value', { exact: true })).toHaveText('alpha');
+
+  await page.keyboard.press('Tab');
+  await expect(clear).toBeFocused();
 
   await select.click();
   await page.getByRole('heading', { name: 'Component browser fixtures', exact: true }).click();
