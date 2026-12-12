@@ -9641,7 +9641,10 @@
           "title": "React diagnostics and internal PurePanel",
           "state": "missing",
           "requiredForV1": false,
-          "evidence": [],
+          "evidence": [
+            "docs/reference/components/color-picker.md",
+            "tests/browser/color-picker/color-picker-render-producer.spec.ts"
+          ],
           "note": "React diagnostics and the internal PurePanel entry point remain open. ColorPicker component aliases and the independent themes of child controls are tracked separately."
         },
         {
@@ -36618,7 +36621,10 @@
           "title": "React development warnings",
           "state": "missing",
           "requiredForV1": false,
-          "evidence": [],
+          "evidence": [
+            "docs/reference/components/spin.md",
+            "tests/browser/spin/spin-source.spec.ts"
+          ],
           "note": "React development warning messages и displayName не воспроизводятся; deprecated API исключён."
         }
       ]

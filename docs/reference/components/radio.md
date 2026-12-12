@@ -209,7 +209,7 @@ are preserved. These differ from React's arbitrary values, controlled
 state, and child Radio disabled precedence. Upstream Radio tokens
 and separate theme algorithms apply to Radio, RadioButton, and
 RadioGroup. Native-only themes keep their styling. Local and shared
-prefix CSS and Wave are included. React diagnostics and statics remain pending. The additional
+prefix CSS and Wave are included. React diagnostics and internal statics are outside the port. The additional
 fixture is `?fixture=radio-features`. [Browser tests](../../../tests/browser/radio/radio-features.spec.ts) ·
 [Package SSR tests](../../../tests/package/radio/radio-features.ssr.test.ts)
 

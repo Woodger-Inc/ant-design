@@ -125,4 +125,6 @@ The library owns comparisons for 49 upstream profiles and the `auto`
 timeline. Consumer examples complement those checks. The native
 implementations of delay, `inert`, focus, ARIA, and reduced motion are
 documented differences from React. The shared ConfigProvider prefix is
-supported. Porting React development warnings remains pending.
+supported. React development warnings and `displayName` are outside the
+Svelte API. The [default indicator setter](../../../tests/browser/spin/spin-source.spec.ts)
+remains available.
