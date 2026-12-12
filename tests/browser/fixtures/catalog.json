@@ -2006,6 +2006,16 @@
     "root": "theme-tokens-fixture"
   },
   {
+    "id": "config-virtual",
+    "module": "./ConfigVirtualFixture.svelte",
+    "root": "config-virtual-fixture"
+  },
+  {
+    "id": "theme-factory-roots",
+    "module": "./ThemeFactoryRoots.svelte",
+    "root": "theme-factory-roots"
+  },
+  {
     "id": "theme-context",
     "module": "./ThemeContextFixtures.svelte",
     "root": "theme-context-fixture"

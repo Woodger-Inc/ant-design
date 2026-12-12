@@ -37771,7 +37771,7 @@
         {
           "id": "gap-1",
           "title": "Applying all upstream component tokens and style hooks to DOM and CSS",
-          "state": "partial",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "src/lib/theme/theme-config.engine.ts",
@@ -37780,9 +37780,13 @@
             "src/lib/theme/theme-component-token.types.ts",
             "src/lib/theme/theme-component-style.engine.ts",
             "src/lib/theme/theme-component.svelte.ts",
-            "docs/reference/wave.md"
+            "docs/reference/wave.md",
+            "tests/browser/theme/theme-factory-roots.spec.ts",
+            "tests/browser/fixtures/ThemeFactoryRoots.svelte",
+            "tests/browser/fixtures/theme-factory-colors.ts",
+            "tests/browser/theme/theme-zero-runtime.spec.ts"
           ],
-          "note": "Runtime token/algorithm/components, source inheritance и useToken, 68 актуальных component token records, включая внутренний Wave, raw/CSS-variable tokens, source hash metadata и глобальные CSS variables доступны. Все 67 фабрик стилей имеют runtime-потребителей. Wave получает типографику и параметры анимации из темы активирующего компонента. Сверка свойств CSS, hash/cssVar class на каждом component root, prefixCls и style extraction остаются в работе. Native mode/primary/compact без source-настроек сохраняют прежние цвета; compact font/control metrics согласованы с source отдельно. Source preparation/CSS consumption уже подключены, в частности, для Button, Input/TextArea/Password/Search/OTP, InputNumber, SpaceAddon, Radio/RadioButton/RadioGroup, Checkbox/CheckboxGroup и Switch. Source Avatar/AvatarGroup и Badge подключены; Tooltip/Popover/Popconfirm, Select, AutoComplete, TreeSelect, Cascader/CascaderPanel и Anchor получили собственную подготовку tokens и CSS consumption; Tabs, Slider и Divider получили исходные component tokens и CSS consumption; Flex и Space получили source alias overrides без собственных defaults и typography reset, Layout/Sider — общие component tokens и наследуемые переменные секций. Grid Row/Col получили пустую source factory и alias/algorithm CSS consumption; глобальные Grid breakpoints применяются через scoped CSS/Row observer с SSR и реактивными обновлениями."
+          "note": "Runtime token/algorithm/components, source inheritance и useToken, 68 актуальных component token records, включая внутренний Wave, raw/CSS-variable tokens, source hash metadata и глобальные CSS variables доступны. Все 67 фабрик стилей имеют runtime-потребителей. Wave получает типографику и параметры анимации из темы активирующего компонента. Сверка свойств CSS, hash/cssVar class на каждом component root, prefixCls и style extraction остаются в работе. Native mode/primary/compact без source-настроек сохраняют прежние цвета; compact font/control metrics согласованы с source отдельно. Source preparation/CSS consumption уже подключены, в частности, для Button, Input/TextArea/Password/Search/OTP, InputNumber, SpaceAddon, Radio/RadioButton/RadioGroup, Checkbox/CheckboxGroup и Switch. Source Avatar/AvatarGroup и Badge подключены; Tooltip/Popover/Popconfirm, Select, AutoComplete, TreeSelect, Cascader/CascaderPanel и Anchor получили собственную подготовку tokens и CSS consumption; Tabs, Slider и Divider получили исходные component tokens и CSS consumption; Flex и Space получили source alias overrides без собственных defaults и typography reset, Layout/Sider — общие component tokens и наследуемые переменные секций. Grid Row/Col получили пустую source factory и alias/algorithm CSS consumption; глобальные Grid breakpoints применяются через scoped CSS/Row observer с SSR и реактивными обновлениями. 6.6.8 registers 67 distinct component colorPrimary aliases. All reach computed CSS on the corresponding Svelte roots or detached surfaces, including the documented Masonry class correction. The comparison also checks hash removal, reset, reapplication, and the canonical bridge under a custom prefix."
         },
         {
           "id": "static-design-tokens",
@@ -39535,7 +39539,7 @@
         {
           "id": "virtual-list-default",
           "title": "ConfigProvider.virtual for Tree and DirectoryTree, TreeSelect, Listy, Select, and AutoComplete",
-          "state": "partial",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "src/lib/config-provider/ConfigProvider.svelte",
@@ -39553,9 +39557,11 @@
             "src/lib/select/Select.svelte",
             "src/lib/auto-complete/AutoComplete.svelte",
             "tests/browser/select/select-virtual.spec.ts",
-            "tests/package/select/select-virtual.ssr.test.ts"
+            "tests/package/select/select-virtual.ssr.test.ts",
+            "tests/browser/config-provider/config-virtual.spec.ts",
+            "tests/browser/fixtures/ConfigVirtualFixture.svelte"
           ],
-          "note": "Общий virtual наследуется во вложенном provider, local prop компонента имеет приоритет. Tree и TreeSelect по умолчанию включают virtual при ненулевых высоте и оценке строки; Listy сохраняет default=false. Их local undefined наследует общий default. Select/AutoComplete по умолчанию включают virtual; собственный local undefined перекрывает provider false и включает default, как Source spread. Их popupMatchSelectWidth=false отключает virtual; numeric0 его не отключает. Table использует локальный prop virtual."
+          "note": "Общий virtual наследуется во вложенном provider, local prop компонента имеет приоритет. Tree и TreeSelect по умолчанию включают virtual при ненулевых высоте и оценке строки; Listy сохраняет default=false. Их local undefined наследует общий default. Select/AutoComplete по умолчанию включают virtual; собственный local undefined перекрывает provider false и включает default, как Source spread. Их popupMatchSelectWidth=false отключает virtual; numeric0 его не отключает. Table использует локальный prop virtual. With 80 rows at 120px, 6.6.8 exposes 6 tree rows, 5 choice rows and 4 Listy or Table rows in a virtual window. Tree and TreeSelect intentionally keep all 80 for an explicit undefined over provider false, preserving the documented inheritance correction. Table ignores the provider. The six consumers also switch back to an unwindowed list on the same instance."
         },
         {
           "id": "popup-match-select-width-default",
