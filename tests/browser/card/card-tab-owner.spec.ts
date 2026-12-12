@@ -116,3 +116,43 @@ for (const { scenario: input, initial, frames, errors } of profiles) {
     }
   });
 }
+
+test('Card keeps editable tab identity while moving commands into More', async ({ page }) => {
+  await page.setViewportSize({ width: 800, height: 640 });
+  await page.goto('/card-tab-owner.html?profile=editable&binding');
+  const root = page.locator('#card-owner-root');
+  const beta = root.getByRole('tab', { name: 'Beta', exact: true });
+  const more = root.locator('.ant-tabs-nav-more');
+  const events = page.locator('#card-tab-events');
+  await beta.click();
+  const original = await beta.elementHandle();
+
+  await page.setViewportSize({ width: 312, height: 640 });
+
+  await expect(root.locator('.ant-tabs-nav-operations .ant-tabs-nav-add')).toBeVisible();
+  await expect(beta).toBeFocused();
+  await expect(beta).toHaveAttribute('aria-selected', 'true');
+  expect(await beta.evaluate((tab, previous) => tab === previous, original)).toBe(true);
+
+  await more.click();
+  const menu = page.getByRole('listbox');
+  const hidden = menu.getByRole('option');
+  await expect(hidden).toHaveText(['Alpha', 'Gamma']);
+  await menu.getByRole('button', { name: 'remove', exact: true }).last().click();
+
+  const selected = [['click', 'beta'], ['change', 'beta', 'beta'], ['remove', 'gamma']];
+  await expect(events).toHaveText(JSON.stringify(selected));
+  await expect(hidden).toHaveText(['Alpha', 'Gamma']);
+  await expect(beta).toHaveAttribute('aria-selected', 'true');
+
+  await menu.getByRole('option', { name: 'Gamma', exact: true }).click();
+  await expect(menu).toBeHidden();
+  await page.setViewportSize({ width: 800, height: 640 });
+  await root.locator('.ant-tabs-nav-list .ant-tabs-nav-add').click();
+
+  await expect(root.getByRole('tab', { selected: true })).toHaveText('Gamma');
+  expect(await beta.evaluate((tab, previous) => tab === previous, original)).toBe(true);
+  await expect(events).toHaveText(JSON.stringify([
+    ...selected, ['click', 'gamma'], ['change', 'gamma', 'gamma'], ['add', 'button']
+  ]));
+});

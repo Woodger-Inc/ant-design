@@ -3674,7 +3674,7 @@
         {
           "id": "global-config",
           "title": "Menu options and nested entries",
-          "state": "partial",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "src/lib/breadcrumb/breadcrumb.types.ts",
@@ -3686,9 +3686,11 @@
             "tests/browser/fixtures/ant-design-breadcrumb-menu-options-capture.mjs",
             "tests/reference/ant-design-breadcrumb-menu-options-reference.json",
             "tests/package/breadcrumb/breadcrumb-menu.ssr.test.ts",
-            "docs/reference/components/breadcrumb.md"
+            "docs/reference/components/breadcrumb.md",
+            "tests/package/public-props-types.types.ts",
+            "tests/browser/breadcrumb/breadcrumb.spec.ts"
           ],
-          "note": "Breadcrumb forwards supported native Dropdown menu options and command fields. The pinned UMD comparison covers groups, dividers, submenus, command content, top-level route resolution, multiple selection, and event order. Two matching 6.6.8 captures distinguish omitted and undefined items from an explicit empty list. They verify an open renderer's retained draft and focus, nullish title fallback, index keys, and boolean and numeric selection labels. The native submenu keeps its string title as a hint, and the native link stores its href separately from the command label. The existing cancellation contract remains in force. React-only options follow the coverage of Menu and Dropdown."
+          "note": "Breadcrumb forwards supported native Dropdown menu options and command fields. The pinned UMD comparison covers groups, dividers, submenus, command content, top-level route resolution, multiple selection, and event order. Two matching 6.6.8 captures distinguish omitted and undefined items from an explicit empty list. They verify an open renderer's retained draft and focus, nullish title fallback, index keys, and boolean and numeric selection labels. The native submenu keeps its string title as a hint, and the native link stores its href separately from the command label. The existing cancellation contract remains in force. All Dropdown menu keys are exposed. The owner provides children and menu, preserving command cancellation and native link navigation."
         },
         {
           "id": "source-theme-tokens",
@@ -6115,7 +6117,7 @@
         {
           "id": "overflow",
           "title": "More menu for hidden tabs",
-          "state": "partial",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "src/lib/tabs/TabsOverflow.svelte",
@@ -6135,9 +6137,12 @@
             "tests/browser/fixtures/ant-design-popup-render-producer-capture.mjs",
             "tests/browser/popup/popup-render-producer.spec.ts",
             "tests/package/popup/popup-render-producer.ssr.test.ts",
-            "docs/reference/components/tabs.md"
+            "docs/reference/components/tabs.md",
+            "tests/browser/tabs/tabs-more-selection.spec.ts",
+            "tests/browser/tabs/tabs-more-confirmation.spec.ts",
+            "tests/browser/tabs/tabs-more-position.spec.ts"
           ],
-          "note": "Перенесены source visible range с floor на trailing edge, hidden tabs/operations, More icon precedence, locale listbox, hover/click/focus/contextMenu, delays, placement, visible/onVisibleChange, popupRender(menu,{restTabs,onClose}), overlay style/class/callback, container, autofocus и min-overlay width. Native scroll сохраняется; тот же Add переносится в operations с placeholder и исходным card gutter. More keyboard повторяет source Up/Down, включая первый Up к предпоследнему; popup menu имеет native option/close sibling buttons и Home/End. Mouse option закрывает menu, More hover keyboard сохраняет его, close только запрашивает edit. Официальный UMD задаёт 35 эталонов icon/layout/RTL/locale и 3 сценария выбора/scroll. Native adaptations: MouseEvent/PointerEvent для keyboard activation, encoded panel IDs, доступное имя пустой More, отсутствие stale aria-activedescendant и owned focus из portal. Контролируемая visible перекрывает internal requests/onClose; onVisibleChange заменяет pointer/dismiss callback, keyboard и aria-expanded используют internal open как в rc-tabs. Raw overlay, autoDestroy, openClassName, раздельные actions/touch и motion описаны отдельной feature. Arrow, align/alignPoint, placements/builtinPlacements и onPopupAlign описаны отдельной feature. The raw Dropdown prefix and declared option surface are verified in more-popup-prefix. Source tokens/semantic/config и наследование ConfigProvider.getPopupContainer описаны отдельными features. Четыре состояния render(origin, info) подтверждают restTabs, onClose, сохранение черновика и выбор штатного пункта. Ant Design 6.6.8 выдаёт ошибку React 130 при прямом массиве из More.popupRender. При сравнении действий React получает один элемент с тем же содержимым. Native принимает вложенный массив."
+          "note": "Перенесены source visible range с floor на trailing edge, hidden tabs/operations, More icon precedence, locale listbox, hover/click/focus/contextMenu, delays, placement, visible/onVisibleChange, popupRender(menu,{restTabs,onClose}), overlay style/class/callback, container, autofocus и min-overlay width. Native scroll сохраняется; тот же Add переносится в operations с placeholder и исходным card gutter. More keyboard повторяет source Up/Down, включая первый Up к предпоследнему; popup menu имеет native option/close sibling buttons и Home/End. Mouse option закрывает menu, More hover keyboard сохраняет его, close только запрашивает edit. Официальный UMD задаёт 35 эталонов icon/layout/RTL/locale и 3 сценария выбора/scroll. Native adaptations: MouseEvent/PointerEvent для keyboard activation, encoded panel IDs, доступное имя пустой More, отсутствие stale aria-activedescendant и owned focus из portal. Контролируемая visible перекрывает internal requests/onClose; onVisibleChange заменяет pointer/dismiss callback, keyboard и aria-expanded используют internal open как в rc-tabs. Raw overlay, autoDestroy, openClassName, раздельные actions/touch и motion описаны отдельной feature. Arrow, align/alignPoint, placements/builtinPlacements и onPopupAlign описаны отдельной feature. The raw Dropdown prefix and declared option surface are verified in more-popup-prefix. Source tokens/semantic/config и наследование ConfigProvider.getPopupContainer описаны отдельными features. Четыре состояния render(origin, info) подтверждают restTabs, onClose, сохранение черновика и выбор штатного пункта. Ant Design 6.6.8 выдаёт ошибку React 130 при прямом массиве из More.popupRender. При сравнении действий React получает один элемент с тем же содержимым. Native принимает вложенный массив. The separate placement and renderer cases are paired with keyboard focus, loss of eligibility on resize, disabled items and confirmation from the More list. The valid single-root React control retains the nested contents."
         },
         {
           "id": "more-runtime",
@@ -24924,7 +24929,7 @@
         {
           "id": "global-config",
           "title": "Card tabProps delegation to Tabs",
-          "state": "partial",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "src/lib/card/Card.svelte",
@@ -24936,9 +24941,10 @@
             "tests/browser/fixtures/ant-design-card-tab-size-capture.mjs",
             "tests/browser/card/card-tab-owner.spec.ts",
             "tests/package/card/card-tab-owner.ssr.test.ts",
-            "docs/reference/components/card.md"
+            "docs/reference/components/card.md",
+            "tests/package/public-props-types.types.ts"
           ],
-          "note": "Card forwards the current Svelte Tabs props, including editing, renderTabBar, More, container, semantic styles and motion. Card supplies items, head-tabs class, onTabChange, and tabBarExtraContent. Two DOM-free 6.6.8 captures agree on eight size profiles. Omitting the nested size uses Card's small or large default, and an explicit undefined delegates to Tabs and ConfigProvider. Package SSR matches the reference, and live size changes keep the selected tab, its DOM node and focus. The Tabs family records the remaining React adapters and gaps. Card/Grid/Meta prefixes are covered separately. Card and Meta semantic and direct styles accept CSS objects; the pinned measurements cover precedence, clearing properties and restoring provider values."
+          "note": "Card forwards the current Svelte Tabs props, including editing, renderTabBar, More, container, semantic styles and motion. Card supplies items, head-tabs class, onTabChange, and tabBarExtraContent. Two DOM-free 6.6.8 captures agree on eight size profiles. Omitting the nested size uses Card's small or large default, and an explicit undefined delegates to Tabs and ConfigProvider. Package SSR matches the reference, and live size changes keep the selected tab, its DOM node and focus. Card/Grid/Meta prefixes are covered separately. Card and Meta semantic and direct styles accept CSS objects; the pinned measurements cover precedence, clearing properties and restoring provider values. Every Tabs key except items is available. React and Svelte keep the focused Beta tab while resizing from 800 to 312 px. More lists Alpha and Gamma, a declined remove targets gamma, and selecting it reports click before change. Add remains available after widening."
         },
         {
           "id": "inherited-variants",
