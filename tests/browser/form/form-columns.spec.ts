@@ -12,6 +12,18 @@ for (const { sample, metrics } of reference.cases) {
   });
 }
 
+test('FormItem respects responsive grid offsets under a local prefix', async ({ page }) => {
+  await page.goto('/?fixture=form-columns');
+  await page.getByLabel('Form columns sample').selectOption('responsive-offset');
+  const label = page.locator('.columns-root .editor-item-label');
+
+  // React 6.6.8 uses a stacked label below sm, then one and two columns of the 360px row.
+  for (const [width, margin] of [[575, 0], [576, 15], [768, 30], [767, 15]]) {
+    await page.setViewportSize({ width, height: 800 });
+    await expect(label).toHaveCSS('margin-inline-start', `${margin}px`);
+  }
+});
+
 test('Form column updates retain native controls, focused selection, value and metadata', async ({ page }) => {
   await page.setViewportSize({ width: 576, height: 800 });
   await page.goto('/?fixture=form-columns');

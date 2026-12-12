@@ -233,7 +233,8 @@
 .ant-form-inline:where(:not([data-ant-form-prefix])) .ant-form-item-inline:where(:not([data-ant-form-prefix])) .ant-form-text:where(:not([data-ant-form-prefix])){display:inline-block;}
 .ant-form-inline:where(:not([data-ant-form-prefix])) .ant-form-item-inline:where(:not([data-ant-form-prefix])) .ant-form-item-has-feedback:where(:not([data-ant-form-prefix])){display:inline-block;}
 .ant-form-item:where(:not([data-ant-form-prefix])){--ant-form-item-label-margin:initial;}
-.ant-form-item-label:where(:not([data-ant-form-prefix])){margin:var(--ant-form-item-label-margin);}
+/* A Grid offset takes priority even when the Form stylesheet loads last. */
+:where(.ant-form-item-label:not([data-ant-form-prefix])){margin:var(--ant-form-item-label-margin);}
 .ant-form-item-vertical:where(:not([data-ant-form-prefix])) .ant-form-item-row:where(:not([data-ant-form-prefix])){flex-direction:column;}
 .ant-form-item-vertical:where(:not([data-ant-form-prefix])) .ant-form-item-label:where(:not([data-ant-form-prefix]))>label{height:var(--ant-form-vertical-label-height);}
 .ant-form-item-vertical:where(:not([data-ant-form-prefix])) .ant-form-item-control:where(:not([data-ant-form-prefix])) {

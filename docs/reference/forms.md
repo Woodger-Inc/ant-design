@@ -1332,6 +1332,11 @@ including span, offset, order, push, pull, flex, responsive sizes, class,
 and style as CSS text or a CSS object. A FormItem object replaces the form setting in full.
 An empty object clears it. Nested FormItem can set its own columns and does
 not inherit column settings from the parent field.
+Grid offsets take precedence over the default label margin. In a 360 px
+row, an offset of one column gives a 15 px start margin in either direction.
+Responsive offsets apply at their Grid breakpoints. The stacked layout below
+`sm` still uses the vertical label margin.
+[Offset and breakpoint checks](../../tests/browser/form/form-columns.spec.ts) ·
 [Pinned column style comparison](../../tests/browser/grid/grid-style.spec.ts)
 
 FormItem.label is optional. Undefined, false, and an empty string omit the

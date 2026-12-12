@@ -2921,6 +2921,10 @@
         "replacement": ":where(.ant-form-css-var)"
       },
       {
+        "pattern": "^\\.ant-form-item-label$",
+        "replacement": ":where($&)"
+      },
+      {
         "pattern": "\\.ant-col-(xs|sm|md|lg|xl|xxl|xxxl)-24(?![\\w-])",
         "replacement": ":is($&,[data-ant-col-$1-span=\"24\"])"
       },
