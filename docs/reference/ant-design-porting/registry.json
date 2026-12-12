@@ -964,7 +964,7 @@
         {
           "id": "advanced-source-api",
           "title": "Additional delegated Tooltip props",
-          "state": "partial",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "tests/browser/tooltip/tooltip-unique.spec.ts",
@@ -977,9 +977,14 @@
             "tests/browser/fixtures/ant-design-typography-tooltip-owner-capture.mjs",
             "tests/browser/typography/typography-tooltip-owner.spec.ts",
             "tests/browser/popup/overlay-producer.spec.ts",
-            "tests/package/popup/overlay-producer.ssr.test.ts"
+            "tests/package/popup/overlay-producer.ssr.test.ts",
+            "tests/package/delegated-popup-props.types.ts",
+            "tests/browser/typography/typography-tooltip-semantics.spec.ts",
+            "tests/browser/typography/typography-tooltip-mask.spec.ts",
+            "tests/browser/typography/typography-tooltip-request-host.spec.ts",
+            "tests/browser/popup/overlay-container.spec.ts"
           ],
-          "note": "Вложенный Tooltip принимает prefixCls/openClassName, color, semantic props, trigger/delays, align и lifecycle. Проверены motion/afterOpenChange и участие ellipsis Tooltip в Tooltip.UniqueProvider с opt-out через unique=false. Отложенные hover/blur читают текущие open и onOpenChange по истечении задержки; четыре UMD-сценария сверяют видимость, фокус и вызовы. Fresh сохраняет границу непрозрачного Snippet. Eight repeated React 6.6.8 profiles verify tooltip removal when ellipsis or its title becomes inactive, cancellation of pending focus, fresh popup drafts after restoration, and preservation of raw open state while enabled text fits or collapsible text expands. The native Typography element keeps its identity across these changes. Three additional profiles verify removal of controlled open with a default, a rejected request, or a pending focus delay. The panel resets to closed, retains prepared content, and accepts the next trigger request. The React trace includes afterOpenChange(false) on release from an already hidden state in the rejected-request and pending-focus profiles. Svelte reports completion for actual visibility changes. Ellipsis tooltip producers run while closed, including SSR. Three React captures verify callback order when onOpenChange synchronously removes the text, removes just the tooltip, or accepts open. Svelte completes the initiating event without reading disposed tooltip state. Полный delegated API остаётся в области аудита."
+          "note": "Вложенный Tooltip принимает prefixCls/openClassName, color, semantic props, trigger/delays, align и lifecycle. Проверены motion/afterOpenChange и участие ellipsis Tooltip в Tooltip.UniqueProvider с opt-out через unique=false. Отложенные hover/blur читают текущие open и onOpenChange по истечении задержки; четыре UMD-сценария сверяют видимость, фокус и вызовы. Fresh сохраняет границу непрозрачного Snippet. Eight repeated React 6.6.8 profiles verify tooltip removal when ellipsis or its title becomes inactive, cancellation of pending focus, fresh popup drafts after restoration, and preservation of raw open state while enabled text fits or collapsible text expands. The native Typography element keeps its identity across these changes. Three additional profiles verify removal of controlled open with a default, a rejected request, or a pending focus delay. The panel resets to closed, retains prepared content, and accepts the next trigger request. The React trace includes afterOpenChange(false) on release from an already hidden state in the rejected-request and pending-focus profiles. Svelte reports completion for actual visibility changes. Ellipsis tooltip producers run while closed, including SSR. Three React captures verify callback order when onOpenChange synchronously removes the text, removes just the tooltip, or accepts open. Svelte completes the initiating event without reading disposed tooltip state. The ellipsis owner supplies the trigger and suppresses the popup without overflow. Public Tooltip options retain their semantic inputs, including both container getters, mask and direct surface overrides."
         },
         {
           "id": "local-tooltip-focus-actions",
@@ -15840,15 +15845,17 @@
         {
           "id": "extended-api",
           "title": "Full upstream Tooltip API",
-          "state": "partial",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "tests/browser/fixtures/ant-design-tooltip-container-reference.json",
             "tests/browser/popup/overlay-container.spec.ts",
             "tests/package/popup/overlay-container.ssr.test.ts",
-            "src/lib/rate/Rate.svelte"
+            "src/lib/rate/Rate.svelte",
+            "tests/package/delegated-popup-props.types.ts",
+            "tests/browser/rate/rate-tooltip-anchor.spec.ts"
           ],
-          "note": "Rate local/shared prefixCls перенесён отдельно. Rate.tooltips передаёт параметры общему Tooltip, включая getTooltipContainer для нативного li. Остальной объём зависит от покрытия общего Tooltip. Строковые компонентные токены и algorithms подключены; CSSObject transform имеет явную native boundary. Новая матрица подтверждает приоритет обоих getter."
+          "note": "Rate accepts a string or all Tooltip options except children for each star. The list item anchors ordinary tooltips and the rating button owns the keyboard description. getPopupContainer takes precedence over getTooltipContainer and the provider. Wrapper styling and per-star callbacks are retained. Component tokens and structured starHoverScale are covered separately."
         },
         {
           "id": "popup-stretch",
@@ -18037,8 +18044,8 @@
         },
         {
           "id": "range-tooltip",
-          "title": "Current SliderTooltipConfig and full upstream Tooltip API",
-          "state": "partial",
+          "title": "Effective single, pinned and active handle Tooltip options",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "src/lib/slider/SliderRange.svelte",
@@ -18046,9 +18053,14 @@
             "tests/browser/slider/slider-range.spec.ts",
             "tests/browser/tooltip/tooltip-unique.spec.ts",
             "tests/reference/ant-design-slider-focus-release-observation.json",
-            "tests/browser/slider/slider-focus-release.spec.ts"
+            "tests/browser/slider/slider-focus-release.spec.ts",
+            "tests/package/delegated-popup-props.types.ts",
+            "tests/browser/slider/slider-tooltip.spec.ts",
+            "tests/browser/slider/slider-tooltip-styles.spec.ts",
+            "tests/browser/slider/slider-tooltip-host.spec.ts",
+            "tests/browser/popup/overlay-container.spec.ts"
           ],
-          "note": "Поддержаны 12 placement, preset/CSS color, local prefix/openClassName, локальные arrow.pointAtCenter/object autoAdjustOverflow, pinned per-handle tooltip и active hover/focus tooltip с native description/popover. Типизированные formatter и rootClassName проверены в formatted-tooltip-content. Container/getter priorities и глобальный Tooltip config с semantic slots описаны отдельными features; отсутствие local arrow сохраняет provider fallback. Восемь UMD-сценариев сверяют снятие состояния подсказки по mouseup после двух кадров, фактический фокус, hover, drag, повторный фокус и pinned range. Внешнее нажатие следует Tooltip close actions. Полные SliderTooltipProps и все delegated tooltip props ещё не перенесены. Source owner class `${resolvedPrefix}-tooltip` поддержан в single/pinned/active range; собственный Tooltip prefix независим. Сохранено native скрытие forced-open Tooltip при disabled; upstream оставляет такую подсказку открытой. Подсказки Slider участвуют в Tooltip.UniqueProvider. Tooltip.unique=false сохраняет отдельные панели."
+          "note": "Поддержаны 12 placement, preset/CSS color, local prefix/openClassName, локальные arrow.pointAtCenter/object autoAdjustOverflow, pinned per-handle tooltip и active hover/focus tooltip с native description/popover. Типизированные formatter и rootClassName проверены в formatted-tooltip-content. Container/getter priorities и глобальный Tooltip config с semantic slots описаны отдельными features; отсутствие local arrow сохраняет provider fallback. Восемь UMD-сценариев сверяют снятие состояния подсказки по mouseup после двух кадров, фактический фокус, hover, drag, повторный фокус и pinned range. Внешнее нажатие следует Tooltip close actions.  Source owner class `${resolvedPrefix}-tooltip` поддержан в single/pinned/active range; собственный Tooltip prefix независим. Сохранено native скрытие forced-open Tooltip при disabled; upstream оставляет такую подсказку открытой. Подсказки Slider участвуют в Tooltip.UniqueProvider. Tooltip.unique=false сохраняет отдельные панели. The owner supplies the handle, formatted title, visibility and root class. Remaining public Tooltip settings are compared for single, pinned and active handles, including the provider before the fallback getTooltipContainer."
         },
         {
           "id": "formatted-tooltip-content",
@@ -23366,16 +23378,19 @@
         },
         {
           "id": "advanced-api",
-          "title": "Remaining AvatarGroup API",
-          "state": "partial",
+          "title": "AvatarGroup overflow and delegated Popover options",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "docs/reference/components/avatar.md",
             "docs/reference/components/avatar-group.md",
             "src/lib/avatar/avatar.types.ts",
-            "src/lib/config-provider/ConfigProvider.svelte"
+            "src/lib/config-provider/ConfigProvider.svelte",
+            "tests/package/delegated-popup-props.types.ts",
+            "tests/browser/avatar/avatar-group-popover.spec.ts",
+            "tests/browser/popup/overlay-container.spec.ts"
           ],
-          "note": "RootClassName, ConfigProvider.avatar, native DOM/events/ref, prefixCls перенесены отдельными features. Deprecated max* aliases исключены. Max.popover принимает весь текущий Svelte Popover API, включая content/title, controlled/default open, destroy и getters. Авторские children перенесены отдельной feature. Полная React.memo-заморозка opaque Snippet и остальные исходные Popover props остаются в работе. Согласованные passive/native contracts, нормализация размеров/лимита, кнопка и список сохраняются; Semantic classNames/styles исходный Avatar 6.6.8 не объявляет."
+          "note": "RootClassName, ConfigProvider.avatar, native DOM/events/ref, prefixCls перенесены отдельными features. Deprecated max* aliases исключены. Max.popover принимает весь текущий Svelte Popover API, включая content/title, controlled/default open, destroy и getters. Авторские children перенесены отдельной feature.  Согласованные passive/native contracts, нормализация размеров/лимита, кнопка и список сохраняются; Semantic classNames/styles исходный Avatar 6.6.8 не объявляет. The group owns its +N button. All other public Popover options pass through, including motion and controlled requests. Mounted Snippets remain reactive while hidden."
         },
         {
           "id": "display-theme-tokens",
@@ -26914,11 +26929,20 @@
         },
         {
           "id": "gap-1",
-          "title": "Remaining upstream Popover settings",
-          "state": "partial",
+          "title": "Popover placement, motion and shared popup settings",
+          "state": "supported",
           "requiredForV1": false,
-          "evidence": [],
-          "note": "12 placements, pointAtCenter/object overflow, align/builtinPlacements/onPopupAlign, refs, id/forceRender/zIndex, контейнеры, destroyOnHidden, semantic/config и actions перенесены отдельными features. Fresh cache поддержан для текущих props с отдельной opaque Snippet boundary; Motion and delegated APIs have individual entries. The remaining cache and renderer boundaries are described in source-fresh-cache and unique-provider-opt-in."
+          "evidence": [
+            "tests/package/delegated-popup-props.types.ts",
+            "tests/browser/popover/popover-align.spec.ts",
+            "tests/browser/popover/popover-lifecycle.spec.ts",
+            "tests/browser/popup/popup-motion.spec.ts",
+            "tests/browser/popup/popup-surface.spec.ts",
+            "tests/browser/tooltip/tooltip-unique-delegates.spec.ts",
+            "tests/browser/popup/overlay-motion.spec.ts",
+            "src/lib/popover/popover.types.ts"
+          ],
+          "note": "12 placements, pointAtCenter/object overflow, align/builtinPlacements/onPopupAlign, refs, id/forceRender/zIndex, контейнеры, destroyOnHidden, semantic/config и actions перенесены отдельными features. Fresh cache поддержан для текущих props с отдельной opaque Snippet boundary; Motion and delegated APIs have individual entries. The remaining cache and renderer boundaries are described in source-fresh-cache and unique-provider-opt-in. Popover supplies title and content instead of the Tooltip overlay. Direct surface, motion, shared background and replacement body options belong to the same popup implementation."
         },
         {
           "id": "compact-isolation",

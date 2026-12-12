@@ -142,5 +142,7 @@ reset styles, focus, and reduced motion. StarFilled SVG comes from Ant Design
 Icons SVG 4.6.0 with its MIT license. The `?fixture=rate` unit, SSR, and browser
 scenarios cover values, callbacks, geometry, contexts, and cleanup. [Vendored CSS](../../../src/lib/vendor/rate.css)
 
-The supported Tooltip API is the public Svelte Tooltip API. The rest of the
-upstream Tooltip API remains outside Rate's porting coverage.
+Each star accepts a string or [public Tooltip options](../../../tests/package/delegated-popup-props.types.ts)
+except `children`. Rate provides the trigger. For a custom container,
+`getPopupContainer` takes precedence over `getTooltipContainer` and the
+provider. [Container checks](../../../tests/browser/popup/overlay-container.spec.ts)
