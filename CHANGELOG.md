@@ -14,6 +14,9 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Select and AutoComplete preserve the query when replacing a focused
+  `components.input` editor. Replacement no longer emits a spurious blur
+  or submits an unfinished tag.
 - RangePicker applies changes to `disabledDate` to the retained calendar
   and its Today or Now action without losing the displayed range context.
 - Upload keeps actions on the intended file when a picture card or circle is

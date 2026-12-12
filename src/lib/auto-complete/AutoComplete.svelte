@@ -79,6 +79,7 @@
   import {
     createSelectEditorAutofocus, selectEditorAutofocus, selectEditorAutofocusAttributes
   } from '../select/select-editor-focus.dom';
+  import { trackSelectEditorReplacement } from '../select/select-editor-replacement.model.svelte';
   import SelectComponent from '../select/SelectComponent.svelte';
   import { clearSelectComponentHydration, selectComponentHydrationAttributes, takeSelectComponentHydration } from '../select/select-components-hydration.dom';
   import type { SelectRootContext, SelectRootRegistration, SelectInputRegistration } from '../select/select-components.types';
@@ -381,6 +382,9 @@
   let root = $derived(rootSlot ? customRoot && selectComponentNativeElement(customRoot.registration) : defaultRoot);
   let editor = $derived((rootSlot ? customRoot && selectComponentInputElement(customRoot.registration)
     : inputSlot ? customInput && selectComponentInputElement(customInput.registration) : defaultEditor) as HTMLInputElement | HTMLTextAreaElement | undefined);
+  const replacingEditor = trackSelectEditorReplacement(
+    () => !rootSlot && !children && inputSlot, () => editor
+  );
   let popup = $state<HTMLDivElement>();
   const ownedPopups = new WeakSet<EventTarget>();
   let popupPress: ReturnType<typeof connectSelectPopupPress> | undefined;
@@ -1093,6 +1097,8 @@
     const disabled = editorBlurBlocked;
     focused = false;
     enterLock = false;
+    if (replacingEditor(event)) return;
+
     const target = event.relatedTarget;
     const press = componentDestroyed ? undefined : popupPress?.pressRegion(state.popup);
     if (!portal.hasPendingVisibilityClose() && press !== 'content'
@@ -1335,7 +1341,7 @@
     if (replacingDefaultComponentRoot) {
       return;
     }
-    if (editorBlurBlocked) {
+    if (editorBlurBlocked || replacingEditor(event)) {
       focused = false;
       enterLock = false;
       return;

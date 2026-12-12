@@ -3939,6 +3939,11 @@
     "root": "select-components-modes-fixture"
   },
   {
+    "id": "choice-editor-replacement",
+    "module": "./ChoiceEditorReplacement.svelte",
+    "root": "choice-editor-replacement"
+  },
+  {
     "id": "select-components-modes-composite-safe",
     "module": "./SelectComponentsModesCompositeSafeFixtures.svelte",
     "root": "select-components-modes-composite-safe-fixture"

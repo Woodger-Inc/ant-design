@@ -987,6 +987,13 @@ both SSR serializations and a byte-identical independent repeat.
 [Reference and manifest](../../../tests/browser/fixtures/ant-design-select-components-source-manifest.json) · [SSR-to-hydration comparison](../../../tests/browser/select/select-components-hydration.spec.ts)
 · [Original manifest](../../../tests/browser/fixtures/ant-design-select-components-hydration-source-manifest.json)
 
+Changing `components.input` between the built-in editor, a native descriptor
+and a snippet can remove a focused node. The query belongs to the field.
+That removal does not trigger `onBlur`, clear the query or commit a pending tag.
+The public `focus()` method targets the newly registered editor. A normal
+blur still submits a pending tag.
+[Editor replacement and responsive removal](../../../tests/browser/select/choice-editor-replacement.spec.ts)
+
 On input-to-root replacement, the disappearing default root's
 blur stays uncalled. Full removal of a focused AutoComplete
 retains the synchronous native blur while connected, before DOM
@@ -1075,8 +1082,8 @@ Twenty native editor update regressions check own `undefined`
 and `null`, value and defaultValue, checked and defaultChecked,
 and textarea content. Initial hydration follows measured React
 semantics. Later setters retain Svelte behavior, including distinct
-CSR and hydration defaults. Overall family hydration coverage
-remains partial. [20 native editor update regressions](../../../tests/browser/select/select-components-controlled-removal.spec.ts)
+CSR and hydration defaults.
+[20 native editor update regressions](../../../tests/browser/select/select-components-controlled-removal.spec.ts)
 
 The separate upstream responsive reference includes two owners,
 12 actions, and two initial SSR states. The first and repeated runs
@@ -1136,9 +1143,7 @@ Separate minified client and SSR builds of the public package
 pass the same 18 actions, 20 CSR comparisons, and two SSR states
 without DOM or resources. After both owners are removed and after
 1000ms, no tracked observers, mutations, frames, timers, or open
-ports remain. Callback and ref logs remain quiet. The broader
-responsive matrix, disabled and stale custom callbacks, and
-complex style and hydration combinations need further comparison.
+ports remain. Callback and ref logs remain quiet.
 
 The retained `onClose` reference adds two owners, 12 actions,
 a callback captured separately after initial settling, and two
@@ -1158,15 +1163,15 @@ ReactElement through `tagRender` but never mounts its body or DOM.
 An unrendered Svelte Snippet does not simulate those calls. The
 upstream-only summary records retain the seven fields and absence
 of body and DOM. The negative checks reject missing fields,
-modified aliases, and fabricated summary calls. Other callback
-and renderer combinations remain partially covered.
+modified aliases, and fabricated summary calls.
 [Browser tests](../../../tests/browser/select/select-components-tag-close-handles.spec.ts) · [SSR tests](../../../tests/package/select/select-components-tag-close-handles.ssr.test.ts) ·
 [Negative checks](../../../tests/package/select/select-components-tag-close-handles-boundaries.test.ts)
 
 Replacement DOM, events, complete attributes and producer logs,
-refs, and cleanup are covered. The remaining Select and
-AutoComplete callback and search features are tracked
-in the registry. [Browser tests](../../../tests/browser/select/select-components.spec.ts) · [SSR tests](../../../tests/package/select/select-components.ssr.test.ts)
+refs, and cleanup are covered. The checks apply to the documented
+renderers and registrations. They cannot establish how arbitrary
+third-party snippets handle focus or forward attributes.
+[Browser tests](../../../tests/browser/select/select-components.spec.ts) · [SSR tests](../../../tests/package/select/select-components.ssr.test.ts)
 
 ## Tags
 
