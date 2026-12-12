@@ -186,9 +186,9 @@ commit described above. Step precision leaves displayed zeros
 unchanged. This differs from rc-input-number. `stringMode` uses the
 upstream decimal algorithm. Upstream component tokens and runtime
 algorithms are wired in. Native-only compact and focus styling
-retain their contract. React diagnostics and the full style renderer
-are still in progress. Internal PurePanel is outside the public
-port. Native buttons and Svelte Snippets replace React spans and
+retain their contract. In the [compact dark profile](../../../tests/browser/theme/control-theme.spec.ts)
+the handles expand from 19px to 36px on hover and keyboard focus.
+React diagnostics and internal PurePanel are outside the public port. Native buttons and Svelte Snippets replace React spans and
 nodes. The `input-number-features` CSS recipe extracts 64 rules
 without overriding existing outlined or compact styles.
 [Mini-decimal MIT license](../../../src/lib/vendor/LICENSE.rc-mini-decimal)

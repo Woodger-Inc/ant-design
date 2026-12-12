@@ -8792,7 +8792,7 @@
         {
           "id": "source-local-popup-padding",
           "title": "Upstream local prefix leaves the base Select popup padding in place",
-          "state": "partial",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "tests/browser/fixtures/ant-design-cascader-prefix-reference.json",
@@ -8801,7 +8801,7 @@
             "src/lib/cascader/cascader-prefix.engine.ts",
             "docs/reference/components/cascader.md"
           ],
-          "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d, unmodified UMD/React18.3.1. Local choices создаёт choices-dropdown для Select и Cascader, но style/index использует global antCls-select-dropdown; сочетание choices-dropdown.suite-select-dropdown не совпадает и оставляет4px. Native сохраняет прежние0px. Все raw cases/transitions записаны до public styles.popup.root.padding=0 counterparts. Только popup и зависимая от padding геометрия columns сравниваются с counterpart; root/control остаются raw. Сохранено для отдельного разбора."
+          "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d, unmodified UMD/React18.3.1. Local choices создаёт choices-dropdown для Select и Cascader, но style/index использует global antCls-select-dropdown; сочетание choices-dropdown.suite-select-dropdown не совпадает и оставляет4px. Native сохраняет прежние0px. Все raw cases/transitions записаны до public styles.popup.root.padding=0 counterparts. Только popup и зависимая от padding геометрия columns сравниваются с counterpart; root/control остаются raw. With two 111 × 180 columns the raw popup is 230 × 188. Svelte and the public zero-padding control measure 222 × 180, with columns starting at x=0 and x=111. Keep the same default spacing for local and inherited prefixes."
         },
         {
           "id": "native-panel-root-direction",
@@ -14563,8 +14563,8 @@
         },
         {
           "id": "advanced-theme",
-          "title": "Shared token and prefix engine, precise compact and focus themes, and React diagnostics",
-          "state": "partial",
+          "title": "Component tokens, prefix engine and compact focus styles",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "src/lib/theme/theme-control-tokens.engine.ts",
@@ -14577,7 +14577,7 @@
             "tests/browser/theme/control-theme.spec.ts",
             "docs/reference/theme-context.md"
           ],
-          "note": "Source component tokens, подготовка padding/fonts/shadows/handles и runtime algorithms подключены к CSS при source-настройках. Native-only compact/focus CSS сохраняется. Local/shared prefixCls CSS подключён. Form feedback проверен в form-feedback. React diagnostics и полный renderer остаются в работе; internal PurePanel не входит в публичный перенос."
+          "note": "Source component tokens, подготовка padding/fonts/shadows/handles и runtime algorithms подключены к CSS при source-настройках. Native-only compact/focus CSS сохраняется. Local/shared prefixCls CSS подключён. Form feedback проверен в form-feedback. The compact dark profile matches React 6.6.8 for 170 px width, 17 px font, border, focus shadow and 19 → 36 px hover handles. Keep the handles visible on keyboard focus despite the upstream rc-input-number focus class mismatch. React diagnostics and internal PurePanel are outside the public Svelte scope."
         },
         {
           "id": "control-theme-tokens",
@@ -15572,7 +15572,7 @@
         {
           "id": "source-wrapper-badge-observations",
           "title": "Upstream defaultChecked wrapper and ineffective horizontal Badge selector",
-          "state": "partial",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "tests/browser/fixtures/ant-design-radio-prefix-reference.json",
@@ -15581,7 +15581,7 @@
             "tools/ant-design-css-recipes.json",
             "docs/reference/components/radio.md"
           ],
-          "note": "Raw result сохраняет Source standalone defaultChecked=true input без wrapper-checked и выбранных Button цветов. Matched использует public checked=true для этих двух controls; Native продолжает отражать реальный локальный checked state. Source Group selector > global-badge:not(:first-child) > global-button-wrapper не соответствует RadioButton DOM; raw Badge case сохраняет border-inline-start-width=1px и реальные classes. Этот no-op selector исключён из нового prefix recipe (99 из100 family rules), Native horizontal geometry не меняется; отдельные Source vertical width/margin и Group badge count z-index rules восстановлены в существующем radio-button recipe. Геометрия горизонтальных Badge joins остаётся для отдельного разбора."
+          "note": "Raw result сохраняет Source standalone defaultChecked=true input без wrapper-checked и выбранных Button цветов. Matched использует public checked=true для этих двух controls; Native продолжает отражать реальный локальный checked state. Source Group selector > global-badge:not(:first-child) > global-button-wrapper не соответствует RadioButton DOM; raw Badge case сохраняет border-inline-start-width=1px и реальные classes. Этот no-op selector исключён из нового prefix recipe (99 из100 family rules), Native horizontal geometry не меняется; отдельные Source vertical width/margin и Group badge count z-index rules восстановлены в существующем radio-button recipe. In both renderers the horizontal labels keep both 1 px borders and overlap the preceding label by 1 px, before and after selecting the middle option."
         }
       ]
     },
@@ -29095,7 +29095,7 @@
         {
           "id": "component-theme",
           "title": "Table component tokens, aliases and algorithms, and reactive theming",
-          "state": "partial",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "src/lib/table/Table.svelte",
@@ -29112,9 +29112,10 @@
             "tests/browser/table/table-scroll-theme-driver.ts",
             "tests/browser/table/table-scroll-theme.spec.ts",
             "tests/reference/ant-design-table-scroll-theme-reference.json",
-            "docs/reference/theme-context.md"
+            "docs/reference/theme-context.md",
+            "tests/browser/table/table-summary.spec.ts"
           ],
-          "note": "37 defaults, aliases/algorithms, custom cssVar prefix, nested/reset contexts; cells, sort/hover, selection, expanded content и filter colors. Updates сохраняют draft/focus/scroll и controls; local style priority и legacy widths сохранены. Source duplicate registration сбрасывает root variable 11px в 7px; raw observation сохранено, native style остаётся 11px. Итоги, sticky scrollbar, дерево и виртуализация имеют собственные замеры. Native наследует текущий medium; Source benchmark сохраняет локальный middle как метку исходного замера. Новые замеры подтверждают совпадение локальной геометрии. Two Ant Design 6.6.8 captures verify ordinary scrollbar colors and both virtual tracks from global and Table token overrides. A live prefix and direction change preserves the focused native scrollport and its vertical offset."
+          "note": "37 defaults, aliases/algorithms, custom cssVar prefix, nested/reset contexts; cells, sort/hover, selection, expanded content и filter colors. Updates сохраняют draft/focus/scroll и controls; local style priority и legacy widths сохранены. Source duplicate registration сбрасывает root variable 11px в 7px; raw observation сохранено, native style остаётся 11px. Итоги, sticky scrollbar, дерево и виртуализация имеют собственные замеры. Native наследует текущий medium; Source benchmark сохраняет локальный middle как метку исходного замера. Новые замеры подтверждают совпадение локальной геометрии. Two Ant Design 6.6.8 captures verify ordinary scrollbar colors and both virtual tracks from global and Table token overrides. A live prefix and direction change preserves the focused native scrollport and its vertical offset. Sticky track color, thumb radius, dragging and teardown are checked independently. The local 11 px setting survives registration and live updates."
         },
         {
           "id": "title-footer",
@@ -32260,7 +32261,7 @@
         {
           "id": "native-nonselectable-selection",
           "title": "Explicit initial selection with selectable=false",
-          "state": "partial",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "src/lib/tree/Tree.svelte",
@@ -32268,7 +32269,7 @@
             "tests/browser/tree/tree-prefix.spec.ts",
             "tests/package/tree/tree-prefix.ssr.test.ts"
           ],
-          "note": "Для отдельного разбора: Native уже сохранял defaultSelectedKeys/selectedKeys и selected paint при selectable=false, блокируя выбор. Raw UMD 6.6.8 / rc-tree study 1.4.0 не инициализирует selectedKeys, если global selectable=false, и не рисует заданный Beta. Отдельный public global selectable=true/per-node selectable=false counterpart сохраняет selected paint без node selection. Это visual counterpart, не утверждение о полном совпадении selection semantics. Prefix этап не меняет прежнее Native состояние."
+          "note": "Ant Design 6.6.8 omits the initial highlight with global selectable=false. A public per-node control demonstrates selected paint. Preserve explicit selectedKeys/defaultSelectedKeys in Svelte. With the global flag both renderers still check Beta and Alpha on title clicks without selecting either and allow keyboard expansion. The selected highlight stays on Beta."
         },
         {
           "id": "title-expand-action",

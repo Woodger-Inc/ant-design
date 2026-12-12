@@ -133,3 +133,28 @@ test('removing source settings restores native CSS without stale component varia
   await expect(page.locator('#themed-input')).toHaveCSS('font-size', '14px');
   await expect(page.locator('head style[data-ant-svelte-theme="control-source-scope"]')).toHaveCount(0);
 });
+
+test('Compact InputNumber keeps its themed handles visible through keyboard focus',
+  async ({ page }) => {
+    await page.getByLabel('Dark compact controls').check();
+    const input = page.getByLabel('Themed number', { exact: true });
+    const root = page.locator('.ant-input-number').filter({ has: input });
+    const actions = root.locator('.ant-input-number-actions');
+    await page.mouse.move(1200, 690);
+    await expect(actions).toHaveCSS('width', '19px');
+
+    await input.focus();
+
+    // The public mode-focused class makes the source hover width available to keyboard users.
+    await expect(actions).toHaveCSS('width', '36px');
+    await expect(actions).toHaveCSS('opacity', '1');
+    await expect(actions).toHaveCSS('background-color', 'rgb(20, 20, 20)');
+    await expect(input).toHaveCSS('font-size', '17px');
+    await expect(root).toHaveCSS('width', '170px');
+    await expect(root).toHaveCSS('border-color', 'rgb(22, 104, 220)');
+    await expect(root).toHaveCSS('box-shadow', 'rgba(23, 117, 249, 0.31) 0px 0px 0px 2px');
+
+    await input.hover();
+    await expect(actions).toHaveCSS('width', '36px');
+    await expect(input).toBeFocused();
+  });

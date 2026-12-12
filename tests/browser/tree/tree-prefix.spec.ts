@@ -97,3 +97,27 @@ test('Tree local prefixes retain a pending load, switcher, focus and loaded chil
   await expect(page.getByLabel('Tree prefix events', { exact: true }))
     .toHaveText('expand:lazy|request:lazy|loaded:lazy');
 });
+
+test('A nonselectable Tree retains selected paint while title clicks only check rows',
+  async ({ page }) => {
+    await page.goto('/?fixture=tree-prefix');
+    await page.getByRole('combobox', { name: 'Tree prefix sample', exact: true }).selectOption('no-select');
+    const tree = page.locator('.fixture-tree-prefix');
+    const beta = tree.getByText('Beta', { exact: true });
+    const selected = tree.locator('.nodes-node-selected');
+    const events = page.getByLabel('Tree prefix events', { exact: true });
+    await expect(selected).toHaveText('Beta');
+    await expect(selected).toHaveCSS('background-color', 'rgb(230, 244, 255)');
+
+    await beta.click();
+    await tree.getByText('Alpha', { exact: true }).click();
+
+    await expect(events).toHaveText('check|check');
+    await expect(selected).toHaveText('Beta');
+    await expect(selected).toHaveCSS('background-color', 'rgb(230, 244, 255)');
+
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    await expect(events).toHaveText('check|check|expand:p');
+    await expect(beta).toBeHidden();
+  });

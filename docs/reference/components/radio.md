@@ -179,8 +179,9 @@ wrapper checked class, so selected colors are absent on RadioButton.
 Raw UMD measurements are retained separately from the comparison
 with public `checked=true`. Svelte continues to reflect the actual
 checked state. The ineffective upstream Badge selector with
-`button-wrapper` is omitted from the new CSS template. Earlier
-geometry is retained for separate analysis.
+`button-wrapper` is omitted from the new CSS template. In both renderers,
+[horizontal Badge joins](../../../tests/browser/radio/radio-prefix.spec.ts)
+overlap two 1px borders by 1px before and after a selection change.
 
 `onChange` receives
 `{ target, nativeEvent, stopPropagation, preventDefault }`.
