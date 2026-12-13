@@ -45,18 +45,20 @@
   <form onsubmit={event => { event.preventDefault(); submits++; }}>
     <section id="date">
       <DatePicker {components} {locale} defaultValue={start} allowClear={{ label: 'Reset' }}
-        showTime {disabledTime} {...handlers} />
+        showTime={{ changeOnScroll: true }} {disabledTime} {...handlers} />
     </section>
     <section id="range">
       <RangePicker {components} {locale} defaultValue={range} allowClear={{ tabIndex: 0 }}
         suffixIcon="Previous" suffix={0} showTime showNow {disabledTime} {...handlers} />
     </section>
     <section id="time">
-      <TimePicker {components} {locale} defaultValue={start} allowClear={{ clearIcon: 'X' }}
+      <TimePicker {components} {locale} defaultValue={start} changeOnScroll
+        allowClear={{ clearIcon: 'X' }}
         {disabledTime} {...handlers} />
     </section>
     <section id="time-range">
       <TimeRangePicker {components} {locale} defaultValue={range} showNow
+        styles={{ popup: { item: { textAlign: 'end' } } }}
         suffixIcon="Previous" suffix={null} allowClear={{ disabled: false }}
         {disabledTime} {...handlers} />
     </section>

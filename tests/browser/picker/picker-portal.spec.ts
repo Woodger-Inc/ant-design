@@ -137,7 +137,7 @@ test('skips the degenerate portal and recovers when it becomes drawable', async 
 
 for (const [name, first, next, key] of [
   ['date-scale', '2026-05-14', '2026-05-15', 'ArrowRight'],
-  ['time-scale', 'hour 10', 'hour 11', 'ArrowDown']
+  ['time-scale', '10 hours', '11 hours', 'ArrowDown']
 ] as const) {
   test(`keyboard navigation and focus survive the projected ${name} panel`, async ({ page }) => {
     await page.goto(`/?fixture=picker-portal&sample=${name}&standard`);

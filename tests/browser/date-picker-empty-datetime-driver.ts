@@ -55,7 +55,7 @@ export async function actEmptyDatetime(page: Page, action: EmptyDatetimeAction, 
     : 'value' in action && action.type.startsWith('date-')
       ? popup.locator('.ant-picker-date-panel td[title="' + action.value + '"] button')
       : 'value' in action && action.type.startsWith('hour-')
-        ? popup.locator('ul[aria-label="hour"] button[aria-label="hour ' + action.value + '"]')
+        ? popup.locator('ul[data-type="hour"] button[data-picker-time-control="' + action.value + '"]')
         : page.locator('[data-empty-datetime-control="template"]');
   assert.equal(await target.count(), 1, 'Exactly one real public action target');
   const evidence: { targetBefore: unknown; afterFocusPointer?: NativeEmptyDatetimePoint;

@@ -1,4 +1,4 @@
-// Ant Design 6.6.8 / rc-picker 1.12.2 locales. MIT, vendor/LICENSE.rc-picker.
+// Ant Design 6.7.3 / rc-picker 1.17.0 locales. MIT, vendor/LICENSE.rc-picker.
 export const datePickerEnUS = {
   "lang": {
     "placeholder": "Select date",
@@ -15,6 +15,11 @@ export const datePickerEnUS = {
     "dayFormat": "D",
     "cellMeridiemFormat": "A",
     "monthBeforeYear": true,
+    "hourSelect": "Select an hour",
+    "minuteSelect": "Select a minute",
+    "secondSelect": "Select a second",
+    "millisecondSelect": "Select a millisecond",
+    "meridiemSelect": "Select a meridiem",
     "locale": "en_US",
     "today": "Today",
     "now": "Now",
@@ -60,6 +65,11 @@ export const datePickerRuRU = {
     "dayFormat": "D",
     "cellMeridiemFormat": "A",
     "monthBeforeYear": true,
+    "hourSelect": "Select an hour",
+    "minuteSelect": "Select a minute",
+    "secondSelect": "Select a second",
+    "millisecondSelect": "Select a millisecond",
+    "meridiemSelect": "Select a meridiem",
     "locale": "ru_RU",
     "today": "Сегодня",
     "now": "Сейчас",

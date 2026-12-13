@@ -1,4 +1,5 @@
 import { test, expect } from '../test';
+import { withCenteredTimeCells } from './time-cell-metrics';
 import reference from '../fixtures/ant-design-picker-theme-reference.json' with { type: 'json' };
 import {
   snapshotPickerThemeInputs,
@@ -45,7 +46,8 @@ for (const sample of reference.cases) {
       expect(await trigger.evaluate(node => node.getBoundingClientRect().left)).toBe(16);
       await expect(page.locator('.theme-picker-popup')).toBeVisible();
 
-      await expect.poll(() => page.evaluate(snapshotPickerThemePopup)).toEqual(expected);
+      await expect.poll(() => page.evaluate(snapshotPickerThemePopup))
+        .toEqual(withCenteredTimeCells(expected));
     });
   }
 }
@@ -58,7 +60,8 @@ for (const sample of reference.headerCases) {
 
     await expect(page.locator('.theme-picker-popup')).toBeVisible();
 
-    await expect.poll(() => page.evaluate(snapshotPickerThemePopup)).toEqual(sample.metrics);
+    await expect.poll(() => page.evaluate(snapshotPickerThemePopup))
+      .toEqual(withCenteredTimeCells(sample.metrics));
   });
 }
 
@@ -81,7 +84,7 @@ test('TimePicker token updates preserve source scroll positions, selection and c
       .dispatchEvent('click');
 
     await expect.poll(() => page.evaluate(snapshotPickerThemePopup))
-      .toEqual(reference.warmResize.after.popup);
+      .toEqual(withCenteredTimeCells(reference.warmResize.after.popup));
     await expect.poll(() => page.evaluate(snapshotPickerThemeScroll))
       .toEqual(reference.warmResize.after.columns);
     expect(await input.evaluate((node, old) => node === old, originalInput)).toBe(true);
@@ -95,7 +98,7 @@ test('TimePicker token updates preserve source scroll positions, selection and c
     })).toEqual([2, 5, 'backward']);
     await expect(page.getByLabel('Picker theme events normal', { exact: true })).toHaveText('[]');
 
-    await popup.getByRole('button', { name: 'hour 13', exact: true }).click();
+    await popup.getByRole('button', { name: '13 hours', exact: true }).click();
     await popup.getByRole('button', { name: 'OK', exact: true }).click();
 
     await expect(input).toHaveValue(reference.commitObservation.input);

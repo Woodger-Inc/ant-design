@@ -141,7 +141,9 @@ export function verifyTimeScrollPoint(actual, source, sample, proof, label) {
         if (column.type !== 'meridiem') {
           assert.equal(
             attr(row.button, 'aria-label'),
-            column.type + ' ' + expectedRow.valueAttribute
+            Number(expectedRow.valueAttribute).toLocaleString('en-US', {
+              style: 'unit', unit: column.type, unitDisplay: 'long'
+            })
           );
         }
       }

@@ -1,4 +1,5 @@
 import { test, expect } from '../test';
+import { withCenteredTimeCells } from './time-cell-metrics';
 import reference from '../fixtures/ant-design-picker-prefix-reference.json' with { type: 'json' };
 import { snapshotPickerPrefix } from '../picker-prefix-metrics';
 
@@ -18,7 +19,7 @@ for (const entry of reference.cases) {
         .selectOption(scope);
       await page.mouse.move(10, 890);
 
-      await expect.poll(() => page.evaluate(snapshotPickerPrefix)).toEqual(entry.result[scope]);
+      await expect.poll(() => page.evaluate(snapshotPickerPrefix)).toEqual(withCenteredTimeCells(entry.result[scope]));
     });
   }
 }
@@ -46,7 +47,7 @@ for (const kind of ['date', 'range', 'time', 'time-range']) {
           node.dispatchEvent(new Event('input', { bubbles: true }));
         }, step.prefix);
 
-      await expect.poll(() => page.evaluate(snapshotPickerPrefix)).toEqual(step.result);
+      await expect.poll(() => page.evaluate(snapshotPickerPrefix)).toEqual(withCenteredTimeCells(step.result));
       expect(await root.evaluate((node, old) => node === old, oldRoot)).toBe(true);
       expect(await popup.evaluate((node, old) => node === old, oldPopup)).toBe(true);
       expect(await input.evaluate((node, old) => node === old, oldInput)).toBe(true);
@@ -114,7 +115,7 @@ for (const sample of ['datetime', 'datetime-range']) {
       await page.getByRole('combobox', { name: 'Live picker kind', exact: true })
         .selectOption(sample);
       const popup = page.locator('.fixture-picker-prefix-popup');
-      const minute = popup.getByRole('button', { name: 'minute 35', exact: true });
+      const minute = popup.getByRole('button', { name: '35 minutes', exact: true });
       await minute.click();
       const oldMinute = await minute.elementHandle();
       const oldPopup = await popup.elementHandle();

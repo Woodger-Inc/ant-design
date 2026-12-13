@@ -29,7 +29,8 @@ async function doubleClickWhileScrolling(page: Page, selected: number, next: num
     const item = node.querySelector<HTMLElement>(`[data-value="${selected}"]`)!;
     return Math.abs(node.scrollTop - (item.offsetTop - first.offsetTop));
   }, selected)).toBeLessThanOrEqual(1);
-  const button = column.getByRole('button', { name: `hour ${next}`, exact: true });
+  const name = next.toLocaleString('ru-RU', { style: 'unit', unit: 'hour', unitDisplay: 'long' });
+  const button = column.getByRole('button', { name, exact: true });
   const box = (await button.boundingBox())!;
   const point = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
   await page.mouse.click(point.x, point.y);
@@ -101,7 +102,7 @@ test('TimePicker does not confirm a previous unit on a new double click in colum
     await page.getByLabel('Meeting time', { exact: true }).click();
     await observeColumn(page);
     await page.clock.runFor(500);
-    await page.getByRole('dialog').getByRole('button', { name: 'hour 13', exact: true }).click();
+    await page.getByRole('dialog').getByRole('button', { name: '13 часов', exact: true }).click();
     await page.clock.runFor(500);
     const column = page.getByRole('dialog').locator('ul[data-type="hour"]');
     await column.evaluate(node => { node.scrollTop = node.scrollHeight; });

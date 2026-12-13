@@ -53,7 +53,7 @@ for (const { sample, input, open, scrolled, reopened } of reference.react) {
     });
     await page.goto('/?' + parameters);
     const popup = page.locator('.lifetime-audit');
-    const column = popup.locator('ul[aria-label="minute"]');
+    const column = popup.locator('ul[data-type="minute"]');
     await page.locator('#' + (sample.endpoint ?? 'start')).click();
     await page.clock.runFor(500);
     await expectFrame(page, column, open);

@@ -74,7 +74,7 @@ async function verifyGeneratedPickerHydration(page: Page, profile: GeneratedPick
 
     if (multiple) {
       await start.press('ArrowDown');
-      await expect(hours.getByRole('button', { name: 'hour 13', exact: true })).toBeFocused();
+      await expect(hours.getByRole('button', { name: '13 hours', exact: true })).toBeFocused();
       await hours.getByText('16', { exact: true }).click();
       await popup.locator('.ant-picker-ok button').click();
 

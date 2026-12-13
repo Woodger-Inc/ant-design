@@ -135,7 +135,7 @@ test('keeps the library editor focused when selecting the original clock cell', 
   await editor.click();
   const panel = page.locator('[data-picker-popup]');
 
-  await panel.getByRole('button', { name: 'minute 14', exact: true }).click();
+  await panel.getByRole('button', { name: '14 minutes', exact: true }).click();
 
   await expect(editor).toBeFocused();
   await expect(panel).toBeVisible();

@@ -150,8 +150,8 @@ for (const owner of owners) {
     if (range) {
       if (datetime) {
         // The intermediate month draft fell on a disabled minute. Choose an enabled row before OK.
-        const minute = popup(page).locator('ul[aria-label="minute"]')
-          .getByRole('button', { name: 'minute 30', exact: true });
+        const minute = popup(page).locator('ul[data-type="minute"]')
+          .getByRole('button', { name: '30 minutes', exact: true });
         await expect(minute).toBeEnabled();
         await minute.click();
         const confirm = popup(page).locator('.ant-picker-ok button');
@@ -195,9 +195,9 @@ for (const owner of owners) {
 
     await expect(popup(page).locator('[data-hook-cell] button')).toHaveCount(0);
     await expect(popup(page).locator('[data-hook-cell="wrap"]')).toHaveCount(0);
-    const disabled = datetime ? popup(page).locator('ul[aria-label="minute"] [data-hook-value="0"]')
+    const disabled = datetime ? popup(page).locator('ul[data-type="minute"] [data-hook-value="0"]')
       : popup(page).locator('td[title="2024-06-14"] [data-hook-cell]').first();
-    const enabled = datetime ? popup(page).locator('ul[aria-label="minute"] [data-hook-value="45"]')
+    const enabled = datetime ? popup(page).locator('ul[data-type="minute"] [data-hook-value="45"]')
       : popup(page).locator('td[title="2024-06-18"] [data-hook-cell]').first();
     const calendarCount = () => read(page).then(value => value.events.filter(row => row.name === 'calendar').length);
     const before = await calendarCount();
@@ -280,7 +280,7 @@ for (const owner of owners) {
     const before = (await read(page)).cells.length;
     await control(page, 'format-only');
 
-    await expect(popup(page).locator('ul[aria-label="second"]')).toHaveCount(0);
+    await expect(popup(page).locator('ul[data-type="second"]')).toHaveCount(0);
     const cells = (await read(page)).cells.slice(before);
 
     expect(cells.length).toBeGreaterThan(0);
@@ -311,7 +311,7 @@ for (const owner of owners) {
       .toHaveText('D13');
     await expect(popup(page).locator('.ant-picker-month-btn').first()).toHaveText('M06');
     if (datetime) {
-      await expect(popup(page).locator('ul[aria-label="meridiem"] button'))
+      await expect(popup(page).locator('ul[data-type="meridiem"] button'))
         .toHaveText(['period AM', 'period PM']);
     }
     await popup(page).locator('.ant-picker-month-btn').first().click();
@@ -347,12 +347,15 @@ test('DatePicker wrapped origin retains keyboard selection and isolates nested c
   await expect(popup(page).getByRole('button', { name: '2024-06-15', exact: true })).toBeFocused();
   await popup(page).getByRole('button', { name: '2024-06-15', exact: true }).press('Enter');
   const before = (await read(page)).events.filter(row => row.name === 'calendar').length;
-  const minute = popup(page).locator('ul[aria-label="minute"]');
-  const button = minute.getByRole('button', { name: 'minute 30', exact: true });
+  const minute = popup(page).locator('ul[data-type="minute"]');
+  const button = minute.getByRole('button', { name: '30 minutes', exact: true });
   await button.focus();
   await button.press('ArrowDown');
 
-  await expect(minute.getByRole('button', { name: 'minute 45', exact: true })).toBeFocused();
+  const focused = minute.getByRole('button', { name: '45 minutes', exact: true });
+  await expect(focused).toBeFocused();
+  expect((await read(page)).events.filter(row => row.name === 'calendar')).toHaveLength(before);
+  await focused.press('Space');
   expect((await read(page)).events.filter(row => row.name === 'calendar')).toHaveLength(before + 1);
   await control(page, 'nested');
 
@@ -363,15 +366,15 @@ test('DatePicker wrapped origin retains keyboard selection and isolates nested c
   expect((await read(page)).events.filter(row => row.name === 'calendar')).toHaveLength(beforeCustom);
   expect((await read(page)).events.at(-1)?.name).toBe('custom-cell');
   await control(page, 'nested');
-  await minute.getByRole('button', { name: 'minute 30', exact: true }).focus();
+  await minute.getByRole('button', { name: '30 minutes', exact: true }).focus();
   await page.keyboard.press('Home');
 
-  await expect(minute.getByRole('button', { name: 'minute 15', exact: true })).toBeFocused();
+  await expect(minute.getByRole('button', { name: '15 minutes', exact: true })).toBeFocused();
 });
 
 test('DatePicker custom cell content preserves manual time scroll through render and popup changes', async ({ page }) => {
   await open(page, 'single-datetime');
-  const hour: Locator = popup(page).locator('ul[aria-label="hour"]');
+  const hour: Locator = popup(page).locator('ul[data-type="hour"]');
   await page.mouse.move(1200, 900);
   const rect = await hour.boundingBox();
 

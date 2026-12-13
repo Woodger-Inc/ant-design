@@ -2598,7 +2598,7 @@
     <span
       class={[`${prefix}-suffix`, semantic?.classes.suffix]}
       style={semantic?.styles.suffix}
-      aria-hidden="true"
+      aria-hidden={suffixContent === undefined || suffixContent === true ? true : undefined}
     >
       {#if suffixContent === undefined || suffixContent === true}
         <OutlinedIcon name={time ? 'clock-circle' : 'calendar'} />{#if feedback.hasFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}

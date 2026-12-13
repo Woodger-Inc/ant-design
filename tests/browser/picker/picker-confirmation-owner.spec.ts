@@ -55,7 +55,7 @@ async function act(page: Page, action: string) {
   }
   else if (action.startsWith('hour ')) {
     const hour = action.slice('hour '.length);
-    await panel.locator('ul[aria-label="hour"]').getByText(hour, { exact: true }).click();
+    await panel.locator('ul[data-type="hour"]').getByText(hour, { exact: true }).click();
   }
   else {
     throw new Error('Unknown confirmation action ' + action);

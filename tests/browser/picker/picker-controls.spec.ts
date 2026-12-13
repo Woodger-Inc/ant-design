@@ -19,7 +19,9 @@ test('each picker merges clear fields independently and prefers the local suffix
       await expect(picker.locator('.ant-picker-suffix')).toHaveCount(0);
     }
     else {
-      await expect(picker.locator('.ant-picker-suffix')).toHaveText(suffix);
+      const content = picker.locator('.ant-picker-suffix');
+      await expect(content).toHaveText(suffix);
+      await expect(content).not.toHaveAttribute('aria-hidden', 'true');
     }
     await expect(picker.locator('input[suffix], input[suffixIcon]')).toHaveCount(0);
   }
@@ -72,4 +74,94 @@ test('a French month name parses with the global Day.js language left in English
 
   await expect(field).toHaveValue('29 février 2024');
   await expect(field).not.toHaveAttribute('aria-invalid', 'true');
+});
+
+for (const id of ['date', 'range', 'time', 'time-range']) {
+  test(id + ' separates time-column navigation from choosing a value', async ({ page }) => {
+    await page.locator('#' + id + ' input').first().click();
+    const column = page.getByRole('list', { name: 'Choose hour' });
+    const ten = column.getByRole('button', { name: '10 hours', exact: true });
+    const twelve = column.getByRole('button', { name: '12 hours', exact: true });
+
+    await expect(column.getByRole('button', { name: '11 hours' })).toBeDisabled();
+    await ten.press('ArrowDown');
+    await expect(twelve).toBeFocused();
+    await expect(twelve).toHaveAttribute('tabindex', '0');
+    await expect(ten).toHaveAttribute('tabindex', '-1');
+    await expect(ten).toHaveAttribute('aria-pressed', 'true');
+    await expect(twelve).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('#changes')).toHaveText('0');
+
+    await twelve.press('Space');
+    await expect(twelve).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#changes')).toHaveText('1');
+
+    await twelve.press('ArrowUp');
+    await expect(ten).toBeFocused();
+    await expect(page.locator('#changes')).toHaveText('1');
+    await ten.press('Enter');
+
+    await expect(page.locator('#changes')).toHaveText('2');
+    await expect(ten).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#submits')).toHaveText('0');
+  });
+}
+
+test('the time label stays centered in the space left by the scrollbar', async ({ page }) => {
+  await page.locator('#time input').click();
+  const button = page.getByRole('button', { name: '10 hours', exact: true });
+
+  const metrics = await button.evaluate(node => {
+    const cell = node.closest('li');
+    if (!cell) throw new Error('Missing time cell');
+    return {
+      width: node.clientWidth,
+      cellWidth: cell.clientWidth,
+      align: getComputedStyle(node).textAlign
+    };
+  });
+
+  expect(metrics.width).toBeGreaterThan(0);
+  expect(metrics.width).toBe(metrics.cellWidth);
+  expect(metrics.align).toBe('center');
+});
+
+for (const id of ['time', 'date']) {
+  test(id + ' arrow wrapping leaves changeOnScroll idle and restores the tab stop', async ({ page }) => {
+    await page.locator('#' + id + ' input').first().click();
+    const column = page.getByRole('list', { name: 'Choose hour' });
+    const selected = column.getByRole('button', { name: '10 hours', exact: true });
+
+    await selected.press('End');
+    await expect(column.getByRole('button', { name: '23 hours' })).toBeFocused();
+    await page.keyboard.press('ArrowDown');
+
+    await expect(column.getByRole('button', { name: '0 hours', exact: true })).toBeFocused();
+    // A manual scroll selects after 300 ms. Scrolling to reveal focus must not select.
+    await page.waitForTimeout(400);
+    await expect(page.locator('#changes')).toHaveText('0');
+
+    await page.keyboard.press('Tab');
+    await expect(selected).toHaveAttribute('tabindex', '0');
+    await expect(selected).toHaveAttribute('aria-pressed', 'true');
+  });
+}
+
+test('item styles override centered alignment on time ranges', async ({ page }) => {
+  await page.locator('#time-range input').first().click();
+
+  await expect(page.getByRole('button', { name: '10 hours', exact: true }))
+    .toHaveCSS('text-align', 'end');
+});
+
+test('a custom Now action uses the same clock and confirmation as the default', async ({ page }) => {
+  const now = new Date('2024-09-16T15:45:00Z');
+  await page.clock.setFixedTime(now);
+  const field = page.locator('#time input');
+  await field.click();
+  await page.locator('[data-current]').press('Enter');
+
+  await expect(field).toHaveValue('15:45:00');
+  await expect(page.locator('#changes')).toHaveText('1');
+  await expect(page.locator('#submits')).toHaveText('0');
 });

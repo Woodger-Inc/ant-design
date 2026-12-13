@@ -1,6 +1,7 @@
 import type { datePickerEnUS } from './date-picker.locale';
 
-/** Language rc-picker; download Day.js locale, except built en/ru, should the consumer. */
+/** Picker labels, including the time column names, follow the English defaults.
+ * Load Day.js language data separately for locales other than English and Russian. */
 // Legacy dayFormat is stored in default locale data, but does not include deprecated override API.
 export type PickerLocale = Omit<Partial<typeof datePickerEnUS.lang>, 'dayFormat'> & {
   locale: string;

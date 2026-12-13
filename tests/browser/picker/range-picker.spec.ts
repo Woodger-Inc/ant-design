@@ -131,7 +131,7 @@ test(
     await expect(page.getByLabel('Range OK count', { exact: true })).toHaveText('1');
 
     await cell(page, '2026-10-25').click();
-    await page.getByRole('button', { name: 'minute 45', exact: true }).click();
+    await page.getByRole('button', { name: '45 минут', exact: true }).click();
     await page.getByRole('button', { name: 'ОК', exact: true }).click();
 
     await expect(page.getByLabel('Time range value', { exact: true }))

@@ -25,16 +25,16 @@ test('TimePicker renders the source clock columns and opens without changing the
 
   await expect(popup(page)).toBeVisible();
   await expect(popup(page).locator('.ant-picker-time-panel-column')).toHaveCount(3);
-  await expect(unit(page, 'hour 10')).toHaveAttribute('aria-pressed', 'true');
-  await expect(unit(page, 'minute 23')).toHaveAttribute('aria-pressed', 'true');
-  await expect(unit(page, 'second 44')).toHaveAttribute('aria-pressed', 'true');
+  await expect(unit(page, '10 часов')).toHaveAttribute('aria-pressed', 'true');
+  await expect(unit(page, '23 минуты')).toHaveAttribute('aria-pressed', 'true');
+  await expect(unit(page, '44 секунды')).toHaveAttribute('aria-pressed', 'true');
   await expect(events(page)).toHaveText('open:true');
   await expect(owner(page)).toHaveText('2024-09-15T10:23:44.567Z');
 });
 
 test('TimePicker retains a draft until OK and preserves the source callback order and UTC date', async ({ page }) => {
   await input(page).click();
-  await unit(page, 'hour 13').click();
+  await unit(page, '13 часов').click();
   await page.mouse.move(1, 1);
 
   await expect(input(page)).toHaveValue('13:23:44');
@@ -54,7 +54,7 @@ test('TimePicker retains a draft until OK and preserves the source callback orde
 
 test('TimePicker cancels a modified confirmed panel on outside close and emits the calendar reset', async ({ page }) => {
   await input(page).click();
-  await unit(page, 'hour 13').click();
+  await unit(page, '13 часов').click();
   await button(page, 'Clear time events').click();
 
   await expect(popup(page)).toHaveCount(0);
@@ -66,7 +66,7 @@ test('TimePicker cancels a modified confirmed panel on outside close and emits t
 test('TimePicker without confirmation submits on outside close rather than on a column click', async ({ page }) => {
   await control(page, 'Confirm time').uncheck();
   await input(page).click();
-  await unit(page, 'hour 13').click();
+  await unit(page, '13 часов').click();
 
   await expect(owner(page)).toHaveText('2024-09-15T10:23:44.567Z');
   await expect(unit(page, 'ОК')).toHaveCount(0);
@@ -115,7 +115,7 @@ test('TimePicker starts empty without selecting the current time and uses midnig
   await expect(input(page)).toHaveValue('');
   await expect(popup(page).locator('.ant-picker-time-panel-cell-selected')).toHaveCount(0);
   await expect(unit(page, 'ОК')).toBeDisabled();
-  await unit(page, 'hour 1').click();
+  await unit(page, '1 час').click();
   await unit(page, 'ОК').click();
 
   await expect(owner(page)).toHaveText('2024-09-15T01:00:00.000Z');
@@ -127,7 +127,7 @@ test('TimePicker defaultOpenValue fills the panel but leaves the input empty unt
   await button(page, 'Start empty time picker').click();
   await input(page).click();
 
-  await expect(unit(page, 'hour 15')).toHaveAttribute('aria-pressed', 'true');
+  await expect(unit(page, '15 часов')).toHaveAttribute('aria-pressed', 'true');
   await expect(input(page)).toHaveValue('');
   await expect(events(page)).toHaveText('open:true');
   await unit(page, 'ОК').click();
@@ -136,16 +136,20 @@ test('TimePicker defaultOpenValue fills the panel but leaves the input empty unt
   await expect(control(page, 'Time mode')).toHaveText('UTC');
 });
 
-test('TimePicker keyboard opens the panel and native unit buttons select with arrows', async ({ page }) => {
+test('TimePicker arrows move focus and Enter selects the focused unit', async ({ page }) => {
   await input(page).focus();
   await input(page).press('ArrowDown');
 
-  await expect(unit(page, 'hour 10')).toBeFocused();
-  await unit(page, 'hour 10').press('ArrowDown');
+  await expect(unit(page, '10 часов')).toBeFocused();
+  await unit(page, '10 часов').press('ArrowDown');
 
-  await expect(unit(page, 'hour 11')).toBeFocused();
-  await expect(unit(page, 'hour 11')).toHaveAttribute('aria-pressed', 'true');
-  await unit(page, 'hour 11').press('Escape');
+  await expect(unit(page, '11 часов')).toBeFocused();
+  await expect(unit(page, '11 часов')).toHaveAttribute('aria-pressed', 'false');
+  await expect(unit(page, '10 часов')).toHaveAttribute('aria-pressed', 'true');
+  await unit(page, '11 часов').press('Enter');
+
+  await expect(unit(page, '11 часов')).toHaveAttribute('aria-pressed', 'true');
+  await unit(page, '11 часов').press('Escape');
 
   await expect(input(page)).toBeFocused();
   await expect(input(page)).toHaveValue('10:23:44');
@@ -187,7 +191,7 @@ test('TimePicker previews disabled and unaligned units without selecting them', 
   await disabled.hover();
 
   await expect(input(page)).toHaveValue('11:23:44');
-  await expect(unit(page, 'hour 11')).toBeDisabled();
+  await expect(unit(page, '11 часов')).toBeDisabled();
   await expect(owner(page)).toHaveText('2024-09-15T10:23:44.567Z');
   await expect(events(page)).toHaveText('open:true');
   await page.mouse.move(1, 1);
@@ -201,13 +205,13 @@ test('TimePicker can disable hover preview and hide disabled stepped options', a
   await control(page, 'Hide disabled time units').check();
   await control(page, 'Stepped time').check();
   await input(page).click();
-  await unit(page, 'hour 14').hover();
+  await unit(page, '14 часов').hover();
 
   await expect(input(page)).toHaveValue('10:23:44');
-  await expect(unit(page, 'hour 12')).toHaveCount(0);
-  await expect(unit(page, 'minute 30')).toHaveCount(0);
+  await expect(unit(page, '12 часов')).toHaveCount(0);
+  await expect(unit(page, '30 минут')).toHaveCount(0);
   await expect(popup(page).locator('[data-type="minute"] li')).toHaveCount(3);
-  await unit(page, 'hour 14').click();
+  await unit(page, '14 часов').click();
   await unit(page, 'ОК').click();
 
   await expect(owner(page)).toHaveText('2024-09-15T14:15:40.500Z');
@@ -218,7 +222,8 @@ test('TimePicker localizes 12-hour labels and changes meridiem without changing 
 
   await expect(input(page)).toHaveValue('10:23:44 утра');
   await input(page).click();
-  await unit(page, 'дня').click();
+  await expect(unit(page, 'pm')).toHaveText('дня');
+  await unit(page, 'pm').click();
   await unit(page, 'ОК').click();
 
   await expect(owner(page)).toHaveText('2024-09-15T22:23:44.500Z');
@@ -230,7 +235,7 @@ test('TimePicker localizes 12-hour labels and changes meridiem without changing 
   await expect(input(page)).toHaveAttribute('placeholder', 'Select time');
   await input(page).click();
 
-  await expect(unit(page, 'PM')).toHaveAttribute('aria-pressed', 'true');
+  await expect(unit(page, 'pm')).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('TimePicker retains full millisecond precision when the step is one', async ({ page }) => {
@@ -241,7 +246,7 @@ test('TimePicker retains full millisecond precision when the step is one', async
   await input(page).click();
 
   await expect(popup(page).locator('[data-type="millisecond"] li')).toHaveCount(1000);
-  await unit(page, 'millisecond 789').click();
+  await unit(page, '789 миллисекунд').click();
   await unit(page, 'ОК').click();
 
   await expect(owner(page)).toHaveText('2024-09-15T10:23:44.789Z');
@@ -278,7 +283,7 @@ test('TimePicker restores valid clock text and clears its parse error after a pr
   await input(page).fill('25:00:00');
   await expect(input(page)).toHaveAttribute('aria-invalid', 'true');
 
-  await unit(page, 'hour 13').hover();
+  await unit(page, '13 часов').hover();
   await expect(input(page)).toHaveValue('13:23:44');
   await page.mouse.move(1, 1);
 
@@ -292,7 +297,7 @@ test('TimePicker retains a rejected controlled draft while the owner keeps the p
   await control(page, 'Controlled time popup').check();
   await control(page, 'Accept time popup changes').uncheck();
   await button(page, 'Toggle owned time popup').click();
-  await unit(page, 'hour 13').click();
+  await unit(page, '13 часов').click();
   await unit(page, 'ОК').click();
 
   await expect(popup(page)).toBeVisible();
@@ -364,7 +369,7 @@ test('TimePicker combines source semantic layers, themes, RTL and nested config 
     return hourBounds.x - minuteBounds.x;
   })).toBeLessThan(0);
 
-  await unit(page, 'hour 13').click();
+  await unit(page, '13 часов').click();
   await unit(page, 'ОК').click();
   await control(page, 'Replace time picker config').check();
 
@@ -477,7 +482,7 @@ test('TimePicker selects the nearest enabled unit after manual scrolling settles
   await expect(input(page)).toHaveValue('10:23:44');
   await page.clock.runFor(2);
 
-  await expect(unit(page, 'hour 13')).toHaveAttribute('aria-pressed', 'true');
+  await expect(unit(page, '13 часов')).toHaveAttribute('aria-pressed', 'true');
   await expect(owner(page)).toHaveText('2024-09-15T10:23:44.567Z');
   await unit(page, 'ОК').click();
 
@@ -527,14 +532,14 @@ test('TimePicker keeps defaultValue initial-only and retains later uncontrolled 
 
   await expect(local).toHaveValue('10:23:44');
   await local.click();
-  await unit(page, 'hour 13').click();
+  await unit(page, '13 часов').click();
   await unit(page, 'ОК').click();
 
   await expect(local).toHaveValue('13:23:44');
   await expect(control(page, 'Uncontrolled time value')).toHaveText('2024-09-15T13:23:44.500Z');
   await local.click();
 
-  await expect(unit(page, 'hour 13')).toHaveAttribute('aria-pressed', 'true');
+  await expect(unit(page, '13 часов')).toHaveAttribute('aria-pressed', 'true');
 });
 
 for (const delay of [0, 80]) {
@@ -547,7 +552,7 @@ for (const delay of [0, 80]) {
       const selected = node.querySelector<HTMLElement>('[data-value="10"]')!;
       return Math.abs(node.scrollTop - (selected.offsetTop - first.offsetTop));
     })).toBeLessThanOrEqual(1);
-    await unit(page, 'hour 13').dblclick({ delay });
+    await unit(page, '13 часов').dblclick({ delay });
 
     await expect(popup(page)).toHaveCount(0);
     await expect(owner(page)).toHaveText('2024-09-15T13:23:44.500Z');
@@ -563,7 +568,7 @@ for (const timezoneId of ['America/New_York', 'Pacific/Kiritimati']) {
     test('preserves an owned UTC date and milliseconds when selecting in the panel', async ({ page }) => {
       await control(page, 'Precise time milliseconds').check();
       await input(page).click();
-      await unit(page, 'hour 13').click();
+      await unit(page, '13 часов').click();
       await unit(page, 'ОК').click();
 
       await expect(owner(page)).toHaveText('2024-09-15T13:23:44.567Z');

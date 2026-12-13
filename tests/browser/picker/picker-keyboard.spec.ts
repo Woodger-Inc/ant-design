@@ -320,7 +320,7 @@ test('The focusable multiple clock editor reports Enter before opening and confi
   await editor.press('Enter');
   await expect(page.locator('#probe-panel')).toBeVisible();
 
-  await page.getByRole('button', { name: 'hour 16', exact: true }).click();
+  await page.getByRole('button', { name: '16 hours', exact: true }).click();
   await editor.press('Enter');
 
   await expect.poll(() => readFrame(page)).toEqual({

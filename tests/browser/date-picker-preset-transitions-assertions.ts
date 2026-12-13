@@ -48,7 +48,7 @@ export const datePickerPresetTransitionBoundaries = Object.freeze({
   control: 'Source composite handles/methods change across renders; Native component and focus/blur methods remain stable',
   closedPopup: 'A visited popup stays mounted and hidden in both engines. Native also makes it inert. Current state and form values come from the editor.',
   headers: 'Compare actual month/year button leaf text separately; retain complete header text/HTML including whitespace',
-  timeRows: 'Read actual Native column aria-label and button aria-label/text; Source data-type/data-value are never injected',
+  timeRows: 'Read actual column data-type or archived unit label and verify button names; Source data-type/data-value are never injected',
   pureProducers: 'Validate complete actual producer ledgers locally; do not synthesize Source calls or assert equal render multiplicity',
   initialCaret: 'A fresh, closed and unfocused editor must match the browser’s untouched text input. The saved Native capture has none and Source has forward. All later caret fields are strict.',
   providerLocale: 'Source uses its implicit English default; the Native ordinary caller explicitly supplies enUS while preserving the library default',
@@ -545,7 +545,9 @@ function timeRows(point: NativePoint | SourcePoint, prefix: string, native: bool
   assert.equal(columns.length, point.timeColumns.length);
   return columns.map((column, index) => {
     const actual = point.timeColumns[index];
-    const type = attr(column, 'data-type') ?? (native ? attr(column, 'aria-label') : null);
+    // Archived Native boundaries predate data-type and the localized time labels.
+    const archived = native && attr(column, 'data-type') === null;
+    const type = attr(column, archived ? 'aria-label' : 'data-type');
     assert(type && ['hour', 'minute', 'second', 'millisecond', 'meridiem'].includes(type));
     assert.equal(actual.type, attr(column, 'data-type'), 'Actual reader column attribute retained');
     const cells = (column.children ?? []).filter(child => child.type === 1)
@@ -570,13 +572,20 @@ function timeRows(point: NativePoint | SourcePoint, prefix: string, native: bool
           assert(button.text === 'AM' || button.text === 'PM');
           value = button.text.toLowerCase();
         }
-        else {
+        else if (archived) {
           const label = attr(button, 'aria-label');
           assert(label);
           const pattern = new RegExp('^' + type + ' ([0-9]+)$');
           const match = pattern.exec(label);
           assert(match);
           value = String(Number(match[1]));
+        }
+        else {
+          value = attr(cell, 'data-picker-time-value');
+          assert(value !== null && /^\d+$/.test(value));
+          assert.equal(attr(button, 'aria-label'), Number(value).toLocaleString('en-US', {
+            style: 'unit', unit: type, unitDisplay: 'long'
+          }));
         }
       }
       assert(value !== null);

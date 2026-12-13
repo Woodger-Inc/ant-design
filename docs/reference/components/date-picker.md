@@ -738,9 +738,10 @@ inherit the FormItem status or pass `''` to suppress the status class. [Form sta
 
 Enter opens or commits valid input. ArrowDown moves focus
 to the calendar. Arrows, PageUp, PageDown, Home, and End
-navigate the grid. Escape closes and restores focus. Time
-uses native buttons and arrows between column entries. The
-surface uses the existing native popover lifecycle, including
+navigate the grid. Escape closes and restores focus. In the
+[time columns](time-picker.md), arrows move focus without changing the
+draft. Enter or Space selects the focused value. The surface uses the
+existing native popover lifecycle, including
 Compact isolation, outside closing, and dialog top layer.
 
 ### Popup container

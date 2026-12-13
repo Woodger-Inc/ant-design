@@ -60,7 +60,7 @@ async function perform(page: Page, owner: Locator, action: PickerModeAction, mul
     await popup.locator('.ant-picker-header-super-next-btn').last().click();
   }
   else if (action === 'hour') {
-    await popup.getByRole('button', { name: 'hour 15', exact: true }).click();
+    await popup.getByRole('button', { name: '15 hours', exact: true }).click();
   }
   else if (action === 'ok') {
     await popup.getByRole('button', { name: 'OK', exact: true }).click();

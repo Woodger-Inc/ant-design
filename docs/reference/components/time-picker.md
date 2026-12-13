@@ -204,8 +204,18 @@ When the replacement navigates, replacing callbacks in `onPickerValueChange`
 preserves the viewed time. The following `onPanelChange` uses the current
 handler while mounted and the last mounted handler if the picker was removed.
 
-The accessibility adaptation uses native unit buttons, arrows, Home and End,
-ArrowDown from input, Enter and Tab, and Escape with focus restoration.
+The time columns use native buttons with `aria-pressed`. ArrowDown from
+the editor enters the panel. ArrowUp and ArrowDown move focus between
+available rows and wrap at both ends. Home and End reach the first and
+last enabled rows. These keys leave the draft unchanged. Enter or Space
+selects the focused unit. Escape restores editor focus.
+
+`locale.lang` supplies the column names through `hourSelect`, `minuteSelect`,
+`secondSelect`, `millisecondSelect`, and `meridiemSelect`. Numeric options
+use the active language's units and plural forms. Labels are centered in the
+space left by the scrollbar. Use `styles.popup.item.textAlign` to override
+the alignment. [Picker control tests](../../../tests/browser/picker/picker-controls.spec.ts)
+
 Popup uses the library's native popover lifecycle. All four picker components
 use classNames.popup.root for popup class. ShowNow controls Today and Now.
 DisabledTime sets time constraints, and allowClear.clearIcon sets the clear
