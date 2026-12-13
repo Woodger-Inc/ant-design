@@ -244,13 +244,16 @@ it('applies suffix and clear settings to every generated field without leaking n
     suffixIcon: 'Previous',
     allowClear: { clearIcon: 'Remove', label: 'Reset date', tabIndex: -1 }
   };
-  const range: RangePickerProps<OpaquePickerDate> = { ...options, value: [value, end] };
+  const range = { ...options, value: [value, end] } satisfies RangePickerProps<OpaquePickerDate>;
+  const timeRange = { ...range, picker: 'time' } satisfies TimeRangePickerProps<'time', OpaquePickerDate>
+    & { picker: 'time' };
+  const Range = Picker.RangePicker;
 
   const fields = [
     render(Picker, { props: { ...options, value } }),
     render(Picker.TimePicker, { props: { ...options, value } }),
-    render(Picker.RangePicker, { props: range }),
-    render(Picker.RangePicker, { props: { ...options, picker: 'time', value: [value, end] } })
+    render<typeof Range, typeof range>(Range, { props: range }),
+    render<typeof Range, typeof timeRange>(Range, { props: timeRange })
   ];
 
   for (const { body } of fields) {
