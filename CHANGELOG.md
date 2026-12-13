@@ -14,6 +14,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Tour keeps Button text and border colors on Next during hover and press
+  in primary panels, regardless of stylesheet order.
 - Date and time pickers avoid reading disposed state when a callback
   removes the focused field or panel, including range selection.
 - FormItem keeps label column offsets in both directions and with custom

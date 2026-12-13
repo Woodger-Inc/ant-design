@@ -61,6 +61,31 @@ registry. Each result applies to the scenarios linked here and in the registry.
 | [Select](../../../tests/browser/select/select-query-owner.spec.ts) · `extended-api`, `native-empty-zero-and-close` | Change precedes select in all three modes. Closing preserves controlled search. Immediate and settled Escape then Enter both retain the active raw tag. React can trim a settled submission. Svelte displays numeric zero as empty content. |
 | [AutoComplete and Select](../../../tests/browser/select/choice-editor-replacement.spec.ts) · `component-renderers` in each | After replacement, null clears the textarea. At 172 px one tag is visible, two remain inert and removing the first reports change before deselect. Unmount clears the bindings. |
 
+## Regression results
+
+Lint passed. Both the library and test type checks finished without errors
+or warnings. All 4,784 unit tests and 7,655 package and SSR tests passed.
+The registry check verified the upstream revision, 73 families and 134 public
+Svelte components. All 151 generated stylesheet checks matched.
+
+The full Chromium run used one worker. Of 25,790 scenarios, 25,638 passed
+and 152 failed. Two failures occurred when the worker exhausted its JavaScript
+heap in Descriptions and Table. The reruns used a larger local heap.
+
+- After corrections, 140 of those scenarios and 11 new ones passed together
+  against a fresh build. Checks distinguish Tab confirmation from focus traversal,
+  pending search disposal from synchronous dismissal, and a controlled Popover
+  accepting or declining Escape.
+- The other 12 failures came from font-dependent Canvas measurements.
+  All 39 [Watermark scenarios](../components/watermark.md) passed. For the
+  12 themes, the tests compared drawing parameters and complete PNGs against
+  Ant Design 6.6.8 in the same browser.
+
+Matching the results by file and test title, including the renamed Select
+Tab test, accounts for all **25,801** scenarios in the final inventory.
+Every scenario passed at least once across these runs. The entire suite
+was not rerun from scratch after the last correction.
+
 ## Evidence and limits
 
 The [React loader](../../../tests/browser/fixtures/ant-design-react-source.mjs)
