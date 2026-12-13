@@ -55,6 +55,7 @@
     copySelectData,
     selectDataAttributes,
     selectDataContent,
+    selectDataAriaLabel,
     selectDataTitle
   } from './select-data.engine';
   import type { SelectDataRow, SelectOptionSnapshot } from './select-data.types';
@@ -99,7 +100,7 @@
   import { treeSelectNativeKeyCancelled } from '../tree-select/tree-select-components.engine';
   import SelectIcon from './SelectIcon.svelte';
   import {
-    resolveSelectSuffix, resolveSelectMenuIcon, resolveSelectRemoveIcon, resolveSelectClear,
+    isSelectContent, resolveSelectSuffix, resolveSelectMenuIcon, resolveSelectRemoveIcon, resolveSelectClear,
     selectRemoveFallbackClass
   } from './select-icons.engine';
   import { selectIconAttribute } from './select-icon-attribute.engine';
@@ -130,6 +131,7 @@
     prefixCls,
     components,
     prefix: leading,
+    autoComplete,
     suffix,
     suffixIcon,
     loadingIcon,
@@ -242,7 +244,9 @@
   const feedback = useFormFeedback();
   let appearance = $derived(variantContext.variant);
   let mergedShowSearch = $derived(showSearch ?? config.select?.showSearch);
-  let mergedAllowClear = $derived(allowClear ?? config.select?.allowClear ?? false);
+  let editorCompletion = $derived(
+    attributes.autocomplete ?? autoComplete ?? config.select?.autoComplete ?? 'new-password'
+  );
   let semanticSize = $derived(size ?? compact?.size ?? config.explicitComponentSize);
   const generatedId = $props.id();
   const initialDefault = untrack(
@@ -619,7 +623,7 @@
   });
   let resolvedDisabled = $derived(disabled ?? field?.disabled ?? config.componentDisabled);
   let resolvedStatus = $derived(
-    status || ('status' in itemStatus ? itemStatus.status : field?.status)
+    status ?? ('status' in itemStatus ? itemStatus.status : field?.status)
   );
   let resolvedSize = $derived(size ?? compact?.size ?? config.componentSize);
   let semanticInfo = $derived<SelectSemanticInfo<Value, Mode, OptionType, LabelInValue, RootElement, EditorElement>>({ props: {
@@ -714,7 +718,7 @@
   }, { down: downIcon, search: searchIcon, loading: spinnerIcon }));
   let clearIcon = $derived(resolveSelectClear({ allowClear, contextAllowClear: config.select?.allowClear,
     disabled: resolvedDisabled, displayCount: displayValues.length, searchValue: search }, clearGlyph,
-    typeof mergedAllowClear === 'object' ? 'Clear' : config.locale.clearText));
+    config.locale.clearText));
   // A closed Native single editor hides its retained controlled query.
   let showClear = $derived(clearIcon.visible
     && (multiple || controlledSearch === undefined || expanded || Boolean(selected)));
@@ -946,7 +950,8 @@
       originalIndex: index,
       item: option,
       group: option.group,
-      ariaLabel: !option.group && typeof option.label === 'string' ? option.label : undefined,
+      groupOption: option.groupOption,
+      ariaLabel: selectDataAriaLabel(option),
       ariaValue: typeof data.value === 'string' || typeof data.value === 'number' ? data.value : undefined,
       ariaAttributes: selectDataAttributes(option, fields).aria as SelectOptionListItem<Row>['ariaAttributes'],
       // The upstream collection is cached while closed. rawValues continues to update ARIA.
@@ -1406,7 +1411,7 @@
       ...aria, ...(!multiple ? { readonly: !canSearch } : {}),
       tabindex: editorTabIndex, ...(!multiple ? { maxlength: undefined } : {}),
       style: styleText, autofocus: attributes.autofocus, ...selectEditorAutofocusAttributes(editorAutoFocus),
-      autocomplete: attributes.autocomplete || 'new-password',
+      autocomplete: editorCompletion,
       class: [`${prefix}-input`, semantics.classes.input].filter(Boolean).join(' '), disabled: resolvedDisabled,
       value: componentInputValue,
       oninput: (event: Event) => {
@@ -2276,7 +2281,7 @@
       }
     }
     else if (!multiple
-      && mergedAllowClear
+      && clearIcon.visible
       && !canSearch
       && (event.key === 'Backspace'
         || event.key === 'Delete')) {
@@ -2623,7 +2628,7 @@
       }
       openList('first', openBeforeFocus);
     }
-    else if ((target === event.currentTarget || leading && event.composedPath().some(node =>
+    else if ((target === event.currentTarget || isSelectContent(leading) && event.composedPath().some(node =>
       node instanceof Element && node.classList.contains(`${prefix}-prefix`)
         && node.parentElement === event.currentTarget)) && !resolvedDisabled) {
       event.preventDefault();
@@ -3030,7 +3035,7 @@
       ]}
     style={initialRootStyle} {...selectStyleAttributes(semantics.styles.root)} {@attach rootStyle.attach}
   >
-    {#if leading}{@const initialPrefixStyle = untrack(() => serializeSelectStyle(semantics.styles.prefix))}<div class={[`${prefix}-prefix`, semantics.classes.prefix]} style={initialPrefixStyle} {...selectStyleAttributes(semantics.styles.prefix)} {@attach selectStyle(() => semantics.styles.prefix)}><RenderContent value={leading} /></div>{/if}{#if inputSlot && inputContext && !multiple}
+    {#if isSelectContent(leading)}{@const initialPrefixStyle = untrack(() => serializeSelectStyle(semantics.styles.prefix))}<div class={[`${prefix}-prefix`, semantics.classes.prefix]} style={initialPrefixStyle} {...selectStyleAttributes(semantics.styles.prefix)} {@attach selectStyle(() => semantics.styles.prefix)}><RenderContent value={leading} /></div>{/if}{#if inputSlot && inputContext && !multiple}
       <div class={[`${prefix}-content`, selected && selectedHasValue && `${prefix}-content-has-value`, componentInputValue && `${prefix}-content-has-search-value`, hasSelectedStyle && `${prefix}-content-has-option-style`, semantics.classes.content]}
         style={initialContentStyle} {...selectStyleAttributes(semantics.styles.content)} {@attach selectStyle(() => semantics.styles.content)} title={hasSelectedStyle ? undefined : selectedTitle}>
         {#if selected}{#if hasSelectedStyle}<div class={[`${prefix}-content-value`, selectedClass]}
@@ -3095,7 +3100,7 @@
                   {@attach selectStyle(() => semantics.styles.itemContent)}>{@render restLabel()}</span>{/if}</span></div>{/if}<div class={[`${prefix}-content-item`, `${prefix}-content-item-suffix`]}
           bind:this={componentInputSuffix} style:opacity={1}
           style:order={responsiveTags ? (componentOverflow?.omittedStart ?? 1) - 1 : undefined}><SelectComponent component={inputSlot} context={inputContext} /></div></div>{:else}<div data-ant-select-content
-      data-select-source-empty-input={multiple && !selectedValues.length && !leading && semantics.sourceControlColors || undefined}
+      data-select-source-empty-input={multiple && !selectedValues.length && !isSelectContent(leading) && semantics.sourceControlColors || undefined}
       data-select-value-layer={selectedLayer || undefined}
       data-select-value-has-content={selectedHasValue || undefined}
       data-select-value-search={hasSingleQuery || undefined}
@@ -3189,7 +3194,7 @@
             ' '
           )
             || undefined}
-        autocomplete="off"
+        autocomplete={editorCompletion}
         readonly={isReadOnly}
         inputmode={attributes.inputmode
             ?? (multiple && !canSearch
@@ -3211,7 +3216,7 @@
         onblur={handleBlur}
         onfocus={handleFocus}
       />{/if}
-    </div>{/if}{#if resolvedSuffix.visible}<span class={['suffix', `${prefix}-suffix`, loading && `${prefix}-suffix-loading`, semantics.classes.suffix]} style={initialSuffixStyle} {...selectStyleAttributes(semantics.styles.suffix)} {@attach selectStyle(() => semantics.styles.suffix)} {...{ onmousedown: suffixMouseDown }}><RenderContent value={resolvedSuffix.content} />{#if resolvedSuffix.appendFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}</span>{/if}{#if showClear}{@const initialClearStyle = untrack(() => serializeSelectStyle(semantics.styles.clear))}<button type="button" class={['clear', componentTheme.className && `${prefix}-clear`, semantics.classes.clear]} style={initialClearStyle} {...selectStyleAttributes(semantics.styles.clear)} {@attach selectStyle(() => semantics.styles.clear)} aria-label={clearIcon.label} onmousedown={handleClearMouseDown} onkeydown={handleClearKeyDown} onclick={handleClearSelection}><RenderContent value={clearIcon.content} /></button>{/if}
+    </div>{/if}{#if resolvedSuffix.visible}<span class={['suffix', `${prefix}-suffix`, loading && `${prefix}-suffix-loading`, semantics.classes.suffix]} style={initialSuffixStyle} {...selectStyleAttributes(semantics.styles.suffix)} {@attach selectStyle(() => semantics.styles.suffix)} {...{ onmousedown: suffixMouseDown }}><RenderContent value={resolvedSuffix.content} />{#if resolvedSuffix.appendFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}</span>{/if}{#if showClear}{@const initialClearStyle = untrack(() => serializeSelectStyle(semantics.styles.clear))}<button type="button" class={['clear', componentTheme.className && `${prefix}-clear`, semantics.classes.clear]} style={initialClearStyle} {...selectStyleAttributes(semantics.styles.clear)} {@attach selectStyle(() => semantics.styles.clear)} aria-label={clearIcon.label} tabindex={clearIcon.tabIndex} onmousedown={handleClearMouseDown} onkeydown={handleClearKeyDown} onclick={handleClearSelection}><RenderContent value={clearIcon.content} /></button>{/if}
   </div>
   {#if !inputSlot && (name ?? field?.name)}
     {#if multiple}

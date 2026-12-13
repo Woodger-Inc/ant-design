@@ -1,3 +1,4 @@
+import { treeSelectStyleSlots } from './tree-select-6.7-reference';
 import type { Page } from '@playwright/test';
 import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-tree-select-semantic-reference.json' with { type: 'json' };
@@ -52,12 +53,13 @@ for (const entry of reference.cases) {
     await mount(page, entry.id);
     const read = () => page.evaluate(readTreeSelectSemantics);
 
-    await expect.poll(read).toEqual(entry.initial);
+    await expect.poll(read).toEqual({ ...entry.initial, ...treeSelectStyleSlots(entry.id) });
     const initialPopup = entry.id === 'popup-live' ? await popup(page).elementHandle() : undefined;
     const initialDraft = entry.id === 'popup-live' ? await draft(page).elementHandle() : undefined;
-    for (const { action, view } of entry.steps) {
+    for (const [index, { action, view }] of entry.steps.entries()) {
       await act(page, action as TreeSelectSemanticAction);
-      await expect.poll(read, { message: action }).toEqual(view);
+      const slots = treeSelectStyleSlots(entry.id, index);
+      await expect.poll(read, { message: action }).toEqual({ ...view, ...slots });
       if (entry.id === 'popup-live' && action === 'update') {
         expect(await popup(page).evaluate((node, initial) => node === initial, initialPopup)).toBe(true);
         expect(await draft(page).evaluate((node, initial) => node === initial, initialDraft)).toBe(true);

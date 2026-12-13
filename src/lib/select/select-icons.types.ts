@@ -28,6 +28,10 @@ export interface SelectMenuItemIconInfo<Value extends string | number = string> 
 
 export interface SelectAllowClear {
   clearIcon?: RenderEmptyContent;
+  /** Hide the clear control without disabling the editor. */
+  disabled?: boolean;
+  /** Native button tab order. Use -1 to skip it during sequential keyboard navigation. */
+  tabIndex?: number;
   /** Empty string is saved; null/undefined uses the available name by default. */
   label?: string | null;
 }

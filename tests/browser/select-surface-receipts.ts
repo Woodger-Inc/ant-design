@@ -36,7 +36,12 @@ export function decodeSelectSurface(value: unknown): unknown {
   return Object.fromEntries(Object.entries(encoded).map(([key, item]) => [key, decodeSelectSurface(item)]));
 }
 
-function semanticArgument(call: SelectSurfaceProducerCall, sample: SelectSurfaceSample) {
+/** In 6.7 the AutoComplete wrapper forwards suffix and an untouched allowClear to Select. */
+export function semanticArgument(
+  call: SelectSurfaceProducerCall,
+  sample: SelectSurfaceSample,
+  baseline = false
+) {
   const argument = decodeSelectSurface(call.argument) as { props?: Record<string, unknown> };
   if (call.kind === 'popupRender' || !argument.props) {
     return argument;
@@ -52,6 +57,14 @@ function semanticArgument(call: SelectSurfaceProducerCall, sample: SelectSurface
     if (props.value === undefined) delete props.value;
     if (props.open === undefined) delete props.open;
   }
+  if (baseline && props.mode === 'SECRET_COMBOBOX_MODE_DO_NOT_USE') {
+    assert.equal(props.suffixIcon, null);
+    delete props.suffixIcon;
+    props.suffix = null;
+    if (!Object.hasOwn(sample, 'allowClear') && props.allowClear === false) {
+      props.allowClear = undefined;
+    }
+  }
   return { ...argument, props };
 }
 
@@ -64,7 +77,7 @@ export function verifySelectSurfaceProducerCalls(
     `${sample.id} actual pure callback order/count`);
   for (const [index, call] of actual.entries()) {
     const source = original[index];
-    assert.deepEqual(semanticArgument(call, sample), semanticArgument(source, sample),
+    assert.deepEqual(semanticArgument(call, sample), semanticArgument(source, sample, true),
       `${sample.id}/${index} whole public producer argument`);
     assert.deepEqual(decodeSelectSurface(call.result), decodeSelectSurface(source.result),
       `${sample.id}/${index} actual callback result`);

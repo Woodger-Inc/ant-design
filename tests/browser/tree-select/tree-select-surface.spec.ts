@@ -1,3 +1,4 @@
+import { treeSelectAffixSlots } from './tree-select-6.7-reference';
 import type { Page } from '@playwright/test';
 import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-tree-select-surface-reference.json' with { type: 'json' };
@@ -63,7 +64,7 @@ for (const entry of reference.cases) {
     await mount(page, entry.id);
     const read = () => page.evaluate(readTreeSelectSurface);
 
-    await expect.poll(read).toEqual(entry.initial);
+    await expect.poll(read).toEqual({ ...entry.initial, ...treeSelectAffixSlots(entry.id) });
     for (const { action, view } of entry.steps) {
       await act(page, action as TreeSelectSurfaceAction);
       if (entry.id === 'popup-empty' && action === 'escape') {

@@ -12,6 +12,11 @@ import type {
 /** Shared Select methods. nativeElement and inputElement remain separate bindable props. */
 export type AutoCompleteRef = SelectRef;
 
+/** Defaults shared by AutoComplete editors within a ConfigProvider. */
+export interface AutoCompleteConfig {
+  allowClear?: boolean | SelectAllowClear;
+}
+
 export type AutoCompleteClassNames = Pick<SelectClassNames,
   'root' | 'prefix' | 'input' | 'placeholder' | 'content' | 'clear' | 'popup'>;
 export type AutoCompleteStyles = Pick<SelectStyles,
@@ -116,7 +121,9 @@ export interface AutoCompleteProps<
   components?: SelectComponents<RootElement, EditorElement>;
   /** Visible hint for the built-in editor. Text and numbers also supply the native attribute. */
   placeholder?: RenderEmptyContent;
-  /** Affix content. Falsy scalars, including 0, produce no node. */
+  /** Inherits ConfigProvider.select.autoComplete. A native autocomplete attribute wins. */
+  autoComplete?: SelectProps['autoComplete'];
+  /** Affix content. The number 0 renders as text. */
   prefix?: RenderEmptyContent;
   suffix?: SelectRenderNode<SelectSuffixInfo>;
   suffixIcon?: RenderEmptyContent;
@@ -206,7 +213,7 @@ export interface AutoCompleteProps<
   defaultActiveFirstOption?: boolean;
   /** @defaultValue false */
   allowClear?: boolean | SelectAllowClear;
-  /** Local empty suggestions. A falsy value keeps the empty combobox closed. */
+  /** Local empty suggestions. The number 0 keeps the empty combobox open. */
   notFoundContent?: RenderEmptyContent;
   /** @defaultValue true */
   popupMatchSelectWidth?: boolean | number;

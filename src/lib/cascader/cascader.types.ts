@@ -165,8 +165,10 @@ export interface CascaderConfig {
   styles?: CascaderStyles;
   expandIcon?: CascaderContent;
   loadingIcon?: CascaderContent;
+  allowClear?: boolean | SelectAllowClear;
   clearIcon?: CascaderContent;
   removeIcon?: SelectTagRemoveIcon;
+  suffix?: SelectRenderNode<SelectSuffixInfo>;
   suffixIcon?: CascaderContent;
   searchIcon?: CascaderContent;
 }

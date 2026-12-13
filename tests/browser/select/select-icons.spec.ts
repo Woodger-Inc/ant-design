@@ -1,3 +1,4 @@
+import { currentIconCase, currentEmptyFrame } from './select-icons-6.7-reference';
 import { test, expect } from '../test';
 import { prepareSelectSurface, drainSelectSurface } from '../select-surface-driver';
 import { selectIconSamples, selectIconsGeometry } from '../select-icons-cases.mjs';
@@ -21,12 +22,14 @@ for (const { sample, pointerClose, title } of cases) test(title, async (
   { page },
   testInfo
 ) => {
-  const entries = readSelectIconPair(sample.id), [source, repeat] = entries;
+  const [baseline, repeat] = readSelectIconPair(sample.id);
+  const source = currentIconCase(baseline);
+  const entries: [typeof source, typeof repeat] = [source, repeat];
   const emptyCounterpart = readSelectIconEmptyCounterpart(sample.id);
   const closeCounterpart = pointerClose ? readSelectIconCloseCounterpart(sample.id) : undefined;
   if (closeCounterpart) {
     expect(closeCounterpart.events).toEqual(source.events);
-    for (const [index, point] of [source.initial, ...source.steps].entries()) {
+    for (const [index, point] of [baseline.initial, ...baseline.steps].entries()) {
       const counterpart = [closeCounterpart.initial, ...closeCounterpart.steps][index];
       expect(counterpart.dom).toEqual(point.dom);
       for (const key of ['settings', 'model', 'open', 'query', 'authoredProps', 'authoredProvider', 'authoredInnerProvider',
@@ -70,7 +73,8 @@ for (const { sample, pointerClose, title } of cases) test(title, async (
     const index = point === source.initial ? -1 : source.steps.indexOf(point as typeof source.steps[number]);
     const closePoint = index < 0 ? closeCounterpart?.initial : closeCounterpart?.steps[index];
     failures.push(...verifySelectIconPoint(actual, point, repeated, entries, sample, label, previousCalls, identity,
-      index < 0 ? emptyCounterpart?.initial : emptyCounterpart?.steps[index], closeCounterpart && closePoint
+      currentEmptyFrame(sample.id, index, index < 0 ? emptyCounterpart?.initial : emptyCounterpart?.steps[index]),
+      closeCounterpart && closePoint
         ? { entry: closeCounterpart, point: closePoint } : undefined));
     previousCalls = actual.owner.calls.length;
     resources ??= actual.icons.resources;

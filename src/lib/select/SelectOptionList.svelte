@@ -35,8 +35,43 @@
   let items = $derived(model.items);
   let range = $derived(viewport.range);
   let visible = $derived(items.slice(range.start, range.end + 1));
-  let screenReaderItems = $derived([activeIndex - 1, activeIndex, activeIndex + 1]
-    .flatMap(index => items[index] ? [items[index]] : []));
+  // Only the active row and its neighbours are mounted in the accessible list.
+  // Calculate positions over all options once per collection, excluding headers.
+  let optionIndex = $derived.by(() => {
+    const positions: number[] = [];
+    const groups: number[] = [];
+    let count = 0;
+    let group = -1;
+    for (const [index, row] of items.entries()) {
+      if (row.group) {
+        group = index;
+        continue;
+      }
+      positions[index] = ++count;
+      groups[index] = row.groupOption ? group : -1;
+    }
+    return { positions, groups, count };
+  });
+
+  let screenReaderGroups = $derived.by(() => {
+    const segments: { group: number; indexes: number[] }[] = [];
+    for (const index of [activeIndex - 1, activeIndex, activeIndex + 1]) {
+      const row = items[index];
+      if (!row || row.group) {
+        continue;
+      }
+
+      const group = optionIndex.groups[index];
+      const last = segments.at(-1);
+      if (last && last.group === group) {
+        last.indexes.push(index);
+      }
+      else {
+        segments.push({ group, indexes: [index] });
+      }
+    }
+    return segments;
+  });
 
   function itemId(index: number) { return getItemId?.(index) ?? `${id}_${index}`; }
   function attributes(row: SelectOptionListItem<Item>) {
@@ -103,10 +138,23 @@
     style={'height:0;'
       + 'width:0;'
       + 'overflow:hidden'}>
-    {#each screenReaderItems as row (row.originalIndex)}
-      <div aria-label={row.ariaLabel} {...row.ariaAttributes}
-        role={row.group ? 'presentation' : 'option'} id={itemId(row.originalIndex)}
-        aria-selected={row.ariaSelected} aria-disabled={row.ariaDisabled}>{row.ariaValue ?? ''}</div>
+    {#snippet accessibleRows(indexes: number[])}
+      {#each indexes as index (index)}
+        {@const row = items[index]}
+        <div aria-label={row.ariaLabel} aria-setsize={optionIndex.count}
+          aria-posinset={optionIndex.positions[index]} {...row.ariaAttributes}
+          role="option" id={itemId(row.originalIndex)}
+          aria-selected={row.ariaSelected} aria-disabled={row.ariaDisabled}>{row.ariaValue ?? ''}</div>
+      {/each}
+    {/snippet}
+    {#each screenReaderGroups as segment (segment.group)}
+      {#if segment.group >= 0}
+        <div role="group" aria-label={items[segment.group].ariaLabel}>
+          {@render accessibleRows(segment.indexes)}
+        </div>
+      {:else}
+        {@render accessibleRows(segment.indexes)}
+      {/if}
     {/each}
   </div>{/if}<div bind:this={listElement} class={[listPrefix, direction === 'rtl' && `${listPrefix}-rtl`, className]}
   dir={direction === 'rtl' ? 'rtl' : undefined} style={initialListStyle} {...selectStyleAttributes(style)} {@attach listStyle.attach}>

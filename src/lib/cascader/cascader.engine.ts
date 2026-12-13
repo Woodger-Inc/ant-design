@@ -22,17 +22,6 @@ import type { TreeDataNode } from '../tree/tree.types';
 export const CASCADER_SHOW_PARENT = 'SHOW_PARENT';
 export const CASCADER_SHOW_CHILD = 'SHOW_CHILD';
 
-/** undefined uses the Ant icon. An allowClear object is passed to rc-select without inheritance. */
-export function cascaderClearIcon(
-  allowClear: boolean | { clearIcon?: CascaderContent; },
-  context: CascaderContent | undefined
-): CascaderContent | undefined {
-  if (allowClear && typeof allowClear === 'object') {
-    return allowClear.clearIcon || '×';
-  }
-  return context === undefined ? undefined : context || '×';
-}
-
 // Resolves each field name independently. Missing or empty names use defaults.
 export function cascaderFields(fields?: CascaderFieldNames): Required<CascaderFieldNames> {
   return {

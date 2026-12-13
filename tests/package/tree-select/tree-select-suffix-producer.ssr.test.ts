@@ -1,3 +1,4 @@
+import { treeSelectProducerSlots } from '../../browser/tree-select/tree-select-6.7-reference';
 import type { Snippet } from 'svelte';
 import { render } from 'svelte/server';
 import { expect, expectTypeOf, it } from 'vitest';
@@ -38,7 +39,7 @@ it('exports the descriptor beside the existing suffix Snippet', () => {
 it.each(reference.cases)('computes the TreeSelect suffix for $profile during SSR', source => {
   const report: { info?: [string, unknown][]; } = {};
   const { body } = render(Fixture, { props: { profile: source.profile, report } });
-  const { arrow, affix } = source.ssr.surface;
+  const { arrow, affix } = treeSelectProducerSlots(source.profile) ?? source.ssr.surface;
 
   expect(readAffix(body)).toEqual({ arrow, affix });
   expect(report.info).toEqual(source.ssr.info);

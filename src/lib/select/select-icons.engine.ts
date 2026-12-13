@@ -1,4 +1,5 @@
-/** Ant Design 6.6.8 / rc-select 1.10.1; MIT, vendor/LICENSE.ant-design and vendor/LICENSE.rc-select. */
+// Resolve Select-family affixes while keeping Snippets opaque until rendering.
+// Ant Design 6.7.3 and rc-select, MIT. See vendor/LICENSE.ant-design and vendor/LICENSE.rc-select.
 import type { RenderEmptyContent } from '../types';
 import type {
   SelectAllowClear, SelectMenuItemIconInfo, SelectRenderNode, SelectSuffixInfo, SelectTagRemoveIcon
@@ -14,6 +15,7 @@ export interface SelectSuffixInput {
   loadingIcon?: RenderEmptyContent;
   showSearch?: SearchIconConfig;
   context?: {
+    suffix?: SelectRenderNode<SelectSuffixInfo>;
     suffixIcon?: RenderEmptyContent;
     loadingIcon?: RenderEmptyContent;
     showSearch?: SearchIconConfig;
@@ -31,7 +33,6 @@ export interface SelectSuffixDefaults {
 export interface SelectSuffixResolution {
   content: RenderEmptyContent;
   appendFeedback: boolean;
-  /** Root show-arrow depends on nullish, and Affix depends on the truth. */
   hasSuffix: boolean;
   visible: boolean;
 }
@@ -49,6 +50,7 @@ export interface SelectMenuIconResolution extends SelectIconResolution {
 export interface SelectClearInput {
   allowClear?: boolean | SelectAllowClear | null;
   contextAllowClear?: boolean | SelectAllowClear | null;
+  contextClearIcon?: RenderEmptyContent;
   combobox?: boolean;
   disabled?: boolean;
   displayCount: number;
@@ -59,6 +61,12 @@ export interface SelectClearResolution {
   visible: boolean;
   content: RenderEmptyContent;
   label: string;
+  tabIndex?: number;
+}
+
+/** The shared editor renders numeric zero while suppressing empty content. */
+export function isSelectContent(content: RenderEmptyContent): boolean {
+  return content !== undefined && content !== null && content !== false && content !== '';
 }
 
 // Preserve explicit falsy overrides when resolving icon precedence.
@@ -89,8 +97,9 @@ function iconDefinition<Info>(
 
 /** Resolves the authored suffix without substituting fallback icons for its return value. */
 export function resolveSelectSuffixOverride(
-  suffix: NonNullable<SelectRenderNode<SelectSuffixInfo>>,
-  info: SelectSuffixInfo
+  suffix: SelectRenderNode<SelectSuffixInfo>,
+  info: SelectSuffixInfo,
+  hasFeedback = false
 ): SelectSuffixResolution {
   const content = typeof suffix === 'function' ? suffix({
     searchValue: info.searchValue,
@@ -99,17 +108,16 @@ export function resolveSelectSuffixOverride(
     showSearch: info.showSearch,
     loading: info.loading
   }) : suffix;
-  return resolveSelectSuffixContent(content);
+  return resolveSelectSuffixContent(content, hasFeedback);
 }
 
-/** BaseSelect adds show-arrow for any nonnullish result, while Affix needs truthy content. */
-export function resolveSelectSuffixContent(content: RenderEmptyContent): SelectSuffixResolution {
-  return {
-    content,
-    appendFeedback: false,
-    hasSuffix: content !== null && content !== undefined,
-    visible: Boolean(content)
-  };
+/** Feedback can occupy the affix even when the authored suffix is empty. */
+export function resolveSelectSuffixContent(
+  content: RenderEmptyContent,
+  hasFeedback = false
+): SelectSuffixResolution {
+  const visible = isSelectContent(content) || hasFeedback;
+  return { content, appendFeedback: hasFeedback, hasSuffix: visible, visible };
 }
 
 // Resolve the suffix from the configured content and current interaction state.
@@ -117,46 +125,38 @@ export function resolveSelectSuffix(
   input: SelectSuffixInput,
   defaults: SelectSuffixDefaults
 ): SelectSuffixResolution {
-  const raw = input.suffix;
-  if (raw !== null && raw !== undefined) {
-    return resolveSelectSuffixOverride(raw, input.info);
+  const { info, hasFeedback } = input;
+  if (input.suffix !== undefined) {
+    return resolveSelectSuffixOverride(input.suffix, info, hasFeedback);
   }
 
-  const local = input.suffixIcon;
-  const appendFeedback = Boolean(input.hasFeedback);
-  if (local === null && !appendFeedback) {
-    return { content: null, appendFeedback: false, hasSuffix: false, visible: false };
+  if (input.suffixIcon !== undefined) {
+    return resolveSelectSuffixContent(input.suffixIcon, hasFeedback);
   }
 
   let content: RenderEmptyContent;
-  if (local !== undefined) {
-    content = local;
-  }
-  else if (input.info.loading) {
+  if (info.loading) {
     content = firstDefined(
       input.loadingIcon,
       input.context?.loadingIcon,
       defaults.loading
     );
   }
-  else if (input.info.open && input.info.showSearch) {
+  else if (info.open && info.showSearch) {
     content = firstDefined(
       searchIcon(input.showSearch),
       searchIcon(input.context?.showSearch),
       defaults.search
     );
   }
+  else if (input.context?.suffix !== undefined) {
+    return resolveSelectSuffixOverride(input.context.suffix, info, hasFeedback);
+  }
   else {
     content = firstDefined(input.context?.suffixIcon, defaults.down);
   }
 
-  // Source Fragment preserves Affix even with false/0/empty content.
-  return {
-    content: local === null ? false : content,
-    appendFeedback,
-    hasSuffix: true,
-    visible: true
-  };
+  return resolveSelectSuffixContent(content, hasFeedback);
 }
 
 // Evaluate the menu icon against the option's selection state.
@@ -167,7 +167,7 @@ export function resolveSelectMenuIcon<Value extends string | number>(
   info: SelectMenuItemIconInfo<Value>
 ): SelectMenuIconResolution {
   const { producer, value: render } = iconDefinition(own, context, fallbackContent);
-  if (render && !producer && !info.isSelected) {
+  if (!producer && isSelectContent(render) && !info.isSelected) {
     return { visible: false, content: undefined, fallback: false };
   }
 
@@ -222,12 +222,20 @@ export function resolveSelectClear(
   defaultLabel = 'Clear'
 ): SelectClearResolution {
   const allowClear = input.allowClear ?? input.contextAllowClear;
-  if (!allowClear || input.disabled || !(input.displayCount || input.searchValue)
+  const local = typeof input.allowClear === 'object' ? input.allowClear : undefined;
+  const inherited = typeof input.contextAllowClear === 'object' ? input.contextAllowClear : undefined;
+  const disabled = local?.disabled ?? inherited?.disabled;
+
+  if (!allowClear || disabled || input.disabled || !(input.displayCount || input.searchValue)
     || input.combobox && input.searchValue === '') {
     return { visible: false, content: null, label: '' };
   }
 
-  const config = typeof allowClear === 'object' ? allowClear : undefined;
-  return { visible: true, content: (allowClear === true ? defaultIcon : config?.clearIcon) || '×',
-    label: config?.label ?? defaultLabel };
+  const icon = firstDefined(local?.clearIcon, inherited?.clearIcon, input.contextClearIcon, defaultIcon);
+  return {
+    visible: true,
+    content: isSelectContent(icon) ? icon : '×',
+    label: local?.label ?? inherited?.label ?? defaultLabel,
+    tabIndex: local?.tabIndex ?? inherited?.tabIndex
+  };
 }

@@ -27,6 +27,7 @@
     resolveSelectDataCache,
     selectDataAttributes,
     selectDataContent,
+    selectDataAriaLabel,
     selectDataTitle,
     selectFields,
     sortSelectData
@@ -72,7 +73,9 @@
   import { useToken, useRuntimeStyles } from '../theme/theme-context.svelte';
   import { useZIndex } from '../popup/z-index-context.svelte';
   import SelectIcon from '../select/SelectIcon.svelte';
-  import { resolveSelectSuffix, resolveSelectMenuIcon, resolveSelectClear } from '../select/select-icons.engine';
+  import {
+    isSelectContent, resolveSelectSuffix, resolveSelectMenuIcon, resolveSelectClear
+  } from '../select/select-icons.engine';
   import { selectIconAttribute } from '../select/select-icon-attribute.engine';
   import { connectSelectMouseBoundary } from '../select/select-mouse-boundary.dom';
   import { connectSelectPopupPress, hasSelectOwnedFocus } from '../select/select-popup-boundary.dom';
@@ -94,6 +97,7 @@
     prefixCls,
     components,
     prefix: prefixContent,
+    autoComplete,
     suffix,
     suffixIcon,
     loadingIcon,
@@ -144,7 +148,7 @@
     getPopupContainer,
     backfill = false,
     defaultActiveFirstOption = false,
-    allowClear = false,
+    allowClear,
     notFoundContent,
     popupMatchSelectWidth,
     listHeight = 256,
@@ -223,7 +227,7 @@
   let semanticSize = $derived(size ?? compact?.size ?? config.explicitComponentSize);
   let resolvedSize = $derived(semanticSize ?? config.componentSize);
   let resolvedStatus = $derived(
-    status || ('status' in itemStatus ? itemStatus.status : field?.status)
+    status ?? ('status' in itemStatus ? itemStatus.status : field?.status)
   );
   let effectiveShowSearch = $derived(showSearch ?? config.select?.showSearch);
   let controlId = $derived(id ?? field?.id ?? `ant-auto-complete-${generated}`);
@@ -273,6 +277,7 @@
     } : undefined)
       || selectValueTitle(displayValue ? { label: displayLabel, title: displayValue.title } : undefined));
   let hasDisplayValue = $derived(Boolean(displayValue && hasSelectDisplayContent(displayLabel)));
+  let mergedSuffix = $derived(suffix !== undefined ? suffix : suffixIcon ?? null);
   let semantics = $derived.by(() => {
     const ownInfo: AutoCompleteSemanticInfo<OptionType, RootElement, EditorElement> = {
       props: { ...componentProps, popupRender, onOpenChange, popupMatchSelectWidth }
@@ -301,9 +306,11 @@
       popup: { root: own.styles.popup.root ?? {}, list: own.styles.popup.list,
         listItem: own.styles.popup.listItem }
     };
-    const { onOpenChange: _onOpenChange, allowClear: _allowClear, ...forwarded } = componentProps;
+    const {
+      onOpenChange: _onOpenChange, allowClear: _allowClear, suffixIcon: _suffixIcon, ...forwarded
+    } = componentProps;
     const info: SelectConfigSemanticInfo = {
-      props: { suffixIcon: null, ...forwarded, prefixCls: prefix, classNames: finalClasses,
+      props: { ...forwarded, suffix: mergedSuffix, prefixCls: prefix, classNames: finalClasses,
         styles: finalStyles, mode: 'SECRET_COMBOBOX_MODE_DO_NOT_USE', popupRender, onOpenChange,
         popupMatchSelectWidth, allowClear, getInputElement: children ? () => children : undefined,
         children: [], variant: appearance, status: resolvedStatus, disabled: blocked, size: semanticSize }
@@ -333,7 +340,7 @@
     && !blocked
     && !readonly
     && (open ?? innerOpen)
-    && (entries.length > 0 || Boolean(notFoundContent))
+    && (entries.length > 0 || isSelectContent(notFoundContent))
   );
   let active = $state(-1);
   let keyboardPreview = $state<string>();
@@ -348,16 +355,22 @@
     return available ? candidate : text;
   });
   let focused = $state(false);
-  let resolvedSuffix = $derived(resolveSelectSuffix({ suffix,
-    suffixIcon: Object.hasOwn(componentProps, 'suffixIcon') ? suffixIcon : null,
+  let editorCompletion = $derived(
+    attributes.autocomplete ?? autoComplete ?? config.select?.autoComplete ?? 'new-password'
+  );
+  let resolvedSuffix = $derived(resolveSelectSuffix({ suffix, suffixIcon: suffixIcon ?? null,
     loadingIcon, showSearch, context: config.select,
     info: { searchValue: text, open: visible, focused, showSearch: true, loading },
     hasFeedback: feedback.hasFeedback
   }, { down: downIcon, search: searchIcon, loading: spinnerIcon }));
-  let clearIcon = $derived(resolveSelectClear({ allowClear, combobox: true,
-    disabled: Boolean(blocked || readonly), displayCount: displayValue ? 1 : 0, searchValue: text }, clearGlyph,
-    typeof allowClear !== 'object' || typeof allowClear.clearIcon === 'function'
-      && !Object.hasOwn(allowClear, 'label') ? config.locale.clearText : 'Clear'));
+  let clearIcon = $derived(resolveSelectClear({
+    allowClear,
+    contextAllowClear: config.autoComplete?.allowClear,
+    combobox: true,
+    disabled: Boolean(blocked || readonly),
+    displayCount: displayValue ? 1 : 0,
+    searchValue: text
+  }, clearGlyph, config.locale.clearText));
   let showClear = $derived(clearIcon.visible);
   let defaultRoot = $state<HTMLDivElement>();
   let defaultEditor = $state<HTMLInputElement | HTMLTextAreaElement>();
@@ -636,7 +649,8 @@
     originalIndex: index,
     item: entry,
     group: entry.group,
-    ariaLabel: !entry.group && typeof entry.label === 'string' ? entry.label : undefined,
+    groupOption: entry.groupOption,
+    ariaLabel: selectDataAriaLabel(entry),
     // Source srlist text reads literal data.value; selection remains logically mapped.
     ariaValue: entry.data.value as string | number | undefined,
     get ariaSelected() {
@@ -1223,7 +1237,7 @@
       readonly,
       required: attributes.required ?? field?.required,
       dir: attributes.dir ?? direction,
-      autocomplete: attributes.autocomplete ?? 'off',
+      autocomplete: editorCompletion,
       role: 'combobox',
       'aria-label': attributes['aria-label'] ?? field?.label,
       'aria-expanded': visible,
@@ -1506,7 +1520,7 @@
     const generated = { id: controlId, type: 'text', ...aria,
       readonly: Boolean(readonly), tabindex: editorTabIndex, maxlength: editorMaxLength,
       style: styleText, autofocus: attributes.autofocus, ...selectEditorAutofocusAttributes(editorAutoFocus),
-      autocomplete: attributes.autocomplete || 'new-password',
+      autocomplete: editorCompletion,
       class: [`${prefix}-input`, semantics.classes.input].filter(Boolean).join(' '),
       disabled: blocked, value: searchText,
       oninput: componentInputChange, onkeydown: componentInputKeydown,
@@ -1690,7 +1704,10 @@
     flex: none;
   }
   /* The retained native popup is a child; Source's portal does not affect :last-child. */
-  .auto-complete[data-ant-select-prefix]:not(:has(> .clear)) > .feedback-suffix { opacity: 1; }
+  .auto-complete[data-ant-select-prefix]:not(:has(> .clear)) > .feedback-suffix {
+    opacity: 1;
+    pointer-events: auto;
+  }
   [data-ant-auto-complete-source-theme] .clear {
     display: inline-block;
     flex: 0 1 auto;
@@ -1877,7 +1894,7 @@
       className,
       semantics.rootClass
     ]}>
-  {#if prefixContent}{@const prefixStyle = createSelectStyle(() => semantics.styles.prefix)}{@const initialPrefixStyle = untrack(prefixStyle.initialStyle)}<div class={[`${prefix}-prefix`, semantics.classes.prefix]}
+  {#if isSelectContent(prefixContent)}{@const prefixStyle = createSelectStyle(() => semantics.styles.prefix)}{@const initialPrefixStyle = untrack(prefixStyle.initialStyle)}<div class={[`${prefix}-prefix`, semantics.classes.prefix]}
     {...selectStyleAttributes(semantics.styles.prefix)} style={initialPrefixStyle} {@attach prefixStyle.attach}><RenderContent value={prefixContent} /></div>{/if}<div data-ant-auto-complete-content class={[`${prefix}-content`,
       !legacyColor && hasDisplayValue && `${prefix}-content-has-value`,
       !legacyColor && searchText && `${prefix}-content-has-search-value`,
@@ -1895,7 +1912,7 @@
       {/if}<input {...nativeAttributes} {...input.attributes} use:register data-ant-auto-complete-input
         class={[`${prefix}-input`, semantics.classes.input]} type="text" />
     {/if}
-  </div>{#if resolvedSuffix.visible}{@const suffixStyle = createSelectStyle(() => semantics.styles.suffix)}{@const initialSuffixStyle = untrack(suffixStyle.initialStyle)}<div class={[`${prefix}-suffix`, 'feedback-suffix', loading && `${prefix}-suffix-loading`, semantics.classes.suffix]} {...selectStyleAttributes(semantics.styles.suffix)} style={initialSuffixStyle} {@attach suffixStyle.attach} {...{ onmousedown: suffixMouseDown }}><RenderContent value={resolvedSuffix.content} />{#if resolvedSuffix.appendFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}</div>{/if}{#if showClear}{@const clearStyle = createSelectStyle(() => semantics.styles.clear)}{@const initialClearStyle = untrack(clearStyle.initialStyle)}<button type="button" class={['clear', componentTheme.className && `${prefix}-clear`, semantics.classes.clear]} {...selectStyleAttributes(semantics.styles.clear)} style={initialClearStyle} {@attach clearStyle.attach} aria-label={clearIcon.label} onmousedown={handleClearMouseDown} onkeydown={handleClearKeyDown} onclick={handleClear}>
+  </div>{#if resolvedSuffix.visible}{@const suffixStyle = createSelectStyle(() => semantics.styles.suffix)}{@const initialSuffixStyle = untrack(suffixStyle.initialStyle)}<div class={[`${prefix}-suffix`, 'feedback-suffix', loading && `${prefix}-suffix-loading`, semantics.classes.suffix]} {...selectStyleAttributes(semantics.styles.suffix)} style={initialSuffixStyle} {@attach suffixStyle.attach} {...{ onmousedown: suffixMouseDown }}><RenderContent value={resolvedSuffix.content} />{#if resolvedSuffix.appendFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}</div>{/if}{#if showClear}{@const clearStyle = createSelectStyle(() => semantics.styles.clear)}{@const initialClearStyle = untrack(clearStyle.initialStyle)}<button type="button" class={['clear', componentTheme.className && `${prefix}-clear`, semantics.classes.clear]} {...selectStyleAttributes(semantics.styles.clear)} style={initialClearStyle} {@attach clearStyle.attach} aria-label={clearIcon.label} tabindex={clearIcon.tabIndex} onmousedown={handleClearMouseDown} onkeydown={handleClearKeyDown} onclick={handleClear}>
     <RenderContent value={clearIcon.content} />
   </button>{/if}{@render componentPopup(view)}
 </div>{/if}

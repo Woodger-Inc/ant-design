@@ -181,6 +181,8 @@ export interface SelectConfig {
   styles?: SelectSemanticValue<SelectStyles, SelectConfigSemanticInfo['props']>;
   showSearch?: boolean | SelectSearchConfig<string | number, object>;
   allowClear?: boolean | SelectAllowClear;
+  autoComplete?: HTMLInputAttributes['autocomplete'];
+  suffix?: SelectRenderNode<SelectSuffixInfo>;
   suffixIcon?: RenderEmptyContent;
   loadingIcon?: RenderEmptyContent;
   menuItemSelectedIcon?: SelectRenderNode<SelectMenuItemIconInfo<string | number>>;
@@ -230,7 +232,9 @@ export interface SelectProps<
   components?: SelectComponents<RootElement, EditorElement>;
   /** Local Select namespace. An empty string inherits ConfigProvider. */
   prefixCls?: string;
-  /** Affix content; Source doesn't create it for a falsy scalar, including 0. */
+  /** Browser completion token for the search editor. A native autocomplete attribute wins. */
+  autoComplete?: HTMLInputAttributes['autocomplete'];
+  /** Affix content. The number 0 renders as text. */
   prefix?: RenderEmptyContent;
   /** Static template is transmitted by an array; the function receives a state of Select. */
   suffix?: SelectRenderNode<SelectSuffixInfo>;

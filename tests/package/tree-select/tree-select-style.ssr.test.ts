@@ -12,7 +12,10 @@ describe('TreeSelect CSS object styles in the public package', () => {
     expect(body).toContain('padding-inline-start:2px');
     expect(body).toContain('font-weight:500');
     expect(body).toContain('font-weight:650');
-    expect(body).not.toContain('--tree-config-unused');
+    expect(body.match(/--tree-config-unused:config/g)).toHaveLength(1);
+    const popup = body.match(/<div[^>]*class="[^"]*probe-popup[^"]*"[^>]*>/)?.[0];
+    expect(popup).toContain('padding-block:3px');
+    expect(popup).not.toContain('--tree-root');
     expect(body).not.toContain('[object Object]');
   });
 });

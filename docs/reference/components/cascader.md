@@ -199,8 +199,8 @@ When custom popup content replaces the menu, navigation and selection
 wait for the original menu to mount. The built-in editor exposes menu
 relationships while their targets exist.
 
-With `notFoundContent={null}`, an empty source or a search with no
-matches hides the menu. While hidden, a single field keeps its query
+With `notFoundContent={null}`, `false`, or an empty string, an empty
+source or a search with no matches hides the menu. Numeric `0` is visible. While hidden, a single field keeps its query
 through blur and Tab. A multiple field clears its local query on blur,
 which can reveal the menu again. Supplying new options or an empty
 message restores a pending popup without firing `onOpenChange`.
@@ -344,26 +344,26 @@ slot's inherited object. Omitted slots still inherit their styles.
 CSS text retains its declaration order.
 [Measured CSS objects](../../../tests/browser/cascader/cascader-style.spec.ts)
 
-An open searchable field takes `showSearch.searchIcon` before the provider's
-search icon. `undefined` inherits the icon, `null` and `false` leave an empty
-suffix, and `0` renders as text. A local `suffixIcon: null` removes the suffix
-when Form feedback is absent. `suffixIcon: false` reserves the suffix space.
-For the loading icon, `null` inherits the provider or default spinner, and
-`false` keeps an empty loading suffix. [React browser and server measurements](../../../tests/reference/ant-design-cascader-suffix-icons-reference.json)
+A local `suffix` takes priority over `suffixIcon`. Without either,
+an open searchable field takes `showSearch.searchIcon` before the provider's
+search icon. In the resting state it uses the provider's `suffix`,
+`suffixIcon`, or the down arrow. A nullish loading icon inherits
+the provider or default spinner. Zero renders as text. Form feedback
+can appear alongside a custom suffix or on its own.
+[React 6.7.3 icon measurements](../../../tests/reference/ant-design-cascader-suffix-icons-6.7.3.json)
 
 `suffix` accepts content or a pure function receiving `searchValue`,
 `open`, `focused`, `showSearch`, and `loading`. The function can return
-a Svelte Snippet. A nullish prop restores the existing icon and Form
-feedback. A nullish return value removes the authored suffix. The
-function receives `open: false` on the server and the effective open
+a Svelte Snippet. A `null` prop or nullish result hides the glyph.
+The function receives `open: false` on the server and the effective open
 state after mount. A pointer press on the authored suffix uses selector
 opening rules and keeps focus on the editor.
 
-`allowClear=true` inherits `ConfigProvider.cascader.clearIcon` and
-defaults to the standard Ant icon. The object form supplies its own
-`clearIcon`, with `×` as the fallback for a missing or falsy icon.
-`allowClear.label` names the clear button. `null` and `undefined` use
-the locale's clear label, while an explicit empty string is retained.
+`allowClear` defaults to true. Its object fields `clearIcon`, `label`,
+`tabIndex`, and `disabled` inherit from `ConfigProvider.cascader.allowClear`.
+An omitted icon falls back to `ConfigProvider.cascader.clearIcon` or
+the standard Ant icon. An omitted label uses the locale's clear label,
+while an explicit empty string is retained.
 Activating the button calls `onClear`, restores editor focus, publishes the
 cleared value, and resets search. The cleared value uses the mode and
 `onChange` handler after `onClear`. Activation in single mode also requests

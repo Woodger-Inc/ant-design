@@ -1,7 +1,7 @@
 import { render } from 'svelte/server';
 import { expect, it } from 'vitest';
 import Fixture from '../../browser/fixtures/CascaderSuffixIconsFixture.svelte';
-import reference from '../../reference/ant-design-cascader-suffix-icons-reference.json'
+import reference from '../../reference/ant-design-cascader-suffix-icons-6.7.3.json'
   with { type: 'json' };
 
 const controlClass = /<div\b[^>]*class="([^"]*\bsuffix-probe\b[^"]*)"[^>]*>/;

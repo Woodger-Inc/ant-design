@@ -4,7 +4,7 @@ import type { Page } from '@playwright/test';
 import type { SelectSurfaceAction, SelectSurfaceSample } from './fixtures/select-surface-cases';
 import { drainSelectSurface } from './select-surface-driver';
 import { readSelectSurface } from './select-surface-metrics';
-import { decodeSelectSurface, verifySelectSurfaceProducerCalls } from './select-surface-receipts';
+import { decodeSelectSurface, semanticArgument, verifySelectSurfaceProducerCalls } from './select-surface-receipts';
 import type { SelectSurfaceProducerCall } from './select-surface-producers.mjs';
 import type { SelectSurfaceSnapshot, SelectSurfaceSourceCase } from './select-surface-reference';
 
@@ -189,23 +189,6 @@ export function verifySelectSurfaceEvents(
     verifySelectSurfaceEventGraph(event, source.rawEvents[index], `${label}/event${index}`);
 }
 
-// Extract the argument seen by the surface producer.
-function producerArgument(call: SelectSurfaceProducerCall, sample: SelectSurfaceSample) {
-  const argument = decodeSelectSurface(call.argument) as { props?: Record<string, unknown> };
-  if (call.kind === 'popupRender' || !argument.props) {
-    return argument;
-  }
-  const props = { ...argument.props };
-  if (Object.hasOwn(props, 'class')) {
-    props.className = props.class;
-    delete props.class;
-  }
-  if (sample.control === 'select') {
-    if (props.value === undefined) delete props.value;
-    if (props.open === undefined) delete props.open;
-  }
-  return { ...argument, props };
-}
 // Match producer calls by the arguments and result they expose.
 function sameInvocation(
   actual: SelectSurfaceProducerCall,
@@ -213,7 +196,7 @@ function sameInvocation(
   sample: SelectSurfaceSample
 ) {
   return actual.kind === original.kind && actual.side === original.side
-    && isDeepStrictEqual(producerArgument(actual, sample), producerArgument(original, sample))
+    && isDeepStrictEqual(semanticArgument(actual, sample), semanticArgument(original, sample, true))
     && isDeepStrictEqual(decodeSelectSurface(actual.result), decodeSelectSurface(original.result))
     && (actual.kind !== 'popupRender' || actual.sameResultAsArgument === original.sameResultAsArgument);
 }
@@ -230,7 +213,7 @@ function settledSingleSelectionCall(
     return false;
   }
   const index = entry.producerCalls.indexOf(original);
-  const argument = producerArgument(original, sample) as { props?: Record<string, unknown> };
+  const argument = semanticArgument(original, sample, true) as { props?: Record<string, unknown> };
   if (index < 0 || argument.props?.open !== true) {
     return false;
   }
@@ -255,7 +238,7 @@ function settledSingleSelectionCall(
       const settledArgument = { ...argument, props: { ...argument.props, open: false } };
       const settled = entry.producerCalls.slice(previous.owner.callCount, point.owner.callCount)
         .find(call => call.kind === original.kind && call.side === original.side
-          && isDeepStrictEqual(producerArgument(call, sample), settledArgument)
+          && isDeepStrictEqual(semanticArgument(call, sample), settledArgument)
           && isDeepStrictEqual(
             decodeSelectSurface(call.result),
             decodeSelectSurface(original.result)

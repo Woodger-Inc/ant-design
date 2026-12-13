@@ -52,7 +52,8 @@
   import TreeSelectComponentScope from './TreeSelectComponentScope.svelte';
   import { treeSelectTagText, treeSelectTagOverflow } from './tree-select-tags.engine';
   import {
-    resolveSelectSuffixContent, resolveSelectTagRemoveIcon, selectRemoveFallbackClass
+    isSelectContent, resolveSelectClear, resolveSelectSuffixContent, resolveSelectTagRemoveIcon,
+    selectRemoveFallbackClass
   } from '../select/select-icons.engine';
   import {
     getSelectTagPlaceholderTitle, isSelectTagPlaceholderProducer, resolveSelectTagView
@@ -156,7 +157,7 @@
     prefix: leading,
     suffix,
     suffixIcon,
-    allowClear = false,
+    allowClear,
     onClear,
     removeIcon,
     popupRender,
@@ -355,7 +356,7 @@
   let semanticSize = $derived(size ?? compact?.size ?? config.explicitComponentSize);
   let resolvedSize = $derived(semanticSize ?? config.componentSize);
   let resolvedStatus = $derived(
-    status || ('status' in itemStatus ? itemStatus.status : field?.status)
+    status ?? ('status' in itemStatus ? itemStatus.status : field?.status)
   );
   let context = $derived(config.treeSelect);
   let semanticInfo = $derived<TreeSelectSemanticInfo<ValueType, Data, RootElement, EditorElement>>({ props: {
@@ -368,10 +369,16 @@
   let switcher = $derived(switcherIcon ?? context?.switcherIcon);
   let showLine = $derived(treeLine && typeof treeLine === 'object'
     ? { showLeafIcon: treeLine.showLeafIcon } : Boolean(treeLine));
-  let canClear = $derived(Boolean(allowClear && !blocked && (display.length || search)));
-  let clearConfig = $derived(typeof allowClear === 'object' ? allowClear : undefined);
+  let clearIcon = $derived(resolveSelectClear({
+    allowClear,
+    contextAllowClear: context?.allowClear,
+    disabled: blocked,
+    displayCount: display.length,
+    searchValue: search
+  }, clearGlyph, config.locale.clearText));
+  let canClear = $derived(clearIcon.visible);
   const authoredSuffix = $derived.by(() => {
-    if (suffix == null) {
+    if (suffix === undefined) {
       return undefined;
     }
     if (typeof suffix === 'function') {
@@ -380,13 +387,14 @@
     }
 
     // BaseSelect reports a closed popup until its client mount, even for defaultOpen.
-    const content = typeof suffix === 'object' && 'render' in suffix
+    const content = suffix && typeof suffix === 'object' && 'render' in suffix
       ? suffix.render(readSuffixInfo(clientMounted && visible, focused && !blocked)) : suffix;
-    return { snippet: undefined, ...resolveSelectSuffixContent(content) };
+    return { snippet: undefined, ...resolveSelectSuffixContent(content, feedback.hasFeedback) };
   });
-  let showArrow = $derived(authoredSuffix?.hasSuffix ?? (suffixIcon !== null || feedback.hasFeedback));
+  let showArrow = $derived(authoredSuffix?.hasSuffix
+    ?? (suffixIcon === undefined || isSelectContent(suffixIcon) || feedback.hasFeedback));
   let showSuffix = $derived(authoredSuffix?.visible ?? showArrow);
-  let defaultSuffix = $derived(suffix == null && suffixIcon === undefined);
+  let defaultSuffix = $derived(suffix === undefined && suffixIcon === undefined);
   let customPopup = $derived(Boolean(popupRender));
   let placeholderText = $derived(typeof placeholder === 'string' || typeof placeholder === 'number'
     ? String(placeholder) : undefined);
@@ -2054,6 +2062,7 @@
     [data-ant-tree-choice-source-theme]:has(.clear) .suffix { opacity:0; }
   }
 </style>
+{#snippet clearGlyph()}<Icon name="close-circle-filled" iconName="close-circle" />{/snippet}
 {#snippet removeGlyph()}<Icon name="close" iconName="close" />{/snippet}
 {#snippet labelNode(item: TreeSelectLabeledValue, tag = false)}
   {@const node = index.values.get(item.value)}
@@ -2171,12 +2180,13 @@
       feedback.isFormItemInput && `${prefix}-in-form-item`,
       config.direction === 'rtl' && `${prefix}-rtl`,
       compactClasses(prefix, config.direction, compact),
+      context?.class,
       className,
       rootClassName,
       classes.root
     ]}>
   {#if name??field?.name}{#each display as item(item.value)}<input type="hidden" name={name ?? field?.name} value={String(item.value)} disabled={blocked} />{/each}{/if}
-  {#if leading}<div class={[`${prefix}-prefix`, classes.prefix]} style={css.prefix}><RenderContent value={leading} /></div>{/if}
+  {#if isSelectContent(leading)}<div class={[`${prefix}-prefix`, classes.prefix]} style={css.prefix}><RenderContent value={leading} /></div>{/if}
   <div data-ant-tree-choice-content class={[`${prefix}-content`,
     inputSlot && !isMultiple && hasSelectDisplayContent(display[0]?.label) && `${prefix}-content-has-value`,
     inputSlot && !isMultiple && canSearch && search && `${prefix}-content-has-search-value`, classes.content]}
@@ -2290,19 +2300,18 @@
       {:else if defaultSuffix}
         {@const glyph = loading ? 'loading' : visible && suffixSearch ? 'search' : 'down'}
         <Icon name={glyph} iconName={glyph} />
-      {:else}<RenderContent value={suffixIcon} />{/if}{#if suffix == null && feedback.hasFeedback}<FormFeedbackIcon descriptor={feedback.icon} />{/if}
+      {:else}<RenderContent value={suffixIcon} />{/if}{#if feedback.hasFeedback}<FormFeedbackIcon descriptor={feedback.icon} />{/if}
     </div>
   {/if}
   {#if canClear}
-    <button type="button" data-ant-tree-choice-clear class={['clear', (selectTheme.className || clearConfig) && `${prefix}-clear`, classes.clear]}
+    <button type="button" data-ant-tree-choice-clear class={['clear', (selectTheme.className || typeof allowClear === 'object') && `${prefix}-clear`, classes.clear]}
       style={css.clear}
-      aria-label={clearConfig?.label ?? config.locale.clearText}
+      aria-label={clearIcon.label} tabindex={clearIcon.tabIndex}
       onkeydown={event => {
         if (event.key === 'Enter' || event.key === ' ') event.stopPropagation();
       }}
       onmousedown={handleClearMouseDown} onclick={handleClear}>
-      {#if allowClear === true}<Icon name="close-circle-filled" iconName="close-circle" />
-      {:else}<RenderContent value={clearConfig?.clearIcon || '×'} />{/if}
+      <RenderContent value={clearIcon.content} />
     </button>
   {/if}
 </div>{/if}<NoCompactStyle>{#if popupView.mounted}
@@ -2320,7 +2329,7 @@
     alignedPopupClass && `${prefix}-dropdown-placement-${alignedPopupClass}`,
     popupMotionState.className,
     !visible && !popupMotionState.present && `${prefix}-dropdown-hidden`,
-    rootClassName, classes.root, classes.popup.root
+    rootClassName, classes.popup.root
   ]} style={initialPopupStyle}
   {@attach popupStyle.attach}
   {@attach popupMotion.attach}

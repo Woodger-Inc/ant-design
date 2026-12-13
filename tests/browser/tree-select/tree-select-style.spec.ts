@@ -36,7 +36,15 @@ test('TreeSelect CSS objects separate field and popup styles', async ({ page }) 
   for (const [index, frame] of reference.frames.entries()) {
     if (index > 0) await phase.selectOption(String(index));
 
-    await expect.poll(() => page.evaluate(readTreeSelectStyles, { keys, selectors })).toEqual(frame);
+    // 6.7 applies class/style from the provider to the field and isolates popup.root.
+    const expected = {
+      ...frame,
+      root: { ...frame.root, '--tree-config-unused': 'config' },
+      popup: index === 0
+        ? { 'padding-block': '3px', 'z-index': '1710' }
+        : { 'padding-block': '8px', '--tree-popup': 'provider', 'z-index': '1730' }
+    };
+    await expect.poll(() => page.evaluate(readTreeSelectStyles, { keys, selectors })).toEqual(expected);
     await expect(editor).toBeFocused();
     await expect(tag).toContainText('Zone');
     expect(await editor.evaluate((node, before) => node === before, originalEditor)).toBe(true);

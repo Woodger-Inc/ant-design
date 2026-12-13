@@ -1,5 +1,5 @@
 import type { Locator } from '@playwright/test';
-import reference from '../../reference/ant-design-cascader-suffix-icons-reference.json'
+import reference from '../../reference/ant-design-cascader-suffix-icons-6.7.3.json'
   with { type: 'json' };
 import { test, expect } from '../test';
 
@@ -42,11 +42,12 @@ for (const source of reference.cases) {
     await page.getByRole('button', { name: 'Suppress search icon' }).dispatchEvent('click');
 
     await expect.poll(() => readField(root)).toEqual(source.live.suppressed);
-    expect(await suffix.evaluate((node, before) => node === before, initialSuffix)).toBe(true);
+    await expect(suffix).toHaveCount(0);
     await page.getByRole('button', { name: 'Restore search icon' }).dispatchEvent('click');
 
     await expect.poll(() => readField(root)).toEqual(source.live.restored);
     expect(await editor.evaluate((node, before) => node === before, initial)).toBe(source.live.sameEditor);
-    expect(await suffix.evaluate((node, before) => node === before, initialSuffix)).toBe(true);
+    expect(await suffix.evaluate((node, before) => node === before, initialSuffix)).toBe(false);
+    await expect(suffix).toHaveCount(1);
   });
 }

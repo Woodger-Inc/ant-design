@@ -1,3 +1,4 @@
+import { cascaderAffixFrame } from '../../browser/cascader/cascader-affix-6.7-reference';
 import { render } from 'svelte/server';
 import { expect, it } from 'vitest';
 import Fixture from '../../browser/fixtures/CascaderAffixFixtures.svelte';
@@ -11,11 +12,11 @@ const clearButton = /(<button\b[^>]*class="[^"]*\bant-select-clear\b[^"]*"[^>]*>
 for (const { profile, dom, ssr } of reference.matrix) {
   it('renders the Cascader affix server contract for ' + profile.id, () => {
     const { body } = render(Fixture, { props: { profile } });
-    const expected = ssr ?? dom;
+    const expected = cascaderAffixFrame(profile.id, ssr ?? dom);
     const classes = body.match(controlClass)?.[1]?.split(/\s+/) ?? [];
     const suffix = body.match(affixTag)?.[0];
     const clear = body.match(clearButton);
-    const legacy = profile.variant === 'default' || profile.variant === 'null';
+    const legacy = profile.variant === 'default';
 
     expect(classes).toContain('affix-probe');
     expect(classes.includes('ant-select-show-arrow')).toBe(expected.arrow);

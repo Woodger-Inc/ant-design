@@ -358,8 +358,8 @@ renderer and record. [28 browser scenarios and two observations](../../../tests/
 `prefix` renders content before the field. `suffixIcon` replaces the
 default icon, and `suffixIcon={null}` hides it. The default follows
 loading and an open panel with search explicitly enabled. `suffix`
-takes precedence over `suffixIcon`. `null` and `undefined` fall back
-to `suffixIcon` and restore the Form feedback icon.
+takes precedence over `suffixIcon`. A `null` suffix hides the glyph.
+Form feedback renders independently of the suffix.
 
 `suffix` accepts content, `Snippet<[TreeSelectSuffixInfo]>`, or a
 descriptor with `render(info)`. Both render forms receive `searchValue`,
@@ -368,15 +368,16 @@ descriptor with `render(info)`. Both render forms receive `searchValue`,
 its wrapper when empty and reports editor focus. A producer reports field
 focus and receives `open: false` before client mount, including during SSR.
 
-A producer result of `null` or `undefined` removes the suffix and the
-`show-arrow` class. `false`, `0`, and `''` keep the class with no wrapper.
+When there is no feedback, a producer result of `null`, `undefined`,
+`false`, or `''` removes the suffix and the `show-arrow` class. Zero renders as text.
 `true` and an empty array create an empty wrapper. The producer also
 runs when `components.root` replaces the stock selector.
 [React browser and server measurements](../../../tests/reference/ant-design-tree-select-suffix-producer-reference.json)
 
-`allowClear` accepts a boolean or an object with `clearIcon` and
-`label`. `true` uses the default icon, while an object without an
-icon uses `×`. The button defaults to a localized name. Clearing
+`allowClear` accepts a boolean or an object with `clearIcon`,
+`label`, `tabIndex`, and `disabled`. Individual fields inherit from
+`ConfigProvider.treeSelect.allowClear`. The button defaults to the
+standard clear icon and a localized name. Clearing
 calls `onClear`, `onChange`, and `onSearch('')` if there was a search
 query. After `onClear` and focus restoration, `onChange` uses the
 latest committed handler and selection mode. The empty search uses the
@@ -429,14 +430,14 @@ Field slots include `root`, `prefix`, `input`, `suffix`,
 `itemRemove`. Tag slots apply to ordinary tags and the hidden
 tag count. `tagRender` supplies its own markup.
 
-A string `classNames.popup` sets `popup.root`. `rootClassName`
-and `classNames.root` apply to field and panel. `popup.item`,
+A string `classNames.popup` sets `popup.root`. `rootClassName` applies
+to both field and panel. `classNames.root` applies to the field alone. `popup.item`,
 `popup.itemTitle`, and `popup.itemSwitcher` style the tree node,
 its title, and its switcher. `styles.popup.item` applies after the
 node's own `style`. A property set to `null` clears that node's
-inline declaration. The panel receives `styles.root`,
-then `styles.popup.root`. Direct `style` applies to the field
-alone and takes precedence over its semantic root style. Panel
+inline declaration. The panel uses `styles.popup.root` independently
+of field styles. Field styles apply in order from provider `styles.root`,
+provider `style`, local `styles.root`, and local `style`. Panel
 `z-index` comes from `styles.popup.root` or the owner's context.
 Numeric `popupMatchSelectWidth` overrides style `width`. The panel
 defaults to field width. With `false`, it sizes to content with
@@ -445,13 +446,12 @@ field width as the minimum. The local prop takes precedence over
 Changing an open panel's styles preserves DOM, focus, and nested
 field drafts. [Owner context](../theme-context.md#layering-nested-panels)
 
-`ConfigProvider.treeSelect` supplies `variant`, `classNames`,
-`styles`, and `switcherIcon`. A nested object replaces the
+`ConfigProvider.treeSelect` supplies `variant`, `class`, `style`,
+`classNames`, `styles`, `allowClear`, and `switcherIcon`. A nested object replaces the
 nearest record in full and `{}` resets it. Slot classes combine
 with local classes. A local CSS string or object in `styles.popup` replaces
-the matching provider slot. Use provider `classNames` and
-`styles` for styling. The record accepts `class` and `style` for
-Ant Design 6.6.8 type compatibility.
+the matching provider slot.
+[React 6.7.3 style and affix measurements](../../../tests/reference/ant-design-tree-select-6.7.3.json)
 [Measured CSS objects](../../../tests/browser/tree-select/tree-select-style.spec.ts)
 · [Node style measurements](../../../tests/browser/fixtures/ant-design-tree-select-node-css-reference.json)
 
@@ -573,11 +573,11 @@ consumer adds children. `treeDefaultExpandAll` and
 default keys, including an empty list, takes priority over expand-all.
 When the owner releases `treeExpandedKeys`, the panel uses the active
 search expansion or its local keys. Local keys come from the explicit
-defaults or the last user request. With neither, Tree retains its
-current expansion. Search expansion of real branches can carry over
-when clearing the query. In a panel without local expansion keys,
-an unloaded branch with no children still needs a user expansion
-before it loads.
+defaults or the last user request. With neither, releasing controlled
+keys or clearing a search collapses the branches. In a panel without
+local expansion keys, an unloaded branch with no children still needs
+a user expansion before it loads.
+[React 6.7.3 key transitions](../../../tests/reference/ant-design-tree-key-release-6.7.3.json)
 
 Releasing `treeLoadedKeys` starts an empty loaded list. Eligible
 expanded branches can load again, and pending requests settle into

@@ -317,6 +317,14 @@ export function selectDataContent<Value extends SelectDataValue, Data extends ob
   return typeof row.label === 'number' ? row.label : row.label || row.value;
 }
 
+/** Virtual options announce their label. Only a group may use its title instead. */
+export function selectDataAriaLabel<Value extends SelectDataValue, Data extends object>(
+  row: SelectDataRow<Value, Data>
+): string | undefined {
+  const label = row.group ? row.data.title ?? row.label : row.label;
+  return typeof label === 'string' || typeof label === 'number' ? String(label) : undefined;
+}
+
 // The backup title is taken from the text content, not from the custom render.
 export function selectDataTitle<Value extends SelectDataValue, Data extends object>(
   row: SelectDataRow<Value, Data>

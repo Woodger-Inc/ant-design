@@ -3,7 +3,6 @@ import { createRawSnippet } from 'svelte';
 import {
   cascaderChecks,
   cascaderCheckedPaths,
-  cascaderClearIcon,
   cascaderColumns,
   cascaderDisplay,
   cascaderFields,
@@ -19,6 +18,7 @@ import {
   searchCascader,
   toggleCascader
 } from './cascader.engine';
+import { resolveSelectClear } from '../select/select-icons.engine';
 import type { CascaderInternalPath, CascaderOption, CascaderPath } from './cascader.types';
 
 const options: CascaderOption[] = [
@@ -40,15 +40,15 @@ const checks = (paths: CascaderInternalPath[], multiple = true) =>
   cascaderChecks(paths, multiple, options, fields, index);
 
 describe('Cascader paths and checks', () => {
-  it('preserves Ant boolean clear icons and rc-select object and falsy fallbacks', () => {
+  it('inherits the Cascader clear icon until a local override is supplied', () => {
     const icon = createRawSnippet(() => ({ render: () => '<span>Clear</span>' }));
+    const input = { displayCount: 1, searchValue: '', contextClearIcon: icon };
 
-    expect(cascaderClearIcon(true, undefined)).toBeUndefined();
-    expect(cascaderClearIcon(true, icon)).toBe(icon);
-    expect(cascaderClearIcon({}, icon)).toBe('×');
-    expect(cascaderClearIcon({ clearIcon: icon }, undefined)).toBe(icon);
-    for (const empty of [null, false, 0, ''] as const) {
-      expect(cascaderClearIcon({ clearIcon: empty }, icon)).toBe('×');
+    expect(resolveSelectClear({ ...input, allowClear: true }, 'default').content).toBe(icon);
+    expect(resolveSelectClear({ ...input, allowClear: {} }, 'default').content).toBe(icon);
+    expect(resolveSelectClear({ ...input, allowClear: { clearIcon: 0 } }, 'default').content).toBe(0);
+    for (const clearIcon of [null, false, ''] as const) {
+      expect(resolveSelectClear({ ...input, allowClear: { clearIcon } }, 'default').content).toBe('×');
     }
   });
 

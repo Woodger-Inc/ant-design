@@ -13,6 +13,7 @@ export interface SelectOptionListItem<Item> {
   originalIndex: number;
   item: Item;
   group?: boolean;
+  groupOption?: boolean;
   ariaLabel?: string;
   ariaValue?: string | number;
   ariaSelected: boolean;
