@@ -216,6 +216,7 @@ export interface UploadProps<T = unknown> extends Omit<
     options: UploadRequestOptions<T>,
     info: { defaultRequest: UploadRequestHandler<T>; }
   ) => UploadRequest | void;
+  onFocus?: (event: FocusEvent & { currentTarget: HTMLSpanElement; }) => void;
   onChange?: (info: UploadChangeParam<T>) => void;
   /** false or Promise from false prohibits file deletion. */
   onRemove?: (file: UploadFile<T>) => void | boolean | PromiseLike<void | boolean>;

@@ -85,8 +85,8 @@ describe('resolveUploadLinkProps', () => {
     expect(resolveUploadLinkProps('null')).toEqual({});
   });
 
-  it('rejects invalid JSON instead of silently losing consumer attributes', () => {
-    expect(() => resolveUploadLinkProps('{broken')).toThrow(SyntaxError);
+  it('ignores invalid link metadata without aborting list rendering', () => {
+    expect(resolveUploadLinkProps('{broken')).toEqual({});
   });
 });
 
@@ -154,6 +154,8 @@ describe('Upload source list and accept semantics', () => {
       expect(uploadIsImage({ uid: '1', name: 'a.png', type: 'text/plain' })).toBe(false);
       expect(uploadIsImage({ uid: '1', name: 'a', url: '/A.WEBP?x=1' })).toBe(true);
       expect(uploadIsImage({ uid: '1', name: 'a.txt' })).toBe(false);
+      expect(uploadIsImage({ uid: '1', name: 'a', url: '/a.pdf#page/1' })).toBe(false);
+      expect(uploadIsImage({ uid: '1', name: 'a', url: '/a.png?name=/path/a.pdf' })).toBe(true);
       expect(uploadIsImage({ uid: '1', name: 'a', thumbUrl: 'data:application/pdf;base64,AA' }))
         .toBe(
           false

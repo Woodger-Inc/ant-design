@@ -55,9 +55,17 @@ function isUploadLinkAttribute(name: string, value: unknown): boolean {
   return booleanLinkAttributes.has(name) && typeof value === 'boolean';
 }
 
-/** Copies the allowed own attributes. Invalid JSON retains its SyntaxError contract. */
+/** Ignore malformed metadata without discarding the file or relaxing the attribute allowlist. */
 export function resolveUploadLinkProps(value: unknown): HTMLAnchorAttributes {
-  const parsed: unknown = typeof value === 'string' ? JSON.parse(value) : value;
+  let parsed = value;
+  if (typeof value === 'string') {
+    try {
+      parsed = JSON.parse(value);
+    }
+    catch {
+      return {};
+    }
+  }
   if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) {
     return {};
   }
@@ -220,7 +228,8 @@ export function uploadIsImage(file: UploadFile): boolean {
     return file.type.startsWith('image/');
   }
   const url = file.thumbUrl || file.url || '';
-  const name = (url || file.name).split('/').at(-1)?.split(/#|\?/)[0] ?? '';
+  const path = (url || file.name).split(/#|\?/)[0];
+  const name = path.slice(path.lastIndexOf('/') + 1);
   const ext = /\.[^./\\]*$/.exec(name)?.[0]?.toLowerCase();
   if (url.startsWith('data:image/')
     || [

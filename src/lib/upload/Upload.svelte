@@ -56,6 +56,7 @@
     listType = 'text',
     locale,
     type = 'select',
+    onFocus,
     previewFile,
     isImageUrl,
     iconRender,
@@ -373,6 +374,7 @@
 {/snippet}
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={prefixScope} />{/if}<span data-ant-upload-root
   data-ant-upload-prefix={componentPrefix} data-ant-upload-icon-prefix={iconPrefix}
+  onfocusin={onFocus}
   bind:this={() => nativeElement, setNativeElement} dir={config.direction} style={rootStyle} class={[
     `${componentPrefix}-wrapper ant-upload-css-var`,
     componentTheme.className,
