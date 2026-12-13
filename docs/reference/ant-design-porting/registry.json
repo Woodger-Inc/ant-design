@@ -31861,9 +31861,11 @@
             "tests/browser/tour-theme-metrics.ts",
             "tests/browser/tour/tour-theme.spec.ts",
             "tests/package/tour/tour-theme.ssr.test.ts",
-            "docs/reference/theme-context.md"
+            "docs/reference/theme-context.md",
+            "tests/browser/tour/tour-prefix.spec.ts",
+            "tools/ant-design-css-recipes.json"
           ],
-          "note": "Default/primary panels, close, indicators и arrows; девять defaults подготовлены по Source, включая первичные colors и пять arrow tokens. 15 UMD-тем покрывают восемь scopes, target bottomLeft/right, real hover, aliases/algorithms, RTL, custom CSS-variable prefix, styles и Button theme. Root style по-прежнему относится к mask, step style — к popup; theme updates сохраняют шаг, DOM/editor, focus/caret, callbacks и cleanup. SSR не создаёт portal layers/ресурсы и не вызывает DOM getters. Runtime zIndex observation выделен отдельно."
+          "note": "Default/primary panels, close, indicators и arrows; девять defaults подготовлены по Source, включая первичные colors и пять arrow tokens. 15 UMD-тем покрывают восемь scopes, target bottomLeft/right, real hover, aliases/algorithms, RTL, custom CSS-variable prefix, styles и Button theme. Root style по-прежнему относится к mask, step style — к popup; theme updates сохраняют шаг, DOM/editor, focus/caret, callbacks и cleanup. SSR не создаёт portal layers/ресурсы и не вызывает DOM getters. Runtime zIndex observation выделен отдельно. В панели primary при наведении и нажатии на Next цвета текста и рамки задаёт Button независимо от порядка загрузки CSS. Фон при наведении задаёт Tour."
         },
         {
           "id": "theme-z-index-runtime",

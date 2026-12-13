@@ -136,11 +136,13 @@ after destruction.
 `ConfigProvider.theme.components.Tour` prepares nine upstream CSS tokens,
 alias overrides, and algorithms for default and primary panels, close controls,
 indicators, and arrows. Button keeps its own theme. Local step and semantic
-styles retain upstream precedence. Tour CSS loads before Button as in upstream.
-Hovering Next in a primary panel takes text and border color from Button and
-background from Tour. Theme updates preserve the step, portal DOM, focus,
+styles retain upstream precedence. On a primary panel the base Next rule has
+lower specificity than Button's hover and active rules. Button supplies the
+text and border colors while Tour supplies the hover background, regardless
+of stylesheet order. Theme updates preserve the step, portal DOM, focus,
 caret, and user input. The `?fixture=tour-theme` checks cover 15 UMD themes.
-[Tour theme](../../../tests/browser/tour/tour-theme.spec.ts)
+[Tour theme](../../../tests/browser/tour/tour-theme.spec.ts) ·
+[Next with default and local prefixes](../../../tests/browser/tour/tour-prefix.spec.ts)
 
 The panel and mask use the Tour layer. A root Tour without explicit `zIndex`
 uses 1001 even when `zIndexPopup` or `zIndexPopupBase` differs.

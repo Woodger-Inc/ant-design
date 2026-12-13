@@ -1984,6 +1984,10 @@
       {
         "pattern": "\\.ant-tour(?![-\\w])",
         "replacement": ".ant-tour:where(.ant-tour-css-var)"
+      },
+      {
+        "pattern": "\\.ant-tour-section \\.ant-tour-next-btn$",
+        "replacement": ":where(.ant-tour-section) .ant-tour-next-btn"
       }
     ],
     "keyframes": [],
@@ -3014,6 +3018,10 @@
       {
         "pattern": "\\.ant-tour(?![-\\w])",
         "replacement": ".ant-tour:where(.ant-tour-css-var)"
+      },
+      {
+        "pattern": "\\.ant-tour-section \\.ant-tour-next-btn$",
+        "replacement": ":where(.ant-tour-section) .ant-tour-next-btn"
       }
     ],
     "keyframes": [],

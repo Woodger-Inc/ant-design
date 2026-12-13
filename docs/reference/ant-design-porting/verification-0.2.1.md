@@ -8,8 +8,8 @@ Of the 202 entries, **30** moved from `partial` to `supported`. They cover one
 missing capability, three defect records and 26 requests for verification.
 The comparisons also exposed two problems with retained state, in RangePicker
 and in the editor shared by Select and AutoComplete.
-The full browser run also caught a Form label offset regression and an
-unsafe read of picker state during removal.
+The full browser run also caught stylesheet order regressions in Form and
+Tour and an unsafe read of picker state during removal.
 
 The [registry](registry.json) has 1,683 feature entries in the 71 target families.
 1,511 are supported, 167 are partial and five are missing. The remaining 172
@@ -30,6 +30,7 @@ or composition conventions in ColorPicker, Transfer, Calendar, Listy and Spin.
 | [Select and AutoComplete](../../../tests/browser/select/choice-editor-replacement.spec.ts) | Replacing a focused built-in or custom input with a composite textarea preserves the draft without submitting a tag or reporting a blur. The public focus method follows the new editor. A real blur and full disposal retain their own behavior. |
 | [FormItem](../../../tests/browser/form/form-columns.spec.ts) | A late Form stylesheet could cancel the Grid offset in both directions. A 360 px row now keeps its 15 px offset, including with a custom prefix. The responsive control changes from 0 to 15 to 30 px at viewport widths of 575, 576 and 768 px. |
 | [Date and time pickers](../../../tests/browser/picker/picker-confirmation-owner.spec.ts) | Synchronous removal during a callback no longer makes the portal listener read disposed state. Tests keep the callback sequence, receivers and native blur checks for single and range fields. |
+| [Tour](../../../tests/browser/tour/tour-prefix.spec.ts) | The primary panel keeps its own hover background. Next uses Button text and border colors on hover and press, even when Tour styles load last. The [theme checks](../../../tests/browser/tour/tour-theme.spec.ts) cover 15 presets. |
 
 ## Final comparisons
 
