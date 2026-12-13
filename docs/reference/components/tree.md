@@ -521,7 +521,8 @@ Svelte handles the recorded rc-tree 1.4.0 cases as follows.
 - Window dragend retains the source node even if its DOM has left
   the virtual window.
 - Unmount cancels the expansion timer and listeners and prevents
-  late callbacks.
+  late callbacks. Ant Design 6.7.3 with rc-tree 1.5.3 also cancels
+  pending expansion on unmount.
 - The drop container keeps key 0, and the handle updates its
   namespace when the prefix changes.
 
@@ -621,8 +622,16 @@ expansion, icons, and directory tokens.
 [15 upstream scenarios](../../../tests/browser/fixtures/ant-design-directory-tree-reference.json) · [Browser tests](../../../tests/browser/tree/directory-tree.spec.ts)
 · [SSR tests](../../../tests/package/tree/directory-tree.ssr.test.ts)
 
+Selected rows keep `directoryNodeSelectedColor` over `directoryNodeSelectedBg`
+during hover, including in RTL with a custom prefix. In
+[React 6.7.3](../../../tests/reference/ant-design-directory-tree-hover-6.7.3.json)
+the generic Tree hover color can obscure the text on a dark selection.
+A non-checkable tree still uses the new muted color for unselectable titles.
+
 Leaving controlled mode for selection or expansion preserves the last accepted keys.
 Ant Design 6.6.8 with rc-tree 1.4.0 loses safe arrays on this
 transition and the next Shift click fails on
-`undefined.includes`. Both original observations are kept
-separately. [Upstream observations](../../../tests/browser/fixtures/ant-design-directory-tree-control-release-observation.json)
+`undefined.includes`. In 6.7.3, Shift no longer throws, but the last accepted
+selection can disappear and the next range can skip visible children.
+[6.7.3 comparison](../ant-design-porting/upgrade-6.7.3.md#rechecking-previous-differences) ·
+[6.6.8 observations](../../../tests/browser/fixtures/ant-design-directory-tree-control-release-observation.json)

@@ -11,3 +11,8 @@
   --ant-tree-directory-node-selected-color: var(--ant-color-text-light-solid);
   --ant-tree-directory-node-selected-bg: var(--ant-color-primary);
 }
+
+/* In 6.7.3 the generic hover rule outranks DirectoryTree's selected text color. */
+.ant-tree-directory-css-var [role="treeitem"][aria-selected="true"] > [data-ant-tree-content] {
+  --ant-tree-node-hover-color: var(--ant-tree-directory-node-selected-color);
+}
