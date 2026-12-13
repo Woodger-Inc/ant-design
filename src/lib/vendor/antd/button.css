@@ -1,4 +1,7 @@
-/* Ant Design 6.6.8 under MIT. See ../LICENSE.ant-design and shared.css for source details. */
+/* Ant Design 6.7.3 under MIT. See ../LICENSE.ant-design.
+ * Canonical subset based on shared.css, updated from https://registry.npmjs.org/antd/-/antd-6.7.3.tgz
+ * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488
+ */
 .ant-btn {
   font-family:var(--ant-font-family);
   font-size:var(--ant-font-size);
@@ -19,7 +22,7 @@
   text-align:center;
   background-image:none;
   cursor:pointer;
-  transition:all var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out);
+  transition:color var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out),background-color var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out),border-color var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out),box-shadow var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out),opacity var(--ant-motion-duration-mid) var(--ant-motion-ease-in-out);
   user-select:none;
   touch-action:manipulation;
 }

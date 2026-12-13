@@ -1,4 +1,7 @@
-/* Ant Design 6.6.8 under MIT. See ../LICENSE.ant-design and shared.css for source details. */
+/* Ant Design 6.7.3 under MIT. See ../LICENSE.ant-design.
+ * Canonical subset based on shared.css, updated from https://registry.npmjs.org/antd/-/antd-6.7.3.tgz
+ * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488
+ */
 .ant-tree-select-dropdown .ant-select-tree {
   box-sizing:border-box;
   margin:0;
@@ -62,7 +65,12 @@
 .ant-tree-select-dropdown .ant-select-tree .ant-select-tree-treenode-disabled .ant-select-tree-node-content-wrapper:hover{background:transparent;}
 .ant-tree-select-dropdown .ant-select-tree .ant-select-tree-treenode .ant-select-tree-checkbox-disabled+.ant-select-tree-node-selected,.ant-tree-select-dropdown .ant-select-tree .ant-select-tree-treenode.ant-select-tree-treenode-disabled.ant-select-tree-treenode-selected .ant-select-tree-node-content-wrapper{background-color:var(--ant-control-item-bg-active-disabled);}
 .ant-tree-select-dropdown .ant-select-tree .ant-select-tree-treenode .ant-select-tree-checkbox-disabled{pointer-events:unset;}
-.ant-tree-select-dropdown .ant-select-tree .ant-select-tree-treenode:not(.ant-select-tree-treenode-disabled) .ant-select-tree-node-content-wrapper:hover{color:var(--ant-tree-select-node-hover-color);}
+.ant-tree-select-dropdown .ant-select-tree .ant-select-tree-treenode-unselectable .ant-select-tree-node-content-wrapper {
+  color:var(--ant-color-text-disabled);
+  cursor:not-allowed;
+}
+.ant-tree-select-dropdown .ant-select-tree .ant-select-tree-treenode-unselectable .ant-select-tree-node-content-wrapper:hover{background:transparent;}
+.ant-tree-select-dropdown .ant-select-tree .ant-select-tree-treenode:not(.ant-select-tree-treenode-disabled):not(.ant-select-tree-treenode-unselectable) .ant-select-tree-node-content-wrapper:hover{color:var(--ant-tree-select-node-hover-color);}
 .ant-tree-select-dropdown .ant-select-tree .ant-select-tree-treenode-active .ant-select-tree-node-content-wrapper{background:var(--ant-control-item-bg-hover);}
 .ant-tree-select-dropdown .ant-select-tree .ant-select-tree-treenode:not(.ant-select-tree-treenode-disabled).filter-node .ant-select-tree-title {
   color:var(--ant-color-primary);

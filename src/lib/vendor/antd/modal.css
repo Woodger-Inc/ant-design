@@ -1,4 +1,7 @@
-/* Ant Design 6.6.8 under MIT. See ../LICENSE.ant-design and shared.css for source details. */
+/* Ant Design 6.7.3 under MIT. See ../LICENSE.ant-design.
+ * Canonical subset based on shared.css, updated from https://registry.npmjs.org/antd/-/antd-6.7.3.tgz
+ * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488
+ */
 .ant-modal-confirm-rtl{direction:rtl;}
 .ant-modal-confirm .ant-modal-header{display:none;}
 .ant-modal-confirm .ant-modal-confirm-body-wrapper::before {
@@ -301,7 +304,6 @@
   pointer-events:none;
 }
 .ant-modal-root .ant-modal-mask.ant-modal-mask-blur{backdrop-filter:blur(4px);}
-.ant-modal-root .ant-modal-mask .ant-modal-hidden{display:none;}
 .ant-modal-root .ant-modal-wrap {
   position:fixed;
   inset:0;

@@ -1,4 +1,7 @@
-/* Ant Design 6.6.8 under MIT. See ../LICENSE.ant-design and shared.css for source details. */
+/* Ant Design 6.7.3 under MIT. See ../LICENSE.ant-design.
+ * Canonical subset based on shared.css, updated from https://registry.npmjs.org/antd/-/antd-6.7.3.tgz
+ * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488
+ */
 .ant-pagination .ant-pagination-jump-prev .ant-pagination-item-container .ant-pagination-item-ellipsis .anticon-ellipsis>svg,.ant-pagination .ant-pagination-jump-next .ant-pagination-item-container .ant-pagination-item-ellipsis .anticon-ellipsis>svg {
   width:var(--ant-size-lg);
   height:var(--ant-size-lg);
@@ -361,12 +364,12 @@
   border-radius:var(--ant-border-radius-lg);
 }
 .ant-pagination .ant-pagination-disabled,.ant-pagination .ant-pagination-disabled:hover{cursor:not-allowed;}
-.ant-pagination .ant-pagination-disabled .ant-pagination-item-link,.ant-pagination .ant-pagination-disabled:hover .ant-pagination-item-link {
+.ant-pagination .ant-pagination-disabled .ant-pagination-item-link,.ant-pagination .ant-pagination-disabled:hover .ant-pagination-item-link,.ant-pagination .ant-pagination-disabled a,.ant-pagination .ant-pagination-disabled:hover a {
   color:var(--ant-color-text-disabled);
   cursor:not-allowed;
 }
 .ant-pagination .ant-pagination-disabled:focus-visible{cursor:not-allowed;}
-.ant-pagination .ant-pagination-disabled:focus-visible .ant-pagination-item-link {
+.ant-pagination .ant-pagination-disabled:focus-visible .ant-pagination-item-link,.ant-pagination .ant-pagination-disabled:focus-visible a {
   color:var(--ant-color-text-disabled);
   cursor:not-allowed;
 }
@@ -388,13 +391,13 @@
 }
 .ant-pagination.ant-pagination-disabled .ant-pagination-item-active:hover,.ant-pagination.ant-pagination-disabled .ant-pagination-item-active:active{background-color:var(--ant-pagination-item-active-bg-disabled);}
 .ant-pagination.ant-pagination-disabled .ant-pagination-item-active a{color:var(--ant-pagination-item-active-color-disabled);}
-.ant-pagination.ant-pagination-disabled .ant-pagination-item-link {
+.ant-pagination.ant-pagination-disabled .ant-pagination-item-link,.ant-pagination.ant-pagination-disabled a {
   color:var(--ant-color-text-disabled);
   cursor:not-allowed;
 }
-.ant-pagination.ant-pagination-disabled .ant-pagination-item-link:hover,.ant-pagination.ant-pagination-disabled .ant-pagination-item-link:active{background-color:transparent;}
-.ant-pagination-simple.ant-pagination.ant-pagination-disabled .ant-pagination-item-link{background-color:transparent;}
-.ant-pagination-simple.ant-pagination.ant-pagination-disabled .ant-pagination-item-link:hover,.ant-pagination-simple.ant-pagination.ant-pagination-disabled .ant-pagination-item-link:active{background-color:transparent;}
+.ant-pagination.ant-pagination-disabled .ant-pagination-item-link:hover,.ant-pagination.ant-pagination-disabled a:hover,.ant-pagination.ant-pagination-disabled .ant-pagination-item-link:active,.ant-pagination.ant-pagination-disabled a:active{background-color:transparent;}
+.ant-pagination-simple.ant-pagination.ant-pagination-disabled .ant-pagination-item-link,.ant-pagination-simple.ant-pagination.ant-pagination-disabled a{background-color:transparent;}
+.ant-pagination-simple.ant-pagination.ant-pagination-disabled .ant-pagination-item-link:hover,.ant-pagination-simple.ant-pagination.ant-pagination-disabled a:hover,.ant-pagination-simple.ant-pagination.ant-pagination-disabled .ant-pagination-item-link:active,.ant-pagination-simple.ant-pagination.ant-pagination-disabled a:active{background-color:transparent;}
 .ant-pagination.ant-pagination-disabled .ant-pagination-simple-pager{color:var(--ant-color-text-disabled);}
 .ant-pagination.ant-pagination-disabled .ant-pagination-jump-prev .ant-pagination-item-link-icon,.ant-pagination.ant-pagination-disabled .ant-pagination-jump-next .ant-pagination-item-link-icon{opacity:0;}
 .ant-pagination.ant-pagination-disabled .ant-pagination-jump-prev .ant-pagination-item-ellipsis,.ant-pagination.ant-pagination-disabled .ant-pagination-jump-next .ant-pagination-item-ellipsis{opacity:1;}

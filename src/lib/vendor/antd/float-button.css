@@ -1,6 +1,9 @@
-/* Ant Design 6.6.8 under MIT. See ../LICENSE.ant-design and shared.css for source details. */
+/* Ant Design 6.7.3 under MIT. See ../LICENSE.ant-design.
+ * Canonical subset based on shared.css, updated from https://registry.npmjs.org/antd/-/antd-6.7.3.tgz
+ * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488
+ */
 .ant-float-btn.ant-btn.ant-float-btn-progress {
-  border-width:var(--ant-line-width-bold);
+  --ant-btn-border-width:var(--ant-line-width-bold);
   border-color:transparent;
   background-image:linear-gradient(var(--ant-btn-bg-color), var(--ant-btn-bg-color)),conic-gradient(var(--ant-color-primary) var(--ant-float-btn-progress, 0turn), var(--ant-color-border-secondary) 0);
   background-origin:border-box;
