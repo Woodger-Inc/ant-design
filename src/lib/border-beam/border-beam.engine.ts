@@ -7,7 +7,7 @@ export type BorderBeamBorderWidth = readonly [number, number, number, number];
 
 export interface BorderBeamRuntimeOptions extends Pick<
   BorderBeamProps,
-  'color' | 'count' | 'duration' | 'lineWidth' | 'outset' | 'size' | 'style'
+  'color' | 'items' | 'count' | 'duration' | 'lineWidth' | 'outset' | 'size' | 'style'
 > {
   className: string;
   prefix?: string;
@@ -50,7 +50,13 @@ export function getBorderBeamStyle(
   borderWidth: BorderBeamBorderWidth,
   index: number
 ) {
-  const { color, duration, lineWidth, outset, size } = options;
+  const { items, duration } = options;
+  const item = items?.[index];
+  const color = item?.color || options.color;
+  const lineWidth = item?.lineWidth ?? options.lineWidth;
+  const size = item?.size ?? options.size;
+  const outset = item?.outset ?? options.outset;
+  const count = items?.length ?? getBorderBeamCount(options.count);
   const variablePrefix = `--${(options.rootPrefix ?? 'ant').replace(/\./g, '')}-border-beam-`;
   const gradient = getBorderBeamGradient(color);
   const validDuration = typeof duration === 'number' && !Number.isNaN(duration) && duration > 0;
@@ -64,7 +70,7 @@ export function getBorderBeamStyle(
     ? inset(outset)
     : borderWidth.map(inset).join(' ');
   const delay = index > 0
-    ? (-(validDuration ? duration : 6) * index) / getBorderBeamCount(options.count)
+    ? (-(validDuration ? duration : 6) * index) / count
     : undefined;
 
   return inlineStyleText(

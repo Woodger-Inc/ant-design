@@ -1,5 +1,6 @@
 <script lang="ts">
   import '../style/base.css';
+  import { inlineStyleText } from '../style/inline-style-layers.engine';
   import './typography.css';
   // Manages text truncation, editing, and expansion. Content size is measured independently of user
   // events.
@@ -42,6 +43,7 @@
     style,
     type,
     disabled,
+    shimmer,
     editable,
     copyable,
     ellipsis,
@@ -82,6 +84,16 @@
   let lastExpanded = untrack(() => clip.expanded);
   let editing = $derived(Boolean(edit.editing !== undefined ? edit.editing : innerEditing));
   let expanded = $derived(Boolean(clip.expanded !== undefined ? clip.expanded : innerExpanded));
+  const shimmerStyle = $derived.by(() => {
+    if (!shimmer) return style;
+
+    const duration = typeof shimmer === 'object' ? shimmer.duration : undefined;
+    const [motion = 1, wait = 1] = Array.isArray(duration) ? duration : [duration];
+    return inlineStyleText({
+      '--ant-typography-shimmer-motion-time': String(motion),
+      '--ant-typography-shimmer-wait-time': String(wait)
+    }, style);
+  });
   let triggers = $derived(edit.triggerType ?? ['icon']);
   const showEditIcon = $derived(Boolean(editable && triggers.includes('icon')));
   let enabled = $derived(Boolean(ellipsis) && (!expanded || clip.expandable === 'collapsible'));
@@ -226,7 +238,10 @@
     copier.destroy();
   });
 
-  function handleEditClick(event?: MouseEvent) {
+  // onStart can unmount the icon before this same click bubbles to the text.
+  let editClick: MouseEvent | undefined;
+  function handleEditClick(event: MouseEvent) {
+    editClick = event;
     event?.preventDefault();
     edit.onStart?.();
     innerEditing = true;
@@ -354,14 +369,17 @@
 {:else}
   <TypographyElement {component} {prefixCls} direction={resolvedDirection} {rootClassName}
     class={[type && `${prefixCls}-${type}`, disabled && `${prefixCls}-disabled`,
+      shimmer && !disabled && `${prefixCls}-shimmer`,
       ellipsis && `${prefixCls}-ellipsis`, cssLine && `${prefixCls}-ellipsis-single-line`,
       cssMultiple && `${prefixCls}-ellipsis-multiple-line`, component === 'a' && `${prefixCls}-link`,
       className].filter(Boolean).join(' ')}
-    {style} classNames={semantic.classNames} styles={semantic.styles} controlClamp
+    style={shimmerStyle} classNames={semantic.classNames} styles={semantic.styles} controlClamp
     clamp={cssMultiple ? clip.rows ?? 1 : undefined} bind:nativeElement
-    attributes={{ 'aria-label': ariaText?.toString(), ...attributes, title,
+    attributes={{ 'aria-label': ariaText?.toString(),
+      'aria-busy': shimmer ? !disabled : undefined,
+      'aria-disabled': shimmer && disabled ? true : undefined, ...attributes, title,
       onclick: (event: MouseEvent & { currentTarget: HTMLElement; }) => {
-        if (triggers.includes('text')) handleEditClick(event);
+        if (triggers.includes('text') && event !== editClick) handleEditClick(event);
         (onClick ?? onclick)?.(event);
       }, onmouseenter: handleEnter,
       onmouseleave: (event: MouseEvent & { currentTarget: HTMLElement; }) => {

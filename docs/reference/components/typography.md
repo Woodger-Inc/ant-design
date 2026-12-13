@@ -1,5 +1,11 @@
 # Typography
 
+TypographyText, TypographyTitle, TypographyParagraph and TypographyLink
+accept `shimmer`. The default animation runs for one second, then waits
+one second. Set `shimmer={{ duration: [1.5, 0.5] }}` for separate motion
+and wait times, or supply just the motion duration in seconds. Disabled
+text suppresses the animation and reports `aria-busy="false"`.
+
 `Typography` is a native `article` with typography styles. `component`
 changes its tag. `TypographyText`, `TypographyTitle`, `TypographyParagraph`,
 and `TypographyLink` correspond to Ant Design's Text, Title, Paragraph, and

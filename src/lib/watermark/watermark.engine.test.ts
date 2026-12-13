@@ -41,6 +41,7 @@ describe('Watermark content and fonts', () => {
 
   it('keeps the source font conversion and unscaled explicit line height', () => {
     expect(getWatermarkFont(font, 2, 30)).toBe('normal normal 400 32px/30px sans-serif');
+    expect(getWatermarkFont({ ...font, fontStyle: 'none' })).toBe('normal normal 400 16px sans-serif');
     expect(getWatermarkFont({ ...font, fontSize: '18', fontStyle: 'italic' })).toBe(
       'italic normal 400 18px sans-serif'
     );

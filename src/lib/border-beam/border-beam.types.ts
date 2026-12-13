@@ -13,6 +13,9 @@ export interface BorderBeamConfig {
   style?: CSSStyle;
 }
 
+/** Each missing property inherits its value from the surrounding BorderBeam. */
+export type BorderBeamItem = Pick<BorderBeamProps, 'color' | 'lineWidth' | 'outset' | 'size'>;
+
 /** Decorative CSS beams inside a container, with no extra wrapper. */
 export interface BorderBeamProps {
   /** Local CSS prefix. Otherwise inherits ConfigProvider. The shared prefix sets the variable namespace. */
@@ -28,6 +31,8 @@ export interface BorderBeamProps {
   color?: BorderBeamColor;
   /** Finite numbers ≥ 1 are rounded down. Other values become 1. */
   count?: number;
+  /** Overrides count, including an empty array to remove every layer. */
+  items?: readonly BorderBeamItem[];
   /** Cycle duration in seconds. Defaults to 6. A positive value overrides the CSS. */
   duration?: number;
   /** Line width. Numbers are in px. Defaults to --ant-line-width. */

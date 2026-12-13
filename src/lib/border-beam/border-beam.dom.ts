@@ -48,7 +48,7 @@ export function createBorderBeamRuntime(host: HTMLElement) {
       ...current,
       themeStyle: [...inherited, current.themeStyle].filter(Boolean).join(';')
     };
-    const count = getBorderBeamCount(options.count);
+    const count = options.items?.length ?? getBorderBeamCount(options.count);
 
     while (layers.length > count)
       layers.pop()!.remove();

@@ -34,7 +34,9 @@ export function isTypographyNativeEllipsis(element: HTMLElement) {
   try {
     const bounds = element.getBoundingClientRect();
     const content = probe.getBoundingClientRect();
-    return bounds.left > content.left || content.right > bounds.right
+    // Zoom can shift the two horizontal DOMRect edges by a fraction of a CSS pixel.
+    const tolerance = 0.001;
+    return bounds.left - content.left > tolerance || content.right - bounds.right > tolerance
       || bounds.top > content.top || content.bottom > bounds.bottom;
   } finally {
     probe.remove();

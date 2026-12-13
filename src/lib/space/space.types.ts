@@ -41,7 +41,7 @@ export interface SpaceProps extends Omit<
   size?: SpaceSize | readonly [SpaceSize, SpaceSize];
   orientation?: SpaceOrientation;
   vertical?: boolean;
-  align?: 'start' | 'end' | 'center' | 'baseline';
+  align?: 'start' | 'end' | 'center' | 'baseline' | 'stretch';
   separator?: SpaceContent;
   wrap?: boolean;
   classNames?: SpaceSemantic;

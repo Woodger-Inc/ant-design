@@ -1,5 +1,8 @@
 # Space
 
+Use `align="stretch"` to fill the cross axis. In a horizontal group
+the items share the available height. In a vertical group they fill the width.
+
 Space adds a div.ant-space-item around each renderable entry. `children` and
 `items` accept text, numbers, snippets, and nested arrays. Space flattens
 those arrays into sibling entries. `items` also accepts `{ key, children }`

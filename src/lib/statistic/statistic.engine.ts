@@ -2,6 +2,10 @@
 
 import type { StatisticValue } from './statistic.types';
 
+const plainNumber = new Intl.NumberFormat('en-US', {
+  notation: 'standard', useGrouping: false, maximumSignificantDigits: 21
+});
+
 // Apply grouping and precision to the numeric portions of the supplied value.
 export function formatStatisticValue(
   value: StatisticValue,
@@ -9,7 +13,8 @@ export function formatStatisticValue(
   decimalSeparator = '.',
   groupSeparator = ','
 ): { integer: string; decimal: string; } | { text: string; } {
-  const text = String(value);
+  const raw = String(value);
+  const text = typeof value === 'number' && raw.includes('e') ? plainNumber.format(value) : raw;
   const cells = text.match(/^(-?)(\d*)(\.(\d+))?$/);
   if (!cells || text === '-') {
     return { text };
