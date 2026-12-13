@@ -10,7 +10,11 @@ import type {
 } from './select-components-reference';
 import type { SelectSurfaceProducerCall } from './select-surface-producers.mjs';
 import { verifySelectComponentsGraph, verifySelectComponentsProducers } from './select-components-producers';
-import { verifyIconGraph, type IconNodeSpecification } from './select-icons-assertions';
+import {
+  currentSelectIconAttributes,
+  verifyIconGraph,
+  type IconNodeSpecification
+} from './select-icons-assertions';
 
 export interface ComponentsObservation {
   slot: string; kind: string; context: unknown; rawContext: unknown; attributes: unknown; rawAttributes: unknown;
@@ -77,7 +81,7 @@ export function verifySelectComponentsDOMAttributes(
   original: string[][],
   label: string
 ) {
-  let expected = original;
+  let expected = currentSelectIconAttributes(original);
   // Locate the style value used in the source comparison.
   const get = (values: string[][], key: string) => values.find(([name]) => name === key)?.[1];
   const sourceStyle = original.find(([key]) => key === 'style');
