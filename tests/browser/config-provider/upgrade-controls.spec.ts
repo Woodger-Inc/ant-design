@@ -97,3 +97,15 @@ test('nested menu and palette styles reach the intended popup elements', async (
 
   await expect(page.locator('.ant-popover-container.palette-body')).toHaveCSS('padding-top', '17px');
 });
+
+test('an explicit group id takes priority over ids of individual radios', async ({ page }) => {
+  const label = page.getByText('Default team', { exact: true });
+  const selected = page.getByRole('radio', { name: 'South' });
+
+  await expect(label).toHaveAttribute('for', 'team-choice');
+  await label.click();
+
+  await expect(selected).toBeFocused();
+  await expect(selected).toBeChecked();
+  await expect(page.getByRole('radio', { name: 'North' })).not.toBeChecked();
+});

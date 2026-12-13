@@ -656,10 +656,16 @@
     }
 
     const sync = () => {
-      const control = host.querySelector(
-        'input[id]:not([type=hidden]), textarea[id], select[id], button[id], [role=group][id]'
+      // A group owns label focus. Targeting the first option could activate a
+      // disabled radio or change selection instead of focusing the current choice.
+      const candidates = host.querySelectorAll(
+        'fieldset[id], [role=group][id], [role=radiogroup][id], '
+        + 'input[id]:not([type=hidden]), textarea[id], select[id], button[id]'
       );
-      controlId = control?.closest('[data-ant-form-item]') === itemElement ? control?.id : undefined;
+      const control = [...candidates].find(node =>
+        node.closest('[data-ant-form-item]') === itemElement
+      );
+      controlId = control?.id;
     };
     sync();
     const observer = new MutationObserver(sync);

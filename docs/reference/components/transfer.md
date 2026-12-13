@@ -180,7 +180,8 @@ Root `style` overrides `styles.root`. `styles.section` and
 `styles.actions` style the lists and actions. Locale, themes,
 compact mode, RTL, and status are supported. The upstream
 `InputStatus` values `success` and `validating` retain their classes
-without separate styles. An empty status inherits from FormItem.
+without separate styles. Omit `status` to inherit FormItem. An empty
+string clears the visual status class.
 [CSS object measurements](../../../tests/browser/fixtures/ant-design-transfer-css-object-reference.json)
 
 The built-in search, selection menu, move, and removal glyphs follow

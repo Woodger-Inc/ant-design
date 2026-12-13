@@ -106,3 +106,13 @@
     })}
   />
 </ConfigProvider>
+
+<Form>
+  <FormItem name="team" label="Default team">
+    <RadioGroup id="team-choice" value="south" options={[
+      { label: 'Unavailable', value: 'hidden', disabled: true },
+      { label: 'North', value: 'north' },
+      { label: 'South', value: 'south' }
+    ]} />
+  </FormItem>
+</Form>

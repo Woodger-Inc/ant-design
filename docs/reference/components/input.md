@@ -29,8 +29,8 @@ remain available. Size accepts medium, and htmlSize sets native size separately.
 
 `status` accepts `success`, `validating`, `warning`, `error`, and an
 empty string. Omit it to inherit FormItem. An empty status on Input,
-Password, Search, or TextArea clears its visual status class while keeping
-FormItem's error accessibility. OTP resolves an empty status from FormItem.
+Password, Search, TextArea, or OTP clears its visual status class while
+keeping FormItem's error accessibility.
 [Pinned status comparison](../../../tests/browser/form/form-status.spec.ts)
 
 In a native form, Input and InputSearch use the current text as the browser's
