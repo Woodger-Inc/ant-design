@@ -66,7 +66,15 @@
   let localDisabled = $state('inherit');
   let loading = $state(false);
   let allowClear = $state(true);
-  let clearMode = $state('default');
+  const clearActions = {
+    default: true,
+    object: {},
+    false: { clearIcon: false },
+    zero: { clearIcon: 0 },
+    null: { clearIcon: null },
+    empty: { clearIcon: '' }
+  } as const;
+  let clearMode = $state<keyof typeof clearActions>('default');
   let size = $state<'small' | 'medium' | 'large'>('medium');
   let variant = $state<'outlined' | 'filled' | 'borderless' | 'underlined' | 'inherit'>('inherit');
   let dark = $state(false);
@@ -282,7 +290,11 @@
     <label>Path tag count<select bind:value={count}><option>all</option><option>0</option><option>1</option></select></label>
     <label>Path width<input type="number" bind:value={width} /></label>
     <label>Path popup width<select bind:value={popupWidth}><option>default</option><option>true</option><option>240</option></select></label>
-    <label>Path clear icon<select aria-label="Path clear icon" bind:value={clearMode}><option>default</option><option>object</option><option>false</option></select></label>
+    <label>Path clear icon<select aria-label="Path clear icon" bind:value={clearMode}>
+      {#each Object.entries(clearActions) as [key, action]}
+        <option value={key}>{JSON.stringify(action)}</option>
+      {/each}
+    </select></label>
     <button type="button" onclick={reset}>Reset cascader</button>
     <button type="button" onclick={() => {
       value = multiple ? [['missing', 0], ['asia']] : ['asia', 'missing'];
@@ -332,8 +344,7 @@
             fieldNames={customFields ? { label: 'text', value: 'code', children: 'nodes' } : undefined}
             open={controlledOpen ? open : undefined} {defaultOpen}
             onOpenChange={next => opened(next)}
-            allowClear={!allowClear ? false : clearMode === 'object' ? {}
-              : clearMode === 'false' ? { clearIcon: false } : true}
+            allowClear={allowClear && clearActions[clearMode]}
             onClear={() => events.push('clear')}
             loadData={lazy ? loadData : undefined} {loading}
             disabled={localDisabled === 'inherit' ? undefined : localDisabled === 'true'}

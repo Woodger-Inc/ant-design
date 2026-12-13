@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test';
+import clearIcons from '../../reference/ant-design-cascader-clear-6.7.3.json' with { type: 'json' };
 import { test, expect } from '../test';
 
 const control = (page: Page, name: string) => page.getByLabel(name, { exact: true });
@@ -872,20 +873,20 @@ test('Cascader preserves source checkbox spacing around native row content', asy
   expect(gap).toBe(8);
 });
 
-test('Cascader preserves object and explicit empty clear icons without inheriting context icons', async ({ page }) => {
+test('Cascader inherits omitted clear icons and respects explicit overrides', async ({ page }) => {
   await button(page, 'Set owner path').click();
   const clear = root(page).getByRole('button', { name: 'Очистить', exact: true });
+  const provider = control(page, 'Styled cascader');
+  const action = select(page, 'Path clear icon');
 
-  await expect(clear.locator('svg')).toHaveCount(1);
-  await select(page, 'Path clear icon').selectOption('object');
+  for (const row of clearIcons.rows) {
+    await provider.setChecked(row.provider);
+    await action.selectOption({ label: JSON.stringify(row.allowClear) });
 
-  await expect(clear).toHaveText('×');
-  await control(page, 'Styled cascader').check();
-
-  await expect(clear).toHaveText('×');
-  await select(page, 'Path clear icon').selectOption('false');
-
-  await expect(clear).toHaveText('×');
+    await expect(clear.locator('svg')).toHaveCount(row.icon.svg);
+    await expect(clear).toHaveText(row.icon.text);
+    await expect(clear.locator('.custom-cascader-icon')).toHaveCount(row.icon.custom);
+  }
 });
 
 test('Cascader preserves native caret and selection arrows while editing a search query', async ({ page }) => {

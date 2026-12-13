@@ -362,8 +362,11 @@ opening rules and keeps focus on the editor.
 `allowClear` defaults to true. Its object fields `clearIcon`, `label`,
 `tabIndex`, and `disabled` inherit from `ConfigProvider.cascader.allowClear`.
 An omitted icon falls back to `ConfigProvider.cascader.clearIcon` or
-the standard Ant icon. An omitted label uses the locale's clear label,
-while an explicit empty string is retained.
+the standard Ant icon, including when `allowClear` is an empty object.
+An explicit `clearIcon` of `false`, `null`, or `''` renders ×. Zero renders as
+text. See the [eight React 6.7.3 cases](../../../tests/reference/ant-design-cascader-clear-6.7.3.json).
+An omitted label uses the locale's clear label, while an explicit empty
+string is retained.
 Activating the button calls `onClear`, restores editor focus, publishes the
 cleared value, and resets search. The cleared value uses the mode and
 `onChange` handler after `onClear`. Activation in single mode also requests
