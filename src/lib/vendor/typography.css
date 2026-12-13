@@ -1,8 +1,8 @@
-/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.
+/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.
  * Typography: headings, decorations, actions, editing и ellipsis.
  * Базовый корень ограничен :where(.ant-typography-css-var).
- * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz
- * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa
+ * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz
+ * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488
  */
 .ant-card .ant-card-head-title >.ant-typography:where(.ant-typography-css-var){inset-inline-start:0;margin-top:0;margin-bottom:0;}
 .ant-typography:where(.ant-typography-css-var){font-family:var(--ant-font-family);font-size:var(--ant-font-size);box-sizing:border-box;}
@@ -75,5 +75,6 @@ a.ant-typography-ellipsis,span.ant-typography-ellipsis{display:inline-block;max-
 a.ant-typography-ellipsis-single-line,span.ant-typography-ellipsis-single-line{vertical-align:bottom;}
 .ant-typography-ellipsis-single-line >code{padding-block:0;max-width:calc(100% - 1.2em);display:inline-block;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom;box-sizing:content-box;}
 .ant-typography-ellipsis-multiple-line{display:-webkit-box;overflow:hidden;-webkit-line-clamp:3;-webkit-box-orient:vertical;}
+.ant-typography:where(.ant-typography-css-var).ant-typography-shimmer{background-clip:text,text;-webkit-background-clip:text,text;-webkit-text-fill-color:transparent;background-image:linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), white, rgba(255, 255, 255, 0.8), transparent),linear-gradient(currentColor, currentColor);background-size:40% 100%,100% 100%;background-repeat:no-repeat;animation-name:antTypographyShimmer;animation-duration:calc((var(--ant-typography-shimmer-motion-time, 1) + var(--ant-typography-shimmer-wait-time, 1)) * 1s);animation-iteration-count:infinite;animation-timing-function:linear;animation-fill-mode:forwards;}
 .ant-typography-rtl{direction:rtl;}
 .ant-typography-css-var{--ant-typography-title-margin-top:1.2em;--ant-typography-title-margin-bottom:0.5em;}

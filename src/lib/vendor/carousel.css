@@ -1,9 +1,9 @@
-/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.
+/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.
  * Carousel: slick track, slides, arrows, dots и duration animations.
  * Корни ограничены :where(.ant-carousel-css-var).
- * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz
+ * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz
  * Deprecated token declarations исключены; актуальные CSS variables сохранены.
- * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa
+ * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488
  */
 .ant-carousel:where(.ant-carousel-css-var){font-family:var(--ant-font-family);font-size:var(--ant-font-size);box-sizing:border-box;}
 .ant-carousel:where(.ant-carousel-css-var)::before,.ant-carousel:where(.ant-carousel-css-var)::after{box-sizing:border-box;}
@@ -14,7 +14,6 @@
 .ant-carousel:where(.ant-carousel-css-var) .slick-slider .slick-track,.ant-carousel:where(.ant-carousel-css-var) .slick-slider .slick-list{transform:translate3d(0, 0, 0);touch-action:pan-y;}
 .ant-carousel:where(.ant-carousel-css-var) .slick-list{position:relative;display:block;margin:0;padding:0;overflow:hidden;}
 .ant-carousel:where(.ant-carousel-css-var) .slick-list:focus{outline:none;}
-.ant-carousel:where(.ant-carousel-css-var) .slick-list.dragging{cursor:pointer;}
 .ant-carousel:where(.ant-carousel-css-var) .slick-list .slick-slide{pointer-events:none;}
 .ant-carousel:where(.ant-carousel-css-var) .slick-list .slick-slide input.ant-radio-input,.ant-carousel:where(.ant-carousel-css-var) .slick-list .slick-slide input.ant-checkbox-input{visibility:hidden;}
 .ant-carousel:where(.ant-carousel-css-var) .slick-list .slick-slide.slick-active{pointer-events:auto;}
@@ -25,7 +24,6 @@
 .ant-carousel:where(.ant-carousel-css-var) .slick-track::after{clear:both;}
 .ant-carousel:where(.ant-carousel-css-var) .slick-slide{display:none;float:left;height:100%;min-height:1px;}
 .ant-carousel:where(.ant-carousel-css-var) .slick-slide img{display:block;}
-.ant-carousel:where(.ant-carousel-css-var) .slick-slide.dragging img{pointer-events:none;}
 .ant-carousel:where(.ant-carousel-css-var) .slick-initialized .slick-slide{display:block;}
 .ant-carousel:where(.ant-carousel-css-var) .slick-vertical .slick-slide{display:block;height:auto;}
 .ant-carousel:where(.ant-carousel-css-var) .slick-prev,.ant-carousel:where(.ant-carousel-css-var) .slick-next{position:absolute;top:50%;width:var(--ant-carousel-arrow-size);height:var(--ant-carousel-arrow-size);transform:translateY(-50%);color:#fff;opacity:0.4;background:transparent;padding:0;line-height:0;border:0;outline:none;cursor:pointer;z-index:1;transition:opacity var(--ant-motion-duration-slow);}

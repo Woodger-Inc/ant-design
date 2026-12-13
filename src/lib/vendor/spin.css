@@ -1,8 +1,8 @@
-/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.
+/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.
  * Spin: standalone/children, fullscreen, percent и размеры; List исключён.
  * Корни ограничены :where(.ant-spin-css-var); имена CSS variables сохранены.
- * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz
- * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa
+ * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz
+ * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488
  */
 .ant-spin:where(.ant-spin-css-var){font-family:var(--ant-font-family);font-size:var(--ant-font-size);box-sizing:border-box;}
 .ant-spin:where(.ant-spin-css-var)::before,.ant-spin:where(.ant-spin-css-var)::after{box-sizing:border-box;}

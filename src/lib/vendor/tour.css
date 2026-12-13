@@ -1,8 +1,8 @@
-/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.
+/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.
  * Tour: panel, mask, actions и arrows.
  * Базовый корень ограничен :where(.ant-tour-css-var).
- * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz
- * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa
+ * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz
+ * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488
  */
 .ant-tour:where(.ant-tour-css-var){font-family:var(--ant-font-family);font-size:var(--ant-font-size);box-sizing:border-box;}
 .ant-tour:where(.ant-tour-css-var)::before,.ant-tour:where(.ant-tour-css-var)::after{box-sizing:border-box;}
@@ -39,7 +39,7 @@
 .ant-tour:where(.ant-tour-css-var) .ant-tour-primary :where(.ant-tour-section) .ant-tour-next-btn,.ant-tour:where(.ant-tour-css-var).ant-tour-primary :where(.ant-tour-section) .ant-tour-next-btn{color:var(--ant-color-primary);border-color:transparent;background:var(--ant-color-white);}
 .ant-tour:where(.ant-tour-css-var) .ant-tour-primary .ant-tour-section .ant-tour-next-btn:hover,.ant-tour:where(.ant-tour-css-var).ant-tour-primary .ant-tour-section .ant-tour-next-btn:hover{background:var(--ant-tour-primary-next-btn-hover-bg);}
 .ant-tour-mask .ant-tour-placeholder-animated{transition:all var(--ant-motion-duration-slow);}
--placement-left .ant-tour-section,-placement-leftTop .ant-tour-section,-placement-leftBottom .ant-tour-section,-placement-right .ant-tour-section,-placement-rightTop .ant-tour-section,-placement-rightBottom .ant-tour-section{border-radius:min(var(--ant-border-radius-lg),8px);}
+.ant-tour-placement-left .ant-tour-section,.ant-tour-placement-leftTop .ant-tour-section,.ant-tour-placement-leftBottom .ant-tour-section,.ant-tour-placement-right .ant-tour-section,.ant-tour-placement-rightTop .ant-tour-section,.ant-tour-placement-rightBottom .ant-tour-section{border-radius:min(var(--ant-border-radius-lg),8px);}
 .ant-tour:where(.ant-tour-css-var) .ant-tour-arrow{position:absolute;z-index:1;display:block;pointer-events:none;width:var(--ant-size-popup-arrow);height:var(--ant-size-popup-arrow);overflow:hidden;}
 .ant-tour:where(.ant-tour-css-var) .ant-tour-arrow::before{position:absolute;bottom:0;inset-inline-start:0;width:var(--ant-size-popup-arrow);height:calc(var(--ant-size-popup-arrow) / 2);background:var(--ant-tooltip-arrow-background-color);clip-path:var(--ant-tour-arrow-polygon);clip-path:var(--ant-tour-arrow-path);content:"";}
 .ant-tour:where(.ant-tour-css-var) .ant-tour-arrow::after{content:"";position:absolute;width:var(--ant-tour-arrow-shadow-width);height:var(--ant-tour-arrow-shadow-width);bottom:0;inset-inline:0;margin:auto;border-radius:0 0 var(--ant-border-radius-xs) 0;transform:translateY(50%) rotate(-135deg);z-index:0;background:transparent;box-shadow:var(--ant-box-shadow-popover-arrow);}

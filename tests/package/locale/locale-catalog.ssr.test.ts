@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
 import { enUS, ruRU, type AntDesignLocale } from '@woodger/antd';
-import registry from '../../porting-registry';
+import { current as registry } from '../../porting-registry';
 import { renderLocaleFixture } from '../../browser/fixtures/locale-catalog.server';
 import catalog from '../fixtures/ant-design-locales-reference.json';
 import CloseLocale from './CloseLocale.svelte';

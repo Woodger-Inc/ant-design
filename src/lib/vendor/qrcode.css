@@ -1,7 +1,7 @@
-/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.
+/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.
  * QRCode: root, cover, canvas и borderless.
- * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz
- * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa
+ * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz
+ * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488
  */
 .ant-qrcode{font-family:var(--ant-font-family);font-size:var(--ant-font-size);box-sizing:border-box;}
 .ant-qrcode::before,.ant-qrcode::after{box-sizing:border-box;}
@@ -11,6 +11,5 @@
 .ant-qrcode>.ant-qrcode-cover{position:absolute;inset-block-start:0;inset-inline-start:0;z-index:10;display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%;height:100%;color:var(--ant-color-text);line-height:var(--ant-line-height);background:var(--ant-qr-code-qr-code-cover-background-color);text-align:center;}
 .ant-qrcode>.ant-qrcode-cover>.ant-qrcode-expired,.ant-qrcode>.ant-qrcode-cover>.ant-qrcode-scanned{color:var(--ant-color-text);}
 .ant-qrcode >canvas{align-self:stretch;flex:auto;min-width:0;}
-.ant-qrcode-icon{margin-block-end:var(--ant-margin-xs);font-size:var(--ant-control-height);}
 .ant-qrcode-borderless{border-color:transparent;padding:0;border-radius:0;}
 .ant-qrcode-css-var{--ant-qr-code-qr-code-cover-background-color:rgba(255,255,255,0.96);}

@@ -1,6 +1,6 @@
-/* Ant Design 6.6.8 — MIT; vendor/LICENSE.ant-design.
+/* Ant Design 6.7.3 — MIT; vendor/LICENSE.ant-design.
  * Tree: nodes/checkbox/line/RTL, drag feedback и collapse motion.
- * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa
+ * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488
  */
 .ant-tree:where(.ant-tree-css-var){font-family:var(--ant-font-family);font-size:var(--ant-font-size);box-sizing:border-box;}
 .ant-tree:where(.ant-tree-css-var)::before,.ant-tree:where(.ant-tree-css-var)::after{box-sizing:border-box;}
@@ -47,9 +47,11 @@
 .ant-tree:where(.ant-tree-css-var) .ant-tree-treenode:before{content:"";position:absolute;z-index:1;inset-inline-start:0;width:100%;top:100%;height:calc(var(--ant-padding-xs) / 2);}
 .ant-tree:where(.ant-tree-css-var) .ant-tree-treenode-disabled .ant-tree-node-content-wrapper{color:var(--ant-color-text-disabled);cursor:not-allowed;}
 .ant-tree:where(.ant-tree-css-var) .ant-tree-treenode-disabled .ant-tree-node-content-wrapper:hover{background:transparent;}
+.ant-tree:where(.ant-tree-css-var) .ant-tree-treenode-unselectable .ant-tree-node-content-wrapper{color:var(--ant-color-text-disabled);cursor:not-allowed;}
+.ant-tree:where(.ant-tree-css-var) .ant-tree-treenode-unselectable .ant-tree-node-content-wrapper:hover{background:transparent;}
 .ant-tree:where(.ant-tree-css-var) .ant-tree-treenode .ant-tree-checkbox-disabled+.ant-tree-node-selected,.ant-tree:where(.ant-tree-css-var) .ant-tree-treenode.ant-tree-treenode-disabled.ant-tree-treenode-selected .ant-tree-node-content-wrapper{background-color:var(--ant-control-item-bg-active-disabled);}
 .ant-tree:where(.ant-tree-css-var) .ant-tree-treenode .ant-tree-checkbox-disabled{pointer-events:unset;}
-.ant-tree:where(.ant-tree-css-var) .ant-tree-treenode:not(.ant-tree-treenode-disabled) .ant-tree-node-content-wrapper:hover{color:var(--ant-tree-node-hover-color);}
+.ant-tree:where(.ant-tree-css-var) .ant-tree-treenode:not(.ant-tree-treenode-disabled):not(.ant-tree-treenode-unselectable) .ant-tree-node-content-wrapper:hover{color:var(--ant-tree-node-hover-color);}
 .ant-tree:where(.ant-tree-css-var) .ant-tree-treenode-active .ant-tree-node-content-wrapper{background:var(--ant-control-item-bg-hover);}
 .ant-tree:where(.ant-tree-css-var) .ant-tree-treenode:not(.ant-tree-treenode-disabled).filter-node .ant-tree-title{color:var(--ant-color-primary);font-weight:var(--ant-font-weight-strong);}
 .ant-tree:where(.ant-tree-css-var) .ant-tree-treenode-draggable{cursor:grab;}

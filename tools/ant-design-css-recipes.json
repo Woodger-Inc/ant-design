@@ -21,7 +21,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Avatar image/icon/text и Image display; исключены Group и anticon.\n * Корни ограничены :where(.ant-avatar-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Avatar image/icon/text и Image display; исключены Group и anticon.\n * Корни ограничены :where(.ant-avatar-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "avatar-prefix",
@@ -44,7 +44,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Avatar prefix template: размеры, image/icon, Group и Popover.\n * Сохраняет marker, Image selectors и имена CSS variables. Icon margins обрабатывает Avatar.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Avatar prefix template: размеры, image/icon, Group и Popover.\n * Сохраняет marker, Image selectors и имена CSS variables. Icon margins обрабатывает Avatar.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
@@ -57,12 +57,12 @@
     "exclude": [],
     "replacements": [],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Avatar.Group: группа, обводка и перекрытие; список Popover адаптирован в Svelte.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Avatar.Group: группа, обводка и перекрытие; список Popover адаптирован в Svelte.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "tag-prefix",
     "output": "src/lib/vendor/tag-prefix.css.js",
-    "expectedRules": 90,
+    "expectedRules": 89,
     "include": [
       "\\.ant-tag(?![\\w])"
     ],
@@ -80,7 +80,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Tag prefix template: базовые правила, CheckableTag/Group, цвета и ссылки.\n * CSS data module для локального prefixCls; marker и имена CSS variables сохраняются.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Tag prefix template: базовые правила, CheckableTag/Group, цвета и ссылки.\n * CSS data module для локального prefixCls; marker и имена CSS variables сохраняются.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
@@ -93,7 +93,7 @@
     "exclude": [],
     "replacements": [],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * CheckableTagGroup: flex, перенос и исходный gap.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * CheckableTagGroup: flex, перенос и исходный gap.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "tag-link-reset",
@@ -112,7 +112,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Общий link reset ограничен корнями Tag и их descendant anchors.\n * :where сохраняет исходную specificity a и псевдоклассов.\n * Два исходных набора правил сохранены в порядке npm CSS.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Общий link reset ограничен корнями Tag и их descendant anchors.\n * :where сохраняет исходную specificity a и псевдоклассов.\n * Два исходных набора правил сохранены в порядке npm CSS.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "tag-links",
@@ -134,7 +134,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Tag links: source foreground и disabled root/descendant links.\n * Корни ограничены :where(.ant-tag-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Tag links: source foreground и disabled root/descendant links.\n * Корни ограничены :where(.ant-tag-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "badge",
@@ -167,7 +167,7 @@
     "keyframes": [
       "antStatusProcessing"
     ],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Badge count/dot/status и preset colors; исключены scrolling/zoom и интеграции с Radio/Space.\n * Корни ограничены :where(.ant-badge-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Badge count/dot/status и preset colors; исключены scrolling/zoom и интеграции с Radio/Space.\n * Корни ограничены :where(.ant-badge-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "appendRootKeyframes": true
   },
   {
@@ -204,7 +204,7 @@
       "antNoWrapperZoomBadgeIn",
       "antNoWrapperZoomBadgeOut"
     ],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Badge prefix template: count/dot/status, ScrollNumber/custom count и zoom; без Radio/Space.\n * CSS data module для локального prefixCls; корни ограничены :where(.ant-badge-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Badge prefix template: count/dot/status, ScrollNumber/custom count и zoom; без Radio/Space.\n * CSS data module для локального prefixCls; корни ограничены :where(.ant-badge-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "appendRootKeyframes": true,
     "format": "module"
   },
@@ -229,7 +229,7 @@
     "keyframes": [
       "antBadgeLoadingCircle"
     ],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Badge custom count: source positioning, standalone, RTL и spinning icon.\n * Корни ограничены :where(.ant-badge-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Badge custom count: source positioning, standalone, RTL и spinning icon.\n * Корни ограничены :where(.ant-badge-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "badge-count-digits",
@@ -247,7 +247,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Badge count: ScrollNumber и SingleNumber slots.\n * JS-план прокрутки перенесён в badge-digit.engine.ts и BadgeDigit.svelte.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Badge count: ScrollNumber и SingleNumber slots.\n * JS-план прокрутки перенесён в badge-digit.engine.ts и BadgeDigit.svelte.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "badge-zoom",
@@ -269,7 +269,7 @@
       "antNoWrapperZoomBadgeIn",
       "antNoWrapperZoomBadgeOut"
     ],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Badge CSSMotion zoom: enter/leave и отдельные standalone keyframes.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Badge CSSMotion zoom: enter/leave и отдельные standalone keyframes.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "badge-ribbon",
@@ -294,7 +294,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Badge.Ribbon: wrapper, indicator, content, corner, placement, RTL и preset colors.\n * Корни ограничены :where(.ant-ribbon-wrapper-css-var) / :where(.ant-ribbon-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Badge.Ribbon: wrapper, indicator, content, corner, placement, RTL и preset colors.\n * Корни ограничены :where(.ant-ribbon-wrapper-css-var) / :where(.ant-ribbon-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "badge-ribbon-prefix",
@@ -319,7 +319,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Badge.Ribbon global prefix template: wrapper, indicator, content, corner, placement, RTL и preset colors.\n * Корни ограничены :where(.ant-ribbon-wrapper-css-var) / :where(.ant-ribbon-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Badge.Ribbon global prefix template: wrapper, indicator, content, corner, placement, RTL и preset colors.\n * Корни ограничены :where(.ant-ribbon-wrapper-css-var) / :where(.ant-ribbon-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
@@ -344,7 +344,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Divider: horizontal/vertical, подпись, размеры и варианты линий; исключена интеграция ColorPicker.\n * Корни ограничены :where(.ant-divider-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Divider: horizontal/vertical, подпись, размеры и варианты линий; исключена интеграция ColorPicker.\n * Корни ограничены :where(.ant-divider-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "divider-prefix",
@@ -372,7 +372,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Divider prefix template: horizontal/vertical, подпись, размеры и варианты линий.\n * Defaults ограничены корнем; marker и CSS variable names сохраняются.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Divider prefix template: horizontal/vertical, подпись, размеры и варианты линий.\n * Defaults ограничены корнем; marker и CSS variable names сохраняются.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
@@ -392,7 +392,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Flex: направления, align/justify, wrap и preset gaps; без reset типографики.\n * Корни ограничены :where(.ant-flex-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Flex: направления, align/justify, wrap и preset gaps; без reset типографики.\n * Корни ограничены :where(.ant-flex-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "flex-prefix",
@@ -411,7 +411,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Flex prefix template: направления, align/justify, wrap и preset gaps; без reset типографики.\n * Корни ограничены :where(.ant-flex-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Flex prefix template: направления, align/justify, wrap и preset gaps; без reset типографики.\n * Корни ограничены :where(.ant-flex-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
@@ -433,7 +433,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Statistic: header/title/content/value/prefix/suffix и loading Skeleton.\n * Корни ограничены :where(.ant-statistic-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Statistic: header/title/content/value/prefix/suffix и loading Skeleton.\n * Корни ограничены :where(.ant-statistic-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "statistic-prefix",
@@ -454,7 +454,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Statistic prefix template: header/title/content/value/prefix/suffix и loading Skeleton; CSS data module.\n * Корни ограничены :where(.ant-statistic-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Statistic prefix template: header/title/content/value/prefix/suffix и loading Skeleton; CSS data module.\n * Корни ограничены :where(.ant-statistic-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
@@ -476,7 +476,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Segmented: размеры, направления, состояния и thumb; все 38 правил компонента.\n * Корни ограничены :where(.ant-segmented-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Segmented: размеры, направления, состояния и thumb; все 38 правил компонента.\n * Корни ограничены :where(.ant-segmented-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "grid",
@@ -501,7 +501,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Grid Row/Col: 24 колонки, xs–xxxl, responsive flex и логические отступы.\n * Сохранены media scopes 576/768/992/1200/1600/1920px; исключены чужие интеграции.\n * Корни ограничены :where(.ant-grid-css-var); custom media Col получают отдельный scoped CSS.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Grid Row/Col: 24 колонки, xs–xxxl, responsive flex и логические отступы.\n * Сохранены media scopes 576/768/992/1200/1600/1920px; исключены чужие интеграции.\n * Корни ограничены :where(.ant-grid-css-var); custom media Col получают отдельный scoped CSS.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "grid-row-prefix",
@@ -522,7 +522,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Grid Row prefix template: layout, align, justify, wrap и common reset.\n * Canonical Grid marker сохранён; Col и media scopes исключены.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Grid Row prefix template: layout, align, justify, wrap и common reset.\n * Canonical Grid marker сохранён; Col и media scopes исключены.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
@@ -548,7 +548,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Grid Col: полный scoped шаблон для пользовательских global media thresholds.\n * Сохранены media scopes 576/768/992/1200/1600/1920px; исключены чужие интеграции.\n * Маркер __ANT_GRID_MEDIA_SCOPE__ и шесть min-width заменяются grid-style.engine.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Grid Col: полный scoped шаблон для пользовательских global media thresholds.\n * Сохранены media scopes 576/768/992/1200/1600/1920px; исключены чужие интеграции.\n * Маркер __ANT_GRID_MEDIA_SCOPE__ и шесть min-width заменяются grid-style.engine.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "grid"
   },
   {
@@ -570,7 +570,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Layout/Header/Content/Footer/Sider и контекстные Menu-интеграции.\n * Корни ограничены :where(.ant-layout-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * Deprecated token declarations исключены; актуальные CSS variables сохранены.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Layout/Header/Content/Footer/Sider и контекстные Menu-интеграции.\n * Корни ограничены :where(.ant-layout-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * Deprecated token declarations исключены; актуальные CSS variables сохранены.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "declarationReplacements": [
       {
         "pattern": "(?:\\-\\-ant\\-menu\\-color\\-item\\-text\\-selected\\-horizontal|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-selected\\-horizontal|\\-\\-ant\\-menu\\-color\\-item\\-text\\-hover\\-horizontal|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-text\\-selected|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-bg\\-selected|\\-\\-ant\\-menu\\-color\\-active\\-bar\\-border\\-size|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-text\\-hover|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-bg\\-active|\\-\\-ant\\-menu\\-color\\-item\\-text\\-disabled|\\-\\-ant\\-menu\\-color\\-item\\-text\\-selected|\\-\\-ant\\-button\\-content\\-line\\-height\\-lg|\\-\\-ant\\-button\\-content\\-line\\-height\\-sm|\\-\\-ant\\-menu\\-color\\-active\\-bar\\-height|\\-\\-ant\\-splitter\\-resize\\-spinner\\-size|\\-\\-ant\\-button\\-border\\-color\\-disabled|\\-\\-ant\\-menu\\-color\\-active\\-bar\\-width|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-text|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-selected|\\-\\-ant\\-steps\\-description\\-max\\-width|\\-\\-ant\\-skeleton\\-color\\-gradient\\-end|\\-\\-ant\\-menu\\-color\\-item\\-text\\-hover|\\-\\-ant\\-button\\-content\\-line\\-height|\\-\\-ant\\-carousel\\-dot\\-width\\-active|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-active|\\-\\-ant\\-menu\\-radius\\-sub\\-menu\\-item|\\-\\-ant\\-button\\-group\\-border\\-color|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-hover|\\-\\-ant\\-steps\\-title\\-line\\-height|\\-\\-ant\\-button\\-padding\\-block\\-lg|\\-\\-ant\\-button\\-padding\\-block\\-sm|\\-\\-ant\\-layout\\-color\\-bg\\-trigger|\\-\\-ant\\-menu\\-color\\-group\\-title|\\-\\-ant\\-menu\\-color\\-sub\\-item\\-bg|\\-\\-ant\\-layout\\-color\\-bg\\-header|\\-\\-ant\\-menu\\-color\\-item\\-text|\\-\\-ant\\-button\\-padding\\-block|\\-\\-ant\\-layout\\-color\\-bg\\-body|\\-\\-ant\\-control\\-tmp\\-outline|\\-\\-ant\\-menu\\-color\\-item\\-bg|\\-\\-ant\\-popover\\-min\\-width|\\-\\-ant\\-menu\\-radius\\-item|\\-\\-ant\\-skeleton\\-color|\\-\\-ant\\-popover\\-width|\\-\\-ant\\-pink):[^;{}]*(?:;|$)",
@@ -601,7 +601,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Layout prefix template: контейнер, Sider и Menu-интеграции; CSS data module.\n * Корни ограничены :where(.ant-layout-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * Deprecated token declarations исключены; актуальные CSS variables сохранены.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Layout prefix template: контейнер, Sider и Menu-интеграции; CSS data module.\n * Корни ограничены :where(.ant-layout-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * Deprecated token declarations исключены; актуальные CSS variables сохранены.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "declarationReplacements": [
       {
         "pattern": "(?:\\-\\-ant\\-menu\\-color\\-item\\-text\\-selected\\-horizontal|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-selected\\-horizontal|\\-\\-ant\\-menu\\-color\\-item\\-text\\-hover\\-horizontal|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-text\\-selected|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-bg\\-selected|\\-\\-ant\\-menu\\-color\\-active\\-bar\\-border\\-size|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-text\\-hover|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-bg\\-active|\\-\\-ant\\-menu\\-color\\-item\\-text\\-disabled|\\-\\-ant\\-menu\\-color\\-item\\-text\\-selected|\\-\\-ant\\-button\\-content\\-line\\-height\\-lg|\\-\\-ant\\-button\\-content\\-line\\-height\\-sm|\\-\\-ant\\-menu\\-color\\-active\\-bar\\-height|\\-\\-ant\\-splitter\\-resize\\-spinner\\-size|\\-\\-ant\\-button\\-border\\-color\\-disabled|\\-\\-ant\\-menu\\-color\\-active\\-bar\\-width|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-text|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-selected|\\-\\-ant\\-steps\\-description\\-max\\-width|\\-\\-ant\\-skeleton\\-color\\-gradient\\-end|\\-\\-ant\\-menu\\-color\\-item\\-text\\-hover|\\-\\-ant\\-button\\-content\\-line\\-height|\\-\\-ant\\-carousel\\-dot\\-width\\-active|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-active|\\-\\-ant\\-menu\\-radius\\-sub\\-menu\\-item|\\-\\-ant\\-button\\-group\\-border\\-color|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-hover|\\-\\-ant\\-steps\\-title\\-line\\-height|\\-\\-ant\\-button\\-padding\\-block\\-lg|\\-\\-ant\\-button\\-padding\\-block\\-sm|\\-\\-ant\\-layout\\-color\\-bg\\-trigger|\\-\\-ant\\-menu\\-color\\-group\\-title|\\-\\-ant\\-menu\\-color\\-sub\\-item\\-bg|\\-\\-ant\\-layout\\-color\\-bg\\-header|\\-\\-ant\\-menu\\-color\\-item\\-text|\\-\\-ant\\-button\\-padding\\-block|\\-\\-ant\\-layout\\-color\\-bg\\-body|\\-\\-ant\\-control\\-tmp\\-outline|\\-\\-ant\\-menu\\-color\\-item\\-bg|\\-\\-ant\\-popover\\-min\\-width|\\-\\-ant\\-menu\\-radius\\-item|\\-\\-ant\\-skeleton\\-color|\\-\\-ant\\-popover\\-width|\\-\\-ant\\-pink):[^;{}]*(?:;|$)",
@@ -637,7 +637,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Descriptions: таблицы, bordered, размеры и изоляция вложенных строк.\n * Корни ограничены :where(.ant-descriptions-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Descriptions: таблицы, bordered, размеры и изоляция вложенных строк.\n * Корни ограничены :where(.ant-descriptions-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "descriptions-prefix",
@@ -658,7 +658,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Descriptions prefix template: таблицы, bordered, размеры и изоляция вложенных строк.\n * Корни ограничены :where(.ant-descriptions-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Descriptions prefix template: таблицы, bordered, размеры и изоляция вложенных строк.\n * Корни ограничены :where(.ant-descriptions-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
@@ -684,7 +684,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Card/Grid/Meta: header/body/cover/actions, loading, tabs, inner и размеры.\n * Корни ограничены :where(.ant-card-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Card/Grid/Meta: header/body/cover/actions, loading, tabs, inner и размеры.\n * Корни ограничены :where(.ant-card-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "card-prefix",
@@ -709,7 +709,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Card/Grid/Meta prefix template: header/body/cover/actions, loading, tabs, inner и размеры.\n * Корни ограничены :where(.ant-card-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Card/Grid/Meta prefix template: header/body/cover/actions, loading, tabs, inner и размеры.\n * Корни ограничены :where(.ant-card-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
@@ -733,7 +733,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Button prefix template: варианты, цвета, размеры, shapes, loading и Compact.\n * Deprecated ButtonGroup исключён. Корни ограничены :where(.ant-btn-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * Deprecated token declarations исключены; актуальные CSS variables сохранены.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Button prefix template: варианты, цвета, размеры, shapes, loading и Compact.\n * Deprecated ButtonGroup исключён. Корни ограничены :where(.ant-btn-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * Deprecated token declarations исключены; актуальные CSS variables сохранены.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "declarationReplacements": [
       {
         "pattern": "(?:\\-\\-ant\\-menu\\-color\\-item\\-text\\-selected\\-horizontal|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-selected\\-horizontal|\\-\\-ant\\-menu\\-color\\-item\\-text\\-hover\\-horizontal|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-text\\-selected|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-bg\\-selected|\\-\\-ant\\-menu\\-color\\-active\\-bar\\-border\\-size|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-text\\-hover|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-bg\\-active|\\-\\-ant\\-menu\\-color\\-item\\-text\\-disabled|\\-\\-ant\\-menu\\-color\\-item\\-text\\-selected|\\-\\-ant\\-button\\-content\\-line\\-height\\-lg|\\-\\-ant\\-button\\-content\\-line\\-height\\-sm|\\-\\-ant\\-menu\\-color\\-active\\-bar\\-height|\\-\\-ant\\-splitter\\-resize\\-spinner\\-size|\\-\\-ant\\-button\\-border\\-color\\-disabled|\\-\\-ant\\-menu\\-color\\-active\\-bar\\-width|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-text|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-selected|\\-\\-ant\\-steps\\-description\\-max\\-width|\\-\\-ant\\-skeleton\\-color\\-gradient\\-end|\\-\\-ant\\-menu\\-color\\-item\\-text\\-hover|\\-\\-ant\\-button\\-content\\-line\\-height|\\-\\-ant\\-carousel\\-dot\\-width\\-active|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-active|\\-\\-ant\\-menu\\-radius\\-sub\\-menu\\-item|\\-\\-ant\\-button\\-group\\-border\\-color|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-hover|\\-\\-ant\\-steps\\-title\\-line\\-height|\\-\\-ant\\-button\\-padding\\-block\\-lg|\\-\\-ant\\-button\\-padding\\-block\\-sm|\\-\\-ant\\-layout\\-color\\-bg\\-trigger|\\-\\-ant\\-menu\\-color\\-group\\-title|\\-\\-ant\\-menu\\-color\\-sub\\-item\\-bg|\\-\\-ant\\-layout\\-color\\-bg\\-header|\\-\\-ant\\-menu\\-color\\-item\\-text|\\-\\-ant\\-button\\-padding\\-block|\\-\\-ant\\-layout\\-color\\-bg\\-body|\\-\\-ant\\-control\\-tmp\\-outline|\\-\\-ant\\-menu\\-color\\-item\\-bg|\\-\\-ant\\-popover\\-min\\-width|\\-\\-ant\\-menu\\-radius\\-item|\\-\\-ant\\-skeleton\\-color|\\-\\-ant\\-popover\\-width|\\-\\-ant\\-pink):[^;{}]*(?:;|$)",
@@ -769,7 +769,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Breadcrumb: links, separators, overlay, icon alignment, focus и RTL.\n * Корни ограничены :where(.ant-breadcrumb-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Breadcrumb: links, separators, overlay, icon alignment, focus и RTL.\n * Корни ограничены :where(.ant-breadcrumb-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "breadcrumb-prefix",
@@ -794,13 +794,13 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Breadcrumb prefix template: links, separators, overlay, icon alignment, focus и RTL.\n * Корни ограничены :where(.ant-breadcrumb-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Breadcrumb prefix template: links, separators, overlay, icon alignment, focus и RTL.\n * Корни ограничены :where(.ant-breadcrumb-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
     "id": "space",
     "output": "src/lib/vendor/space.css",
-    "expectedRules": 16,
+    "expectedRules": 20,
     "include": [
       "^\\.ant-space(?![\\w])"
     ],
@@ -815,12 +815,12 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Space: orientation, align, gaps, empty wrappers и Badge; без Compact/Addon.\n * Без typography reset; корни ограничены :where(.ant-space-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Space: orientation, align, gaps, empty wrappers и Badge; без Compact/Addon.\n * Без typography reset; корни ограничены :where(.ant-space-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "space-prefix",
     "output": "src/lib/vendor/space-prefix.css.js",
-    "expectedRules": 16,
+    "expectedRules": 20,
     "include": [
       "^\\.ant-space(?![\\w])"
     ],
@@ -835,7 +835,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Space: orientation, align, gaps, empty wrappers и Badge; без Compact/Addon.\n * Без typography reset; корни ограничены :where(.ant-space-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Space: orientation, align, gaps, empty wrappers и Badge; без Compact/Addon.\n * Без typography reset; корни ограничены :where(.ant-space-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
@@ -853,7 +853,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Space.Compact: block, vertical и RTL; без typography reset.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Space.Compact: block, vertical и RTL; без typography reset.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "space-compact-prefix",
@@ -870,7 +870,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Space.Compact: block, vertical и RTL; без typography reset.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Space.Compact: block, vertical и RTL; без typography reset.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
@@ -888,7 +888,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Space.Addon: variants/status, размеры, compact borders и z-index.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Space.Addon: variants/status, размеры, compact borders и z-index.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "space-addon-prefix",
@@ -905,7 +905,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Space.Addon: variants/status, размеры, compact borders и z-index.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Space.Addon: variants/status, размеры, compact borders и z-index.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
@@ -923,7 +923,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * InputNumber: compact margins, z-index и логические углы.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * InputNumber: compact margins, z-index и логические углы.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "affix",
@@ -944,7 +944,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Affix: reset, fixed position и z-index; корни ограничены :where(.ant-affix-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Affix: reset, fixed position и z-index; корни ограничены :where(.ant-affix-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "affix-prefix",
@@ -965,7 +965,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Affix: reset, fixed position и z-index; корни ограничены :where(.ant-affix-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Affix: reset, fixed position и z-index; корни ограничены :where(.ant-affix-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
@@ -987,7 +987,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Anchor: vertical/horizontal, indicator, nested links и reset.\n * Wrapper-корни ограничены :where(.ant-anchor-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Anchor: vertical/horizontal, indicator, nested links и reset.\n * Wrapper-корни ограничены :where(.ant-anchor-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "anchor-prefix",
@@ -1008,7 +1008,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Anchor prefix template: vertical/horizontal, indicator, nested links и reset.\n * Wrapper-корни ограничены :where(.ant-anchor-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Anchor prefix template: vertical/horizontal, indicator, nested links и reset.\n * Wrapper-корни ограничены :where(.ant-anchor-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
@@ -1036,7 +1036,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Steps: все варианты, maxCount и progress.\n * Корни ограничены :where(.ant-steps-css-var); role-button selectors адаптированы\n * к классу интерактивного шага с нативной кнопкой.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * Deprecated token declarations исключены; актуальные CSS variables сохранены.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Steps: все варианты, maxCount и progress.\n * Корни ограничены :where(.ant-steps-css-var); role-button selectors адаптированы\n * к классу интерактивного шага с нативной кнопкой.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * Deprecated token declarations исключены; актуальные CSS variables сохранены.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "declarationReplacements": [
       {
         "pattern": "(?:\\-\\-ant\\-menu\\-color\\-item\\-text\\-selected\\-horizontal|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-selected\\-horizontal|\\-\\-ant\\-menu\\-color\\-item\\-text\\-hover\\-horizontal|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-text\\-selected|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-bg\\-selected|\\-\\-ant\\-menu\\-color\\-active\\-bar\\-border\\-size|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-text\\-hover|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-bg\\-active|\\-\\-ant\\-menu\\-color\\-item\\-text\\-disabled|\\-\\-ant\\-menu\\-color\\-item\\-text\\-selected|\\-\\-ant\\-button\\-content\\-line\\-height\\-lg|\\-\\-ant\\-button\\-content\\-line\\-height\\-sm|\\-\\-ant\\-menu\\-color\\-active\\-bar\\-height|\\-\\-ant\\-splitter\\-resize\\-spinner\\-size|\\-\\-ant\\-button\\-border\\-color\\-disabled|\\-\\-ant\\-menu\\-color\\-active\\-bar\\-width|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-text|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-selected|\\-\\-ant\\-steps\\-description\\-max\\-width|\\-\\-ant\\-skeleton\\-color\\-gradient\\-end|\\-\\-ant\\-menu\\-color\\-item\\-text\\-hover|\\-\\-ant\\-button\\-content\\-line\\-height|\\-\\-ant\\-carousel\\-dot\\-width\\-active|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-active|\\-\\-ant\\-menu\\-radius\\-sub\\-menu\\-item|\\-\\-ant\\-button\\-group\\-border\\-color|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-hover|\\-\\-ant\\-steps\\-title\\-line\\-height|\\-\\-ant\\-button\\-padding\\-block\\-lg|\\-\\-ant\\-button\\-padding\\-block\\-sm|\\-\\-ant\\-layout\\-color\\-bg\\-trigger|\\-\\-ant\\-menu\\-color\\-group\\-title|\\-\\-ant\\-menu\\-color\\-sub\\-item\\-bg|\\-\\-ant\\-layout\\-color\\-bg\\-header|\\-\\-ant\\-menu\\-color\\-item\\-text|\\-\\-ant\\-button\\-padding\\-block|\\-\\-ant\\-layout\\-color\\-bg\\-body|\\-\\-ant\\-control\\-tmp\\-outline|\\-\\-ant\\-menu\\-color\\-item\\-bg|\\-\\-ant\\-popover\\-min\\-width|\\-\\-ant\\-menu\\-radius\\-item|\\-\\-ant\\-skeleton\\-color|\\-\\-ant\\-popover\\-width|\\-\\-ant\\-pink):[^;{}]*(?:;|$)",
@@ -1076,7 +1076,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Steps prefix template: все варианты, maxCount и progress; CSS data module.\n * Корни ограничены :where(.ant-steps-css-var); role-button selectors адаптированы\n * к классу интерактивного шага с нативной кнопкой.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * Deprecated token declarations исключены; актуальные CSS variables сохранены.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Steps prefix template: все варианты, maxCount и progress; CSS data module.\n * Корни ограничены :where(.ant-steps-css-var); role-button selectors адаптированы\n * к классу интерактивного шага с нативной кнопкой.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * Deprecated token declarations исключены; актуальные CSS variables сохранены.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "declarationReplacements": [
       {
         "pattern": "(?:\\-\\-ant\\-menu\\-color\\-item\\-text\\-selected\\-horizontal|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-selected\\-horizontal|\\-\\-ant\\-menu\\-color\\-item\\-text\\-hover\\-horizontal|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-text\\-selected|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-bg\\-selected|\\-\\-ant\\-menu\\-color\\-active\\-bar\\-border\\-size|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-text\\-hover|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-bg\\-active|\\-\\-ant\\-menu\\-color\\-item\\-text\\-disabled|\\-\\-ant\\-menu\\-color\\-item\\-text\\-selected|\\-\\-ant\\-button\\-content\\-line\\-height\\-lg|\\-\\-ant\\-button\\-content\\-line\\-height\\-sm|\\-\\-ant\\-menu\\-color\\-active\\-bar\\-height|\\-\\-ant\\-splitter\\-resize\\-spinner\\-size|\\-\\-ant\\-button\\-border\\-color\\-disabled|\\-\\-ant\\-menu\\-color\\-active\\-bar\\-width|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-text|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-selected|\\-\\-ant\\-steps\\-description\\-max\\-width|\\-\\-ant\\-skeleton\\-color\\-gradient\\-end|\\-\\-ant\\-menu\\-color\\-item\\-text\\-hover|\\-\\-ant\\-button\\-content\\-line\\-height|\\-\\-ant\\-carousel\\-dot\\-width\\-active|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-active|\\-\\-ant\\-menu\\-radius\\-sub\\-menu\\-item|\\-\\-ant\\-button\\-group\\-border\\-color|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-hover|\\-\\-ant\\-steps\\-title\\-line\\-height|\\-\\-ant\\-button\\-padding\\-block\\-lg|\\-\\-ant\\-button\\-padding\\-block\\-sm|\\-\\-ant\\-layout\\-color\\-bg\\-trigger|\\-\\-ant\\-menu\\-color\\-group\\-title|\\-\\-ant\\-menu\\-color\\-sub\\-item\\-bg|\\-\\-ant\\-layout\\-color\\-bg\\-header|\\-\\-ant\\-menu\\-color\\-item\\-text|\\-\\-ant\\-button\\-padding\\-block|\\-\\-ant\\-layout\\-color\\-bg\\-body|\\-\\-ant\\-control\\-tmp\\-outline|\\-\\-ant\\-menu\\-color\\-item\\-bg|\\-\\-ant\\-popover\\-min\\-width|\\-\\-ant\\-menu\\-radius\\-item|\\-\\-ant\\-skeleton\\-color|\\-\\-ant\\-popover\\-width|\\-\\-ant\\-pink):[^;{}]*(?:;|$)",
@@ -1111,7 +1111,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Timeline: все правила, оформление поверх Steps dot.\n * Корни ограничены :where(.ant-timeline-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Timeline: все правила, оформление поверх Steps dot.\n * Корни ограничены :where(.ant-timeline-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "timeline-prefix",
@@ -1132,7 +1132,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Timeline prefix template: оформление поверх Steps dot; CSS data module.\n * Корни ограничены :where(.ant-timeline-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Timeline prefix template: оформление поверх Steps dot; CSS data module.\n * Корни ограничены :where(.ant-timeline-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
@@ -1154,7 +1154,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * FloatButton/Group/BackTop: geometry, placements и progress; общий fade\n * адаптирован через Web Animations API, без глобальных ant-fade/keyframes.\n * Корни кнопок ограничены :where(.ant-float-btn-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * FloatButton/Group/BackTop: geometry, placements и progress; общий fade\n * адаптирован через Web Animations API, без глобальных ant-fade/keyframes.\n * Корни кнопок ограничены :where(.ant-float-btn-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "float-button-prefix",
@@ -1175,13 +1175,13 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * FloatButton/Group/BackTop prefix template: geometry, placements и progress; общий fade\n * адаптирован через Web Animations API, без глобальных ant-fade/keyframes.\n * Корни кнопок ограничены :where(.ant-float-btn-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * FloatButton/Group/BackTop prefix template: geometry, placements и progress; общий fade\n * адаптирован через Web Animations API, без глобальных ant-fade/keyframes.\n * Корни кнопок ограничены :where(.ant-float-btn-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
     "id": "date-picker",
     "output": "src/lib/vendor/date-picker.css",
-    "expectedRules": 262,
+    "expectedRules": 267,
     "include": [
       "^(?:\\.css-var-_R_0_)?\\.ant-picker(?![\\w])"
     ],
@@ -1203,12 +1203,12 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; vendor/LICENSE.ant-design.\n * DatePicker: single/range panels, time, variants и RTL из закреплённого dist.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; vendor/LICENSE.ant-design.\n * DatePicker: single/range panels, time, variants и RTL из закреплённого dist.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "date-picker-prefix",
     "output": "src/lib/vendor/date-picker-prefix.css.js",
-    "expectedRules": 368,
+    "expectedRules": 373,
     "include": [
       "^(?:\\.css-var-_R_0_)?\\.ant-picker(?![\\w])",
       "^\\.ant-(?:slide|move)-(?:up|down)(?![\\w])"
@@ -1235,11 +1235,17 @@
       }
     ],
     "keyframes": [
-      "antSlideUpIn", "antSlideUpOut", "antSlideDownIn", "antSlideDownOut",
-      "antMoveUpIn", "antMoveUpOut", "antMoveDownIn", "antMoveDownOut"
+      "antSlideUpIn",
+      "antSlideUpOut",
+      "antSlideDownIn",
+      "antSlideDownOut",
+      "antMoveUpIn",
+      "antMoveUpOut",
+      "antMoveDownIn",
+      "antMoveDownOut"
     ],
     "appendRootKeyframes": true,
-    "header": "/* Ant Design 6.6.8 — MIT; vendor/LICENSE.ant-design.\n * Picker prefix template: single/range panels, time, variants, RTL, and popup motion.\n * Owner, private affix namespace и canonical tokens независимы.\n * Component defaults имеют нулевую specificity для сохранения Native theme bridge.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; vendor/LICENSE.ant-design.\n * Picker prefix template: single/range panels, time, variants, RTL, and popup motion.\n * Owner, private affix namespace и canonical tokens независимы.\n * Component defaults имеют нулевую specificity для сохранения Native theme bridge.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
@@ -1259,7 +1265,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Общий link reset ограничен ссылками внутри Upload.\n * :where сохраняет исходную specificity a и псевдоклассов; цвета error rows приоритетнее.\n * Два исходных набора правил сохранены в порядке npm CSS.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Общий link reset ограничен ссылками внутри Upload.\n * :where сохраняет исходную specificity a и псевдоклассов; цвета error rows приоритетнее.\n * Два исходных набора правил сохранены в порядке npm CSS.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "upload",
@@ -1291,12 +1297,12 @@
       "antFadeIn",
       "antFadeOut"
     ],
-    "header": "/* Ant Design 6.6.8 — MIT; vendor/LICENSE.ant-design.\n * Upload: text, picture, cards, drag и RTL; appear/leave строк, inline keyframes и fade progress.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; vendor/LICENSE.ant-design.\n * Upload: text, picture, cards, drag и RTL; appear/leave строк, inline keyframes и fade progress.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "tree",
     "output": "src/lib/vendor/tree.css",
-    "expectedRules": 99,
+    "expectedRules": 101,
     "include": [
       "^(?:\\.css-var-_R_0_)?\\.ant-tree(?![\\w])"
     ],
@@ -1317,12 +1323,12 @@
       "ant-tree-node-fx-do-not-use"
     ],
     "appendRootKeyframes": true,
-    "header": "/* Ant Design 6.6.8 — MIT; vendor/LICENSE.ant-design.\n * Tree: nodes/checkbox/line/RTL, drag feedback и collapse motion.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; vendor/LICENSE.ant-design.\n * Tree: nodes/checkbox/line/RTL, drag feedback и collapse motion.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "tree-select",
     "output": "src/lib/vendor/tree-select.css",
-    "expectedRules": 92,
+    "expectedRules": 94,
     "include": [
       "^(?:\\.css-var-_R_0_)?\\.ant-tree-select"
     ],
@@ -1340,12 +1346,12 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; vendor/LICENSE.ant-design.\n * TreeSelect: dropdown/checkbox/RTL; .ant-select-tree заменён на общий .ant-tree.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; vendor/LICENSE.ant-design.\n * TreeSelect: dropdown/checkbox/RTL; .ant-select-tree заменён на общий .ant-tree.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "menu",
     "output": "src/lib/vendor/menu.css",
-    "expectedRules": 201,
+    "expectedRules": 199,
     "include": [
       "^(?:\\.css-var-_R_0_)?\\.ant-menu(?![\\w])"
     ],
@@ -1363,7 +1369,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; vendor/LICENSE.ant-design.\n * Menu: items/submenus/inline/horizontal/themes; rc-motion исключён.\n * Deprecated token declarations исключены; актуальные CSS variables сохранены.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; vendor/LICENSE.ant-design.\n * Menu: items/submenus/inline/horizontal/themes; rc-motion исключён.\n * Deprecated token declarations исключены; актуальные CSS variables сохранены.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "declarationReplacements": [
       {
         "pattern": "(?:\\-\\-ant\\-menu\\-color\\-item\\-text\\-selected\\-horizontal|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-selected\\-horizontal|\\-\\-ant\\-menu\\-color\\-item\\-text\\-hover\\-horizontal|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-text\\-selected|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-bg\\-selected|\\-\\-ant\\-menu\\-color\\-active\\-bar\\-border\\-size|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-text\\-hover|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-bg\\-active|\\-\\-ant\\-menu\\-color\\-item\\-text\\-disabled|\\-\\-ant\\-menu\\-color\\-item\\-text\\-selected|\\-\\-ant\\-button\\-content\\-line\\-height\\-lg|\\-\\-ant\\-button\\-content\\-line\\-height\\-sm|\\-\\-ant\\-menu\\-color\\-active\\-bar\\-height|\\-\\-ant\\-splitter\\-resize\\-spinner\\-size|\\-\\-ant\\-button\\-border\\-color\\-disabled|\\-\\-ant\\-menu\\-color\\-active\\-bar\\-width|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-text|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-selected|\\-\\-ant\\-steps\\-description\\-max\\-width|\\-\\-ant\\-skeleton\\-color\\-gradient\\-end|\\-\\-ant\\-menu\\-color\\-item\\-text\\-hover|\\-\\-ant\\-button\\-content\\-line\\-height|\\-\\-ant\\-carousel\\-dot\\-width\\-active|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-active|\\-\\-ant\\-menu\\-radius\\-sub\\-menu\\-item|\\-\\-ant\\-button\\-group\\-border\\-color|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-hover|\\-\\-ant\\-steps\\-title\\-line\\-height|\\-\\-ant\\-button\\-padding\\-block\\-lg|\\-\\-ant\\-button\\-padding\\-block\\-sm|\\-\\-ant\\-layout\\-color\\-bg\\-trigger|\\-\\-ant\\-menu\\-color\\-group\\-title|\\-\\-ant\\-menu\\-color\\-sub\\-item\\-bg|\\-\\-ant\\-layout\\-color\\-bg\\-header|\\-\\-ant\\-menu\\-color\\-item\\-text|\\-\\-ant\\-button\\-padding\\-block|\\-\\-ant\\-layout\\-color\\-bg\\-body|\\-\\-ant\\-control\\-tmp\\-outline|\\-\\-ant\\-menu\\-color\\-item\\-bg|\\-\\-ant\\-popover\\-min\\-width|\\-\\-ant\\-menu\\-radius\\-item|\\-\\-ant\\-skeleton\\-color|\\-\\-ant\\-popover\\-width|\\-\\-ant\\-pink):[^;{}]*(?:;|$)",
@@ -1403,7 +1409,7 @@
       "antZoomBigOut"
     ],
     "appendRootKeyframes": true,
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Menu: collapse, slide и zoom из npm CSS. Селекторы ограничены поверхностями Menu.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Menu: collapse, slide и zoom из npm CSS. Селекторы ограничены поверхностями Menu.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "menu-motion-prefix",
@@ -1433,7 +1439,7 @@
       "antZoomBigOut"
     ],
     "appendRootKeyframes": true,
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Menu: collapse, slide и zoom из npm CSS. Селекторы ограничены поверхностями Menu.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Menu: collapse, slide и zoom из npm CSS. Селекторы ограничены поверхностями Menu.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
@@ -1453,12 +1459,12 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Общий link reset ограничен Menu и его popup/inline descendants.\n * :where сохраняет исходную specificity a и псевдоклассов; Menu colors приоритетнее.\n * Два исходных набора правил сохранены в порядке npm CSS.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Общий link reset ограничен Menu и его popup/inline descendants.\n * :where сохраняет исходную specificity a и псевдоклассов; Menu colors приоритетнее.\n * Два исходных набора правил сохранены в порядке npm CSS.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "menu-theme-scope",
     "output": "src/lib/vendor/menu-theme-scope.css",
-    "expectedRules": 77,
+    "expectedRules": 75,
     "include": [
       "^(?:\\.css-var-_R_0_)?\\.ant-menu-(?:light|dark)(?![-\\w])"
     ],
@@ -1479,7 +1485,7 @@
     ],
     "scope": "(.ant-menu-css-var) to (:scope .ant-menu-submenu-popup)",
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; vendor/LICENSE.ant-design.\n * Menu theme scope: native popovers сохраняют DOM и отделяют вложенную тему.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; vendor/LICENSE.ant-design.\n * Menu theme scope: native popovers сохраняют DOM и отделяют вложенную тему.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "mentions",
@@ -1502,7 +1508,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; vendor/LICENSE.ant-design.\n * Mentions: textarea/variants/dropdown; rc-trigger motion исключён.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; vendor/LICENSE.ant-design.\n * Mentions: textarea/variants/dropdown; rc-trigger motion исключён.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "image",
@@ -1534,7 +1540,7 @@
       "antImageInkFlow3",
       "antImageProgressActive"
     ],
-    "header": "/* Ant Design 6.6.8 — MIT (vendor/LICENSE.ant-design).\n * Image and Preview styles, including the loading progress animation.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT (vendor/LICENSE.ant-design).\n * Image and Preview styles, including the loading progress animation.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "rate",
@@ -1559,7 +1565,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; vendor/LICENSE.ant-design.\n * Rate: все правила; >div заменён на >button для нативных controls.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; vendor/LICENSE.ant-design.\n * Rate: все правила; >div заменён на >button для нативных controls.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "otp",
@@ -1576,7 +1582,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Input.OTP: ячейки, маска, размеры, RTL и переменные компонента.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Input.OTP: ячейки, маска, размеры, RTL и переменные компонента.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "border-beam",
@@ -1590,7 +1596,7 @@
     "keyframes": [
       "antBorderBeamMove"
     ],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * BorderBeam: mask/offset-path, анимация и prefers-reduced-motion.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * BorderBeam: mask/offset-path, анимация и prefers-reduced-motion.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "border-beam-prefix",
@@ -1604,7 +1610,7 @@
     "keyframes": [
       "antBorderBeamMove"
     ],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * BorderBeam: mask/offset-path, анимация и prefers-reduced-motion.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * BorderBeam: mask/offset-path, анимация и prefers-reduced-motion.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
@@ -1617,7 +1623,7 @@
     "exclude": [],
     "replacements": [],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Masonry: root/item, RTL и CSS appear/leave transitions.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Masonry: root/item, RTL и CSS appear/leave transitions.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "masonry-prefix",
@@ -1629,7 +1635,7 @@
     "exclude": [],
     "replacements": [],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Masonry prefix template: root/item, RTL и CSS appear/leave transitions.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Masonry prefix template: root/item, RTL и CSS appear/leave transitions.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
@@ -1647,7 +1653,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Splitter: panels, dragger/preview, collapse controls и reduced motion.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * Deprecated token declarations исключены; актуальные CSS variables сохранены.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Splitter: panels, dragger/preview, collapse controls и reduced motion.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * Deprecated token declarations исключены; актуальные CSS variables сохранены.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "declarationReplacements": [
       {
         "pattern": "(?:\\-\\-ant\\-menu\\-color\\-item\\-text\\-selected\\-horizontal|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-selected\\-horizontal|\\-\\-ant\\-menu\\-color\\-item\\-text\\-hover\\-horizontal|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-text\\-selected|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-bg\\-selected|\\-\\-ant\\-menu\\-color\\-active\\-bar\\-border\\-size|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-text\\-hover|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-bg\\-active|\\-\\-ant\\-menu\\-color\\-item\\-text\\-disabled|\\-\\-ant\\-menu\\-color\\-item\\-text\\-selected|\\-\\-ant\\-button\\-content\\-line\\-height\\-lg|\\-\\-ant\\-button\\-content\\-line\\-height\\-sm|\\-\\-ant\\-menu\\-color\\-active\\-bar\\-height|\\-\\-ant\\-splitter\\-resize\\-spinner\\-size|\\-\\-ant\\-button\\-border\\-color\\-disabled|\\-\\-ant\\-menu\\-color\\-active\\-bar\\-width|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-text|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-selected|\\-\\-ant\\-steps\\-description\\-max\\-width|\\-\\-ant\\-skeleton\\-color\\-gradient\\-end|\\-\\-ant\\-menu\\-color\\-item\\-text\\-hover|\\-\\-ant\\-button\\-content\\-line\\-height|\\-\\-ant\\-carousel\\-dot\\-width\\-active|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-active|\\-\\-ant\\-menu\\-radius\\-sub\\-menu\\-item|\\-\\-ant\\-button\\-group\\-border\\-color|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-hover|\\-\\-ant\\-steps\\-title\\-line\\-height|\\-\\-ant\\-button\\-padding\\-block\\-lg|\\-\\-ant\\-button\\-padding\\-block\\-sm|\\-\\-ant\\-layout\\-color\\-bg\\-trigger|\\-\\-ant\\-menu\\-color\\-group\\-title|\\-\\-ant\\-menu\\-color\\-sub\\-item\\-bg|\\-\\-ant\\-layout\\-color\\-bg\\-header|\\-\\-ant\\-menu\\-color\\-item\\-text|\\-\\-ant\\-button\\-padding\\-block|\\-\\-ant\\-layout\\-color\\-bg\\-body|\\-\\-ant\\-control\\-tmp\\-outline|\\-\\-ant\\-menu\\-color\\-item\\-bg|\\-\\-ant\\-popover\\-min\\-width|\\-\\-ant\\-menu\\-radius\\-item|\\-\\-ant\\-skeleton\\-color|\\-\\-ant\\-popover\\-width|\\-\\-ant\\-pink):[^;{}]*(?:;|$)",
@@ -1674,7 +1680,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Splitter prefix template: panels, dragger/preview, collapse controls и reduced motion.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * Deprecated token declarations исключены; актуальные CSS variables сохранены.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Splitter prefix template: panels, dragger/preview, collapse controls и reduced motion.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * Deprecated token declarations исключены; актуальные CSS variables сохранены.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "declarationReplacements": [
       {
         "pattern": "(?:\\-\\-ant\\-menu\\-color\\-item\\-text\\-selected\\-horizontal|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-selected\\-horizontal|\\-\\-ant\\-menu\\-color\\-item\\-text\\-hover\\-horizontal|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-text\\-selected|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-bg\\-selected|\\-\\-ant\\-menu\\-color\\-active\\-bar\\-border\\-size|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-text\\-hover|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-bg\\-active|\\-\\-ant\\-menu\\-color\\-item\\-text\\-disabled|\\-\\-ant\\-menu\\-color\\-item\\-text\\-selected|\\-\\-ant\\-button\\-content\\-line\\-height\\-lg|\\-\\-ant\\-button\\-content\\-line\\-height\\-sm|\\-\\-ant\\-menu\\-color\\-active\\-bar\\-height|\\-\\-ant\\-splitter\\-resize\\-spinner\\-size|\\-\\-ant\\-button\\-border\\-color\\-disabled|\\-\\-ant\\-menu\\-color\\-active\\-bar\\-width|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-text|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-selected|\\-\\-ant\\-steps\\-description\\-max\\-width|\\-\\-ant\\-skeleton\\-color\\-gradient\\-end|\\-\\-ant\\-menu\\-color\\-item\\-text\\-hover|\\-\\-ant\\-button\\-content\\-line\\-height|\\-\\-ant\\-carousel\\-dot\\-width\\-active|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-active|\\-\\-ant\\-menu\\-radius\\-sub\\-menu\\-item|\\-\\-ant\\-button\\-group\\-border\\-color|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-hover|\\-\\-ant\\-steps\\-title\\-line\\-height|\\-\\-ant\\-button\\-padding\\-block\\-lg|\\-\\-ant\\-button\\-padding\\-block\\-sm|\\-\\-ant\\-layout\\-color\\-bg\\-trigger|\\-\\-ant\\-menu\\-color\\-group\\-title|\\-\\-ant\\-menu\\-color\\-sub\\-item\\-bg|\\-\\-ant\\-layout\\-color\\-bg\\-header|\\-\\-ant\\-menu\\-color\\-item\\-text|\\-\\-ant\\-button\\-padding\\-block|\\-\\-ant\\-layout\\-color\\-bg\\-body|\\-\\-ant\\-control\\-tmp\\-outline|\\-\\-ant\\-menu\\-color\\-item\\-bg|\\-\\-ant\\-popover\\-min\\-width|\\-\\-ant\\-menu\\-radius\\-item|\\-\\-ant\\-skeleton\\-color|\\-\\-ant\\-popover\\-width|\\-\\-ant\\-pink):[^;{}]*(?:;|$)",
@@ -1690,7 +1696,7 @@
   {
     "id": "qrcode",
     "output": "src/lib/vendor/qrcode.css",
-    "expectedRules": 11,
+    "expectedRules": 10,
     "include": [
       "\\.ant-qrcode(?![\\w])"
     ],
@@ -1702,12 +1708,12 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * QRCode: root, cover, canvas и borderless.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * QRCode: root, cover, canvas и borderless.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "qrcode-prefix",
     "output": "src/lib/vendor/qrcode-prefix.css.js",
-    "expectedRules": 11,
+    "expectedRules": 10,
     "include": [
       "\\.ant-qrcode(?![\\w])"
     ],
@@ -1719,7 +1725,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * QRCode prefix template: root, cover, canvas и borderless; CSS data module.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * QRCode prefix template: root, cover, canvas и borderless; CSS data module.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
@@ -1743,7 +1749,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Radio.Button: outline/solid, размеры, block, vertical, Badge и focus.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Radio.Button: outline/solid, размеры, block, vertical, Badge и focus.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "radio-prefix",
@@ -1762,7 +1768,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Radio/Group/Button prefix template: states, sizes, solid/outline, Badge и focus.\n * Неэффективный Source Badge/button-wrapper selector исключён.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Radio/Group/Button prefix template: states, sizes, solid/outline, Badge и focus.\n * Неэффективный Source Badge/button-wrapper selector исключён.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
@@ -1780,7 +1786,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Checkbox/Group prefix template: checked, indeterminate, disabled, hover и Row.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Checkbox/Group prefix template: checked, indeterminate, disabled, hover и Row.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
@@ -1798,7 +1804,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Calendar: date/month panels, full/mini, week, header и responsive.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Calendar: date/month panels, full/mini, week, header и responsive.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "calendar-prefix",
@@ -1815,7 +1821,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Calendar prefix template: date/month panels, full/mini, week, header и responsive.\n * Picker owner и canonical Calendar variables/marker независимы.\n * Component defaults имеют нулевую specificity для сохранения Native theme bridge.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Calendar prefix template: date/month panels, full/mini, week, header и responsive.\n * Picker owner и canonical Calendar variables/marker независимы.\n * Component defaults имеют нулевую specificity для сохранения Native theme bridge.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
@@ -1837,7 +1843,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; vendor/LICENSE.ant-design.\n * Cascader: selector, columns, checkbox, panel и RTL; select base — vendor/antd.css.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; vendor/LICENSE.ant-design.\n * Cascader: selector, columns, checkbox, panel и RTL; select base — vendor/antd.css.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "transfer",
@@ -1858,7 +1864,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Transfer: списки, поиск, actions, custom lists, pagination, status и RTL.\n * Корни ограничены :where(.ant-transfer-css-var); keyframes и at-rules отсутствуют.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Transfer: списки, поиск, actions, custom lists, pagination, status и RTL.\n * Корни ограничены :where(.ant-transfer-css-var); keyframes и at-rules отсутствуют.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "pagination",
@@ -1879,7 +1885,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Pagination: sizes, simple/quick jumper, options, variants и responsive media.\n * Корни ограничены :where(.ant-pagination-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Pagination: sizes, simple/quick jumper, options, variants и responsive media.\n * Корни ограничены :where(.ant-pagination-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "list-link-reset",
@@ -1898,12 +1904,12 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Общий link reset ограничен Listy и их descendant anchors.\n * :where сохраняет исходную specificity a и псевдоклассов.\n * Два исходных набора правил сохранены в порядке npm CSS.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Общий link reset ограничен Listy и их descendant anchors.\n * :where сохраняет исходную specificity a и псевдоклассов.\n * Два исходных набора правил сохранены в порядке npm CSS.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "listy",
     "output": "src/lib/vendor/listy.css",
-    "expectedRules": 16,
+    "expectedRules": 17,
     "include": [
       "\\.ant-listy(?![\\w])"
     ],
@@ -1919,12 +1925,12 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Listy: items, group headers, sticky и scrollbar.\n * Базовый корень ограничен :where(.ant-listy-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Listy: items, group headers, sticky и scrollbar.\n * Базовый корень ограничен :where(.ant-listy-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "typography",
     "output": "src/lib/vendor/typography.css",
-    "expectedRules": 73,
+    "expectedRules": 74,
     "include": [
       "\\.ant-typography(?![\\w])"
     ],
@@ -1942,12 +1948,12 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Typography: headings, decorations, actions, editing и ellipsis.\n * Базовый корень ограничен :where(.ant-typography-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Typography: headings, decorations, actions, editing и ellipsis.\n * Базовый корень ограничен :where(.ant-typography-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "typography-prefix",
     "output": "src/lib/vendor/typography-prefix.css.js",
-    "expectedRules": 73,
+    "expectedRules": 74,
     "include": [
       "\\.ant-typography(?![\\w])"
     ],
@@ -1965,7 +1971,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Typography prefix template: headings, decorations, actions, editing и ellipsis.\n * Базовый корень ограничен :where(.ant-typography-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Typography prefix template: headings, decorations, actions, editing и ellipsis.\n * Базовый корень ограничен :where(.ant-typography-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
@@ -1991,12 +1997,12 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Tour: panel, mask, actions и arrows.\n * Базовый корень ограничен :where(.ant-tour-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Tour: panel, mask, actions и arrows.\n * Базовый корень ограничен :where(.ant-tour-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "carousel",
     "output": "src/lib/vendor/carousel.css",
-    "expectedRules": 58,
+    "expectedRules": 56,
     "include": [
       "\\.ant-carousel(?![\\w])"
     ],
@@ -2015,7 +2021,7 @@
       "ant-carousel-dot-animation",
       "ant-carousel-dot-vertical-animation"
     ],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Carousel: slick track, slides, arrows, dots и duration animations.\n * Корни ограничены :where(.ant-carousel-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * Deprecated token declarations исключены; актуальные CSS variables сохранены.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Carousel: slick track, slides, arrows, dots и duration animations.\n * Корни ограничены :where(.ant-carousel-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * Deprecated token declarations исключены; актуальные CSS variables сохранены.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "declarationReplacements": [
       {
         "pattern": "(?:\\-\\-ant\\-menu\\-color\\-item\\-text\\-selected\\-horizontal|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-selected\\-horizontal|\\-\\-ant\\-menu\\-color\\-item\\-text\\-hover\\-horizontal|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-text\\-selected|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-bg\\-selected|\\-\\-ant\\-menu\\-color\\-active\\-bar\\-border\\-size|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-text\\-hover|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-bg\\-active|\\-\\-ant\\-menu\\-color\\-item\\-text\\-disabled|\\-\\-ant\\-menu\\-color\\-item\\-text\\-selected|\\-\\-ant\\-button\\-content\\-line\\-height\\-lg|\\-\\-ant\\-button\\-content\\-line\\-height\\-sm|\\-\\-ant\\-menu\\-color\\-active\\-bar\\-height|\\-\\-ant\\-splitter\\-resize\\-spinner\\-size|\\-\\-ant\\-button\\-border\\-color\\-disabled|\\-\\-ant\\-menu\\-color\\-active\\-bar\\-width|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-text|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-selected|\\-\\-ant\\-steps\\-description\\-max\\-width|\\-\\-ant\\-skeleton\\-color\\-gradient\\-end|\\-\\-ant\\-menu\\-color\\-item\\-text\\-hover|\\-\\-ant\\-button\\-content\\-line\\-height|\\-\\-ant\\-carousel\\-dot\\-width\\-active|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-active|\\-\\-ant\\-menu\\-radius\\-sub\\-menu\\-item|\\-\\-ant\\-button\\-group\\-border\\-color|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-hover|\\-\\-ant\\-steps\\-title\\-line\\-height|\\-\\-ant\\-button\\-padding\\-block\\-lg|\\-\\-ant\\-button\\-padding\\-block\\-sm|\\-\\-ant\\-layout\\-color\\-bg\\-trigger|\\-\\-ant\\-menu\\-color\\-group\\-title|\\-\\-ant\\-menu\\-color\\-sub\\-item\\-bg|\\-\\-ant\\-layout\\-color\\-bg\\-header|\\-\\-ant\\-menu\\-color\\-item\\-text|\\-\\-ant\\-button\\-padding\\-block|\\-\\-ant\\-layout\\-color\\-bg\\-body|\\-\\-ant\\-control\\-tmp\\-outline|\\-\\-ant\\-menu\\-color\\-item\\-bg|\\-\\-ant\\-popover\\-min\\-width|\\-\\-ant\\-menu\\-radius\\-item|\\-\\-ant\\-skeleton\\-color|\\-\\-ant\\-popover\\-width|\\-\\-ant\\-pink):[^;{}]*(?:;|$)",
@@ -2030,7 +2036,7 @@
   {
     "id": "carousel-prefix",
     "output": "src/lib/vendor/carousel-prefix.css.js",
-    "expectedRules": 58,
+    "expectedRules": 56,
     "include": [
       "\\.ant-carousel(?![\\w])"
     ],
@@ -2049,7 +2055,7 @@
       "ant-carousel-dot-animation",
       "ant-carousel-dot-vertical-animation"
     ],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Carousel prefix template: slick track, slides, arrows, dots и duration animations.\n * Корни ограничены :where(.ant-carousel-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * Deprecated token declarations исключены; актуальные CSS variables сохранены.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Carousel prefix template: slick track, slides, arrows, dots и duration animations.\n * Корни ограничены :where(.ant-carousel-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * Deprecated token declarations исключены; актуальные CSS variables сохранены.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "declarationReplacements": [
       {
         "pattern": "(?:\\-\\-ant\\-menu\\-color\\-item\\-text\\-selected\\-horizontal|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-selected\\-horizontal|\\-\\-ant\\-menu\\-color\\-item\\-text\\-hover\\-horizontal|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-text\\-selected|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-bg\\-selected|\\-\\-ant\\-menu\\-color\\-active\\-bar\\-border\\-size|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-text\\-hover|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-bg\\-active|\\-\\-ant\\-menu\\-color\\-item\\-text\\-disabled|\\-\\-ant\\-menu\\-color\\-item\\-text\\-selected|\\-\\-ant\\-button\\-content\\-line\\-height\\-lg|\\-\\-ant\\-button\\-content\\-line\\-height\\-sm|\\-\\-ant\\-menu\\-color\\-active\\-bar\\-height|\\-\\-ant\\-splitter\\-resize\\-spinner\\-size|\\-\\-ant\\-button\\-border\\-color\\-disabled|\\-\\-ant\\-menu\\-color\\-active\\-bar\\-width|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-text|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-selected|\\-\\-ant\\-steps\\-description\\-max\\-width|\\-\\-ant\\-skeleton\\-color\\-gradient\\-end|\\-\\-ant\\-menu\\-color\\-item\\-text\\-hover|\\-\\-ant\\-button\\-content\\-line\\-height|\\-\\-ant\\-carousel\\-dot\\-width\\-active|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-active|\\-\\-ant\\-menu\\-radius\\-sub\\-menu\\-item|\\-\\-ant\\-button\\-group\\-border\\-color|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-hover|\\-\\-ant\\-steps\\-title\\-line\\-height|\\-\\-ant\\-button\\-padding\\-block\\-lg|\\-\\-ant\\-button\\-padding\\-block\\-sm|\\-\\-ant\\-layout\\-color\\-bg\\-trigger|\\-\\-ant\\-menu\\-color\\-group\\-title|\\-\\-ant\\-menu\\-color\\-sub\\-item\\-bg|\\-\\-ant\\-layout\\-color\\-bg\\-header|\\-\\-ant\\-menu\\-color\\-item\\-text|\\-\\-ant\\-button\\-padding\\-block|\\-\\-ant\\-layout\\-color\\-bg\\-body|\\-\\-ant\\-control\\-tmp\\-outline|\\-\\-ant\\-menu\\-color\\-item\\-bg|\\-\\-ant\\-popover\\-min\\-width|\\-\\-ant\\-menu\\-radius\\-item|\\-\\-ant\\-skeleton\\-color|\\-\\-ant\\-popover\\-width|\\-\\-ant\\-pink):[^;{}]*(?:;|$)",
@@ -2081,7 +2087,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Slider: range handles, tracks, marks/dots и RTL.\n * Новые правила ограничены :where(.ant-slider-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Slider: range handles, tracks, marks/dots и RTL.\n * Новые правила ограничены :where(.ant-slider-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "slider-prefix",
@@ -2106,7 +2112,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Slider prefix template: single/range, tracks, marks/dots и RTL.\n * Defaults ограничены корнем; marker, Tooltip и CSS variable names сохраняются.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Slider prefix template: single/range, tracks, marks/dots и RTL.\n * Defaults ограничены корнем; marker, Tooltip и CSS variable names сохраняются.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
@@ -2124,7 +2130,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * ColorPicker: trigger, palette, sliders, inputs, presets и compact.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * ColorPicker: trigger, palette, sliders, inputs, presets и compact.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "color-picker-prefix",
@@ -2141,13 +2147,13 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * ColorPicker prefix template: trigger, palette, sliders, inputs, presets и compact.\n * Owner и вложенные namespaces независимы; variables и marker сохраняются.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * ColorPicker prefix template: trigger, palette, sliders, inputs, presets и compact.\n * Owner и вложенные namespaces независимы; variables и marker сохраняются.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
     "id": "input-number-features",
     "output": "src/lib/vendor/input-number-features.css",
-    "expectedRules": 64,
+    "expectedRules": 68,
     "include": [
       "\\.ant-input-number-(?:filled|borderless|underlined|mode-spinner|prefix|suffix|addon)(?![\\w])"
     ],
@@ -2156,7 +2162,7 @@
     ],
     "replacements": [],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * InputNumber: variants, spinner и prefix/suffix.\n * Существующие outlined/compact rules остаются в исходных vendor-файлах.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * Deprecated addon selectors исключены.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * InputNumber: variants, spinner и prefix/suffix.\n * Существующие outlined/compact rules остаются в исходных vendor-файлах.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * Deprecated addon selectors исключены.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "switch",
@@ -2174,7 +2180,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Стили Switch из официального dist/antd.css, включая prefers-reduced-motion.\n * Селектор css-var-_R_0_.ant-switch заменён на .ant-switch.\n * Источник: https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256 архива: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Стили Switch из официального dist/antd.css, включая prefers-reduced-motion.\n * Селектор css-var-_R_0_.ant-switch заменён на .ant-switch.\n * Источник: https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256 архива: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "switch-prefix",
@@ -2192,7 +2198,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Switch prefix template: states, sizes, handle, captions и reduced motion.\n * Селектор css-var-_R_0_.ant-switch заменён на .ant-switch.\n * Источник: https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256 архива: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Switch prefix template: states, sizes, handle, captions и reduced motion.\n * Селектор css-var-_R_0_.ant-switch заменён на .ant-switch.\n * Источник: https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256 архива: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
@@ -2223,7 +2229,7 @@
         "replacement": "var(--ant-color-border-disabled,var(--ant-color-border))"
       }
     ],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Input/TextArea prefix template: base, affix, variants, sizes, count, clear и Compact.\n * Deprecated Input.Group исключён; component defaults ограничены marker.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * Deprecated token declarations исключены; актуальные CSS variables сохранены.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Input/TextArea prefix template: base, affix, variants, sizes, count, clear и Compact.\n * Deprecated Input.Group исключён; component defaults ограничены marker.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * Deprecated token declarations исключены; актуальные CSS variables сохранены.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "wave",
@@ -2235,7 +2241,7 @@
     "exclude": [],
     "replacements": [],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Wave: reset, ordinary/quick appear transitions; без keyframes.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Wave: reset, ordinary/quick appear transitions; без keyframes.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "wave-prefix",
@@ -2248,13 +2254,13 @@
     "exclude": [],
     "replacements": [],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; see LICENSE.ant-design.\n * Wave reset and motion rules for custom provider prefixes.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; see LICENSE.ant-design.\n * Wave reset and motion rules for custom provider prefixes.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "tabs-prefix",
     "output": "src/lib/vendor/tabs-prefix.css.js",
     "format": "module",
-    "expectedRules": 203,
+    "expectedRules": 202,
     "include": [
       "^(?:\\.css-var-_R_0_)?\\.ant-tabs(?![\\w])",
       "^\\.ant-slide-(?:up|down)(?![\\w])"
@@ -2281,7 +2287,7 @@
       "antSlideDownOut"
     ],
     "appendRootKeyframes": true,
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Tabs prefix template: line/card/editable, layouts, More и switch/slide motions.\n * Общие slide selectors ограничены dropdown; CSS tokens сохраняют canonical bridge.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Tabs prefix template: line/card/editable, layouts, More и switch/slide motions.\n * Общие slide selectors ограничены dropdown; CSS tokens сохраняют canonical bridge.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "tabs-editable",
@@ -2298,7 +2304,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Tabs editable-card: кнопки добавления и удаления, размеры, RTL и focus.\n * Дополнение существующего tabs.css; declarations сохранены.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Tabs editable-card: кнопки добавления и удаления, размеры, RTL и focus.\n * Дополнение существующего tabs.css; declarations сохранены.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "tabs-layout",
@@ -2310,12 +2316,12 @@
     "exclude": [],
     "replacements": [],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Центрирование заголовков Tabs из закреплённого dist/antd.css.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Центрирование заголовков Tabs из закреплённого dist/antd.css.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "tabs-overflow",
     "output": "src/lib/vendor/tabs-overflow.css",
-    "expectedRules": 16,
+    "expectedRules": 15,
     "include": [
       "ant-tabs-(?:dropdown|nav-more|nav-operations)"
     ],
@@ -2329,7 +2335,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Tabs: операции More, dropdown listbox, remove и RTL.\n * Motion selectors исключены; native popover управляет поверхностью.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Tabs: операции More, dropdown listbox, remove и RTL.\n * Motion selectors исключены; native popover управляет поверхностью.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "tabs-overflow-motion",
@@ -2353,7 +2359,7 @@
       "antSlideDownOut"
     ],
     "appendRootKeyframes": true,
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Tabs More: slide-up/down phases и placement overrides.\n * Общие motion selectors ограничены .ant-tabs-dropdown; source groups сохранены.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Tabs More: slide-up/down phases и placement overrides.\n * Общие motion selectors ограничены .ant-tabs-dropdown; source groups сохранены.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "overlay-color",
@@ -2365,7 +2371,7 @@
     "exclude": [],
     "replacements": [],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Tooltip и Popover preset colors; Popconfirm использует Popover.\n * 65 исходных CSS rules; selectors и declarations сохранены без изменений.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Tooltip и Popover preset colors; Popconfirm использует Popover.\n * 65 исходных CSS rules; selectors и declarations сохранены без изменений.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "tooltip-prefix",
@@ -2391,7 +2397,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Tooltip prefix template: базовые правила, slots, placements и preset colors.\n * Motion/unique исключены; CSS variables и глобальные интеграции сохранены.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Tooltip prefix template: базовые правила, slots, placements и preset colors.\n * Motion/unique исключены; CSS variables и глобальные интеграции сохранены.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "popover-prefix",
@@ -2417,7 +2423,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Popover prefix template: базовые правила, slots, placements и preset colors.\n * Motion/unique исключены; CSS variables и глобальные интеграции сохранены.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Popover prefix template: базовые правила, slots, placements и preset colors.\n * Motion/unique исключены; CSS variables и глобальные интеграции сохранены.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "popconfirm-prefix",
@@ -2443,7 +2449,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Popconfirm prefix template: message, title/description, icon и buttons.\n * Внешний ant-popover, anticon и имена CSS variables сохранены.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Popconfirm prefix template: message, title/description, icon и buttons.\n * Внешний ant-popover, anticon и имена CSS variables сохранены.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "spin",
@@ -2469,7 +2475,7 @@
       "antRotate",
       "antSpinMove"
     ],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Spin: standalone/children, fullscreen, percent и размеры; List исключён.\n * Корни ограничены :where(.ant-spin-css-var); имена CSS variables сохранены.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Spin: standalone/children, fullscreen, percent и размеры; List исключён.\n * Корни ограничены :where(.ant-spin-css-var); имена CSS variables сохранены.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "appendRootKeyframes": true
   },
   {
@@ -2493,14 +2499,14 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Spin prefix template: standalone/children, fullscreen, percent и размеры.\n * Корни ограничены :where(.ant-spin-css-var); имена CSS variables сохранены.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Spin prefix template: standalone/children, fullscreen, percent и размеры.\n * Корни ограничены :where(.ant-spin-css-var); имена CSS variables сохранены.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "appendRootKeyframes": true,
     "format": "module"
   },
   {
     "id": "progress",
     "output": "src/lib/vendor/progress.css",
-    "expectedRules": 40,
+    "expectedRules": 39,
     "include": [
       "\\.ant-progress(?![\\w])"
     ],
@@ -2518,13 +2524,13 @@
     "keyframes": [
       "antProgressLTRActive"
     ],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Progress: line/circle CSS, steps, success segment и percentPosition.\n * Root reset ограничен marker; namespace CSS variables сохранён.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Progress: line/circle CSS, steps, success segment и percentPosition.\n * Root reset ограничен marker; namespace CSS variables сохранён.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "appendRootKeyframes": true
   },
   {
     "id": "progress-prefix",
     "output": "src/lib/vendor/progress-prefix.css.js",
-    "expectedRules": 40,
+    "expectedRules": 39,
     "include": [
       "\\.ant-progress(?![\\w])"
     ],
@@ -2540,14 +2546,14 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Progress: line/circle CSS, steps, success segment и percentPosition.\n * Root reset ограничен marker; namespace CSS variables сохранён.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Progress: line/circle CSS, steps, success segment и percentPosition.\n * Root reset ограничен marker; namespace CSS variables сохранён.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "appendRootKeyframes": true,
     "format": "module"
   },
   {
     "id": "skeleton",
     "output": "src/lib/vendor/skeleton.css",
-    "expectedRules": 48,
+    "expectedRules": 46,
     "include": [
       "\\.ant-skeleton(?![\\w])"
     ],
@@ -2565,7 +2571,7 @@
     "keyframes": [
       "ant-skeleton-loading"
     ],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Skeleton: основной каркас и Button/Avatar/Input/Image/Node, block и active.\n * Root reset ограничен marker; имена CSS variables сохранены.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * Deprecated token declarations исключены; актуальные CSS variables сохранены.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Skeleton: основной каркас и Button/Avatar/Input/Image/Node, block и active.\n * Root reset ограничен marker; имена CSS variables сохранены.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * Deprecated token declarations исключены; актуальные CSS variables сохранены.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "appendRootKeyframes": true,
     "declarationReplacements": [
       {
@@ -2581,7 +2587,7 @@
   {
     "id": "skeleton-prefix",
     "output": "src/lib/vendor/skeleton-prefix.css.js",
-    "expectedRules": 48,
+    "expectedRules": 46,
     "include": [
       "\\.ant-skeleton(?![\\w])"
     ],
@@ -2597,7 +2603,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Skeleton: основной каркас и Button/Avatar/Input/Image/Node, block и active.\n * Root reset ограничен marker; имена CSS variables сохранены.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * Deprecated token declarations исключены; актуальные CSS variables сохранены.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Skeleton: основной каркас и Button/Avatar/Input/Image/Node, block и active.\n * Root reset ограничен marker; имена CSS variables сохранены.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * Deprecated token declarations исключены; актуальные CSS variables сохранены.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "appendRootKeyframes": true,
     "format": "module",
     "declarationReplacements": [
@@ -2630,7 +2636,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Empty: default/simple/small, image, description и footer.\n * Root reset ограничен marker; namespace CSS variables сохранён.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Empty: default/simple/small, image, description и footer.\n * Root reset ограничен marker; namespace CSS variables сохранён.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "appendRootKeyframes": true
   },
   {
@@ -2652,7 +2658,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Empty: default/simple/small, image, description и footer.\n * Root reset ограничен marker; namespace CSS variables сохранён.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Empty: default/simple/small, image, description и footer.\n * Root reset ограничен marker; namespace CSS variables сохранён.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "appendRootKeyframes": true,
     "format": "module"
   },
@@ -2675,7 +2681,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Все 20 правил Result из официального dist/antd.css.\n * Корень .ant-result ограничен :where(.ant-result-css-var).\n * Источник: https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256 архива: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Все 20 правил Result из официального dist/antd.css.\n * Корень .ant-result ограничен :where(.ant-result-css-var).\n * Источник: https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256 архива: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "result-prefix",
@@ -2696,7 +2702,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Все 20 правил Result из официального dist/antd.css.\n * Корень .ant-result ограничен :where(.ant-result-css-var).\n * Источник: https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256 архива: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Все 20 правил Result из официального dist/antd.css.\n * Корень .ant-result ограничен :where(.ant-result-css-var).\n * Источник: https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256 архива: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
@@ -2720,7 +2726,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Alert из официального dist/antd.css; React motion исключён.\n * css-var-_R_0_.ant-alert заменён на .ant-alert-css-var;\n * корень .ant-alert ограничен :where(.ant-alert-css-var).\n * Источник: https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256 архива: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Alert из официального dist/antd.css; React motion исключён.\n * css-var-_R_0_.ant-alert заменён на .ant-alert-css-var;\n * корень .ant-alert ограничен :where(.ant-alert-css-var).\n * Источник: https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256 архива: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "alert-prefix",
@@ -2743,7 +2749,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Alert из официального dist/antd.css; React motion исключён.\n * css-var-_R_0_.ant-alert заменён на .ant-alert-css-var;\n * корень .ant-alert ограничен :where(.ant-alert-css-var).\n * Источник: https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256 архива: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Alert из официального dist/antd.css; React motion исключён.\n * css-var-_R_0_.ant-alert заменён на .ant-alert-css-var;\n * корень .ant-alert ограничен :where(.ant-alert-css-var).\n * Источник: https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256 архива: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
@@ -2769,7 +2775,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Collapse из официального dist/antd.css; motion-классы React исключены.\n * css-var-_R_0_.ant-collapse заменён на .ant-collapse-css-var;\n * корень .ant-collapse ограничен :where(.ant-collapse-css-var).\n * Источник: https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256 архива: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Collapse из официального dist/antd.css; motion-классы React исключены.\n * css-var-_R_0_.ant-collapse заменён на .ant-collapse-css-var;\n * корень .ant-collapse ограничен :where(.ant-collapse-css-var).\n * Источник: https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256 архива: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "collapse-prefix",
@@ -2794,7 +2800,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Collapse из официального dist/antd.css; motion-классы React исключены.\n * css-var-_R_0_.ant-collapse заменён на .ant-collapse-css-var;\n * корень .ant-collapse ограничен :where(.ant-collapse-css-var).\n * Источник: https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256 архива: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Collapse из официального dist/antd.css; motion-классы React исключены.\n * css-var-_R_0_.ant-collapse заменён на .ant-collapse-css-var;\n * корень .ant-collapse ограничен :where(.ant-collapse-css-var).\n * Источник: https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256 архива: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
@@ -2816,7 +2822,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Segmented: размеры, направления, состояния и thumb; все 38 правил компонента.\n * Корни ограничены :where(.ant-segmented-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Segmented: размеры, направления, состояния и thumb; все 38 правил компонента.\n * Корни ограничены :where(.ant-segmented-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
@@ -2830,7 +2836,7 @@
     "exclude": [],
     "replacements": [],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Password icon CSS; runtime разделяет Password и Input namespaces.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Password icon CSS; runtime разделяет Password и Input namespaces.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "input-search-prefix",
@@ -2858,7 +2864,7 @@
         "replacement": "var(--ant-color-border-disabled,var(--ant-color-border))"
       }
     ],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Search prefix template; Button и private variable namespace задаёт ConfigProvider.\n * Deprecated token declarations исключены; component defaults ограничены marker.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Search prefix template; Button и private variable namespace задаёт ConfigProvider.\n * Deprecated token declarations исключены; component defaults ограничены marker.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "input-otp-prefix",
@@ -2875,14 +2881,14 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Input.OTP prefix template: ячейки, маска, размеры, RTL и переменные компонента.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Input.OTP prefix template: ячейки, маска, размеры, RTL и переменные компонента.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
     "id": "input-number-prefix",
     "output": "src/lib/vendor/input-number-prefix.css.js",
     "format": "module",
-    "expectedRules": 124,
+    "expectedRules": 134,
     "include": [
       "^(?:\\.css-var-_R_0_)?\\.ant-input-number(?![\\w])"
     ],
@@ -2906,13 +2912,13 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * InputNumber prefix template: input/spinner, variants, actions, affix и Compact.\n * Deprecated addons и token declarations исключены; canonical variables сохранены.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * InputNumber prefix template: input/spinner, variants, actions, affix и Compact.\n * Deprecated addons и token declarations исключены; canonical variables сохранены.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "form-prefix",
     "output": "src/lib/vendor/form-prefix.css.js",
     "format": "module",
-    "expectedRules": 99,
+    "expectedRules": 98,
     "include": [
       "^(?:\\.css-var-_R_0_)?\\.ant-form(?![\\w])"
     ],
@@ -2952,7 +2958,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Form prefix/media template; motion остаётся native, Col metadata сохраняют specificity.\n * Canonical component tokens сохранены; private Form/Grid variables используют общий prefix.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Form prefix/media template; motion остаётся native, Col metadata сохраняют specificity.\n * Canonical component tokens сохранены; private Form/Grid variables используют общий prefix.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "rate-prefix",
@@ -2977,13 +2983,13 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; vendor/LICENSE.ant-design.\n * Rate prefix template: все правила; >div заменён на >button для нативных controls.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; vendor/LICENSE.ant-design.\n * Rate prefix template: все правила; >div заменён на >button для нативных controls.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
     "id": "listy-prefix",
     "output": "src/lib/vendor/listy-prefix.css.js",
-    "expectedRules": 16,
+    "expectedRules": 17,
     "include": [
       "\\.ant-listy(?![\\w])"
     ],
@@ -2999,7 +3005,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Listy prefix template: items, group headers, sticky и scrollbar.\n * Базовый корень ограничен :where(.ant-listy-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Listy prefix template: items, group headers, sticky и scrollbar.\n * Базовый корень ограничен :where(.ant-listy-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
@@ -3025,7 +3031,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Tour prefix template: panel, mask, actions и arrows.\n * Базовый корень ограничен :where(.ant-tour-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Tour prefix template: panel, mask, actions и arrows.\n * Базовый корень ограничен :where(.ant-tour-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
@@ -3049,7 +3055,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; vendor/LICENSE.ant-design.\n * Mentions prefix template: textarea/variants/dropdown; rc-trigger motion исключён.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; vendor/LICENSE.ant-design.\n * Mentions prefix template: textarea/variants/dropdown; rc-trigger motion исключён.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
@@ -3082,7 +3088,7 @@
       "antImageInkFlow3",
       "antImageProgressActive"
     ],
-    "header": "/* Ant Design 6.6.8 — MIT (vendor/LICENSE.ant-design).\n * Image and Preview prefix template, including the loading progress animation.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT (vendor/LICENSE.ant-design).\n * Image and Preview prefix template, including the loading progress animation.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
@@ -3107,7 +3113,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; vendor/LICENSE.ant-design.\n * Dropdown prefix template: trigger/flat menu/arrow/states; rc-motion и исходный title flex:auto исключены; native label layout сохранён.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; vendor/LICENSE.ant-design.\n * Dropdown prefix template: trigger/flat menu/arrow/states; rc-motion и исходный title flex:auto исключены; native label layout сохранён.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
@@ -3150,7 +3156,7 @@
       "antSlideRightOut"
     ],
     "appendRootKeyframes": true,
-    "header": "/* Ant Design 6.6.8 — MIT; vendor/LICENSE.ant-design.\n * Dropdown: фазы slide по четырём сторонам и замена keyframes после flip.\n * CSS ограничен панелью; fallback motion tokens действуют вне полной темы.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; vendor/LICENSE.ant-design.\n * Dropdown: фазы slide по четырём сторонам и замена keyframes после flip.\n * CSS ограничен панелью; fallback motion tokens действуют вне полной темы.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
@@ -3193,13 +3199,13 @@
       "antSlideRightOut"
     ],
     "appendRootKeyframes": true,
-    "header": "/* Ant Design 6.6.8 — MIT; vendor/LICENSE.ant-design.\n * Dropdown: фазы slide по четырём сторонам и замена keyframes после flip.\n * Prebuilt rules for the canonical Dropdown in zero-runtime mode.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; vendor/LICENSE.ant-design.\n * Dropdown: фазы slide по четырём сторонам и замена keyframes после flip.\n * Prebuilt rules for the canonical Dropdown in zero-runtime mode.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "css"
   },
   {
     "id": "menu-prefix",
     "output": "src/lib/vendor/menu-prefix.css.js",
-    "expectedRules": 201,
+    "expectedRules": 199,
     "include": [
       "^(?:\\.css-var-_R_0_)?\\.ant-menu(?![\\w])"
     ],
@@ -3217,7 +3223,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; vendor/LICENSE.ant-design.\n * Menu: items/submenus/inline/horizontal/themes; rc-motion исключён.\n * Deprecated token declarations исключены; актуальные CSS variables сохранены.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; vendor/LICENSE.ant-design.\n * Menu: items/submenus/inline/horizontal/themes; rc-motion исключён.\n * Deprecated token declarations исключены; актуальные CSS variables сохранены.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "declarationReplacements": [
       {
         "pattern": "(?:\\-\\-ant\\-menu\\-color\\-item\\-text\\-selected\\-horizontal|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-selected\\-horizontal|\\-\\-ant\\-menu\\-color\\-item\\-text\\-hover\\-horizontal|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-text\\-selected|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-bg\\-selected|\\-\\-ant\\-menu\\-color\\-active\\-bar\\-border\\-size|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-text\\-hover|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-bg\\-active|\\-\\-ant\\-menu\\-color\\-item\\-text\\-disabled|\\-\\-ant\\-menu\\-color\\-item\\-text\\-selected|\\-\\-ant\\-button\\-content\\-line\\-height\\-lg|\\-\\-ant\\-button\\-content\\-line\\-height\\-sm|\\-\\-ant\\-menu\\-color\\-active\\-bar\\-height|\\-\\-ant\\-splitter\\-resize\\-spinner\\-size|\\-\\-ant\\-button\\-border\\-color\\-disabled|\\-\\-ant\\-menu\\-color\\-active\\-bar\\-width|\\-\\-ant\\-menu\\-color\\-danger\\-item\\-text|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-selected|\\-\\-ant\\-steps\\-description\\-max\\-width|\\-\\-ant\\-skeleton\\-color\\-gradient\\-end|\\-\\-ant\\-menu\\-color\\-item\\-text\\-hover|\\-\\-ant\\-button\\-content\\-line\\-height|\\-\\-ant\\-carousel\\-dot\\-width\\-active|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-active|\\-\\-ant\\-menu\\-radius\\-sub\\-menu\\-item|\\-\\-ant\\-button\\-group\\-border\\-color|\\-\\-ant\\-menu\\-color\\-item\\-bg\\-hover|\\-\\-ant\\-steps\\-title\\-line\\-height|\\-\\-ant\\-button\\-padding\\-block\\-lg|\\-\\-ant\\-button\\-padding\\-block\\-sm|\\-\\-ant\\-layout\\-color\\-bg\\-trigger|\\-\\-ant\\-menu\\-color\\-group\\-title|\\-\\-ant\\-menu\\-color\\-sub\\-item\\-bg|\\-\\-ant\\-layout\\-color\\-bg\\-header|\\-\\-ant\\-menu\\-color\\-item\\-text|\\-\\-ant\\-button\\-padding\\-block|\\-\\-ant\\-layout\\-color\\-bg\\-body|\\-\\-ant\\-control\\-tmp\\-outline|\\-\\-ant\\-menu\\-color\\-item\\-bg|\\-\\-ant\\-popover\\-min\\-width|\\-\\-ant\\-menu\\-radius\\-item|\\-\\-ant\\-skeleton\\-color|\\-\\-ant\\-popover\\-width|\\-\\-ant\\-pink):[^;{}]*(?:;|$)",
@@ -3233,7 +3239,7 @@
   {
     "id": "menu-theme-prefix",
     "output": "src/lib/vendor/menu-theme-prefix.css.js",
-    "expectedRules": 77,
+    "expectedRules": 75,
     "include": [
       "^(?:\\.css-var-_R_0_)?\\.ant-menu-(?:light|dark)(?![-\\w])"
     ],
@@ -3254,7 +3260,7 @@
     ],
     "scope": "(.ant-menu-css-var) to (:scope .ant-menu-submenu-popup)",
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; vendor/LICENSE.ant-design.\n * Menu theme scope: native popovers сохраняют DOM и отделяют вложенную тему.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; vendor/LICENSE.ant-design.\n * Menu theme scope: native popovers сохраняют DOM и отделяют вложенную тему.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
@@ -3276,7 +3282,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Pagination prefix template: sizes/simple/quick/options/variants/media; global Input Group rules исключены.\n * Корни ограничены :where(.ant-pagination-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Pagination prefix template: sizes/simple/quick/options/variants/media; global Input Group rules исключены.\n * Корни ограничены :where(.ant-pagination-css-var).\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
@@ -3301,13 +3307,13 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; vendor/LICENSE.ant-design.\n * Drawer prefix template: panel/mask/header/body/footer; motion/pure/inline/resizable/skeleton исключены.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; vendor/LICENSE.ant-design.\n * Drawer prefix template: panel/mask/header/body/footer; motion/pure/inline/resizable/skeleton исключены.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "modal-prefix",
     "output": "src/lib/vendor/modal-prefix.css.js",
     "format": "module",
-    "expectedRules": 58,
+    "expectedRules": 57,
     "include": [
       "^(?:\\.css-var-_R_0_)?\\.ant-modal(?![\\w])"
     ],
@@ -3322,7 +3328,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; vendor/LICENSE.ant-design.\n * Modal/Confirm prefix template; zoom/fade, pure and skeleton исключены.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; vendor/LICENSE.ant-design.\n * Modal/Confirm prefix template; zoom/fade, pure and skeleton исключены.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "message-prefix",
@@ -3346,7 +3352,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; vendor/LICENSE.ant-design.\n * Message prefix template: top/list/notices, без motion/stack/pure/actions.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; vendor/LICENSE.ant-design.\n * Message prefix template: top/list/notices, без motion/stack/pure/actions.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "notification-prefix",
@@ -3370,7 +3376,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; vendor/LICENSE.ant-design.\n * Notification prefix template: six placements/list/notices, без motion/stack/progress/pure.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; vendor/LICENSE.ant-design.\n * Notification prefix template: six placements/list/notices, без motion/stack/progress/pure.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "upload-prefix",
@@ -3402,13 +3408,13 @@
       "antFadeIn",
       "antFadeOut"
     ],
-    "header": "/* Ant Design 6.6.8 — MIT; vendor/LICENSE.ant-design.\n * Upload: text, picture, cards, drag и RTL; appear/leave строк, inline keyframes и fade progress.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; vendor/LICENSE.ant-design.\n * Upload: text, picture, cards, drag и RTL; appear/leave строк, inline keyframes и fade progress.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
     "id": "tree-prefix",
     "output": "src/lib/vendor/tree-prefix.css.js",
-    "expectedRules": 99,
+    "expectedRules": 101,
     "include": [
       "^(?:\\.css-var-_R_0_)?\\.ant-tree(?![\\w])"
     ],
@@ -3429,7 +3435,7 @@
       "ant-tree-node-fx-do-not-use"
     ],
     "appendRootKeyframes": true,
-    "header": "/* Ant Design 6.6.8 — MIT; vendor/LICENSE.ant-design.\n * Tree: nodes/checkbox/line/RTL, drag feedback и collapse motion.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; vendor/LICENSE.ant-design.\n * Tree: nodes/checkbox/line/RTL, drag feedback и collapse motion.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
@@ -3451,13 +3457,13 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Transfer: списки, поиск, actions, custom lists, pagination, status и RTL.\n * Корни ограничены :where(.ant-transfer-css-var); keyframes и at-rules отсутствуют.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Transfer: списки, поиск, actions, custom lists, pagination, status и RTL.\n * Корни ограничены :where(.ant-transfer-css-var); keyframes и at-rules отсутствуют.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
     "id": "select-prefix",
     "output": "src/lib/vendor/select-prefix.css.js",
-    "expectedRules": 158,
+    "expectedRules": 159,
     "include": [
       "^(?:\\.css-var-[^\\s.]+)?\\.ant-select(?![\\w])"
     ],
@@ -3471,13 +3477,13 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Select prefix template: single/multiple/tags, variants, options и compact.\n * Owner selectors и private variable namespace независимы от canonical tokens.\n * Motion selectors исключены; hover:none at-rule сохраняется.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Select prefix template: single/multiple/tags, variants, options и compact.\n * Owner selectors и private variable namespace независимы от canonical tokens.\n * Motion selectors исключены; hover:none at-rule сохраняется.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
     "id": "tree-select-prefix",
     "output": "src/lib/vendor/tree-select-prefix.css.js",
-    "expectedRules": 92,
+    "expectedRules": 94,
     "include": [
       "^(?:\\.css-var-_R_0_)?\\.ant-tree-select"
     ],
@@ -3495,7 +3501,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; vendor/LICENSE.ant-design.\n * TreeSelect: dropdown/checkbox/RTL; .ant-select-tree заменён на общий .ant-tree.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; vendor/LICENSE.ant-design.\n * TreeSelect: dropdown/checkbox/RTL; .ant-select-tree заменён на общий .ant-tree.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
@@ -3517,13 +3523,13 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; vendor/LICENSE.ant-design.\n * Cascader: selector, columns, checkbox, panel и RTL; select base — vendor/antd.css.\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; vendor/LICENSE.ant-design.\n * Cascader: selector, columns, checkbox, panel и RTL; select base — vendor/antd.css.\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
     "id": "table-prefix",
     "output": "src/lib/vendor/table-prefix.css.js",
-    "expectedRules": 187,
+    "expectedRules": 188,
     "include": [
       "^(?:\\.css-var-_R_0_)?\\.ant-table(?![\\w])"
     ],
@@ -3535,7 +3541,7 @@
       }
     ],
     "keyframes": [],
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Table prefix template: panels, cells, selection, expansion, filters и sizes.\n * Canonical tokens/marker, private nested border и общие namespaces независимы.\n * Component defaults имеют нулевую specificity для сохранения Native theme bridge.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */",
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Table prefix template: panels, cells, selection, expansion, filters и sizes.\n * Canonical tokens/marker, private nested border и общие namespaces независимы.\n * Component defaults имеют нулевую specificity для сохранения Native theme bridge.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */",
     "format": "module"
   },
   {
@@ -3568,7 +3574,7 @@
       "antMoveDownOut"
     ],
     "appendRootKeyframes": true,
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Popup slide/move phases for Select-based controls and pickers.\n * Includes placement overrides for Select-based controls.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Popup slide/move phases for Select-based controls and pickers.\n * Includes placement overrides for Select-based controls.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   },
   {
     "id": "tree-select-popup-motion-prefix",
@@ -3597,6 +3603,6 @@
       "antMoveDownOut"
     ],
     "appendRootKeyframes": true,
-    "header": "/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.\n * Popup slide/move phases and placement overrides for Select-based controls.\n * Common motion selectors are scoped to their Select dropdown owner.\n * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz\n * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa\n */"
+    "header": "/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.\n * Popup slide/move phases and placement overrides for Select-based controls.\n * Common motion selectors are scoped to their Select dropdown owner.\n * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz\n * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488\n */"
   }
 ]
