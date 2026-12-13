@@ -7,6 +7,47 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+## [0.3.0]
+
+### Added
+
+- [Ant Design 6.7.3 support](docs/reference/ant-design-porting/upgrade-6.7.3.md)
+  with the existing named Svelte exports. ConfigProvider extends variant
+  settings to Button, Tag, Steps, Alert and Timeline. Divider has its own setting.
+- State-aware suffixes and configurable clear actions on choice and picker
+  controls. InputNumber adds `allowClear` and `onClear`. Date and time
+  pickers expose separate Now and OK components.
+- Cascader supports independent path selection. Table supports per-page
+  expansion and custom expansion controls. Pagination reports a recommended
+  page on size changes. Listy supports indexed keys and wide virtual rows.
+- Typography shimmer, individual BorderBeam settings, Space stretch,
+  CheckboxGroup and RadioGroup slots, and menu and palette container styling.
+- Accessible time-column navigation, localized controls, virtual option
+  announcements and Slider handle descriptions.
+
+### Changed
+
+- Use `more.open` and `more.onOpenChange` for Tabs overflow. A local More
+  icon takes precedence over provider icons. Card calls `tabProps.onChange`
+  before `onTabChange`. Existing spellings continue to work.
+- Form labels accept logical alignment and follow explicit control IDs on
+  mount. Passing an empty status clears inherited visual styling.
+- Set Alert radius with `containerBorderRadius`. An explicit `borderRadius`
+  remains a fallback. CSS scope hashes now use the 6.7.3 reference version.
+- Refreshed component styles, tokens and the 73 locale dictionaries.
+
+### Fixed
+
+- Preserve boundary dates with time limits and parse typed dates in the
+  component locale. Keep focused time cells separate from committed values.
+- Preserve selection and keyboard behavior across choice updates, IME
+  composition, checkbox activation and canceled gestures.
+- Use the default theme algorithm for an empty chain. Preserve zero content,
+  the direction of rolling Badge digits and at least two gradient stops.
+- Keep selected DirectoryTree text readable on hover with custom selection colors.
+- Keep Upload file links usable with invalid metadata. Update Table sorting
+  after column changes and pass original filter text to custom search functions.
+
 ## [0.2.2]
 
 ### Added
