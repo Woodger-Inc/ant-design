@@ -45,6 +45,7 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - Use the default theme algorithm for an empty chain. Preserve zero content,
   the direction of rolling Badge digits and at least two gradient stops.
 - Keep selected DirectoryTree text readable on hover with custom selection colors.
+- Keep server-rendered tooltips hidden until hydration, including Table sort hints.
 - Keep Upload file links usable with invalid metadata. Update Table sorting
   after column changes and pass original filter text to custom search functions.
 

@@ -77,13 +77,20 @@ test('Table hydrates the controlled sorter tooltip without moving button focus',
   const { renderTableSorterTooltip } = await server.ssrLoadModule(fileURLToPath(entry));
   const { body, head } = renderTableSorterTooltip();
   await page.goto('/select-components-hydration.html?sorter-tooltip');
-  await page.addScriptTag({ type: 'module', url: '/table-sorter.client.ts' });
+  await page.addScriptTag({ type: 'module', url: '/select-components-hydration.styles.client.ts' });
   const root = page.locator('#root');
-  await expect(root).toHaveAttribute('data-hydration-ready', 'true');
   await root.evaluate((node, html) => {
     document.head.insertAdjacentHTML('beforeend', html.head);
     node.innerHTML = html.body;
   }, { body, head });
+
+  // The public stylesheet can arrive before Svelte loads the component's scoped styles.
+  const serverTooltip = root.locator('[role="tooltip"]');
+  await expect(serverTooltip).toHaveCount(1);
+  await expect(serverTooltip).toBeHidden();
+
+  await page.addScriptTag({ type: 'module', url: '/table-sorter.client.ts' });
+  await expect(root).toHaveAttribute('data-hydration-ready', 'true');
   const button = root.getByRole('button', { name: 'Score', exact: true });
   const original = await button.elementHandle();
   await button.focus();
