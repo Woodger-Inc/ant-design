@@ -18,6 +18,8 @@ export interface ListySemanticProps {
   sticky?: boolean;
   height?: number;
   virtual?: boolean;
+  scrollWidth?: number;
+  rowHoverable?: boolean;
   prefixCls?: string;
   class?: string;
   rootClassName?: string;
@@ -75,10 +77,14 @@ export interface ListyConfig {
 }
 
 /** List of Ant Design with grouping, sticky headers and measured virtual lines. */
-export interface ListyProps<T = unknown, K extends ListyKey = ListyKey> {
+export interface ListyProps<T = unknown, K extends ListyKey = ListyKey>
+  extends Omit<HTMLAttributes<HTMLDivElement>,
+    'class' | 'style' | 'children' | 'dir' | `aria-${string}` | `data-${string}`> {
   items?: readonly T[];
-  /** Required stable key; fallback on index is missing. */
-  rowKey: keyof T | ((item: T) => ListyKey);
+  /** Required stable key. The index refers to the original items before grouping. */
+  rowKey: keyof T | ((item: T, index: number) => ListyKey);
+  /** Highlight a row on pointer hover. @defaultValue true */
+  rowHoverable?: boolean;
   /** Renders a row using its index in the original items array. */
   itemRender: Snippet<[item: T, index: number]> | ListyItemRenderer<T>;
   group?: ListyGroup<T, K>;
@@ -87,6 +93,8 @@ export interface ListyProps<T = unknown, K extends ListyKey = ListyKey> {
   height?: number;
   /** local ?? ConfigProvider.virtual ?? false. Virtualization also requires a nonzero height. */
   virtual?: boolean;
+  /** Content width in pixels for horizontal scrolling in virtual mode. */
+  scrollWidth?: number;
   /** Native scroll event: currentTarget – root in raw mode, holder in virtual mode. */
   onScroll?: HTMLAttributes<HTMLDivElement>['onscroll'];
   onscroll?: HTMLAttributes<HTMLDivElement>['onscroll'];
@@ -115,6 +123,7 @@ export interface ListyViewProps<T, K extends ListyKey> {
   group?: ListyGroup<T, K>;
   sticky?: boolean;
   height?: number;
+  scrollWidth?: number;
   itemHeight: number;
   prefixCls: string;
   direction: 'ltr' | 'rtl';

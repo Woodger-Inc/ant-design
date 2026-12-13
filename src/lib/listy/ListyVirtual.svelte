@@ -15,6 +15,7 @@
     group,
     itemRender,
     height,
+    scrollWidth,
     itemHeight,
     sticky,
     prefixCls,
@@ -33,6 +34,7 @@
   const model = createListyVirtual<T, K>({
     rows: () => rows,
     height: () => height,
+    width: () => scrollWidth,
     estimate: () => itemHeight,
     sticky: () => Boolean(sticky && group)
   });
@@ -42,7 +44,15 @@
   let visible = $derived(rows.slice(range.start, range.end + 1));
   let fixed = $derived(model.connected && range.virtual && sticky && group ? model.sticky : undefined);
   let rootStyle = $derived(inlineStyleText(styles.root, 'position:relative'));
-  let itemStyle = $derived(inlineStyleText(styles.item) || undefined);
+  // Keep the sticky clone aligned with the translated rows, including RTL inline start.
+  const rtl = $derived(direction === 'rtl');
+  const rowWidth = $derived(scrollWidth ? `width:${scrollWidth}px` : undefined);
+  const itemStyle = $derived(inlineStyleText(styles.item, rowWidth) || undefined);
+  const headerStyle = $derived(inlineStyleText(styles.groupHeader, rowWidth) || undefined);
+  const stickyStyle = $derived(inlineStyleText(
+    headerStyle,
+    scrollWidth ? `transform:translateX(${rtl ? model.left : -model.left}px)` : undefined
+  ));
 
   $effect(() => {
     const viewport = holder;
@@ -65,6 +75,8 @@
     const viewport = holder;
     const enabled = useVirtual;
     const virtual = inVirtual;
+    const horizontal = Boolean(scrollWidth);
+    const reverse = rtl;
     if (!viewport) {
       return;
     }
@@ -73,7 +85,12 @@
       virtual,
       top: () => model.top,
       maximum: () => (model.range.scrollHeight ?? NaN) - (height ?? NaN),
-      scrollBy: model.scrollBy
+      scrollBy: model.scrollBy,
+      horizontal,
+      rtl: reverse,
+      left: () => model.left,
+      maximumX: () => model.maximumX,
+      scrollByX: delta => model.syncLeft(model.left + (reverse ? -delta : delta))
     }));
   });
 
@@ -90,6 +107,7 @@
     onmouseenter={model.flashScrollbar}
     style={height ? `max-height:${height}px;`
       + `overflow-y:${range.useVirtual ? 'hidden' : 'auto'};`
+      + `${range.useVirtual && scrollWidth ? 'overflow-x:hidden;' : ''}`
       + `overflow-anchor:none;`
       + `${model.moving ? 'pointer-events:none' : ''}` : undefined}>
     <div style={range.offset !== undefined
@@ -105,11 +123,11 @@
             + `right:0;`
             + `top:0;`
             + `transform:translateY(${range.offset}px);`
-            + `${direction === 'rtl' ? 'margin-right' : 'margin-left'}:0` : ''}`}>
+            + `${rtl ? 'margin-right' : 'margin-left'}:${-model.left}px` : ''}`}>
         {#each visible as row (row.renderKey)}
           {#if row.type === 'group' && group}
             <ListyGroupHeader {row} title={group.title} {prefixCls}
-              class={classNames.groupHeader} style={styles.groupHeader}
+              class={classNames.groupHeader} style={headerStyle}
               attach={element => model.attach(element, row.taggedKey)} />
           {:else if row.type === 'item'}
             <ListyItem {row} {itemRender} {prefixCls} class={classNames.item} style={itemStyle}
@@ -120,14 +138,19 @@
     </div>
   </div>
   {#if range.virtual && (range.scrollHeight ?? 0) > (height ?? 0)}
-    <ListyScrollbar {prefixCls} rtl={direction === 'rtl'} offset={model.top}
+    <ListyScrollbar {prefixCls} {rtl} offset={model.top}
       range={range.scrollHeight ?? 0} size={model.holderHeight} flash={model.flash}
       onScroll={model.sync} onMoving={value => { model.moving = value; }} />
+  {/if}
+  {#if range.virtual && model.maximumX > 0}
+    <ListyScrollbar {prefixCls} {rtl} horizontal offset={model.left}
+      range={scrollWidth ?? 0} size={model.holderWidth} flash={model.flash}
+      onScroll={model.syncLeft} onMoving={value => { model.moving = value; }} />
   {/if}
   {#if fixed && group}
     <div class={`${prefixCls}-group-header-holder`}>
       <ListyGroupHeader row={fixed.row} title={group.title} {prefixCls} fixed top={fixed.top}
-        class={classNames.groupHeader} style={styles.groupHeader} />
+        class={classNames.groupHeader} style={stickyStyle} />
     </div>
   {/if}
 </div>
