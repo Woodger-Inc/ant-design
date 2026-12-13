@@ -125,6 +125,7 @@ export interface AutoCompleteProps<
   autoComplete?: SelectProps['autoComplete'];
   /** Affix content. The number 0 renders as text. */
   prefix?: RenderEmptyContent;
+  /** Content or a state-aware producer. null hides the glyph, undefined allows suffixIcon. */
   suffix?: SelectRenderNode<SelectSuffixInfo>;
   suffixIcon?: RenderEmptyContent;
   loadingIcon?: RenderEmptyContent;

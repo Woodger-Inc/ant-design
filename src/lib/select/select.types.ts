@@ -236,7 +236,7 @@ export interface SelectProps<
   autoComplete?: HTMLInputAttributes['autocomplete'];
   /** Affix content. The number 0 renders as text. */
   prefix?: RenderEmptyContent;
-  /** Static template is transmitted by an array; the function receives a state of Select. */
+  /** Content or a state-aware producer. null hides the glyph, undefined allows suffixIcon. */
   suffix?: SelectRenderNode<SelectSuffixInfo>;
   suffixIcon?: RenderEmptyContent;
   loadingIcon?: RenderEmptyContent;

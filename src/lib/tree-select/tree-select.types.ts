@@ -249,7 +249,7 @@ export interface TreeSelectProps<
   onClick?: DOMAttributes<RootElement | HTMLDivElement>['onclick'];
   placeholder?: TreeSelectLabel;
   prefix?: TreeSelectLabel;
-  /** Content, snippet, or a descriptor receiving field state. null/undefined use suffixIcon. */
+  /** Content, snippet, or a state-aware descriptor. Only undefined falls back to suffixIcon. */
   suffix?: TreeSelectSuffix;
   /** null hides the standard arrow. */
   suffixIcon?: TreeSelectLabel;

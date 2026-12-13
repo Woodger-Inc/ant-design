@@ -309,12 +309,12 @@ export interface CascaderProps<
   /** @defaultValue false */
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
-  /** Object form sets the accessible label and uses × when its clear icon is falsy. @defaultValue true */
+  /** Customize the clear action. A zero icon renders as text. @defaultValue true */
   allowClear?: boolean | SelectAllowClear;
   onClear?: () => void;
   placeholder?: CascaderContent;
   prefix?: CascaderContent;
-  /** Content or a producer with selector state. A nullish prop uses the existing suffix icon. */
+  /** Content or a state-aware producer. null hides the glyph, undefined allows suffixIcon. */
   suffix?: SelectRenderNode<SelectSuffixInfo>;
   suffixIcon?: CascaderContent;
   /** Content, snippet, or a descriptor that renders a removable tag's glyph. */
