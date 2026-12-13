@@ -36742,9 +36742,10 @@
             "tests/package/watermark/watermark-theme.ssr.test.ts",
             "tests/browser/watermark/watermark-theme.spec.ts",
             "tests/browser/fixtures/ant-design-watermark-theme-reference.json",
-            "tests/browser/watermark/watermark.spec.ts"
+            "tests/browser/watermark/watermark.spec.ts",
+            "tests/browser/fixtures/ant-design-watermark-theme-source.mjs"
           ],
-          "note": "Raw global colorFill/fontSizeLG/zIndexPopupBase читаются из source token context; seed/alias/algorithms вызывают configure и перерисовку, без зависимости от CSS variables и components.Watermark, как в 6.6.8. Свой CSS/component token/prefixCls API у upstream Watermark отсутствует. Явный font/zIndex, построчные overrides, zero/undefined и independent nested/reset/sibling scopes сохраняют приоритет. 12 UMD presets фиксируют реальные fillText/font/color/align, повторяемый PNG и layer CSS; readback копии не меняет production Canvas. Проверены native refs, DOM/draft/selection/focus, отсутствие onRemove при смене темы, общий PNG и z-index в Modal/Drawer, cleanup и source off с возвратом legacy CSS defaults. Известные source image-cache/scheduling особенности остаются в исходных features."
+          "note": "Raw global colorFill/fontSizeLG/zIndexPopupBase читаются из source token context; seed/alias/algorithms вызывают configure и перерисовку, без зависимости от CSS variables и components.Watermark, как в 6.6.8. Свой CSS/component token/prefixCls API у upstream Watermark отсутствует. Явный font/zIndex, построчные overrides, zero/undefined и independent nested/reset/sibling scopes сохраняют приоритет. 12 UMD presets фиксируют реальные fillText/font/color/align, повторяемый PNG и layer CSS; readback копии не меняет production Canvas. Проверены native refs, DOM/draft/selection/focus, отсутствие onRemove при смене темы, общий PNG и z-index в Modal/Drawer, cleanup и source off с возвратом legacy CSS defaults. Известные source image-cache/scheduling особенности остаются в исходных features. При наличии проверенных архивов тест сравнивает PNG с независимым Ant Design 6.6.8 в том же браузере, учитывая установленные шрифты. Без архивов сохраняется точная проверка записанных размеров и альфа-канала."
         }
       ]
     },

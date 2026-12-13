@@ -93,6 +93,16 @@ and key, precedence, and scopes with the official UMD, including Canvas calls
 and repeatable PNG output. Theme changes update inherited Modal and Drawer
 layers while preserving focus. [Ant Design MIT license](../../../src/lib/vendor/LICENSE.ant-design)
 
+The [theme tests](../../../tests/browser/watermark/watermark-theme.spec.ts)
+compare the full PNGs when `.upstream/artifacts` contains `react-18.3.1.tgz`,
+`react-dom-18.3.1.tgz` and `antd-6.6.8.tgz`. The [reference page](../../../tests/browser/fixtures/ant-design-watermark-theme-source.mjs)
+loads the verified builds in a separate page of the same browser. Installed
+fonts affect the bitmap dimensions, background size and peak alpha. The
+recorded text, fonts, colors and other layer styles must still match.
+Without the archives, the tests use the original recorded metrics, including
+bitmap dimensions and alpha. A different font installation can change those
+measurements. The test report identifies which reference ran.
+
 The main fixture is `?fixture=watermark`. Unit and SSR checks cover geometry,
 font, drawing calls, and the server boundary. Browser checks cover real PNG
 pixels, DOM restoration, images and cache, DPI, and panels.

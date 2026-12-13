@@ -14,6 +14,20 @@ export function traceWatermarkTheme() {
   };
 }
 
+// Keep the entire image for exact comparisons between two pages in the same browser.
+export function readWatermarkImages() {
+  const images: Record<string, string> = {};
+  for (const host of document.querySelectorAll<HTMLElement>('[data-watermark-theme]')) {
+    const id = host.dataset.watermarkTheme;
+    const mark = host.querySelector('.theme-watermark > div[style*="background-image"]');
+    if (!id || !mark) {
+      throw new Error('Missing Watermark scope or image');
+    }
+    images[id] = getComputedStyle(mark).backgroundImage;
+  }
+  return images;
+}
+
 // Compare the drawing trace and rendered watermark surface under the current theme.
 export async function snapshotWatermarkTheme() {
   const trace = (window as unknown as {

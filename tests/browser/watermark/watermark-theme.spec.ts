@@ -1,6 +1,11 @@
 import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-watermark-theme-reference.json' with { type: 'json' };
-import { snapshotWatermarkTheme, traceWatermarkTheme } from '../watermark-theme-metrics';
+import { measureWatermarkSource } from '../fixtures/ant-design-watermark-theme-source.mjs';
+import {
+  readWatermarkImages,
+  snapshotWatermarkTheme,
+  traceWatermarkTheme
+} from '../watermark-theme-metrics';
 
 test.use({ viewport: reference.viewport });
 test.beforeEach(async ({ page }) => {
@@ -10,10 +15,30 @@ test.beforeEach(async ({ page }) => {
 
 for (const sample of reference.cases) {
   test(`Watermark raw global tokens match source Canvas and layer styles for ${sample.name}`,
-    async ({ page }) => {
+    async ({ page, context }, testInfo) => {
+      const source = await measureWatermarkSource(context, sample.config);
+      testInfo.annotations.push({
+        type: 'Canvas reference',
+        description: source ? 'Ant Design 6.6.8 in this browser' : 'Recorded Ant Design 6.6.8 PNG metrics'
+      });
+      const expected = structuredClone(sample.metrics);
+      if (source) {
+        // Font fallback and rasterization affect PNG dimensions and alpha. All other
+        // properties must still match the original recording on both pages.
+        for (const key of Object.keys(expected) as Array<keyof typeof expected>) {
+          const { bitmap } = source.metrics[key];
+          expected[key].bitmap = bitmap;
+          expected[key].mark['background-size'] = `${bitmap.width}px auto`;
+        }
+        expect(source.metrics).toEqual(expected);
+      }
+
       await page.getByLabel('Watermark theme preset', { exact: true }).selectOption(sample.name);
 
-      await expect.poll(() => page.evaluate(snapshotWatermarkTheme)).toEqual(sample.metrics);
+      await expect.poll(() => page.evaluate(snapshotWatermarkTheme)).toEqual(expected);
+      if (source) {
+        expect(await page.evaluate(readWatermarkImages)).toEqual(source.images);
+      }
     });
 }
 
