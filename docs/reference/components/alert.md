@@ -1,5 +1,10 @@
 # Alert
 
+Alert resolves `variant` from the local prop, Form, `ConfigProvider.alert`,
+then the global provider. Unsupported values use `outlined`. Use
+`theme.components.Alert.containerBorderRadius` to set the radius. The
+earlier `borderRadius` key remains a fallback, including zero.
+
 ```svelte
 <script lang="ts">
   import { Alert, Button } from '@woodger/antd';

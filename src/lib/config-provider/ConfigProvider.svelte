@@ -1,5 +1,6 @@
 <script lang="ts">
   import '../style/base.css';
+  import type { AutoCompleteConfig } from '../auto-complete/auto-complete.types';
   import type { SelectConfig } from '../select/select.types';
   import type { UploadConfig } from '../upload/upload.types';
   import type { FormConfig } from '../form/form.types';
@@ -112,6 +113,7 @@
     steps?: StepsConfig;
     /** Shared class and style for the Layout container. An explicit record replaces the parent's record. */
     layout?: LayoutConfig;
+    autoComplete?: AutoCompleteConfig;
     select?: SelectConfig;
     treeSelect?: TreeSelectConfig;
     /** Slots for Tree and DirectoryTree. An explicit record replaces the parent's record in full. */
@@ -232,6 +234,7 @@
     timeline,
     steps,
     layout,
+    autoComplete,
     select,
     treeSelect,
     tree,
@@ -376,6 +379,9 @@
     },
     get layout() {
       return layout ?? parent.layout;
+    },
+    get autoComplete() {
+      return autoComplete ?? parent.autoComplete;
     },
     get select() {
       return select ?? parent.select;
@@ -636,6 +642,9 @@
       return {
         ...inherited,
         ...current,
+        clearText: current?.clearText ?? current?.global?.clear ?? inherited.clearText,
+        Input: { ...inherited.Input, ...current?.Input },
+        Splitter: { ...inherited.Splitter, ...current?.Splitter },
         closeText: current?.closeText ?? current?.global?.close ?? inherited.closeText,
         justOkText: current?.justOkText ?? current?.okText ?? inherited.justOkText,
         popconfirm: {

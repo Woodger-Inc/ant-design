@@ -81,7 +81,9 @@ translations retain values from the parent ConfigProvider. Any
 remaining missing value uses `ruRU`. The owner supplies item text.
 
 `type` supports `default`, `dot`, `inline`, `navigation`, and `panel`.
-`variant` is `filled` or `outlined`. Panel is always horizontal.
+`variant` is `filled` or `outlined`. The local prop takes precedence over Form,
+`ConfigProvider.steps.variant`, and the global variant. The fallback is `filled`.
+Panel is always horizontal.
 Dot and inline use vertical title placement in a horizontal list.
 Navigation retains horizontal titles. `orientation` controls list
 direction, and `titlePlacement` controls title placement. Inline

@@ -64,8 +64,8 @@ foreground and border. FastColor leaves their value unresolved.
 Disabled removes calculated colors and preserves explicit
 `styles` and `style`.
 
-Variant precedence is local prop, `ConfigProvider.tag.variant`,
-then `filled`.
+Variant precedence is local prop, Form, `ConfigProvider.tag.variant`,
+then the provider's global variant. Unsupported values fall back to `filled`.
 
 `ConfigProvider.tag` inherits when omitted. An explicit object,
 including `{}`, replaces the parent record. It supports `class`,

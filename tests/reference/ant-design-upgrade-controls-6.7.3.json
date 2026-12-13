@@ -1,0 +1,83 @@
+{
+  "reference": {
+    "version": "6.7.3",
+    "revision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
+    "archives": [
+      {
+        "name": "react-18.3.1.tgz",
+        "member": "package/umd/react.production.min.js",
+        "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+        "scriptSha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+      },
+      {
+        "name": "react-dom-18.3.1.tgz",
+        "member": "package/umd/react-dom.production.min.js",
+        "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+        "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+      },
+      {
+        "name": "antd-6.7.3.tgz",
+        "member": "package/dist/antd.js",
+        "sha256": "f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488",
+        "scriptSha256": "40e92e08808bdb22f2d1c4a849806ba6f2346278d16bfbef6eba636f5b8fad5b"
+      }
+    ],
+    "dayjs": {
+      "version": "1.11.23",
+      "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
+    },
+    "locale": "en-US",
+    "timeZone": "UTC"
+  },
+  "metrics": {
+    "variants": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "tabIndex": 3,
+    "step": "0",
+    "prefix": "0",
+    "suffix": "00",
+    "clear": [
+      "Remove",
+      0,
+      "0"
+    ],
+    "disabledClear": 0,
+    "otp": [
+      [
+        "Cell 1/2",
+        "true"
+      ],
+      [
+        "Cell 2/2",
+        "true"
+      ]
+    ],
+    "checkbox": [
+      "Blue",
+      "",
+      "Blue"
+    ],
+    "radio": [
+      "Red",
+      "",
+      "Red"
+    ],
+    "shimmer": [
+      "true",
+      "1.5",
+      "0.5",
+      "antTypographyShimmer"
+    ],
+    "statistic": "0.00000010",
+    "slider": [
+      "low",
+      "high"
+    ]
+  }
+}

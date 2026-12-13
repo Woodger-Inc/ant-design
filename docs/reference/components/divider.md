@@ -1,5 +1,8 @@
 # Divider
 
+Set `ConfigProvider.divider.variant` to `solid`, `dashed`, or `dotted`
+for the default line style. A local variant takes precedence.
+
 ```svelte
 <Divider titlePlacement="start" variant="dashed">Project section</Divider>
 <Divider orientation="vertical" />
