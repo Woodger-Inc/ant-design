@@ -163,9 +163,16 @@
     popupRoot: resolvePopupRootStyle(contextStyles?.popup, localStyles?.popup)
   });
   const popupClasses = $derived({
-    root: [prefixCls, props.rootClassName, classes.popup?.root].filter(Boolean).join(' ')
+    root: [prefixCls, props.rootClassName, classes.popup?.root].filter(Boolean).join(' '),
+    container: classes.popup?.container
   });
-  const popupStyles = $derived({ root: styles.popupRoot, container: localStyles?.popupOverlayInner });
+  const popupStyles = $derived({
+    root: styles.popupRoot,
+    container: mergeInlineStyleLayers(
+      contextStyles?.popupOverlayInner, localStyles?.popupOverlayInner,
+      contextStyles?.popup?.container, localStyles?.popup?.container
+    )
+  });
   const popoverProps = $derived<PopoverSemanticProps>({
     children: props.children ?? triggerContent,
     content: paletteContent,
@@ -209,7 +216,8 @@
     }
 
     const popupRoot = [context?.popup?.root, local?.popup?.root].filter(Boolean).join(' ');
-    if (popupRoot) classes.popup = { root: popupRoot };
+    const container = [context?.popup?.container, local?.popup?.container].filter(Boolean).join(' ');
+    if (popupRoot || container) classes.popup = { root: popupRoot, container };
     return classes;
   }
 

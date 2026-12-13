@@ -199,7 +199,7 @@
     }
   };
   let resolvedMore = $derived({
-    icon: config.tabs?.more?.icon ?? config.tabs?.moreIcon ?? moreIcon ?? defaultMore,
+    icon: moreIcon ?? config.tabs?.more?.icon ?? config.tabs?.moreIcon ?? defaultMore,
     transitionName: `${rootPrefixCls}-slide-up`,
     ...more
   });

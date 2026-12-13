@@ -10,7 +10,7 @@ import type { MenuClickInfo, MenuItem, MenuItemType } from '../menu/menu.types';
 import { getTooltipActions } from '../tooltip/tooltip.engine';
 import type { TooltipTrigger } from '../tooltip/tooltip.types';
 
-const menuSlots = ['item', 'itemTitle', 'itemIcon', 'itemContent'] as const;
+const menuSlots = ['menu', 'item', 'itemTitle', 'itemIcon', 'itemContent'] as const;
 const dropdownSlots = ['root', ...menuSlots] as const;
 
 /** rc-dropdown gives context-menu triggers a click-only closing action by default. */
@@ -146,15 +146,16 @@ export function dropdownSemantics(
     resolveDropdownSlots(config?.styles, providerInfo) ?? {};
   const { root: localRootStyle, ...localStyles } = resolveDropdownSlots(props.styles, localInfo) ?? {};
 
-  const { root: rootClass, ...classes } = mergeDropdownClasses(providerClasses, localClasses);
-  const styles = mergeDropdownStyles(providerStyles, localStyles);
+  const { root: rootClass, menu: menuClass, ...classes } =
+    mergeDropdownClasses(providerClasses, localClasses);
+  const { menu: menuStyle, ...styles } = mergeDropdownStyles(providerStyles, localStyles);
   const rootStyle = inlineStyleText(providerRootStyle, config?.style, localRootStyle) || undefined;
 
   return {
     rootClass,
     rootStyle,
-    classNames: { ...classes, subMenu: classes },
-    styles: { ...styles, subMenu: styles }
+    classNames: { ...classes, root: menuClass, subMenu: classes },
+    styles: { ...styles, root: menuStyle, subMenu: styles }
   };
 }
 

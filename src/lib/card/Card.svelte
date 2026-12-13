@@ -216,7 +216,11 @@
       {#if tabList}<Tabs size={mergedSize === 'small' ? 'small' : 'large'} {...tabProps}
         data-ant-card-head-tabs items={tabs}
         bind:activeKey={readTabKey, writeTabKey} defaultActiveKey={defaultActiveTabKey ?? tabProps.defaultActiveKey}
-        {tabBarExtraContent} class={`${prefixCls}-head-tabs`} onChange={onTabChange} />{/if}
+        {tabBarExtraContent} class={`${prefixCls}-head-tabs`} onChange={key => {
+          const notify = onTabChange;
+          tabProps.onChange?.(key);
+          notify?.(key);
+        }} />{/if}
     </div>
   {/if}
   {#if cardHasContent(cover)}<div class={[`${prefixCls}-cover`, classes.cover]}

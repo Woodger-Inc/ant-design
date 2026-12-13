@@ -225,8 +225,10 @@ existing cascade.
 </ConfigProvider>
 ```
 
-More icon precedence is local `more.icon`, then global
-`tabs.more.icon ?? tabs.moreIcon`, then local `moreIcon`.
+Use `more.open` and `more.onOpenChange` to control the overflow menu.
+Each option takes precedence over its compatibility name, `more.visible` or
+`more.onVisibleChange`. Icon precedence is local `more.icon`, local `moreIcon`,
+then provider `tabs.more.icon ?? tabs.moreIcon`.
 The default ellipsis follows `ConfigProvider.iconPrefixCls`.
 Explicit local `more.icon`, including `null`, `false`, and
 `undefined`, overrides the fallback. Global `tabs.more` uses

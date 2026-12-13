@@ -51,14 +51,14 @@ export function getTourClosable(
   // Normalize boolean and object close settings for precedence resolution.
   function resolve(value: TourClosable | undefined, closeIcon: TourContent) {
     const object = typeof value === 'object' && value !== null;
-    if (value === false || closeIcon === false && (!object || !value.closeIcon)) {
+    if (value === false || closeIcon === false && (!object || !hasTourContent(value.closeIcon))) {
       return null;
     }
     const mergedIcon = typeof closeIcon === 'boolean' ? undefined : closeIcon;
     if (object) {
       return { ...value, closeIcon: value.closeIcon ?? mergedIcon };
     }
-    return value || closeIcon ? { closeIcon: mergedIcon } : 'empty';
+    return value || hasTourContent(closeIcon) ? { closeIcon: mergedIcon } : 'empty';
   }
 
   const step = resolve(stepClosable, stepIcon);

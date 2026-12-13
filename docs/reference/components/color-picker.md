@@ -25,8 +25,8 @@ DefaultValue and defaultFormat are read at creation.
 ColorPicker supports HEX sanitization, RGB and HSB inputs, Hue and Alpha,
 and a two-dimensional palette. The native handler provides arrow keys for
 saturation and brightness. Gradient mode supports interpolated points,
-crossing, the active color, drag deletion, and the upstream Delete key behavior,
-including deletion of the last points. Gradient → single → gradient restores
+crossing, the active color, and drag deletion. Delete and Backspace keep at
+least two stops and move the active index inside the remaining range. Gradient → single → gradient restores
 the cached gradient until the single color changes. DisabledAlpha preserves
 the upstream condition that the current alpha is accounted for at the next
 change.
@@ -112,10 +112,10 @@ before resolving its host.
 arrow classes and styles. Root styles apply in order from Popover's
 `styles.root` and `style` to ColorPicker's `styles.popup.root`. A local
 CSS object in `styles.popup.root` replaces the inherited ColorPicker
-popup root record. CSS text layers retain their declaration order. The local
-`styles.popupOverlayInner` sets the final container styles. Svelte combines
-CSS declarations and reads `popupOverlayInner` from a local styles object or
-the resolved result of a local styles callback. Tooltip settings stay scoped
+popup root record. CSS text layers retain their declaration order. Use
+`classNames.popup.container` and `styles.popup.container` for the content wrapper.
+The compatibility field `styles.popupOverlayInner` is applied first. Both
+provider and local callbacks can supply these styles. Tooltip settings stay scoped
 to Tooltip.
 
 `trigger` defaults to `click`. On `hover`, Popover's `mouseEnterDelay` and

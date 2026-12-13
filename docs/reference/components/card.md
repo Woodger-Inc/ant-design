@@ -112,7 +112,8 @@ the body is removed. Meta outside Card omits standalone styles, as upstream does
 [Structured content tests](../../../tests/browser/card/card-content.spec.ts)
 
 TabList supplies Tabs headers, and Card children still render the body.
-Selection supports bind:activeTabKey and onTabChange. DefaultActiveTabKey,
+Selection supports `bind:activeTabKey`. Tabs calls `tabProps.onChange(key)`
+before `onTabChange(key)`. DefaultActiveTabKey,
 including the empty string, takes precedence over tabProps.defaultActiveKey.
 Label supplies the heading, including explicit null or undefined. Card uses
 small tabs in small cards and large tabs otherwise. When present,
