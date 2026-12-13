@@ -13,12 +13,23 @@ import { settleNativeOmission, verifyNativeOmissionPoint, verifyOmissionLifecycl
 test.use({ viewport: omissionGeometry.viewport });
 // Preserve the closed-width precursor in its complete reference, and compare the
 // separate open-query experiment for actual nonempty query width measurements.
-for (const original of [...selectSurfaceOmissionReference.cases.filter(entry => entry.initial.owner.axis === 'omission'),
-  ...selectSurfaceOmissionWidthReference.cases, ...selectSurfaceOmissionDefaultReference.cases]) {
-  test(`Select preserves actual popup omission and query width for ${original.id}`, async (
-    { page },
-    testInfo
-  ) => {
+const scenarios = [
+  ...selectSurfaceOmissionReference.cases.filter(entry => entry.initial.owner.axis === 'omission'),
+  ...selectSurfaceOmissionWidthReference.cases,
+  ...selectSurfaceOmissionDefaultReference.cases
+].flatMap(original => {
+  const cases = [{ original, clearQuery: false }];
+  if (original.id === 'select-surface-omission-width-open') {
+    cases.push({ original, clearQuery: true });
+  }
+  return cases;
+});
+
+for (const { original, clearQuery } of scenarios) {
+  const title = clearQuery
+    ? 'Select closes on removal after clearing the resized query'
+    : `Select preserves actual popup omission and query width for ${original.id}`;
+  test(title, async ({ page }, testInfo) => {
     const sample = selectSurfaceOmissionNativeSamples.find(sample => sample.id === original.id)!;
     const trace: unknown[] = [], failures: string[] = [];
     await page.goto('/?fixture=select-surface-omission');
@@ -110,11 +121,18 @@ for (const original of [...selectSurfaceOmissionReference.cases.filter(entry => 
         await page.mouse.move(0, 0);
         await verify(step, `${index}/${JSON.stringify(action)}`);
       }
+      if (clearQuery) {
+        await actSelectSurface(page, { type: 'fill', text: '' });
+        await drainSelectSurface(page);
+      }
       const beforeDispose = await capture.evaluate(value => value.read());
       const disposalState = await retained.evaluate(value => ({ focused: document.activeElement === value.editor,
         rootConnected: Boolean(value.root?.isConnected), editorConnected: Boolean(value.editor?.isConnected) }));
-      const focusedWidthUnmount = sample.id === 'select-surface-omission-width-open' && beforeDispose.open
-        && disposalState.focused && disposalState.rootConnected && disposalState.editorConnected;
+      if (sample.axis === 'width') {
+        expect(disposalState).toEqual({ focused: true, rootConnected: true, editorConnected: true });
+        expect(beforeDispose.open).toBe(true);
+        expect(beforeDispose.query).toBe(clearQuery ? '' : 'WWWWWW');
+      }
       await capture.evaluate(value => {
         value.setAction('unmount');
         value.dispose();
@@ -141,13 +159,12 @@ for (const original of [...selectSurfaceOmissionReference.cases.filter(entry => 
       expect(disposed.owner.alive).toBe(false);
       expect(disposed.owner.events.slice(0, beforeDispose.events.length)).toEqual(beforeDispose.events);
       expect(disposed.owner.rawEvents.slice(0, beforeDispose.rawEvents.length)).toEqual(beforeDispose.rawEvents);
-      // Connected disposal of the focused, open Native width owner preserves its
-      // existing single close notification. The complete Source cleanup is kept.
+      // Removal cancels a deferred search close. An empty editor closes during connected blur.
       const extraEvents = disposed.owner.events.slice(beforeDispose.events.length);
       const extraRawEvents = disposed.owner.rawEvents.slice(beforeDispose.rawEvents.length);
-      expect(extraEvents.map(decodeSelectSurface)).toEqual(focusedWidthUnmount ? [['open', false]] : []);
-      expect(extraRawEvents.length).toBe(focusedWidthUnmount ? 1 : 0);
-      if (focusedWidthUnmount) {
+      expect(extraEvents.map(decodeSelectSurface)).toEqual(clearQuery ? [['open', false]] : []);
+      expect(extraRawEvents.length).toBe(clearQuery ? 1 : 0);
+      if (clearQuery) {
         verifySelectSurfaceEventGraph(extraRawEvents[0],
           createSelectSurfaceRecorder().raw(['open', false]), 'existing focused Native width unmount close');
       }
