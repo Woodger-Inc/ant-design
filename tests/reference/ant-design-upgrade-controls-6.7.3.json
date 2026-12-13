@@ -38,6 +38,7 @@
       true,
       true
     ],
+    "alertRadius": "0px",
     "tabIndex": 3,
     "step": "0",
     "prefix": "0",

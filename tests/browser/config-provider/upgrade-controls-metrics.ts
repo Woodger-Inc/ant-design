@@ -16,6 +16,7 @@ export function readUpgradeControls() {
       '.ant-btn-variant-filled', '.ant-alert-filled', '.ant-tag-filled', '.ant-divider-dotted',
       '.ant-timeline.ant-steps-filled', '#steps .ant-steps-outlined'
     ].map(selector => Boolean(document.querySelector(selector))),
+    alertRadius: getComputedStyle(find('.ant-alert')).borderRadius,
     tabIndex: find('a.ant-btn').tabIndex,
     step: find('#steps .ant-steps-item-icon').textContent?.trim(),
     prefix: find('#affixes .ant-input-prefix').textContent,

@@ -17,6 +17,7 @@ function renderControls() {
   } = antd;
   const config = {
     variant: 'filled', divider: { variant: 'dotted' },
+    theme: { components: { Alert: { borderRadius: 19, containerBorderRadius: 0 } } },
     input: { allowClear: { tabIndex: -1, label: 'Remove' } },
     locale: { Input: { otpCell: 'Cell ${index}/${total}' } }
   };

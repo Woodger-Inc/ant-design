@@ -3,7 +3,9 @@
 Alert resolves `variant` from the local prop, Form, `ConfigProvider.alert`,
 then the global provider. Unsupported values use `outlined`. Use
 `theme.components.Alert.containerBorderRadius` to set the radius. The
-earlier `borderRadius` key remains a fallback, including zero.
+earlier `borderRadius` key remains a fallback when set explicitly, including
+zero. A derived `borderRadius` from the component algorithm does not override
+the default `borderRadiusLG`.
 
 ```svelte
 <script lang="ts">

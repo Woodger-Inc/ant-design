@@ -74,6 +74,16 @@ describe('Alert public package SSR', () => {
     expect(suppressed).toContain('data-ant-alert-part="icon"');
   });
 
+  it('distinguishes explicit component radii from those derived by an algorithm', () => {
+    const renderTheme = (theme: string) => render(AlertSourceCase, {
+      props: { sample: { name: 'radius', props: { title: 'Notice' }, theme } }
+    }).body;
+
+    expect(renderTheme('algorithm')).toContain('--ant-alert-container-border-radius:8px');
+    expect(renderTheme('equal')).toContain('--ant-alert-container-border-radius:6px');
+    expect(renderTheme('zero')).toContain('--ant-alert-container-border-radius:0px');
+  });
+
   it('prepares four tokens and prefix CSS without DOM, refs, timers or callbacks', () => {
     vi.useFakeTimers();
     try {

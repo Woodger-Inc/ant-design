@@ -544,7 +544,7 @@ function resolveComponentVariables(
 ) {
   const custom = { ...token[component] } as Record<string, unknown>;
   // 6.7 names the container explicitly. Preserve a configured zero on either key.
-  if (component === 'Alert' && custom.borderRadius != null) {
+  if (component === 'Alert' && explicitKeys.includes('borderRadius')) {
     custom.containerBorderRadius ??= custom.borderRadius;
   }
   const defaults = factories[component]({ ...token, ...custom });
