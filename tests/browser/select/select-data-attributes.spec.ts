@@ -24,18 +24,19 @@ const source = JSON.parse(bytes.toString('utf8')) as {
     initial: Snapshot; steps: Array<Snapshot & { action: SelectDataAction }> }>;
 };
 
-function attributes(row: Row, native: boolean, physical: boolean) {
+function attributes(row: Row, scope?: string, physical = false) {
   const values: Record<string, string> = Object.fromEntries(row.attributes);
   // Native keeps button semantics, focus control and private Svelte/attachment markers.
   // Every Source data/ARIA/title attribute and every option-state class stays observable.
-  if (native) {
+  if (scope) {
     for (const name of Object.keys(values)) {
       if (name.startsWith('data-ant-') || (physical && ['type', 'tabindex', 'disabled'].includes(name))) delete values[name];
     }
   }
   if (values.class !== undefined) {
-    values.class = values.class.split(/\s+/)
-      .filter(name => !native || !(/^(?:svelte-|s-[A-Za-z0-9]+$)/).test(name)).sort().join(' ');
+    const classes = values.class.split(/\s+/);
+    if (physical) expect(classes).toContain(scope);
+    values.class = classes.filter(name => name !== scope).sort().join(' ');
   }
   // Compare the actual CSS declarations through their computed effects below.
   delete values.style;
@@ -51,13 +52,20 @@ function verify(actual: Snapshot, expected: Snapshot, visible: boolean) {
   expect(actual.raw.popups.length).toBe(expected.raw.popups.length);
   for (const [index, popup] of expected.raw.popups.entries()) {
     const current = actual.raw.popups[index];
+    // Ignore only this popup's compiler token. Authored classes can also start with s-.
+    const classAttribute = current.attributes.find(([name]) => name === 'class');
+    const classes = classAttribute?.[1].split(/\s+/) ?? [];
+    const scopes = classes.filter(name => /^(?:svelte-[\w-]+|s-[\w-]{12})$/.test(name));
+    expect(scopes).toHaveLength(1);
+    const [scope] = scopes;
+
     expect(current.physicalRows.length).toBe(popup.physicalRows.length);
     for (const [rowIndex, row] of popup.physicalRows.entries()) {
       const native = current.physicalRows[rowIndex];
       const group = Object.fromEntries(row.attributes).class?.split(' ').includes('ant-select-item-group');
       expect(row.tag).toBe('DIV');
       expect(native.tag).toBe(group ? 'DIV' : 'BUTTON');
-      expect(attributes(native, true, true)).toEqual(attributes(row, false, true));
+      expect(attributes(native, scope, true)).toEqual(attributes(row));
       expect(native.css).toEqual(row.css);
       expect(native.box).toEqual(row.box);
     }
@@ -66,11 +74,8 @@ function verify(actual: Snapshot, expected: Snapshot, visible: boolean) {
       const rows = current.listboxes[boxIndex].rows;
       expect(rows.length).toBe(listbox.rows.length);
       for (const [rowIndex, row] of listbox.rows.entries()) {
-        expect(attributes(rows[rowIndex], true, rows[rowIndex].tag === 'BUTTON')).toEqual(attributes(
-          row,
-          false,
-          false
-        ));
+        const native = rows[rowIndex];
+        expect(attributes(native, scope, native.tag === 'BUTTON')).toEqual(attributes(row));
       }
     }
   }
