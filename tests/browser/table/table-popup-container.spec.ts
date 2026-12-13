@@ -62,7 +62,7 @@ for (const sample of source.cases) {
   test(`Table matches Ant Design popup placement for ${spec.id}`, async ({ page }) => {
     await page.goto(fixture + spec.id);
     if (spec.kind === 'selection') {
-      await page.getByRole('button', { name: 'Selection commands', exact: true }).hover();
+      await page.getByRole('button', { name: 'Selection menu', exact: true }).hover();
       await expectFrame(page, sample, 0);
 
       await page.getByRole('menuitem', { name: 'Select all data', exact: true }).click();

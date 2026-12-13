@@ -36,6 +36,7 @@ export function resolveTableLocale(
     loadingText: local?.loadingText ?? inherited.loadingText,
     selectAll: local?.selectAll ?? inherited.selectAll,
     selectRow: local?.selectRow ?? inherited.selectRow,
+    selectedRow: local?.selectedRow ?? inherited.selectedRow ?? fallback.selectedRow,
     selectionMenu: local?.selectionMenu ?? inherited.selectionMenu ?? fallback.selectionMenu,
     selectionAll: readContent(local, inherited.selectionAll ?? fallback.selectionAll, 'selectionAll'),
     selectInvert: readContent(local, inherited.selectInvert ?? fallback.selectInvert, 'selectInvert'),
@@ -57,6 +58,8 @@ export function resolveTableLocale(
     filterSearchPlaceholder: local?.filterSearchPlaceholder
       ?? inherited.filterSearchPlaceholder ?? fallback.filterSearchPlaceholder,
     expandColumn: local?.expandColumn ?? inherited.expandColumn,
+    expandAll: local?.expandAll ?? inherited.expandAll ?? fallback.expandAll,
+    collapseAll: local?.collapseAll ?? inherited.collapseAll ?? fallback.collapseAll,
     expandRow: local?.expand ?? local?.expandRow ?? inherited.expandRow,
     collapseRow: local?.collapse ?? local?.collapseRow ?? inherited.collapseRow
   };

@@ -99,7 +99,7 @@ async function act(page: Page, action: string) {
       await page.getByRole('button', { name: 'Name', exact: true }).click();
       return;
     case 'selection':
-      await page.getByRole('button', { name: 'Selection commands', exact: true }).hover();
+      await page.getByRole('button', { name: 'Selection menu', exact: true }).hover();
       return;
     case 'expand':
       await page.locator(root + ' tr[data-row-key="1"] button[aria-expanded]').click();

@@ -59,7 +59,7 @@
 <div class={`${prefix}-selection-extra`}>
   <Dropdown {disabled} {getPopupContainer} menu={{ items }} trigger={['hover', 'click']}
     aria-label={label}>
-    <button type="button" {disabled} aria-label={label}>
+    <button type="button" {disabled} aria-label={label} aria-haspopup="menu" aria-expanded="false">
       <TableIcon name="down" class="table-selection-icon" />
     </button>
   </Dropdown>

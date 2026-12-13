@@ -235,9 +235,9 @@ hides the empty cell label for an empty array.
 | --- | --- |
 | Filter actions and state | `filterConfirm`, `filterReset`, `filterEmptyText`, `filterCheckAll`, `filterSearchPlaceholder` |
 | Next sort action | `triggerAsc`, `triggerDesc`, `cancelSort` |
-| Expansion button labels | `expand`, `collapse` |
+| Expansion button labels | `expand`, `collapse`, `expandAll`, `collapseAll` |
 | Selection commands | `selectionAll`, `selectInvert`, `selectNone` |
-| Native labels and accessible names | `label`, `loadingText`, `filterTitle`, `selectAll`, `selectRow`, `selectionMenu`, `expandColumn` |
+| Native labels and accessible names | `label`, `loadingText`, `filterTitle`, `selectAll`, `selectRow`, `selectedRow`, `selectionMenu`, `expandColumn` |
 
 Native names `filterApply`, `sortAscending`, `sortDescending`,
 `expandRow`, and `collapseRow` also work. When both forms are
@@ -381,6 +381,12 @@ number, Snippet, or nested array. The item callback gets available
 keys on the current page. `hideSelectAll` hides the header menu
 and checkbox. Radio has neither header control.
 
+The menu button uses `locale.selectionMenu`. Enter and Space open the menu,
+and ArrowDown focuses the first command. Checkbox labels use `selectRow`
+before selection and `selectedRow` afterwards. Radio labels use `selectRow`
+in both states. The native labels retain the row key. An explicit
+`aria-label` from `getCheckboxProps` takes priority.
+
 `getCheckboxProps` and `getTitleCheckboxProps` set control
 attributes and callbacks. Their `onChange` runs after Table events
 and exposes the DOM `change` as `nativeEvent`. If a click or selection
@@ -511,11 +517,35 @@ pagination intact and skips shared `onChange`. `currentDataSource`
 and `total` count records only, excluding detail rows.
 [Official UMD measurement](../../../tests/reference/ant-design-current-table-expansion-observation.json)
 
+Set `expandable.showExpandAll` to add a button for all eligible detail
+rows on the current page. It ignores tree branches and leaves keys on
+other pages intact. With a partial selection it opens the remaining
+details. The button calls `onExpandAll(expanded)` once, followed by
+`onExpandedRowsChange(keys)`. Individual `onExpand` handlers only run
+for row actions. When no row can expand, the header reserves an empty
+slot. [Browser tests](../../../tests/browser/table/table-page-expansion.spec.ts)
+
 `expandable.columnWidth` accepts a number or CSS width. Without an
 upstream theme, the default is 48px. With it, width derives from
 global metrics. `expandable.columnTitle` sets a visible header as
 a string, number, Snippet, or nested array. Zero renders as a
-number. The default is a localized accessible name.
+number. A static title replaces the page button. A title Snippet or a
+`{ render({ expandIcon }) { … } }` producer receives the optional button
+as a Snippet and can include it in the header.
+
+```svelte
+<script lang="ts">
+  import type { Snippet } from 'svelte';
+</script>
+
+{#snippet header({ expandIcon }: { expandIcon?: Snippet })}
+  {@render expandIcon?.()} Details
+{/snippet}
+<Table dataSource={people} {columns}
+  expandable={{ expandedRowRender: details, showExpandAll: true, columnTitle: header }} />
+```
+
+The default is a localized accessible name.
 `fixed: true` fixes the column at the row start, with RTL support.
 `fixed: 'end'` without a marker places it at the logical end.
 Offsets and colspan account for expansion, selection, and data.
@@ -528,7 +558,14 @@ ID. Enter and Space toggle and keep button focus. Loading and
 disabled block toggling. Disabled inherits ConfigProvider. Labels
 come from `locale.table.expandColumn`, `expandRow`, and `collapseRow`.
 
-`expandable.expandIcon` accepts a Snippet or an object with a
+`components.ExpandIcon` accepts a Snippet or a `{ render(info, origin) }`
+producer. `info.type` is `'row'` for a record and `'all'` for the page.
+Both supply `prefixCls`, `expanded`, `expandable`, `disabled`, and
+`onClick(event)`. A row also supplies `record` and `ariaControls`.
+Render `origin` to keep the built-in control. The component override
+takes priority over any row-only renderer.
+
+For existing applications, `expandable.expandIcon` accepts a Snippet or an object with a
 `render(info, origin)` method for a detail or branch toggle.
 Use `{@render origin()}` in a Snippet or include `origin` in the
 returned content to render the default toggle or a leaf indent.

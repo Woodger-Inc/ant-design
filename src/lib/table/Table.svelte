@@ -64,6 +64,7 @@
     TableElement,
     TableElementAttributes,
     TableElementTag,
+    TableExpandControlInfo,
     TableExpandIconInfo,
     TableFilters,
     TableFilterValue,
@@ -308,6 +309,8 @@
   let expandedRowRender = $derived(expandable?.expandedRowRender);
   const forceExpandedRows = $derived(expandable?.forceRender === true);
   const expandIcon = $derived(expandable?.expandIcon ?? config.table?.expandable?.expandIcon);
+  const expandControl = $derived(components?.ExpandIcon);
+  const showExpandAll = $derived(Boolean(expandedRowRender && expandable?.showExpandAll));
   let tree = $derived(!expandedRowRender && pageRows.some(row => row.children !== undefined));
   let showTreeControls = $derived(tree && expandable?.showExpandColumn !== false);
   let indentSize = $derived(expandable?.indentSize ?? 15);
@@ -321,6 +324,10 @@
       ? flattenTableRows(pageRows).map(({ row }) => row.key) : [];
   }));
   let expandedKeys = $derived(new Set(expandable?.expandedRowKeys ?? internalExpansion));
+  const expandableRows = $derived(showExpandAll ? pageRows.filter(canExpandRow) : []);
+  const allExpanded = $derived(
+    expandableRows.length > 0 && expandableRows.every(row => expandedKeys.has(row.key))
+  );
   const collapsed = new Set<TableKey>();
   let visibleRows = $derived(flattenTableRows(pageRows, tree ? expandedKeys : collapsed));
   type TableRowEntry = (typeof visibleRows)[number];
@@ -1293,6 +1300,26 @@
     onExpandedRowsChange?.([...next]);
   }
 
+  /** Toggle the current page as one request, retaining off-page and ineligible keys. */
+  function changePageExpansion(event?: Event) {
+    event?.stopPropagation();
+    if (event?.defaultPrevented || resolvedDisabled || !expandableRows.length) {
+      return;
+    }
+
+    const expanded = !allExpanded;
+    const next = new Set(expandedKeys);
+    for (const row of expandableRows) {
+      if (expanded) next.add(row.key);
+      else next.delete(row.key);
+    }
+
+    const { onExpandAll, onExpandedRowsChange } = expandable ?? {};
+    internalExpansion = [...next];
+    onExpandAll?.(expanded);
+    onExpandedRowsChange?.([...next]);
+  }
+
   // Built-in controls and cell editors handle their own clicks and keyboard events.
   function expandByRowClick(row: TableRow<Row>, event: MouseEvent) {
     if (event.defaultPrevented) {
@@ -1626,6 +1653,40 @@
 
 {#snippet emptyElement()}{/snippet}
 
+{#snippet renderExpandControl(info: TableExpandControlInfo<Row>, origin: Snippet)}
+  {#if typeof expandControl === 'function'}
+    {@render expandControl(info, origin)}
+  {:else if expandControl}
+    <RenderContent value={expandControl.render(info, origin)} />
+  {:else}
+    {@render origin()}
+  {/if}
+{/snippet}
+
+{#snippet pageExpansionControl()}
+  {@const available = expandableRows.length > 0}
+  {#snippet origin()}
+    {#if available}
+      <button type="button" data-ant-table-part="expand-icon"
+        class={[
+          `${prefix}-row-expand-icon`,
+          `${prefix}-row-expand-icon-${allExpanded ? 'expanded' : 'collapsed'}`
+        ]}
+        disabled={resolvedDisabled}
+        aria-label={allExpanded ? strings.collapseAll : strings.expandAll}
+        aria-expanded={allExpanded}
+        onclick={changePageExpansion}
+      ></button>
+    {:else}
+      <span aria-hidden="true" class={`${prefix}-row-expand-icon ${prefix}-row-expand-icon-spaced`}></span>
+    {/if}
+  {/snippet}
+  {@render renderExpandControl({
+    type: 'all', prefixCls: prefix, expanded: allExpanded, expandable: available,
+    disabled: resolvedDisabled || !available, onClick: changePageExpansion
+  }, origin)}
+{/snippet}
+
 {#snippet expansionControl(row: TableRow<Row>, canExpand: boolean, expanded: boolean, depth?: number)}
   {@const nested = depth !== undefined}
   {@const controls = expanded && canExpand ? expandedTargets(row, nested) : undefined}
@@ -1658,7 +1719,13 @@
       <span aria-hidden="true" class={`${prefix}-row-expand-icon ${prefix}-row-expand-icon-spaced`}></span>
     {/if}
   {/snippet}
-  {#if expandIcon}
+  {#if expandControl}
+    {@const info = expandIconInfo(row, canExpand, expanded, controls)}
+    {@render renderExpandControl({
+      type: 'row', prefixCls: prefix, expanded, expandable: canExpand, record: row.record,
+      disabled: info.disabled, ariaControls: controls, onClick: info.onExpand
+    }, origin)}
+  {:else if expandIcon}
     {@const info = expandIconInfo(row, canExpand, expanded, controls)}
     {#if typeof expandIcon === 'function'}{@render expandIcon(info, origin)}
     {:else}<RenderContent value={expandIcon.render(info, origin)} />{/if}
@@ -1847,7 +1914,7 @@
         {checked}
         mixed={selection.indeterminate(row.key, tree)}
         disabled={resolvedDisabled || Boolean(control?.disabled)}
-        label={`${strings.selectRow} ${row.key}`}
+        label={`${checked && !selection.radio ? strings.selectedRow : strings.selectRow} ${row.key}`}
         {control}
         prepareToggle={event => selection.prepareRowToggle(row, event)}
       />
@@ -1917,9 +1984,11 @@
 {#snippet serviceHeading(cell: TableHeading<Row>, service: TableServiceColumn)}
   {@const fixed = fixedCells[cell.leaf]}
   {@const detailsTitle = expandable?.columnTitle}
+  {@const titleInfo = { expandIcon: showExpandAll ? pageExpansionControl : undefined }}
   {@const detailsLabel = typeof detailsTitle === 'string' || typeof detailsTitle === 'number'
     ? String(detailsTitle) : strings.expandColumn}
   {@const detailsOwnName = typeof detailsTitle === 'function'
+    || (detailsTitle && typeof detailsTitle === 'object' && 'render' in detailsTitle)
     || (Array.isArray(detailsTitle) && hasHeadingLabel(detailsTitle))}
   {@const attributes: TableElementAttributes<'th'> = {
     'data-ant-table-part': 'cell',
@@ -1937,6 +2006,12 @@
   {#snippet contents()}
     {#if service === 'selection'}
       {@render selectionHeading()}
+    {:else if typeof detailsTitle === 'function'}
+      {@render detailsTitle(titleInfo)}
+    {:else if detailsTitle && typeof detailsTitle === 'object' && 'render' in detailsTitle}
+      <RenderContent value={detailsTitle.render(titleInfo)} />
+    {:else if detailsTitle == null && showExpandAll}
+      {@render pageExpansionControl()}
     {:else}
       <RenderContent value={detailsTitle} />
     {/if}
