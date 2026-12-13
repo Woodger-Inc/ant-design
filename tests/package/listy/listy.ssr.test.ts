@@ -38,7 +38,7 @@ describe('Listy public package', () => {
       items: [0, 1, 0],
       rowKey: (item, index) => `${item}-${index}`,
       itemRender,
-      group: { key: item => item, title: { render: key => key } },
+      group: { key: item => item, title: { render: key => String(key) } },
       rowHoverable: false,
       scrollWidth: 700,
       title: 'Note',
