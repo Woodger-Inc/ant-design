@@ -32,7 +32,8 @@
   const styles = $derived(nested ? semantic.styles.subMenu : semantic.styles);
   const selected = $derived(context.selected.includes(entry.key));
   const hasExtra = $derived(hasMenuExtra(item.extra));
-  const trailingIcon = $derived(item.itemIcon ?? context.itemIcon);
+  // An empty leaf icon inherits the branch setting. Numeric zero is visible content.
+  const trailingIcon = $derived(item.itemIcon === 0 ? 0 : item.itemIcon || context.itemIcon);
   const locked = $derived(inactive || context.locked);
   const id = $derived(inactive || context.exiting ? undefined : context.id(entry.key));
   const nativeTitle = $derived(typeof item.title === 'string' ? item.title : undefined);

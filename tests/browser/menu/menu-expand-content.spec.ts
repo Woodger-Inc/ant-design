@@ -40,6 +40,10 @@ for (const { profile, frames, after } of reference.cases) {
     for (const [phase, frame] of frames.entries()) {
       await setStylePhase(page, phase);
       const icons = frame.icons.map((value, index) => {
+        // The sibling inherits the root's numeric icon in 6.7, including zero.
+        if (profile.id === 'fallback' && index === 2) {
+          return { ...value, text: 'Sibling0', fallback: false };
+        }
         // The native null sentinel hides only this branch's title icon.
         if (profile.id === 'null-branch' && index === 0) {
           return { ...value, text: 'Outer', owner: null, flat: null };

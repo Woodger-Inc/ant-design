@@ -128,8 +128,8 @@ The original Ant Design delegates branch nulls to an inherited icon.
 For Menu and provider settings, a local Snippet, renderer, `false`, or
 `null` takes precedence. A provider setting in one of those forms takes
 precedence over local direct content. With no local prop, ordinary menus
-use the provider and Dropdown uses its own arrow. Direct `0`, `''`, and
-`true` use the default arrow, and an empty array suppresses the arrow.
+use the provider and Dropdown uses its own arrow. A direct `0` renders as text. An empty string
+and `true` use the default arrow, and an empty array suppresses the arrow.
 A renderer uses its return value as content, including `0` and empty
 results. In horizontal mode, the first-level title has no expand icon.
 [Expand icon measurements](../../../tests/browser/fixtures/ant-design-menu-expand-content-reference.json)
@@ -392,7 +392,8 @@ positioning so its CSS can animate the surface transform.
 level it applies to all items, including overflow items. On a
 submenu it applies to descendants. `undefined` and `null` inherit
 the parent setting. `false` disables the icon in a branch. An empty
-item value, including `false` and 0, uses the branch setting.
+string or `false` on a leaf uses the branch setting. A numeric `0`
+overrides the inherited icon.
 
 Supply text, numbers, a nested content array, a Snippet, or
 `{ render: (info) => content }`. The Snippet and the `render` callback
@@ -401,7 +402,7 @@ and current `isSelected`. A renderer's result occupies its slot, so it
 can return `0` or leave the slot empty independently of the inherited
 icon. `icon` remains before the label, and `expandIcon` applies to the
 submenu title.
-[Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-menu-item-icon-reference.json)
+[Ant Design 6.7.3 measurements](../../../tests/browser/fixtures/ant-design-menu-item-icon-reference.json)
 [State-driven icon measurements](../../../tests/reference/ant-design-menu-icon-render-reference.json)
 
 The structured content checks cover leading and trailing icons, extras,
