@@ -4,23 +4,13 @@ import { formatAliasToken } from './theme-alias.engine';
 import type { AliasToken, MapToken } from './theme-token.types';
 import type { ThemeConfig } from '../types';
 
-/**
- * Static AliasToken Ant Design 6.6.8. Each call returns a new object. Copies seed, performs
- * algorithms in order and then applies alias overrides. An empty array of algorithms throws
- * TypeError as fixed upstream.
- */
+/** Use the default algorithm for an empty chain, just like ConfigProvider. */
 export function getDesignToken(config?: ThemeConfig): AliasToken {
   const algorithm = config?.algorithm;
-  const algorithms = algorithm
-    ? typeof algorithm === 'function' ? [algorithm] : algorithm
-    : [defaultAlgorithm];
+  const chain = typeof algorithm === 'function' ? [algorithm] : algorithm;
+  const algorithms = chain?.length ? chain : [defaultAlgorithm];
   const seed = { ...defaultSeed, ...config?.token };
   const override = config?.token;
-
-  if (algorithms.length === 0) {
-    // createTheme([]) in cssinjs 2.1.2 does not return the topic; save the original error.
-    throw new TypeError('Cannot read properties of undefined (reading \'getDerivativeToken\')');
-  }
 
   const mapToken = algorithms.reduce<MapToken | undefined>(
     (previous, derive) => derive(seed, previous),

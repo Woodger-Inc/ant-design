@@ -1,4 +1,5 @@
 import { FastColor, type ColorHsv } from '../color/fast-color.engine';
+import { presetPrimaryColors } from './theme-palettes';
 
 const darkColorMap = [
   { index: 7, amount: 15 },
@@ -95,4 +96,20 @@ export function generatePalette(
   }
 
   return patterns.map(color => color.toHexString());
+}
+
+let darkPresets: Map<string, readonly string[]> | undefined;
+
+// Only cache the built-in seeds. A user-supplied color must not grow the shared cache.
+export function getDarkPalette(color: string): readonly string[] {
+  if (!darkPresets) {
+    darkPresets = new Map();
+    for (const seed of new Set(Object.values(presetPrimaryColors))) {
+      const colors = generatePalette(seed, { theme: 'dark' });
+      darkPresets.set(seed, colors);
+      darkPresets.set(seed.toLowerCase(), colors);
+    }
+  }
+
+  return darkPresets.get(color) ?? generatePalette(color, { theme: 'dark' });
 }

@@ -168,8 +168,8 @@ Read `current.token` in markup or in `$derived`. Destructuring it as
 | `theme` | Algorithm object with `id` and `getDerivativeToken()`. |
 
 Outside the component tree, use the static calculation for a configuration.
-ConfigProvider uses the standard algorithm for `algorithm: []`. The static
-calculation throws a `TypeError` for an empty array. [`theme.getDesignToken()`](design-tokens.md)
+ConfigProvider and [`theme.getDesignToken()`](design-tokens.md) both use the
+default algorithm for `algorithm: []`.
 
 ## Component index
 

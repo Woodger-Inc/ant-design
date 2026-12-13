@@ -15,8 +15,7 @@ interface ReferenceCase {
   algorithms?: AlgorithmName[];
   token?: Partial<AliasToken>;
   map: unknown;
-  alias?: unknown;
-  error?: { name: string; message: string; };
+  alias: unknown;
 }
 
 interface ThemeReference {
@@ -60,13 +59,13 @@ function tokenKeys(value: unknown): string[] {
   return Object.keys(value);
 }
 
-describe('Ant Design 6.6.8 official UMD design-token conformance', () => {
+describe('Ant Design 6.7.3 official UMD design-token conformance', () => {
   it('uses the pinned artifact and reproduces every default seed field', () => {
     expect(reference.reference).toMatchObject({
-      version: '6.6.8',
-      revision: '984592267de88fbf9cdaecc96a56629e721c709d',
-      archiveSha256: '8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa',
-      source: 'package/dist/antd.min.js'
+      version: '6.7.3',
+      revision: 'bf7ab6fd4f786344d96bc8b818e14bdb09150522',
+      archiveSha256: 'f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488',
+      source: 'package/dist/antd.js'
     });
     expect(reference.cases).toHaveLength(24);
     expect(theme.defaultSeed).toStrictEqual(decode(reference.seed));
@@ -94,18 +93,12 @@ describe('Ant Design 6.6.8 official UMD design-token conformance', () => {
         ...(sample.algorithms ? { algorithm: algorithms } : {})
       };
 
-      if (sample.error) {
-        expect(() => theme.getDesignToken(config)).toThrowError(sample.error.message);
-        expect(() => theme.getDesignToken(config)).toThrowError(TypeError);
-      }
-      else {
-        const token = theme.getDesignToken(config);
-        const expected = decode(sample.alias);
+      const token = theme.getDesignToken(config);
+      const expected = decode(sample.alias);
 
-        expect(token).toStrictEqual(expected);
-        expect(expected).toBeTypeOf('object');
-        expect(Object.keys(token)).toStrictEqual(tokenKeys(expected));
-      }
+      expect(token).toStrictEqual(expected);
+      expect(expected).toBeTypeOf('object');
+      expect(Object.keys(token)).toStrictEqual(tokenKeys(expected));
     });
   }
 });
