@@ -1,4 +1,5 @@
 import dayjs from 'dayjs';
+import 'dayjs/locale/fr.js';
 import utc from 'dayjs/plugin/utc.js';
 import { describe, expect, it } from 'vitest';
 import { datePickerEnUS } from './date-picker.locale';
@@ -25,6 +26,17 @@ describe('TimeRangePicker values and validation', () => {
     expect(time?.locale()).toBe('en');
     expect(date?.format('YYYY-MM-DD HH:mm')).toBe('2024-10-19 09:31');
     expect(parseTimeRangeInput('Day29:31', 'en_US', formats, start)).toBeNull();
+  });
+
+  it('parses localized dates and keeps the saved UTC boundary for clock-only text', () => {
+    const formats = ['D MMMM YYYY HH:mm', 'HH:mm'];
+
+    const date = parseTimeRangeInput('29 février 2024 10:45', 'fr_FR', formats, start);
+    const clock = parseTimeRangeInput('10:45', 'fr_FR', formats, start);
+
+    expect(date?.format('YYYY-MM-DD HH:mm')).toBe('2024-02-29 10:45');
+    expect(clock?.locale()).toBe('fr');
+    expect(clock?.toISOString()).toBe('2024-09-15T10:45:00.000Z');
   });
 
   it('keeps the fixed offset of the saved boundary when editing the time', () => {

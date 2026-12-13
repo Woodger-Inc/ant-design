@@ -1,5 +1,6 @@
 import dayjs from 'dayjs';
 import 'dayjs/locale/en-gb.js';
+import 'dayjs/locale/fr.js';
 import 'dayjs/locale/zh-cn.js';
 import utc from 'dayjs/plugin/utc.js';
 import { describe, expect, it } from 'vitest';
@@ -34,6 +35,19 @@ describe('DatePicker date adapter and input', () => {
     expect(pickerFormats({ format: { format: 'YYYY/MM/DD' } })).toEqual(['YYYY/MM/DD']);
     expect(value.format('YYYY-MM-DD HH:mm:ss.SSS')).toBe('2020-12-31 16:37:59.456');
   });
+  it('parses localized month names strictly without changing the global language', () => {
+    const global = dayjs.locale();
+    const formats = ['YYYY-MM-DD', 'D MMMM YYYY'];
+
+    const leapDay = parsePicker('29 février 2024', 'fr_FR', formats);
+
+    expect(leapDay?.locale()).toBe('fr');
+    expect(leapDay?.format('YYYY-MM-DD')).toBe('2024-02-29');
+    expect(parsePicker('29 February 2024', 'fr_FR', formats)).toBeNull();
+    expect(parsePicker('29 février 2023', 'fr_FR', formats)).toBeNull();
+    expect(dayjs.locale()).toBe(global);
+  });
+
   it('formats locale weeks and preserves the Source Jan1 weekday when parsing ordinals', () => {
     const value = dayjs('2020-12-31T16:37:59.456');
     const formats = pickerFormats({ picker: 'week', showTime: true });

@@ -310,8 +310,10 @@ first position makes the editor read-only, including with
 `inputReadOnly={false}`. Date defaults to `YYYY-MM-DD` and
 showTime to `YYYY-MM-DD HH:mm:ss`. An empty locale format uses the active
 mode's default for display and manual input in DatePicker and RangePicker.
-An explicit `format` takes precedence. Parsing is strict, so overflow and
-invalid leap days are rejected. Invalid text preserves `value` and
+An explicit `format` takes precedence. Day.js parses names such as
+`29 février 2024` in the picker's locale. Load the corresponding Day.js
+locale before use. Parsing stays strict and leaves the global language
+unchanged. Invalid text, including overflow and invalid leap days, preserves `value` and
 reverts on blur. With `preserveInvalidOnBlur`, the editor keeps that text
 and reports `aria-invalid="true"` for as long as it remains invalid.
 `inputReadOnly` sets native readonly while keeping calendar and
