@@ -1,7 +1,7 @@
 # Verification of the 0.2.1 migration review
 
 This follow-up covers the [202 findings in the released package](review-0.2.1.md).
-The changes described here came **after** 0.2.1. The baseline is
+These changes are part of [0.2.2](../../../CHANGELOG.md#022). The baseline is
 [Ant Design React 6.6.8](upstream.md). The original review remains a snapshot.
 
 Of the 202 entries, **30** moved from `partial` to `supported`. They cover one
