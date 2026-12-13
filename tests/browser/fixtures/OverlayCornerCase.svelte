@@ -33,6 +33,15 @@
     arrow: values.arrow ?? true,
     autoAdjustOverflow: values.adjust ?? true
   });
+  let accept = $state(false);
+  let popoverOpen = $derived(options.open);
+  const requests = $state<boolean[]>([]);
+
+  /** The placement frames control visibility independently of Escape requests. */
+  function requestOpen(next: boolean) {
+    requests.push(next);
+    if (accept) popoverOpen = next;
+  }
 </script>
 
 <svelte:head><svelte:element this={'style'}>{css}</svelte:element></svelte:head>
@@ -61,7 +70,10 @@
     {#if sample.component === 'tooltip'}
       <Tooltip {...options} title={content}>{@render anchor()}</Tooltip>
     {:else if sample.component === 'popover'}
-      <Popover {...options} title="Corner card" {content} trigger="click">{@render anchor()}</Popover>
+      <Popover {...options} open={popoverOpen} onOpenChange={requestOpen}
+        title="Corner card" {content} trigger="click">{@render anchor()}</Popover>
+      <label><input type="checkbox" bind:checked={accept} /> Accept corner requests</label>
+      <output aria-label="Corner requests">{JSON.stringify(requests)}</output>
     {:else if sample.component === 'popconfirm'}
       <Popconfirm {...options} title="Corner card" description={content}>{@render anchor()}</Popconfirm>
     {:else if sample.component === 'avatar-group'}

@@ -69,10 +69,20 @@ test('Popover corner updates preserve the draft, selection, focus and DOM', asyn
 test('Popover corners retain native Escape dismissal and clear the pending frame', async ({ page }) => {
   await select(page, 'popover-topLeft');
   const input = page.getByRole('textbox', { name: 'Corner draft', exact: true });
+  const requests = page.getByLabel('Corner requests', { exact: true });
   await input.focus();
 
   await page.keyboard.press('Escape');
 
+  await expect(requests).toHaveText('[false]');
+  await expect(page.locator('.ant-popover:popover-open')).toHaveCount(1);
+  await expect(input).toBeFocused();
+
+  // Change the owner's response without moving focus out of the panel.
+  await page.getByLabel('Accept corner requests').dispatchEvent('click');
+  await page.keyboard.press('Escape');
+
+  await expect(requests).toHaveText('[false,false]');
   await expect(page.locator('.ant-popover:popover-open')).toHaveCount(0);
   await expect(page.locator('[data-corner-anchor]')).toBeFocused();
   await page.getByRole('button', { name: 'Toggle corner component', exact: true }).click();
