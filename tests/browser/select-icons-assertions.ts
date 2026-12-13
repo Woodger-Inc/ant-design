@@ -781,6 +781,51 @@ export async function settleNativeSelectIcons(page: Page) {
   }
   throw Error('Actual Native public icon owner, all raw ledgers and UI did not settle');
 }
+// An owner closing on pointerdown renders before blur. In an ordinary outside
+// click Svelte commits blur and dismissal together. Verify the exact suffix
+// sequence in either case, including both arguments recorded by React.
+function iconCallsAtPoint(
+  entry: IconCase,
+  point: IconPoint,
+  updates: readonly SelectSurfaceProducerCall[],
+  pointerClose: boolean
+) {
+  const calls = entry.producerCalls.slice(0, point.owner.producerCount);
+  const last = entry.steps.at(-1);
+  const previous = entry.steps.at(-2);
+  if (last !== point || last.action.type !== 'outside' || previous?.dom.view.focus !== 'editor') {
+    return calls;
+  }
+
+  const suffix = calls.slice(previous.owner.producerCount).filter(call => call.kind === 'suffix');
+  const committed = updates.filter(call => call.kind === 'suffix');
+  if (!suffix.length) {
+    assert.equal(committed.length, 0);
+    return calls;
+  }
+
+  const [intermediate, closed] = suffix;
+  assert.equal(suffix.length, 2);
+  const result = decodeSelectSurface(closed.argument);
+  assert(Array.isArray(result) && result.length === 1);
+  const [info] = result;
+  assert.equal(info.open, false);
+  assert.equal(info.focused, false);
+  assert.deepEqual(decodeSelectSurface(intermediate.argument), [
+    { ...info, open: !pointerClose, focused: pointerClose }
+  ]);
+
+  if (pointerClose) {
+    assert.equal(committed.length, 2);
+    assert(sameInvocation(committed[0], intermediate));
+    assert(sameInvocation(committed[1], closed));
+    return calls;
+  }
+  assert.equal(committed.length, 1);
+  assert(sameInvocation(committed[0], closed));
+  return calls.filter(call => call !== intermediate);
+}
+
 // Compare rendered icons and producer identities at one checkpoint.
 export function verifySelectIconPoint(
   actual: NativeIconPoint,
@@ -789,9 +834,10 @@ export function verifySelectIconPoint(
   entries: readonly [IconCase, IconCase],
   sample: SelectIconSample,
   label: string,
+  previousCalls: number,
   identity = createIconIdentityLedger(),
   emptyCounterpart?: IconPoint,
-  controlledCloseCalls?: readonly SelectSurfaceProducerCall[]
+  controlledClose?: { entry: IconCase; point: IconPoint }
 ) {
   const failures: string[] = [];
   // Retain the comparison label with each failure so independent mismatches remain visible.
@@ -956,12 +1002,14 @@ export function verifySelectIconPoint(
       entries[0].lifecycle.slice(0, source.owner.lifecycleCount)
     );
   });
-  check('all-producers-both-repetitions', () => verifyIconCalls(actual.owner.calls,
-    controlledCloseCalls ? [controlledCloseCalls] : [entries[0].producerCalls.slice(
-      0,
-      source.owner.producerCount
-    ),
-      entries[1].producerCalls.slice(0, repeat.owner.producerCount)], label, actual.owner.nodeSpecifications));
+  check('all-producers-both-repetitions', () => {
+    const updates = actual.owner.calls.slice(previousCalls);
+    const expected = controlledClose
+      ? [iconCallsAtPoint(controlledClose.entry, controlledClose.point, updates, true)]
+      : [iconCallsAtPoint(entries[0], source, updates, false),
+        iconCallsAtPoint(entries[1], repeat, updates, false)];
+    verifyIconCalls(actual.owner.calls, expected, label, actual.owner.nodeSpecifications);
+  });
   check('complete-public-surface', () => {
     assert.equal(nativeSelectPopupUnmounted(actual.dom, surface, sample.control, authoredProps), unmountedPopup,
       label + ' precise existing conditional default popup boundary');

@@ -860,6 +860,13 @@ icon, including provider defaults. Own
 `suffixIcon={undefined}` enables default selection. A custom
 suffix and Form feedback work independently.
 
+With the standard editor, an outside click can blur the field and
+close the list in one Svelte update. The suffix receives `open: false`
+and `focused: false` together. React can render an intermediate open,
+unfocused state. If the owner closes the list on `pointerdown`, both
+implementations can render a closed list while the editor still has focus.
+[Outside click and owner-controlled closure](../../../tests/browser/select/select-icons.spec.ts)
+
 A `menuItemSelectedIcon` producer gets
 `{ value, disabled, isSelected }` for each leaf option.
 `value` honors `fieldNames`, and `disabled` reflects row

@@ -3,6 +3,7 @@
   import SelectIconsCase from './SelectIconsCase.svelte';
   import { selectIconSamples } from '../select-icons-cases.mjs';
   type Capture = NonNullable<ComponentProps<typeof SelectIconsCase>['capture']>;
+  const closeOnPointerDown = new URLSearchParams(location.search).has('closeOnPointerDown');
   let selected = $state(selectIconSamples[0].id), mounted = $state(true);
   let sample = $derived(selectIconSamples.find(sample => sample.id === selected)!);
   let capture = $derived.by(() => {
@@ -28,7 +29,7 @@
   }}>
     {#each selectIconSamples as sample}<option value={sample.id}>{sample.id}</option>{/each}
   </select></label>
-  {#if mounted}{#key selected}{@const current = sample}<SelectIconsCase sample={untrack(() => current)} {capture} />{/key}{/if}
+  {#if mounted}{#key selected}{@const current = sample}<SelectIconsCase sample={untrack(() => current)} {capture} {closeOnPointerDown} />{/key}{/if}
   <div hidden data-select-icons-fixture-command {@attach element => {
     const captured = (event: Event) => Object.assign((event as CustomEvent).detail,
       { read: capture.read, readRefs: capture.readRefs, update: capture.update, dispose: () => {

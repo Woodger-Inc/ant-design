@@ -1,19 +1,29 @@
 import { test, expect } from '../test';
 import { prepareSelectSurface, drainSelectSurface } from '../select-surface-driver';
 import { selectIconSamples, selectIconsGeometry } from '../select-icons-cases.mjs';
-import { readSelectIconPair, readSelectIconEmptyCounterpart, readSelectIconCloseCounterpart } from '../select-icons-reference';
+import {
+  pointerCloseIds,
+  readSelectIconPair,
+  readSelectIconEmptyCounterpart,
+  readSelectIconCloseCounterpart
+} from '../select-icons-reference';
 import { createIconIdentityLedger, settleNativeSelectIcons, verifySelectIconPoint, type NativeIconOwner } from '../select-icons-assertions';
 import type { ComponentProps } from 'svelte';
 import type SelectIconsCase from '../fixtures/SelectIconsCase.svelte';
 type Capture = Required<NonNullable<ComponentProps<typeof SelectIconsCase>['capture']>> & { dispose: () => void };
 test.use({ viewport: selectIconsGeometry.viewport });
-for (const sample of selectIconSamples) test(`Select icon contracts match complete Original ${sample.id}`, async (
+const cases = selectIconSamples.flatMap(sample => {
+  const ordinary = { sample, pointerClose: false, title: `Select icon contracts match complete Original ${sample.id}` };
+  if (!pointerCloseIds.includes(sample.id)) return [ordinary];
+  return [ordinary, { sample, pointerClose: true, title: `Select icon owner closes on pointerdown for ${sample.id}` }];
+});
+for (const { sample, pointerClose, title } of cases) test(title, async (
   { page },
   testInfo
 ) => {
   const entries = readSelectIconPair(sample.id), [source, repeat] = entries;
   const emptyCounterpart = readSelectIconEmptyCounterpart(sample.id);
-  const closeCounterpart = readSelectIconCloseCounterpart(sample.id);
+  const closeCounterpart = pointerClose ? readSelectIconCloseCounterpart(sample.id) : undefined;
   if (closeCounterpart) {
     expect(closeCounterpart.events).toEqual(source.events);
     for (const [index, point] of [source.initial, ...source.steps].entries()) {
@@ -30,7 +40,7 @@ for (const sample of selectIconSamples) test(`Select icon contracts match comple
   }
   const identity = createIconIdentityLedger();
   const trace: unknown[] = [], failures: string[] = [];
-  await page.goto('/?fixture=select-icons');
+  await page.goto(pointerClose ? '/?fixture=select-icons&closeOnPointerDown' : '/?fixture=select-icons');
   await page.getByRole('combobox', { name: 'Select icon sample', exact: true }).selectOption(sample.id);
 
   await expect(page.locator('[data-surface-case]')).toHaveAttribute('data-surface-case', sample.id);
@@ -49,6 +59,7 @@ for (const sample of selectIconSamples) test(`Select icon contracts match comple
     return detail;
   });
   let resources: Awaited<ReturnType<typeof settleNativeSelectIcons>>['icons']['resources'] | undefined;
+  let previousCalls = 0;
   const verify = async (
     point: typeof source.initial,
     repeated: typeof source.initial,
@@ -58,9 +69,10 @@ for (const sample of selectIconSamples) test(`Select icon contracts match comple
     trace.push({ label, actual });
     const index = point === source.initial ? -1 : source.steps.indexOf(point as typeof source.steps[number]);
     const closePoint = index < 0 ? closeCounterpart?.initial : closeCounterpart?.steps[index];
-    failures.push(...verifySelectIconPoint(actual, point, repeated, entries, sample, label, identity,
+    failures.push(...verifySelectIconPoint(actual, point, repeated, entries, sample, label, previousCalls, identity,
       index < 0 ? emptyCounterpart?.initial : emptyCounterpart?.steps[index], closeCounterpart && closePoint
-        ? closeCounterpart.producerCalls.slice(0, closePoint.owner.producerCount) : undefined));
+        ? { entry: closeCounterpart, point: closePoint } : undefined));
+    previousCalls = actual.owner.calls.length;
     resources ??= actual.icons.resources;
     if (JSON.stringify(actual.icons.resources) !== JSON.stringify(resources)) failures.push(label + '/new external resource');
     const stableBindings = await capture.evaluate((owner, phase) => {

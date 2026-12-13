@@ -25,7 +25,8 @@
   type ChoiceProps = Pick<SelectProps<SelectIconValue, 'multiple' | 'tags' | undefined, Data>, AuthoredKeys | 'mode' | 'loading'> & NextIconProps
     & { onInputKeyDown: (event: KeyboardEvent) => void };
   type CompletionProps = Pick<AutoCompleteProps<Data>, AuthoredKeys | 'onInputKeyDown'> & NextIconProps;
-  let { sample, capture }: { sample: SelectIconSample;
+  let { sample, capture, closeOnPointerDown = false }: { sample: SelectIconSample;
+    closeOnPointerDown?: boolean;
     capture?: {
       read?: () => ReturnType<typeof read>;
       readRefs?: () => ReturnType<typeof readRefs>;
@@ -349,7 +350,11 @@
     + 'width:280px'}>
     {#if inner}<ConfigProvider {...inner}>{@render feedback()}</ConfigProvider>{:else}{@render feedback()}{/if}
   </div></ConfigProvider>
-  <button type="button" data-surface-outside style={'position:fixed;'
+  <button type="button" data-surface-outside
+    onpointerdown={() => {
+      if (closeOnPointerDown && open) onOpenChange(false);
+    }}
+    style={'position:fixed;'
     + 'left:16px;'
     + 'top:80px'}>Outside icons</button>
   <div hidden data-surface-command {@attach element => {

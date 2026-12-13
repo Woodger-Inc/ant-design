@@ -225,11 +225,11 @@ export function readSelectIconPair(id: string, sync = false): [IconCase, IconCas
 }
 let emptyCounterpart: Source<IconCase> | undefined;
 let closeCounterpart: Source<IconCase> | undefined;
-/** The agreed immediate Native close is an ordinary controlled pointer close in Original. */
+export const pointerCloseIds = ['select-icons-suffix-function', 'select-icons-item-remove-functions',
+  'select-icons-metadata', 'select-icons-ac-explicit-suffix', 'select-icons-ac-item-function'];
+/** These owners close the control from the outside button's pointerdown, before blur. */
 export function readSelectIconCloseCounterpart(id: string): IconCase | undefined {
-  const ids = ['select-icons-suffix-function', 'select-icons-item-remove-functions', 'select-icons-metadata',
-    'select-icons-ac-explicit-suffix', 'select-icons-ac-item-function'];
-  if (!ids.includes(id)) {
+  if (!pointerCloseIds.includes(id)) {
     return;
   }
   if (!closeCounterpart) {
@@ -256,7 +256,7 @@ export function readSelectIconCloseCounterpart(id: string): IconCase | undefined
     assert.deepEqual(h.errors, []);
     assert.equal(h.diagnostics.length, 2);
     assert(h.archives.every(archive => archive.byteEqual));
-    assert.deepEqual(result.cases.map(c => c.id), ids);
+    assert.deepEqual(result.cases.map(c => c.id), pointerCloseIds);
     assert.equal(result.cases.reduce((count, c) => count + c.steps.length, 0), 65);
     for (const c of result.cases) {
       assert.deepEqual(
