@@ -85,6 +85,7 @@
     tabIndex,
     ariaLabelForHandle,
     ariaLabelledByForHandle,
+    ariaDescribedByForHandle,
     ariaRequired,
     ariaValueTextFormatterForHandle,
     onChange,
@@ -120,7 +121,14 @@
   onMount(() => {
     ref = controlRef;
     if (initialAutoFocus) control?.focus();
-    return () => { ref = undefined; };
+    // Finish even when an ancestor stops the release event in the bubble phase.
+    window.addEventListener('pointerup', handlePointerup, true);
+    window.addEventListener('pointercancel', handlePointercancel, true);
+    return () => {
+      window.removeEventListener('pointerup', handlePointerup, true);
+      window.removeEventListener('pointercancel', handlePointercancel, true);
+      ref = undefined;
+    };
   });
 
   const config = useConfig();
@@ -662,7 +670,7 @@
 </style>
 
 <svelte:document onreset={handleReset} />
-<svelte:window onpointerup={handlePointerup} onpointercancel={handlePointercancel} />
+
 
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`slider-prefix:${prefix}`} />{/if}<div bind:this={() => root, setRoot} class={[
     prefix,
@@ -734,13 +742,9 @@
     aria-valuenow={resolvedValue}
     aria-orientation={orientation}
     aria-invalid={field?.invalid || field?.status === 'error' || attributes['aria-invalid'] || undefined}
-    aria-describedby={[attributes['aria-describedby'], field?.describedBy].filter(
-        Boolean
-      )
-        .join(
-          ' '
-        )
-        || undefined}
+    aria-describedby={[
+      indexed(ariaDescribedByForHandle) ?? attributes['aria-describedby'], field?.describedBy
+    ].filter(Boolean).join(' ') || undefined}
     oninput={handleInput}
     onchange={handleChange}
     onpointerdown={handlePointerdown}

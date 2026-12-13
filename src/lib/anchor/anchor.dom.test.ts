@@ -135,6 +135,17 @@ describe('Anchor DOM runtime', () => {
     expect(changes).toHaveLength(count);
     runtime.destroy();
   });
+  it('scrolls to the offset without scheduling animation frames for reduced motion', () => {
+    const { runtime, view, container, frames } = setup();
+    Object.assign(view, { matchMedia: () => ({ matches: true }) });
+
+    runtime.scrollTo('#two', 50);
+
+    expect(container.scrollTop).toBe(150);
+    expect(frames.size).toBe(0);
+    runtime.destroy();
+  });
+
   it(
     'uses per-link, global and top offsets and ignores a repeated click during animation',
     () => {

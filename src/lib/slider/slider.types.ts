@@ -65,6 +65,7 @@ export interface SliderSingleProps extends Omit<
   onBlur?: (event: FocusEvent) => void;
   tabIndex?: number | readonly number[];
   ariaLabelForHandle?: string | readonly string[];
+  ariaDescribedByForHandle?: string | readonly string[];
   ariaLabelledByForHandle?: string | readonly string[];
   ariaRequired?: boolean;
   ariaValueTextFormatterForHandle?: ((value: number) => string)

@@ -27,7 +27,7 @@ export function connectImagePreview(image: HTMLImageElement, options: {
     if (options.config().movable === false || event.button !== 0) {
       return;
     }
-    event.preventDefault();
+    if (event.cancelable) event.preventDefault();
     event.stopPropagation();
     const transform = options.transform();
     points.set(event.pointerId, { x: event.clientX, y: event.clientY });
@@ -116,7 +116,7 @@ export function connectImagePreview(image: HTMLImageElement, options: {
     if (options.config().wheel === false || !event.deltaY) {
       return;
     }
-    event.preventDefault();
+    if (event.cancelable) event.preventDefault();
     options.zoom(
       imageWheelRatio(event.deltaY, options.config().scaleStep ?? 0.5),
       'wheel',

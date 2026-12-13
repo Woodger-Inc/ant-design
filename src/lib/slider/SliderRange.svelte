@@ -144,6 +144,7 @@
     'disabled', 'orientation', 'vertical', 'reverse', 'keyboard', 'autoFocus', 'autofocus',
     'onValueChange', 'onChange', 'onChangeComplete',
     'onFocus', 'onBlur', 'tabIndex', 'ariaLabelForHandle', 'ariaLabelledByForHandle',
+    'ariaDescribedByForHandle',
     'ariaRequired', 'ariaValueTextFormatterForHandle', 'tooltip', 'prefixCls', 'rootClassName',
     'class', 'classNames', 'styles', 'dotStyle',
     'activeDotStyle', 'defaultValue', 'id', 'style', 'oninput', 'onchange', 'onkeydown',
@@ -748,7 +749,9 @@
         aria-valuetext={indexed(props.ariaValueTextFormatterForHandle, index)?.(point) ?? props['aria-valuetext']}
         aria-orientation={orientation} aria-disabled={sliderHandleDisabled(disabled, index)}
         aria-invalid={field?.invalid || field?.status === 'error' || props['aria-invalid'] || undefined}
-        aria-describedby={[props['aria-describedby'], field?.describedBy].filter(Boolean).join(' ') || undefined}
+        aria-describedby={[
+          indexed(props.ariaDescribedByForHandle, index) ?? props['aria-describedby'], field?.describedBy
+        ].filter(Boolean).join(' ') || undefined}
         onpointerdown={event => handleStart(event, index)}
         onpointerenter={event => handleEnter(event, index)}
         onpointerleave={event => handleLeave(event, index)}

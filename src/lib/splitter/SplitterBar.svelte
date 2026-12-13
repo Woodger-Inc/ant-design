@@ -1,5 +1,6 @@
 <script lang="ts">
   import { untrack } from 'svelte';
+  import { useConfig } from '../config-provider/config-context';
   import RenderContent from '../RenderContent.svelte';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { connectSplitterDrag, type SplitterDragCallbacks } from './splitter.dom';
@@ -44,6 +45,30 @@
     callbacks: Omit<SplitterDragCallbacks, 'preview'>;
     onCollapse: (index: number, side: 'start' | 'end') => void;
   } = $props();
+
+  const config = useConfig();
+  const labels = $derived(config.locale.Splitter);
+
+  // A custom icon is a snippet, so its accessible name is read from its rendered element.
+  function iconLabel(button: HTMLButtonElement, fallback: string) {
+    let label = fallback;
+    const sync = () => {
+      const icon = button.firstElementChild?.firstElementChild;
+      button.setAttribute('aria-label', icon?.getAttribute('aria-label') || label);
+    };
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(button.firstElementChild ?? button, {
+      childList: true, subtree: true, attributeFilter: ['aria-label']
+    });
+    return {
+      update(next: string) {
+        label = next;
+        sync();
+      },
+      destroy() { observer.disconnect(); }
+    };
+  }
 
   let dragger = $state<HTMLDivElement>();
   let preview = $state(0);
@@ -143,6 +168,7 @@
     {@const shown = isStart ? resizable.startCollapsible : resizable.endCollapsible}
     {@const mode = isStart ? resizable.showStartCollapsibleIcon : resizable.showEndCollapsibleIcon}
     {@const icon = isStart ? icons?.start : icons?.end}
+    {@const label = (isStart ? labels?.toggleStartPanel : labels?.toggleEndPanel) ?? `Toggle ${side} panel`}
     {#if shown}<button
       type="button"
       class={[
@@ -152,7 +178,7 @@
         `${barPrefix}-collapse-bar-${visibility(mode)}`
       ]}
       data-ant-splitter-collapse
-      aria-label={`Toggle ${side} panel`}
+      aria-label={label} use:iconLabel={label}
       onclick={() => onCollapse(index, isStart ? 'start' : 'end')}
       onkeydown={event => handleCollapseKey(event, isStart ? 'start' : 'end')}
     ><span class={`${barPrefix}-collapse-icon ${barPrefix}-collapse-${side}`}>

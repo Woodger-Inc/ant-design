@@ -118,6 +118,7 @@ export function connectSplitterDrag(
     view.removeEventListener('mouseup', finish);
     view.removeEventListener('touchmove', handleTouchMove);
     view.removeEventListener('touchend', finish);
+    view.removeEventListener('touchcancel', finish);
   }
 
   // Publishes the lazy result before clearing the preview and completes the gesture connection.
@@ -148,6 +149,7 @@ export function connectSplitterDrag(
     view.addEventListener('mouseup', finish);
     view.addEventListener('touchmove', handleTouchMove);
     view.addEventListener('touchend', finish);
+    view.addEventListener('touchcancel', finish);
   }
 
   // Begins an accessible gesture and takes into account the possible disconnection from the start callback.

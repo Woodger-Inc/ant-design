@@ -17,8 +17,8 @@ export function connectSliderRangeDrag(
     }
     active = false;
     document.removeEventListener('pointermove', handleMove);
-    document.removeEventListener('pointerup', handleEnd);
-    document.removeEventListener('pointercancel', handleCancel);
+    document.removeEventListener('pointerup', handleEnd, true);
+    document.removeEventListener('pointercancel', handleCancel, true);
     if (node.hasPointerCapture(start.pointerId)) node.releasePointerCapture(start.pointerId);
   }
   // Delivers the movement only to the pointer that started the drag and suppresses the native action.
@@ -26,7 +26,7 @@ export function connectSliderRangeDrag(
     if (event.pointerId !== start.pointerId) {
       return;
     }
-    event.preventDefault();
+    if (event.cancelable) event.preventDefault();
     move(event);
   }
   // Finishes the drag for the original pointer after the release of the takeover and subscriptions.
@@ -34,7 +34,7 @@ export function connectSliderRangeDrag(
     if (event.pointerId !== start.pointerId) {
       return;
     }
-    event.preventDefault();
+    if (event.cancelable) event.preventDefault();
     cleanup();
     finish(event);
   }
@@ -47,8 +47,8 @@ export function connectSliderRangeDrag(
     cancel();
   }
   document.addEventListener('pointermove', handleMove, { passive: false });
-  document.addEventListener('pointerup', handleEnd);
-  document.addEventListener('pointercancel', handleCancel);
+  document.addEventListener('pointerup', handleEnd, true);
+  document.addEventListener('pointercancel', handleCancel, true);
   // DispatchEvent does not create an active native pointer for setPointerCapture.
   if (start.isTrusted) node.setPointerCapture(start.pointerId);
   return cleanup;
@@ -65,12 +65,12 @@ export function connectSliderRangeInput(
   // Transmits the touch start into the general model and suppresses the native range change.
   function handleStart(event: TouchEvent) {
     handlers.start(event as TouchEvent & { currentTarget: HTMLInputElement; });
-    event.preventDefault();
+    if (event.cancelable) event.preventDefault();
   }
   // Transmits touch move with the current range general drag and cancels the native slider movement.
   function handleMove(event: TouchEvent) {
     handlers.move(event as TouchEvent & { currentTarget: HTMLInputElement; });
-    event.preventDefault();
+    if (event.cancelable) event.preventDefault();
   }
   node.addEventListener('touchstart', handleStart, { passive: false });
   node.addEventListener('touchmove', handleMove, { passive: false });
