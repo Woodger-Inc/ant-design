@@ -164,12 +164,12 @@ Read `current.token` in markup or in `$derived`. Destructuring it as
 | --- | --- |
 | `token` | Computed values from the nearest provider, including component overrides. |
 | `cssVar` | Tokens as used in CSS. For example, `current.cssVar.colorPrimary` contains a `var(…)` reference. Numeric responsive grid breakpoints retain their values. |
-| `hashId` | Theme CSS class. `hashed: false` returns an empty string. |
+| `hashId` | Theme CSS class. `hashed: false` returns an empty string. The class depends on the pinned Ant Design version. |
 | `theme` | Algorithm object with `id` and `getDerivativeToken()`. |
 
 Outside the component tree, use the static calculation for a configuration.
-ConfigProvider uses the standard algorithm for `algorithm: []`. The static
-calculation throws a `TypeError` for an empty array. [`theme.getDesignToken()`](design-tokens.md)
+ConfigProvider and [`theme.getDesignToken()`](design-tokens.md) both use the
+default algorithm for `algorithm: []`.
 
 ## Component index
 
@@ -424,7 +424,8 @@ and font. Explicit border settings take priority. When rendered to an external
 
 | `components.Alert` token | Effect |
 | --- | --- |
-| `borderRadius` | Alert radius, defaulting to `borderRadiusLG`. |
+| `containerBorderRadius` | Alert radius, defaulting to `borderRadiusLG`. |
+| `borderRadius` | Compatibility fallback when set explicitly and `containerBorderRadius` is absent. |
 | `defaultPadding` | Padding for a short alert. |
 | `withDescriptionPadding` | Padding for an alert with a description. |
 | `withDescriptionIconSize` | Icon size for an alert with a description. |

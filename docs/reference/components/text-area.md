@@ -86,15 +86,15 @@ showCount, including explicitly passed show:undefined. Both formatters receive
 receives the current formatter data. The counter adds no live region.
 [React comparison and hydration](../../../tests/browser/input/input-count-content.spec.ts)
 
-AllowClear accepts a boolean or { disabled, clearIcon }. The icon accepts text,
-numbers, snippets, and nested readonly arrays. Omitted icon and disabled settings inherit
+`allowClear` accepts a boolean or `{ disabled, clearIcon, tabIndex, label }`.
+`disabled: true` removes the button. The icon accepts text,
+numbers, snippets, and nested readonly arrays. Omitted settings inherit
 ConfigProvider.textArea.allowClear. Explicit false disables clearing, and an
 object with disabled=false overrides context disabled. As upstream does, the
 button stays mounted with a hidden class for an empty, disabled, or readonly
 value. Pointerdown preserves focus. Clearing focuses the textarea and calls
 onValueChange(''), onChange with type=click, and onClear in order. It leaves
-native oninput to native input events. An explicit falsy clearIcon uses the
-upstream '✖'. Set dimensions and line height for a text icon because the
+native oninput to native input events. A numeric zero renders as text. Other empty icons use '✖'. Set dimensions and line height for a text icon because the
 upstream button uses line-height:0 for SVG.
 
 OnChange receives an object with a cloned textarea as target and currentTarget

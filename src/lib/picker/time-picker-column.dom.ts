@@ -179,5 +179,11 @@ export function connectTimePickerColumn(
     column.removeEventListener('scroll', handleScroll);
   }
 
-  return { disconnect, pauseSelection };
+  /** Let the keyboard reveal a row without selecting it or scrolling back to the prior value. */
+  function keepFocusedRow() {
+    stopScroll();
+    pauseSelection();
+  }
+
+  return { disconnect, pauseSelection, keepFocusedRow };
 }

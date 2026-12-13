@@ -14,7 +14,7 @@
 @import './vendor/wave.css';
 @import './input-number/input-number.css';
 @import './slider/slider.css';
-@import './vendor/tooltip.css';
+@import './tooltip/tooltip.css';
 @import './vendor/popover.css';
 @import './vendor/popconfirm.css';
 @import './popup/overlay-motion.css';

@@ -63,4 +63,4 @@ export interface StepsProps extends Omit<
 }
 
 /** General classes/styles; Timeline inherits only class/style as internal Steps in source. */
-export type StepsConfig = Pick<StepsProps, 'class' | 'style' | 'classNames' | 'styles'>;
+export type StepsConfig = Pick<StepsProps, 'variant' | 'class' | 'style' | 'classNames' | 'styles'>;

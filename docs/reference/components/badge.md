@@ -43,11 +43,10 @@ SingleNumber algorithm. Direction follows changes in the
 absolute count. Transitions between 9 and 0 and changes in
 length retain digits by position from the right. Signs and
 nonnumeric characters stay static. Rapid changes use the
-previous value and count as upstream. An unchanged digit on its
-own does not update the previous count. `transitionend` finishes
-the move, with a 1000ms fallback if the event does not arrive.
-The timer is cleared when a digit's numeric value changes or
-the digit is removed. SSR renders initial settled units without
+last settled digit. A stationary digit records the new count
+immediately, so the units in 17 → 7 → 8 roll upward. A moving
+digit settles on `transitionend` or after a 1000ms fallback.
+A new count, completion or removal cancels the previous timer. SSR renders initial settled units without
 timers. Browser mount retains their DOM. Reduced motion disables
 transitions. With the existing numeric API, offset changes
 immediately. The native outer ScrollNumber offset is independent

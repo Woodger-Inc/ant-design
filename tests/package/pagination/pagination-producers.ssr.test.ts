@@ -17,12 +17,22 @@ it('builds the window before suppressing unrelated page controls', () => {
   const markup = body.replace(/<!--[\s\S]*?-->/g, '').replace(/>\s+</g, '><');
 
   expect(markup).toMatch(/class="ant-pagination-total-text\b[^"]*">0<\/li>/);
-  expect(markup).toMatch(/ant-pagination-item-4\b/);
+  expect(markup).not.toMatch(/ant-pagination-item-(4|5)\b/);
   expect(markup).toMatch(/ant-pagination-item-7 ant-pagination-item-before-jump-next\b/);
-  expect(markup).not.toMatch(/ant-pagination-item-5\b|ant-pagination-jump-prev\b/);
-  expect(markup).not.toContain('data-ant-pagination-prev');
+  expect(markup).toMatch(/ant-pagination-jump-prev\b[^>]*><button[^>]*>0<\/button>/);
+  expect(markup).toMatch(/data-ant-pagination-prev[^>]*><button[^>]*>0<\/button>/);
   expect(markup).toMatch(/ant-pagination-jump-next-custom-icon\b[^>]*>0<button/);
   expect(markup).toMatch(/data-ant-pagination-options[^>]*><\/li>/);
+});
+
+it('keeps zero labels on all native navigation buttons', () => {
+  const { body } = render(Pagination, { props: {
+    total: 200, current: 6, showSizeChanger: false,
+    prevIcon: 0, nextIcon: 0, jumpPrevIcon: 0, jumpNextIcon: 0
+  } });
+
+  const markup = body.replace(/<!--[\s\S]*?-->/g, '');
+  expect(markup.match(/<button[^>]*data-ant-pagination-link[^>]*>0<\/button>/g)).toHaveLength(4);
 });
 
 it('gives showTotal the empty range and omits hidden item and selector output', () => {

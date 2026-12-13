@@ -9,10 +9,18 @@ import {
 /** SSR and reactive root style before semantic/user styles; compact native only gets metrics. */
 export function useComponentTheme(component: StyledComponent) {
   const context = useDesignTokenContext();
-  const explicitKeys = $derived(component === 'Notification'
-    ? (['colorSuccessBg', 'colorErrorBg', 'colorInfoBg', 'colorWarningBg'] as const)
-      .filter(key => context.config.components?.Notification?.[key] !== undefined)
-    : []);
+  const explicitKeys = $derived.by(() => {
+    if (component === 'Alert') {
+      // The component algorithm also produces a borderRadius. Only the caller can opt into the alias.
+      return context.config.components?.Alert?.borderRadius !== undefined ? ['borderRadius'] : [];
+    }
+    if (component === 'Notification') {
+      return (['colorSuccessBg', 'colorErrorBg', 'colorInfoBg', 'colorWarningBg'] as const)
+        .filter(key => context.config.components?.Notification?.[key] !== undefined);
+    }
+
+    return [];
+  });
   const style = $derived(context.enabled
     ? componentThemeStyle(component, context.state.token, context.state.prefix, explicitKeys)
     : context.config.compact ? compactComponentThemeStyle(component, context.state.token) : undefined);

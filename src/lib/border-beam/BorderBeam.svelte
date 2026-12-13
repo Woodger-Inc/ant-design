@@ -17,6 +17,7 @@
     children,
     color,
     count = 1,
+    items,
     duration,
     lineWidth,
     outset,
@@ -37,6 +38,10 @@
   let options = $derived({
     color: Array.isArray(color) ? color.map(item => ({ ...item })) : color,
     count,
+    items: items?.map(item => ({
+      ...item,
+      color: Array.isArray(item.color) ? item.color.map(stop => ({ ...stop })) : item.color
+    })),
     rootPrefix,
     duration,
     lineWidth,

@@ -119,6 +119,7 @@ interface CascaderSemanticState {
 export interface CascaderSemantic {
   props: CascaderSemanticState & {
     multiple?: boolean;
+    checkStrictly?: boolean;
     options?: readonly CascaderOptionData[];
     value?: CascaderValue<boolean, CascaderPathSegment>;
     open?: boolean;
@@ -164,8 +165,10 @@ export interface CascaderConfig {
   styles?: CascaderStyles;
   expandIcon?: CascaderContent;
   loadingIcon?: CascaderContent;
+  allowClear?: boolean | SelectAllowClear;
   clearIcon?: CascaderContent;
   removeIcon?: SelectTagRemoveIcon;
+  suffix?: SelectRenderNode<SelectSuffixInfo>;
   suffixIcon?: CascaderContent;
   searchIcon?: CascaderContent;
 }
@@ -255,6 +258,8 @@ export interface CascaderPanelProps<
   defaultValue?: CascaderSelection<OptionType, Multiple, ValueField>;
   /** @defaultValue false */
   multiple?: Multiple;
+  /** In multiple mode, keep each checked path independent and ignore showCheckedStrategy. */
+  checkStrictly?: boolean;
   /** Clearing yields undefined in single mode and an empty array in multiple mode. Missing options are preserved. */
   onChange?: (
     value: CascaderSelection<OptionType, Multiple, ValueField>
@@ -304,12 +309,12 @@ export interface CascaderProps<
   /** @defaultValue false */
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
-  /** Object form sets the accessible label and uses × when its clear icon is falsy. @defaultValue true */
+  /** Customize the clear action. A zero icon renders as text. @defaultValue true */
   allowClear?: boolean | SelectAllowClear;
   onClear?: () => void;
   placeholder?: CascaderContent;
   prefix?: CascaderContent;
-  /** Content or a producer with selector state. A nullish prop uses the existing suffix icon. */
+  /** Content or a state-aware producer. null hides the glyph, undefined allows suffixIcon. */
   suffix?: SelectRenderNode<SelectSuffixInfo>;
   suffixIcon?: CascaderContent;
   /** Content, snippet, or a descriptor that renders a removable tag's glyph. */

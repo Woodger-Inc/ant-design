@@ -64,12 +64,12 @@
       'data-revision': revision,
       onFocus(event) {
         const input = event.currentTarget;
-        const index = Number(input.getAttribute('aria-label')?.split(' ').at(-1)) - 1;
+        const index = Number(input.getAttribute('aria-label')?.split(' ')[1]) - 1;
         events.push(['focus', revision, index, input.isConnected]);
         revise('focus', revision, index);
       },
       onBlur(event) {
-        const index = Number(event.currentTarget.getAttribute('aria-label')?.split(' ').at(-1)) - 1;
+        const index = Number(event.currentTarget.getAttribute('aria-label')?.split(' ')[1]) - 1;
         events.push(['blur', revision, index]);
       },
       onInput(cells) {

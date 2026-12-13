@@ -12,20 +12,33 @@ const menuInfo = (isSelected = false): SelectMenuItemIconInfo<string | number> =
 });
 
 describe('resolveSelectSuffix', () => {
-  it('keeps raw scalar visibility distinct from the root suffix class', () => {
-    for (const suffix of [false, 0, '']) {
+  it('keeps validation feedback alongside authored suffixes', () => {
+    for (const suffix of [false, 0, '', 'Suffix']) {
       expect(resolveSelectSuffix({ suffix, info: suffixInfo(), hasFeedback: true }, defaults))
-        .toEqual({ content: suffix, appendFeedback: false, hasSuffix: true, visible: false });
+        .toEqual({ content: suffix, appendFeedback: true, hasSuffix: true, visible: true });
     }
   });
 
-  it('retains the wrapped affix for false, zero, empty string and context null', () => {
-    for (const suffixIcon of [false, 0, '']) {
-      expect(resolveSelectSuffix({ suffixIcon, info: suffixInfo() }, defaults))
-        .toEqual({ content: suffixIcon, appendFeedback: false, hasSuffix: true, visible: true });
+  it('renders zero and suppresses empty affixes from both suffix APIs', () => {
+    for (const content of [false, null, 0, '']) {
+      const visible = content === 0;
+      for (const input of [{ suffixIcon: content }, { suffix: content }, { context: { suffix: content } }]) {
+        expect(resolveSelectSuffix({ ...input, info: suffixInfo() }, defaults))
+          .toEqual({ content, appendFeedback: false, hasSuffix: visible, visible });
+      }
     }
-    expect(resolveSelectSuffix({ context: { suffixIcon: null }, info: suffixInfo() }, defaults))
-      .toEqual({ content: null, appendFeedback: false, hasSuffix: true, visible: true });
+  });
+
+  it('uses provider suffix producers only in place of the default arrow', () => {
+    const context = { suffix: (info: SelectSuffixInfo) => info.searchValue, suffixIcon: 'legacy' };
+    const info = suffixInfo();
+    expect(resolveSelectSuffix({ context, info }, defaults).content).toBe('query');
+    expect(resolveSelectSuffix({ context, info: suffixInfo({ loading: true }) }, defaults).content)
+      .toBe('loading');
+    expect(resolveSelectSuffix({ context, info: suffixInfo({ open: true }) }, defaults).content)
+      .toBe('search');
+    expect(resolveSelectSuffix({ context, info, suffixIcon: 'local' }, defaults).content)
+      .toBe('local');
   });
 
   it('hides local null but retains feedback independently', () => {
@@ -38,7 +51,7 @@ describe('resolveSelectSuffix', () => {
       { suffixIcon: null, hasFeedback: true, info: suffixInfo() },
       defaults
     ))
-      .toEqual({ content: false, appendFeedback: true, hasSuffix: true, visible: true });
+      .toEqual({ content: null, appendFeedback: true, hasSuffix: true, visible: true });
   });
 
   it('calls a raw producer once with five own fields and an unbound receiver', () => {
@@ -66,15 +79,15 @@ describe('resolveSelectSuffix', () => {
     expect(result).toEqual({ content: [], appendFeedback: false, hasSuffix: true, visible: true });
   });
 
-  it('does not compose feedback or a fallback after a raw undefined result', () => {
+  it('keeps feedback without substituting a fallback after a raw undefined result', () => {
     expect(resolveSelectSuffix(
       { suffix: () => undefined, suffixIcon: 'own', hasFeedback: true, info: suffixInfo() },
       defaults
     ))
-      .toEqual({ content: undefined, appendFeedback: false, hasSuffix: false, visible: false });
+      .toEqual({ content: undefined, appendFeedback: true, hasSuffix: true, visible: true });
   });
 
-  it('falls through nullish raw suffix and preserves local loading priority', () => {
+  it('treats an explicit null suffix as final and preserves local loading priority', () => {
     expect(resolveSelectSuffix(
       {
         suffix: null,
@@ -84,7 +97,7 @@ describe('resolveSelectSuffix', () => {
       },
       defaults
     ).content)
-      .toBe('own');
+      .toBeNull();
     expect(resolveSelectSuffix(
       {
         loadingIcon: false,
@@ -163,14 +176,16 @@ describe('resolveSelectMenuIcon', () => {
     expect(calls).toBe(0);
   });
 
-  it('retains falsy static content on unselected rows without using a fallback', () => {
-    for (const content of [null, false, 0, '']) {
+  it('reserves a static zero icon for selected rows and keeps empty states distinct', () => {
+    for (const content of [null, false, '']) {
       expect(resolveSelectMenuIcon(content, undefined, 'default', menuInfo())).toEqual({
         visible: true,
         content,
         fallback: false
       });
     }
+    expect(resolveSelectMenuIcon(0, undefined, 'default', menuInfo()).visible).toBe(false);
+    expect(resolveSelectMenuIcon(0, undefined, 'default', menuInfo(true)).content).toBe(0);
     expect(resolveSelectMenuIcon([], undefined, 'default', menuInfo())).toEqual({
       visible: false,
       content: undefined,
@@ -272,7 +287,7 @@ describe('resolveSelectRemoveIcon', () => {
 });
 
 describe('resolveSelectClear', () => {
-  it('uses the default icon for boolean true and raw multiplication sign for an object', () => {
+  it('resolves clear button fields independently even for boolean true', () => {
     const input = { displayCount: 1, searchValue: '' };
 
     expect(resolveSelectClear({ ...input, allowClear: true }, 'filled-circle'))
@@ -281,11 +296,20 @@ describe('resolveSelectClear', () => {
       { ...input, allowClear: {}, contextAllowClear: { clearIcon: 'context', label: 'Context' } },
       'filled-circle'
     ))
-      .toEqual({ visible: true, content: '×', label: 'Clear' });
+      .toEqual({ visible: true, content: 'context', label: 'Context' });
+
+    const contextAllowClear = { disabled: true, label: 'Shared', tabIndex: -1 };
+    const inherited = { ...input, contextAllowClear };
+    expect(resolveSelectClear({ ...inherited, allowClear: true }, 'icon').visible).toBe(false);
+    expect(resolveSelectClear({ ...inherited, allowClear: { disabled: false } }, 'icon'))
+      .toEqual({ visible: true, content: 'icon', label: 'Shared', tabIndex: -1 });
+    expect(resolveSelectClear({
+      ...inherited, allowClear: { disabled: false, clearIcon: 0, tabIndex: 0 }
+    }, 'icon')).toEqual({ visible: true, content: 0, label: 'Shared', tabIndex: 0 });
   });
 
-  it('uses icon truthiness while preserving empty labels and a localized default', () => {
-    for (const clearIcon of [undefined, null, false, 0, '']) {
+  it('preserves empty labels and a localized default', () => {
+    for (const clearIcon of [null, false, '']) {
       expect(resolveSelectClear(
         { allowClear: { clearIcon, label: '' }, displayCount: 1, searchValue: 'a' },
         'unused',

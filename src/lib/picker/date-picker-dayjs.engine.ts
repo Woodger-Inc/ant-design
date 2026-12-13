@@ -1,5 +1,5 @@
 // Implements GenerateConfig with Dayjs. Normalizes the locale and values from another Dayjs
-// instance before adapter operations. The Day.js adapter follows @rc-component/picker 1.12.2. MIT,
+// instance before adapter operations. The Day.js adapter follows @rc-component/picker 1.17.0. MIT,
 // vendor/LICENSE.rc-picker.
 import dayjs, { type Dayjs } from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat.js';
@@ -48,21 +48,25 @@ const own = (value: Dayjs) => !dayjs.isDayjs(value) || value instanceof dayjs
   : dayjs(value.valueOf());
 
 // Uses Dayjs to check whether the text exactly matches the format.
-const parseStrictDayjs = (text: string, format: string) => dayjs(text, format, true);
+const parseStrictDayjs = (text: string, format: string, locale: string) =>
+  dayjs(text, format, locale, true);
 
 // Returns the first match in the field's locale. The week branch ends the search.
 export function parseDayjsInput(
   locale: string,
   text: string,
   formats: readonly string[],
-  parseFormat: (text: string, format: string) => Dayjs | null = parseStrictDayjs
+  parseFormat: (text: string, format: string, locale: string) => Dayjs | null = parseStrictDayjs
 ): Dayjs | null {
+  // Resolve unloaded language packs the same way Day.js resolves them for display.
+  const language = dayjs().locale(localeName(locale)).locale();
+
   for (const format of formats) {
     if (format.includes('wo') || format.includes('Wo')) {
       const [year, week] = text.split('-');
       const requestedYear = Number(year);
       const usesWeekYear = format.replace(/\[[^\]]*\]/g, '').includes('gggg');
-      const first = dayjs(year, 'YYYY').startOf('year').locale(localeName(locale));
+      const first = dayjs(year, 'YYYY').startOf('year').locale(language);
       for (let n = 0; n <= 52; n++) {
         const candidate = first.add(n, 'week');
         if (candidate.format('Wo') !== week) {
@@ -76,7 +80,7 @@ export function parseDayjsInput(
       }
       return null;
     }
-    const date = parseFormat(text, format)?.locale(localeName(locale));
+    const date = parseFormat(text, format, language);
     if (date?.isValid()) {
       return date;
     }

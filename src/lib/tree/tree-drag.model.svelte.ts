@@ -98,14 +98,14 @@ export function createTreeDrag<Data extends object>(options: TreeDragOptions<Dat
     const element = event.currentTarget;
     owner = element instanceof Element ? element.ownerDocument.defaultView : null;
     owner?.addEventListener('dragend', windowEnd);
-    options.props().onDragStart?.({ event, node: snapshot });
     try {
-      // Firefox requires recording DataTransfer; readonly transfer can reject it.
+      // Firefox needs a payload. Seed it before the owner writes custom drag data.
       event.dataTransfer?.setData('text/plain', '');
     }
     catch {
       // Browser restriction does not cancel the started drag.
     }
+    options.props().onDragStart?.({ event, node: snapshot });
     if (event.defaultPrevented) clean();
   }
 

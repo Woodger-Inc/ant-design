@@ -203,6 +203,9 @@ The upstream reference uses `role="alert"`, a neutral default for
 runs of the original build, closing by key, calling a handle, and
 FIFO eviction removed messages without `onClose` or completion
 of `then`. Automatic close produced both events. Svelte retains
-handle completion and `onClose` for programmatic close.
+handle completion and `onClose` for programmatic close. React 6.7.3 now
+settles the first static handle when closed before mount. Closing it after
+the notice becomes visible still showed neither event in the
+[follow-up comparison](../ant-design-porting/upgrade-6.7.3.md#rechecking-previous-differences).
 [Upstream measurements](../../../tests/browser/fixtures/ant-design-message-api-reference.json) · [Browser test](../../../tests/browser/message/message-api.spec.ts) ·
 [SSR and type tests](../../../tests/package/message/message-api.ssr.test.ts)

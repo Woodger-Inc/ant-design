@@ -74,6 +74,16 @@ describe('Alert public package SSR', () => {
     expect(suppressed).toContain('data-ant-alert-part="icon"');
   });
 
+  it('distinguishes explicit component radii from those derived by an algorithm', () => {
+    const renderTheme = (theme: string) => render(AlertSourceCase, {
+      props: { sample: { name: 'radius', props: { title: 'Notice' }, theme } }
+    }).body;
+
+    expect(renderTheme('algorithm')).toContain('--ant-alert-container-border-radius:8px');
+    expect(renderTheme('equal')).toContain('--ant-alert-container-border-radius:6px');
+    expect(renderTheme('zero')).toContain('--ant-alert-container-border-radius:0px');
+  });
+
   it('prepares four tokens and prefix CSS without DOM, refs, timers or callbacks', () => {
     vi.useFakeTimers();
     try {
@@ -82,6 +92,7 @@ describe('Alert public package SSR', () => {
       } } });
 
       expect(body).toContain('--ant-alert-border-radius:19px');
+      expect(body).toContain('--ant-alert-container-border-radius:19px');
       expect(body).toContain('--ant-alert-default-padding:13px 17px');
       expect(body).toContain('--ant-alert-with-description-padding:23px 27px');
       expect(body).toContain('--ant-alert-with-description-icon-size:37px');

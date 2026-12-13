@@ -70,6 +70,17 @@
   let hasGrid = $derived(containGrid ?? detectedGrid);
   let tabs = $derived(cardTabItems(tabList));
   const controlledTabKey = $derived(providedActiveTabKey ?? tabProps.activeKey);
+  // Tabs captures this pair before writing the binding. Its setter can replace or
+  // unmount the owner synchronously, but the original request still has both listeners.
+  const handleTabChange = $derived.by(() => {
+    const nested = tabProps.onChange;
+    const notify = onTabChange;
+
+    return (key: string) => {
+      nested?.(key);
+      notify?.(key);
+    };
+  });
   let retainedTabKey = $state<string>();
   let active = true;
   let info = $derived(
@@ -216,7 +227,7 @@
       {#if tabList}<Tabs size={mergedSize === 'small' ? 'small' : 'large'} {...tabProps}
         data-ant-card-head-tabs items={tabs}
         bind:activeKey={readTabKey, writeTabKey} defaultActiveKey={defaultActiveTabKey ?? tabProps.defaultActiveKey}
-        {tabBarExtraContent} class={`${prefixCls}-head-tabs`} onChange={onTabChange} />{/if}
+        {tabBarExtraContent} class={`${prefixCls}-head-tabs`} onChange={handleTabChange} />{/if}
     </div>
   {/if}
   {#if cardHasContent(cover)}<div class={[`${prefixCls}-cover`, classes.cover]}

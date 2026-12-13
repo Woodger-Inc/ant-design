@@ -46,7 +46,13 @@ for its field. Its size changer keeps a separate Select configuration.
 
 Card has local outlined and borderless variants. As upstream does, Card keeps its
 border for inherited filled and underlined settings. These settings share the same
-Card appearance. Button, Tag, and SpaceAddon use their own rules for variants.
+Card appearance.
+
+Button, Tag, Steps, Alert, Timeline and Divider follow the same priority
+order. If the selected variant is unsupported, the component uses its own
+default. Button also resolves `type`, `color` and `danger`. Use Divider's
+`variant` or `ConfigProvider.divider.variant` for dotted and dashed rules.
+SpaceAddon keeps its own variant settings.
 
 ColorPicker sets its internal format selector to borderless, matching upstream
 ColorInput. This local rule takes effect in any Form or ConfigProvider. The other
@@ -74,8 +80,9 @@ Card and Meta also support class, style, and semantic configuration. [Card](comp
 configures `getMentions`. Form's `component` accepts `form` or `false`. Arbitrary wrapper
 tags are outside the supported API.
 
-The reference is the unchanged Ant Design 6.6.8 UMD bundle from the pinned npm archive.
-The reference matrix records raw computed colors, borders, and classes for all consumers.
+The [6.7.3 comparison](../../tests/reference/ant-design-upgrade-controls-6.7.3.json)
+covers the extended variant settings. The 6.6.8 reference matrix records the
+original computed colors, borders, and classes for form controls.
 Priority is covered by unit tests, the public SSR package by package tests, and appearance,
 updates, and isolation by browser tests. [Reference matrix](../../tests/browser/fixtures/ant-design-config-variants-reference.json) ·
 [Unit tests](../../src/lib/config-provider/variant.engine.test.ts) ·

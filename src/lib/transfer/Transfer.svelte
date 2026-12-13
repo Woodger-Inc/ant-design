@@ -70,7 +70,7 @@
   let prefixStyleScope = $derived(`transfer-prefix:${prefix}:${rootPrefix}`
     + (iconPrefix === undefined ? '' : `:${iconPrefix}`));
   let disabled = $derived(props.disabled ?? form?.disabled ?? config.componentDisabled);
-  let status = $derived(props.status || ('status' in itemStatus ? itemStatus.status : field?.status));
+  let status = $derived(props.status ?? ('status' in itemStatus ? itemStatus.status : field?.status));
   let keyedRecords = $derived(transferRecords(props.dataSource ?? [], props.rowKey));
   let data = $derived(transferData(keyedRecords, props.targetKeys ?? []));
   let selected = $derived(props.selectedKeys ?? localSelected);

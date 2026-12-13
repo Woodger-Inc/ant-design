@@ -81,8 +81,8 @@ OnChange(checked, event) and onClick(checked, event) receive a native MouseEvent
 or KeyboardEvent with the button as currentTarget. A click runs the native
 onclick first, which can cancel the toggle, followed by onCheckedChange,
 onChange, and onClick. ArrowLeft sets false and ArrowRight sets true, including
-in RTL. Repeating the arrow calls onChange even when the state matches, as in
-rc-switch, and leaves onClick untouched. OnKeyDown and native onkeydown run
+in RTL. Repeating an arrow for the current state leaves `onChange` and `onClick`
+untouched. OnKeyDown and native onkeydown run
 after arrow handling. External updates and reset leave these callbacks untouched.
 An initiated toggle retains its callbacks when the binding or an earlier handler
 synchronously changes props or removes the button. The change and click or key

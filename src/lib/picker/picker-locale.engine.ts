@@ -3,6 +3,7 @@
 import type { DatePickerLocale, DatePickerPicker } from './date-picker.types';
 import { datePickerEnUS } from './date-picker.locale';
 import type { PickerLocale } from './picker-locale.types';
+import type { TimePickerUnit } from './time-picker.types';
 
 type PickerMode = DatePickerPicker | 'time';
 
@@ -58,4 +59,21 @@ export function fillPickerLocale(locale: PickerLocale, timeFormat = 'HH:mm:ss'):
     cellQuarterFormat: locale.cellQuarterFormat || '[Q]Q',
     cellDateFormat: locale.cellDateFormat || 'D'
   };
+}
+
+/** Builds one formatter per column, including columns with a thousand millisecond rows. */
+export function timeUnitFormatter(locale: string, unit: TimePickerUnit) {
+  const options = { style: 'unit', unit, unitDisplay: 'long' } as const;
+  try {
+    const formatter = new Intl.NumberFormat(locale.replaceAll('_', '-'), options);
+    return formatter;
+  }
+  catch (error) {
+    // Custom adapters can supply language keys that are not valid BCP 47 tags.
+    if (!(error instanceof RangeError)) {
+      throw error;
+    }
+    const fallback = new Intl.NumberFormat('en-US', options);
+    return fallback;
+  }
 }

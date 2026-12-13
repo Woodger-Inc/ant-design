@@ -19,6 +19,16 @@ the button itself, it gets the class `save-button`.
 
 ## Components and inheritance
 
+The global `variant` also applies to Button, Tag, Steps, Alert, and Timeline.
+Each component accepts only its own supported variants. Configure the separator
+independently with `divider={{ variant: 'dotted' }}`.
+
+Use `autoComplete.allowClear`, `treeSelect.allowClear`, and `cascader.allowClear`
+to configure clear actions by family. `select.autoComplete` sets the browser
+autocomplete attribute on the search editor. Locale settings supply
+`global.clear`, `Input.otpCell`, and the Splitter collapse labels.
+[React comparison](../../tests/reference/ant-design-upgrade-controls-6.7.3.json)
+
 `image` supplies classes, CSS, and fallback for Image. Image and ImagePreviewGroup
 use its viewer slots, mask, and close icon defaults. A nested provider with an
 explicit `image` object replaces the inherited record. [Image configuration](components/image.md#semantics-and-provider-defaults)

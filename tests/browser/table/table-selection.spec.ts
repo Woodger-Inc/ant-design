@@ -117,19 +117,38 @@ for (const { profile, states } of source.cases) {
 test('Table selection menu works by keyboard and restores trigger focus', async ({ page }) => {
   await page.goto('/?fixture=table-selection&profile=menu');
   const trigger = page.getByRole('button', { name: commands });
+  await expect(trigger).toHaveAttribute('aria-haspopup', 'menu');
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false');
 
   await trigger.press('ArrowDown');
+  await expect(trigger).toHaveAttribute('aria-expanded', 'true');
   const all = page.getByRole('menuitem', { name: 'Select all data' });
   await expect(all).toBeFocused();
   await all.press('Enter');
 
   await expect(trigger).toBeFocused();
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false');
   await expect(page.getByLabel('Choose 1')).toBeChecked();
   await expect(page.getByLabel('Choose 2')).toBeDisabled();
   await expect(page.locator('#table-selection-events')).toContainText(
     '["change","all",[0,1,3,4,5,7]'
   );
 });
+
+for (const key of ['Enter', 'Space']) {
+  test(`opens the selection commands with ${key}`, async ({ page }) => {
+    await page.goto('/?fixture=table-selection&profile=menu');
+    const trigger = page.getByRole('button', { name: commands });
+
+    await trigger.press(key);
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.getByRole('menuitem', { name: 'Select all data' })).toBeVisible();
+
+    await page.keyboard.press('Escape');
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    await expect(trigger).toBeFocused();
+  });
+}
 
 test('virtual Table keeps selection outside its DOM window and forwards control attributes', async ({
   page

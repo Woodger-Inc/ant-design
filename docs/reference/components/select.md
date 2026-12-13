@@ -363,8 +363,10 @@ optional timer when the setting changes to a boolean.
 the inner holder's native scroll event, with its `div` as
 `currentTarget` and `this`. With `virtual=true`, the accessible
 listbox includes neighbors of the active option and the
-visible window contains measured rows. `virtual=false`
-puts every option in the listbox.
+visible window contains measured rows. A virtual group announces
+its `title` or label. Numeric labels, including zero, are announced.
+`aria-posinset` and `aria-setsize` count options across the filtered
+list, excluding group headings. `virtual=false` puts every option in the listbox.
 
 `bind:this` exposes `SelectRef` or `AutoCompleteRef` with
 `focus(FocusOptions)`, `blur()`, and `scrollTo(config)`.
@@ -506,7 +508,9 @@ Pointer and keyboard actions retain their own triggers. A pointer press
 on a closed standard selector can request opening twice, through focus
 and through the press. A replacement root keeps its click toggle, which
 can close a popup just opened by focus. For ordinary native blur, the default
-editor reports the close before `onBlur`. Presses on the
+editor reports the close before `onBlur`. Returning focus immediately after
+`blur()` on an uncontrolled multiple Select does not undo that close.
+React 6.7.3 can leave the popup open in this sequence. Presses on the
 [popup padding](#mouse-boundary) defer the close until focus settles.
 An outside press that moves focus produces one close request. Blur caused by
 removing the field in that request's handler belongs to the same request.
@@ -583,7 +587,6 @@ With empty results, `notFoundContent=null`, `false`, or the empty
 string hides the popup and retains raw `open` and input. A single
 field continues to display the query, including a controlled
 `searchValue`. The popup returns when options appear. Numeric 0 is visible.
-Upstream Select hides it due to a falsy check.
 `notFoundContent` accepts shared `RenderEmptyContent`,
 including booleans and readonly arrays. The form still resets
 multiple and tags without callbacks and closes `bind:open`.
@@ -782,8 +785,10 @@ SSR renders the supplied width without measuring.
 `classNames`, `styles`, `variant`, `showSearch`, icons, and
 boolean or object `allowClear`. Local values take precedence.
 An explicit nested select record replaces the parent.
-AutoComplete uses the same settings and retains its
-`allowClear=false` default.
+Select and AutoComplete inherit the browser completion token from
+`ConfigProvider.select.autoComplete`. Local `autoComplete` overrides
+the provider. The native `autocomplete` attribute takes priority.
+The default is `new-password`.
 
 ## Popup motion
 
@@ -818,19 +823,14 @@ and its focus. [React captures](../../../tests/reference/ant-design-select-popup
 
 Select and AutoComplete support `suffix`, `suffixIcon`,
 `loadingIcon`, `showSearch.searchIcon`, `menuItemSelectedIcon`,
-and `allowClear={boolean | { clearIcon, label }}`. In multiple
-and tags, Select also accepts `removeIcon`. Icons except
-`suffix` inherit from `ConfigProvider.select`, with local
-props taking precedence. A nested select record replaces
-its parent in full.
+and `allowClear`. In multiple and tags, Select also accepts
+`removeIcon`. A nested `ConfigProvider.select` replaces its parent in full.
 
-`suffixIcon` changes the default icon. Without a local
-value, loading uses `loadingIcon`, open search uses
-`searchIcon`, and the remaining cases use provider
-`suffixIcon` or the arrow. Local `suffixIcon={null}` hides
-the icon and retains its wrapper for Form feedback when
-present. `suffix` replaces all content including feedback.
-Its `null` or `undefined` returns to default resolution.
+Local `suffix` has priority over `suffixIcon`. With both undefined,
+Select uses `loadingIcon` when loading, `showSearch.searchIcon`
+during an open search, and otherwise the provider's `suffix`,
+its `suffixIcon`, or the down arrow. A null suffix hides the icon.
+Form feedback is independent and can appear alongside a custom suffix.
 
 `suffix`, `menuItemSelectedIcon`, and `removeIcon` accept a
 scalar, array, or pure function returning a scalar, array,
@@ -855,10 +855,8 @@ A suffix producer receives one new object with its own
 Missing `loading` remains `undefined`. The function also
 runs on closed controls and during SSR, so keep it pure.
 In AutoComplete, `searchValue` is the main `value` without
-temporary backfill. Omitted `suffixIcon` hides the default
-icon, including provider defaults. Own
-`suffixIcon={undefined}` enables default selection. A custom
-suffix and Form feedback work independently.
+temporary backfill. AutoComplete has no default arrow and ignores
+the provider's default suffix.
 
 With the standard editor, an outside click can blur the field and
 close the list in one Svelte update. The suffix receives `open: false`
@@ -871,19 +869,26 @@ A `menuItemSelectedIcon` producer gets
 `{ value, disabled, isSelected }` for each leaf option.
 `value` honors `fieldNames`, and `disabled` reflects row
 state and `maxCount`. AutoComplete passes `isSelected=false`.
-A static truthy icon is shown only on a selected option.
+A static icon, including `0`, is shown only on a selected option.
 A producer returning `undefined` uses the upstream fallback.
 A `removeIcon` producer receives a single `undefined` argument
 only for a regular closable tag's remove button. Custom
-`tagRender` and the summary tag do not call it. Default
-SVGs, wrapper classes, and mouse handling follow Ant Design
-6.6.8.
+`tagRender` and the summary tag do not call it. The default arrow,
+search and loading icons are hidden from assistive technology.
 
-An `allowClear` object replaces the button's content and
-accessible name. Falsy `clearIcon` uses `×`. `label=''` preserves
-the empty string. `null` and `undefined` use `Clear`.
-Boolean `true` retains the native localized name, as does the
-existing AutoComplete `clearIcon` Snippet without a label.
+`allowClear` accepts a boolean or an object with `clearIcon`, `label`,
+`tabIndex`, and `disabled`. Select inherits these fields from
+`ConfigProvider.select.allowClear` and AutoComplete from
+`ConfigProvider.autoComplete.allowClear`. Both default to off.
+`true` keeps inherited fields and `false` hides the button.
+A local object overrides individual fields. Use `disabled: false`
+to override a provider's `disabled: true`, or `tabIndex: -1` to
+omit the button from sequential keyboard navigation.
+An omitted icon uses the standard glyph. Zero renders as text,
+while `null`, `false`, and `''` use `×`. An omitted label uses
+the locale's clear label and `label: ''` preserves the empty string.
+[Provider, keyboard and virtual list tests](../../../tests/browser/select/select-controls.spec.ts)
+
 Clearing multiple or tags at `maxCount` clears selection
 and leaves the old search and `onSearch` untouched. The
 owner updates controlled search. Clearing a single selection

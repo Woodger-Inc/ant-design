@@ -1,6 +1,6 @@
 # Intentional differences from Ant Design React
 
-This guide compares `@woodger/antd` 0.2.2 with [Ant Design React 6.6.8](ant-design-porting/upstream.md).
+This guide compares `@woodger/antd` 0.2.3 with [Ant Design React 6.7.3](ant-design-porting/upstream.md).
 It explains the choices that affect application code, rendering and interaction.
 The [component catalog](components/readme.md) covers individual props and edge cases.
 The [coverage report](ant-design-porting/status.md) tracks missing features and partial matches
@@ -9,7 +9,7 @@ separately. Unresolved observations stay open until the expected behavior is est
 ## Imports and dependencies
 
 Ant Design React attaches related components to their parent, as in
-[`Input.Password`](https://github.com/ant-design/ant-design/blob/984592267de88fbf9cdaecc96a56629e721c709d/components/input/index.tsx).
+[`Input.Password`](https://github.com/ant-design/ant-design/blob/bf7ab6fd4f786344d96bc8b818e14bdb09150522/components/input/index.tsx).
 Attaching them at runtime keeps the entire family reachable when an application
 imports just the parent. We export independently usable components by name from
 `@woodger/antd` so bundlers can omit unused variants.
@@ -26,7 +26,7 @@ and [custom date adapters](components/date-picker.md#custom-date-type).
 
 ### Table controls
 
-[React Table](https://github.com/ant-design/ant-design/blob/984592267de88fbf9cdaecc96a56629e721c709d/components/table/InternalTable.tsx)
+[React Table](https://github.com/ant-design/ant-design/blob/bf7ab6fd4f786344d96bc8b818e14bdb09150522/components/table/InternalTable.tsx)
 includes pagination, column filter panels and a row selection menu. Disabling a
 control through props hides it at runtime. A bundler still has to keep the code
 available for later prop changes. In this package the application supplies each
@@ -63,7 +63,7 @@ such as `getMentions` does not require a stylesheet. Applications that explicitl
 - **Refs.** A component handle and a DOM node can expose different operations.
   For Input, `bind:this` gives the handle, `bind:inputElement` the editor and
   `bind:nativeElement` the root. [Ref types](components/readme.md#derive-component-types)
-- **Forms.** [React Form](https://github.com/ant-design/ant-design/blob/984592267de88fbf9cdaecc96a56629e721c709d/components/form/Form.tsx)
+- **Forms.** [React Form](https://github.com/ant-design/ant-design/blob/bf7ab6fd4f786344d96bc8b818e14bdb09150522/components/form/Form.tsx)
   defaults to horizontal layout. This package keeps its vertical
   default. Set `layout="horizontal"` to match React. A named FormItem can connect
   an editor through a `control` snippet, which makes prop and event forwarding explicit.
@@ -90,7 +90,11 @@ and [keyboard guide](keyboard.md).
 
 The [porting registry](ant-design-porting/registry.json) records the upstream behavior
 and the reason for each correction. The examples below link to the measurements or
-regression tests so the original result can be checked independently.
+regression tests so the original result can be checked independently. These
+observations are versioned. In 6.7.3 the React implementation also takes
+508 calls for the tree filter example. Svelte also keeps
+[DirectoryTree selection colors](components/tree.md#directorytree) together
+on hover despite a regression in 6.7.3. See the [new comparisons](ant-design-porting/upgrade-6.7.3.md#rechecking-previous-differences).
 
 | Case | Observed in React 6.6.8 or its dependencies | Svelte behavior |
 | --- | --- | --- |
@@ -104,7 +108,9 @@ regression tests so the original result can be checked independently.
 
 ## Scope
 
-The port targets the current API of the pinned release. It excludes deprecated APIs,
-including List, and the standalone `@ant-design/icons` package. Built-in component
+The port targets the current API of the pinned release. The deprecated List
+and the separate `@ant-design/icons` package remain outside the port.
+[Existing names deprecated in React 6.7](ant-design-porting/upgrade-6.7.3.md#compatibility)
+continue to work for existing callers. Built-in component
 icons remain available. See the [scope and evidence](ant-design-porting/readme.md#registry)
 and [size migration](current-size-observation.md).

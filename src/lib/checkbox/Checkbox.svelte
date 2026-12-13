@@ -28,6 +28,7 @@
   let {
     checked: providedChecked,
     checked = $bindable(),
+    indeterminate: suppliedMixed,
     indeterminate = $bindable(),
     value = 'on',
     nativeElement = $bindable(),
@@ -85,6 +86,7 @@
       name: nativeName
     }
   });
+  const semanticGroup = $derived(inGroup ? group : undefined);
   let contextClasses = $derived(typeof config.checkbox?.classNames === 'function'
     ? config.checkbox.classNames(info) : config.checkbox?.classNames);
   let localClasses = $derived(typeof props.classNames === 'function'
@@ -97,6 +99,7 @@
     componentTheme.style,
     contextStyles?.root,
     config.checkbox?.style,
+    semanticGroup?.styles?.item,
     localStyles?.root,
     props.style
   ) || undefined);
@@ -115,6 +118,10 @@
   $effect.pre(() => {
     // Native blur during keyed removal avoids reading the parent's disposed derived props.
     blurCallbacks = { onBlur: props.onBlur, onblur: props.onblur };
+  });
+
+  $effect(() => {
+    if (control) control.indeterminate = indeterminate ?? false;
   });
 
   $effect(() => {
@@ -217,7 +224,13 @@
       preventDefault: () => event.preventDefault()
     };
 
+    // Native activation clears the mixed state. A binding can accept that change,
+    // while a one-way owner can keep indeterminate set without another render.
     indeterminate = false;
+    if (suppliedMixed) {
+      indeterminate = true;
+      input.indeterminate = true;
+    }
     // Both callbacks report the toggle even when the owner restores a previous draft.
     onCheckedChange?.call(props, next);
     onChange?.call(props, change);
@@ -256,6 +269,7 @@
   config.checkbox?.class,
   props.class,
   contextClasses?.root,
+  semanticGroup?.classes?.item,
   localClasses?.root,
   props.rootClassName
 ]} style={rootStyle} onclick={clickLock.label} {@attach wave}
@@ -271,15 +285,17 @@
     indeterminate && `${prefix}-indeterminate`,
     resolvedDisabled && `${prefix}-disabled`,
     contextClasses?.icon,
+    semanticGroup?.classes?.itemIcon,
     localClasses?.icon
   ]} title={props.title}
-    style={inlineStyleText(contextStyles?.icon, localStyles?.icon) || undefined}>
+    style={inlineStyleText(
+        contextStyles?.icon, semanticGroup?.styles?.itemIcon, localStyles?.icon
+      ) || undefined}>
     <!-- svelte-ignore a11y_autofocus (Preserves public autoFocus and HTML autofocus.) -->
     <input {...attributes} bind:this={() => control, setControl} type="checkbox" class={`${prefix}-input`}
       id={inputId} name={nativeName} form={nativeForm}
       value={typeof value === 'boolean' ? String(value) : value} defaultChecked={resolvedDefault}
       bind:checked={() => resolvedChecked, setChecked}
-      bind:indeterminate={() => indeterminate ?? false, next => { indeterminate = next; }}
       disabled={resolvedDisabled} required={props.required ?? (inGroup ? false : field?.required)}
       autofocus={props.autoFocus ?? props.autofocus} tabindex={props.tabIndex ?? props.tabindex}
       aria-checked={indeterminate ? 'mixed' : resolvedChecked}
@@ -305,8 +321,12 @@
       }} />
   </span>
   {#if hasContentSlot(props.children)}
-    <span class={[`${prefix}-label`, contextClasses?.label, localClasses?.label]} data-ant-checkbox-label
-      style={inlineStyleText(contextStyles?.label, localStyles?.label) || undefined}>
+    <span class={[
+      `${prefix}-label`, contextClasses?.label, semanticGroup?.classes?.itemLabel, localClasses?.label
+    ]} data-ant-checkbox-label
+      style={inlineStyleText(
+        contextStyles?.label, semanticGroup?.styles?.itemLabel, localStyles?.label
+      ) || undefined}>
       {#if typeof props.children === 'function'}{@render props.children()}
       {:else}<RenderContent value={props.children} />{/if}
     </span>

@@ -370,24 +370,25 @@ test('Table retains its page and selected rows when its pager is detached', asyn
   const first = table.getByRole('checkbox', { name: 'Выбрать строку 1', exact: true });
 
   await first.check();
+  const selected = table.getByRole('checkbox', { name: 'Строка выбрана 1', exact: true });
   await toggle.uncheck();
 
   await expect(pager).toHaveCount(0);
   await expect(names).toHaveCount(4);
-  await expect(first).toBeChecked();
+  await expect(selected).toBeChecked();
 
   await toggle.check();
 
   await expect(pager.locator('[aria-current="page"]')).toHaveText('2');
   await expect(names).toHaveText(['David', 'Boris']);
-  await expect(first).toBeChecked();
+  await expect(selected).toBeChecked();
 });
 
 test('Table supports uncontrolled initial sorting, selection and paging', async ({ page }) => {
   const table = page.getByRole('table', { name: 'Default people', exact: true });
 
   await expect(table.locator('tbody tr > td:nth-child(2)')).toHaveText(['David', 'Boris']);
-  await expect(table.getByRole('checkbox', { name: 'Выбрать строку 3', exact: true })).toBeChecked();
+  await expect(table.getByRole('checkbox', { name: 'Строка выбрана 3', exact: true })).toBeChecked();
 
   await table.getByRole('checkbox', { name: 'Выбрать строку 1', exact: true }).check();
 

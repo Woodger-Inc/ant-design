@@ -3,6 +3,7 @@
   import './steps.css';
   import { useStepsComposition } from './steps-composition-context';
   import { useConfig } from '../config-provider/config-context';
+  import { useComponentVariant } from '../config-provider/variant.svelte';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { mergeComponentSemanticLayers } from '../style/semantic-style.engine';
@@ -30,7 +31,7 @@
     responsive = true,
     disabled,
     type,
-    variant = 'filled',
+    variant: localVariant,
     titlePlacement,
     percent,
     maxCount,
@@ -50,6 +51,10 @@
     ...rest
   }: StepsProps = $props();
   const config = useConfig();
+  const appearanceVariant = useComponentVariant(
+    'steps', () => localVariant, ['filled', 'outlined'], 'filled'
+  );
+  const variant = $derived(appearanceVariant.variant);
   let componentPrefix = $derived(config.getPrefixCls('steps', prefixCls));
   const runtimeStyles = useRuntimeStyles();
   const hasCustomPrefix = $derived(componentPrefix !== 'ant-steps');

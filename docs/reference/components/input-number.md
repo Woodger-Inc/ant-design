@@ -1,5 +1,11 @@
 # InputNumber
 
+Set `allowClear` to show a clear button, or pass `{ clearIcon, tabIndex, label, disabled }`.
+Each missing field inherits `ConfigProvider.inputNumber.allowClear`.
+`disabled: true` removes the button. Clearing a number, including zero, requests
+`null` through `onChange` and `onValueChange`, then calls `onClear`. A function
+binding can reject the request and retain the number.
+
 InputNumber edits a `number | null` through `bind:value` and
 `onValueChange(value)`. Clearing returns `null`, and `0` remains a
 number. `defaultValue` is captured when a standalone control is
@@ -73,7 +79,8 @@ inherit from ConfigProvider. Explicit props override inheritance.
 Set readonly through native `readonly` or the `readOnly` alias.
 Disabled and readonly states block numeric changes and hide
 the buttons. `status` accepts `error`, `warning`, `success`, `validating`,
-and `''`. Omit it or pass `''` to inherit the FormItem status.
+and `''`. Omit the prop to inherit FormItem. Pass `''` to clear the visual
+status class.
 Light and dark themes, primary colors, compact
 mode, RTL, and `prefers-reduced-motion` are supported. Button labels
 and the native validation message use `locale.inputNumber`. A nested

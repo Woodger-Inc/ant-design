@@ -567,7 +567,7 @@
       )} data-count={typeof counter.content === 'string' ? counter.content : undefined}>
     {@render control()}
     <span class={`${componentPrefix}-suffix`}>
-      {#if clear}<button type="button" aria-label={config.locale.clearText} class={[
+      {#if clear}<button type="button" aria-label={clear.label ?? config.locale.clearText} tabindex={clear.tabIndex} class={[
           `${componentPrefix}-clear-icon`,
           !canClear && `${componentPrefix}-clear-icon-hidden`,
           (counter.show || feedback.hasFeedback) && `${componentPrefix}-clear-icon-has-suffix`,
@@ -576,7 +576,7 @@
         ]} style={inlineStyleText(contextStyles?.clear, localStyles?.clear)}
         onpointerdown={event => event.preventDefault()} onclick={handleClear}>
         {#if clear.clearIcon === undefined}<Icon name="close-circle-filled" iconName="close-circle" />
-        {:else}<RenderContent value={clear.clearIcon || '✖'} />{/if}
+        {:else}<RenderContent value={clear.clearIcon === 0 ? 0 : clear.clearIcon || '✖'} />{/if}
       </button>{/if}{#if feedback.hasFeedback}<span class={`${componentPrefix}-textarea-suffix`}>{#if feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}</span>{/if}{#if counter.show}<span class={[
           `${componentPrefix}-data-count`,
           contextClasses?.count,

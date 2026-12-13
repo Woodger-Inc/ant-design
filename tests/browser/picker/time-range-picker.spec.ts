@@ -36,7 +36,7 @@ test('TimeRangePicker opens one time-only panel with separate labels and source 
   await expect(popup(page)).toBeVisible();
   await expect(popup(page).locator('.ant-picker-time-panel-column')).toHaveCount(3);
   await expect(popup(page).getByRole('grid')).toHaveCount(0);
-  await expect(unit(page, 'hour 10')).toHaveAttribute('aria-pressed', 'true');
+  await expect(unit(page, '10 часов')).toHaveAttribute('aria-pressed', 'true');
   await expect(unit(page, 'Сейчас')).toHaveCount(0);
   await expect(owner(page)).toHaveText(initial);
   await expect(events(page)).toHaveText('open:true');
@@ -44,7 +44,7 @@ test('TimeRangePicker opens one time-only panel with separate labels and source 
 
 test('TimeRangePicker confirms each field and publishes the pair after the second OK', async ({ page }) => {
   await start(page).click();
-  await unit(page, 'hour 13').click();
+  await unit(page, '13 часов').click();
   await unit(page, 'ОК').click();
 
   await expect(end(page)).toBeFocused();
@@ -53,7 +53,7 @@ test('TimeRangePicker confirms each field and publishes the pair after the secon
   await expect(events(page)).toHaveText(
     'open:true|calendar:start:2024-09-15T13:23:44.500Z,2024-09-15T17:45:56.789Z:["13:23:44","17:45:56"]|ok:2024-09-15T13:23:44.500Z,2024-09-15T17:45:56.789Z'
   );
-  await unit(page, 'hour 19').click();
+  await unit(page, '19 часов').click();
   await unit(page, 'ОК').click();
 
   await expect(owner(page)).toHaveText('2024-09-15T13:23:44.500Z,2024-09-15T19:45:56.700Z');
@@ -73,7 +73,8 @@ test('TimeRangePicker double click confirms each first unit without footer onOk'
       const item = node.querySelector<HTMLElement>(`[data-value="${selected}"]`)!;
       return Math.abs(node.scrollTop - (item.offsetTop - first.offsetTop));
     }, selected)).toBeLessThanOrEqual(1);
-    await unit(page, `hour ${next}`).dblclick({ delay: 80 });
+    const name = next.toLocaleString('ru-RU', { style: 'unit', unit: 'hour', unitDisplay: 'long' });
+    await unit(page, name).dblclick({ delay: 80 });
 
     if (selected === 10) {
       await expect(end(page)).toBeFocused();
@@ -89,7 +90,7 @@ test('TimeRangePicker double click confirms each first unit without footer onOk'
 
 test('TimeRangePicker locks an unconfirmed field and cancels its draft on Escape', async ({ page }) => {
   await start(page).click();
-  await unit(page, 'hour 13').click();
+  await unit(page, '13 часов').click();
   await end(page).click();
 
   await expect(start(page)).toBeFocused();
@@ -104,7 +105,7 @@ test('TimeRangePicker locks an unconfirmed field and cancels its draft on Escape
 
 test('TimeRangePicker sorts only on final submit while onOk and calendar retain field positions', async ({ page }) => {
   await start(page).click();
-  await unit(page, 'hour 19').click();
+  await unit(page, '19 часов').click();
   await unit(page, 'ОК').click();
   await unit(page, 'ОК').click();
 
@@ -130,12 +131,12 @@ test('TimeRangePicker empty panels stay unselected and use separate defaultOpenV
   await start(page).click();
 
   await expect(start(page)).toHaveValue('');
-  await expect(unit(page, 'hour 8')).toHaveAttribute('aria-pressed', 'true');
+  await expect(unit(page, '8 часов')).toHaveAttribute('aria-pressed', 'true');
   await unit(page, 'ОК').click();
 
   await expect(start(page)).toHaveValue('08:09:10');
   await expect(end(page)).toHaveValue('');
-  await expect(unit(page, 'hour 18')).toHaveAttribute('aria-pressed', 'true');
+  await expect(unit(page, '18 часов')).toHaveAttribute('aria-pressed', 'true');
   await expect(owner(page)).toHaveText('null');
   await unit(page, 'ОК').click();
 
@@ -148,9 +149,9 @@ test('TimeRangePicker rejects controlled owner changes while retaining its draft
   await control(page, 'Accept interval popup changes').uncheck();
   await button(page, 'Toggle owned interval popup').click();
   await start(page).focus();
-  await unit(page, 'hour 13').click();
+  await unit(page, '13 часов').click();
   await unit(page, 'ОК').click();
-  await unit(page, 'hour 19').click();
+  await unit(page, '19 часов').click();
   await unit(page, 'ОК').click();
 
   await expect(owner(page)).toHaveText(initial);
@@ -271,7 +272,7 @@ test('TimeRangePicker order false preserves reversed field positions', async ({ 
 
 test('TimeRangePicker closes outside with a calendar reset rather than publishing unconfirmed fields', async ({ page }) => {
   await start(page).click();
-  await unit(page, 'hour 13').click();
+  await unit(page, '13 часов').click();
   await button(page, 'Outside interval').click();
 
   await expect(popup(page)).toHaveCount(0);
@@ -303,7 +304,7 @@ test('TimeRangePicker without confirmation still completes both fields through T
 test('TimeRangePicker without confirmation advances an unfinished panel interaction on outside close', async ({ page }) => {
   await control(page, 'Confirm interval').uncheck();
   await start(page).click();
-  await unit(page, 'hour 13').click();
+  await unit(page, '13 часов').click();
   await button(page, 'Outside interval').click();
 
   await expect(end(page)).toBeFocused();
@@ -321,9 +322,9 @@ test('TimeRangePicker keeps an empty panel unselected and uses midnight for newl
 
   await expect(popup(page).locator('.ant-picker-time-panel-cell-selected')).toHaveCount(0);
   await expect(unit(page, 'ОК')).toBeDisabled();
-  await unit(page, 'hour 8').click();
+  await unit(page, '8 часов').click();
   await unit(page, 'ОК').click();
-  await unit(page, 'hour 18').click();
+  await unit(page, '18 часов').click();
   await unit(page, 'ОК').click();
 
   await expect(owner(page)).toHaveText('2024-09-15T08:00:00.000Z,2024-09-15T18:00:00.000Z');
@@ -375,12 +376,12 @@ test('TimeRangePicker rejects a reversed interval against its locked boundary wi
 test('TimeRangePicker supplies the selected start to dependent end column restrictions', async ({ page }) => {
   await control(page, 'Restrict interval from start').check();
   await start(page).click();
-  await unit(page, 'hour 13').click();
+  await unit(page, '13 часов').click();
   await unit(page, 'ОК').click();
-  await unit(page, 'hour 13').click();
+  await unit(page, '13 часов').click();
 
-  await expect(unit(page, 'minute 30')).toBeDisabled();
-  await expect(unit(page, 'minute 45')).toBeEnabled();
+  await expect(unit(page, '30 минут')).toBeDisabled();
+  await expect(unit(page, '45 минут')).toBeEnabled();
   await unit(page, 'ОК').click();
 
   await expect(owner(page)).toHaveText('2024-09-15T13:23:44.500Z,2024-09-15T13:45:56.700Z');
@@ -441,8 +442,8 @@ test('TimeRangePicker localizes 12-hour labels and keeps full precision with mil
   await control(page, 'English locale').check();
   await end(page).click();
 
-  await expect(unit(page, 'PM')).toHaveAttribute('aria-pressed', 'true');
-  await unit(page, 'millisecond 123').click();
+  await expect(unit(page, 'pm')).toHaveAttribute('aria-pressed', 'true');
+  await unit(page, '123 milliseconds').click();
   await unit(page, 'OK').click();
   await unit(page, 'OK').click();
 
@@ -516,7 +517,7 @@ test('TimeRangePicker clears the parse error when the panel replaces an edited e
   await end(page).fill('25:00:00');
   await expect(end(page)).toHaveAttribute('aria-invalid', 'true');
 
-  await unit(page, 'hour 19').click();
+  await unit(page, '19 часов').click();
 
   await expect(end(page)).toHaveValue('19:45:56');
   await expect(end(page)).not.toHaveAttribute('aria-invalid', 'true');
@@ -529,7 +530,7 @@ test('TimeRangePicker restores valid clock text and clears its parse error after
   await start(page).fill('25:00:00');
   await expect(start(page)).toHaveAttribute('aria-invalid', 'true');
 
-  await unit(page, 'hour 13').hover();
+  await unit(page, '13 часов').hover();
   await expect(start(page)).toHaveValue('13:23:44');
   await page.mouse.move(1, 1);
 
@@ -544,7 +545,7 @@ test('TimeRangePicker previews disabled units without callbacks and supports dis
   await popup(page).locator('[data-type="hour"] li[data-value="11"]').hover();
 
   await expect(start(page)).toHaveValue('11:23:44');
-  await expect(unit(page, 'hour 11')).toBeDisabled();
+  await expect(unit(page, '11 часов')).toBeDisabled();
   await expect(events(page)).toHaveText('open:true');
   await page.mouse.move(1, 1);
 
@@ -552,7 +553,7 @@ test('TimeRangePicker previews disabled units without callbacks and supports dis
   await start(page).press('Escape');
   await control(page, 'Preview interval hover').uncheck();
   await start(page).click();
-  await unit(page, 'hour 13').hover();
+  await unit(page, '13 часов').hover();
 
   await expect(start(page)).toHaveValue('10:23:44');
 });
@@ -609,7 +610,8 @@ test('TimeRangePicker resolves a single semantic layer and supports nested range
   await expect(root).toHaveClass(/local-interval-medium variant-raw/);
   await expect(root).toHaveCSS('outline-offset', '8px');
   await expect(root.locator('.local-interval-prefix')).toHaveText('At');
-  await expect(root.locator('.local-interval-suffix')).toHaveText('T');
+  await expect(root.locator('.ant-picker-suffix.local-interval-suffix')).toHaveText('T');
+  await expect(root.locator('.ant-picker-clear.local-interval-suffix')).toHaveText('C');
   await end(page).click();
 
   await expect(popup(page)).toHaveClass(/local-interval-popup/);
@@ -662,7 +664,7 @@ test('TimeRangePicker keeps uncontrolled defaults initial-only and clears contro
 
   await expect(start(page)).toHaveValue('10:23:44');
   await start(page).click();
-  await unit(page, 'hour 13').click();
+  await unit(page, '13 часов').click();
   await unit(page, 'ОК').click();
   await unit(page, 'ОК').click();
 
@@ -713,7 +715,7 @@ test('TimeRangePicker scroll selection remains a draft and cancels timers and re
   }));
   await page.clock.runFor(301);
 
-  await expect(unit(page, 'hour 13')).toHaveAttribute('aria-pressed', 'true');
+  await expect(unit(page, '13 часов')).toHaveAttribute('aria-pressed', 'true');
   await expect(owner(page)).toHaveText(initial);
   await page.clock.runFor(1000);
   await column.evaluate(element => {
@@ -737,12 +739,12 @@ test('TimeRangePicker controlled pickerValue supplies empty panel templates and 
 
   // The entrance transform moves time cells before they reach their click positions.
   await expect(popup(page)).not.toHaveClass(/\bant-slide-up-appear\b/);
-  await unit(page, 'hour 9').click();
+  await unit(page, '9 часов').click();
   // Scrolling the selected row can bring a different preview value under the pointer.
   await page.mouse.move(1, 1);
 
   await expect(start(page)).toHaveValue('09:07:08');
-  await expect(unit(page, 'hour 9')).toHaveAttribute('aria-pressed', 'true');
+  await expect(unit(page, '9 часов')).toHaveAttribute('aria-pressed', 'true');
   await expect(owner(page)).toHaveText('null');
   await expect(control(page, 'Interval panels')).toContainText(
     'panel:start:2024-09-15T09:07:08.100Z,2024-09-15T18:19:20.456Z:["time","time"]'
@@ -753,7 +755,7 @@ test('TimeRangePicker cancels a pending strong focus transition when it unmounts
   const pauseTime = new Date('2024-09-15T12:36:00.000Z');
   await page.clock.pauseAt(pauseTime);
   await start(page).click();
-  await unit(page, 'hour 13').click();
+  await unit(page, '13 часов').click();
   await unit(page, 'ОК').click();
   await control(page, 'Mount interval').evaluate(element => {
     (element as HTMLInputElement).click();
@@ -773,7 +775,7 @@ test('TimeRangePicker resets defaultPickerValue on each opening without filling 
 
   await expect(start(page)).toHaveValue('');
   await expect(popup(page).locator('.ant-picker-time-panel-cell-selected')).toHaveCount(0);
-  await unit(page, 'hour 9').click();
+  await unit(page, '9 часов').click();
   await start(page).press('Escape');
   await start(page).click();
 
@@ -787,10 +789,10 @@ test('TimeRangePicker forwards native input and panel focus events with the acti
   await end(page).click();
   await end(page).press('ArrowDown');
 
-  await expect(unit(page, 'hour 17')).toBeFocused();
+  await expect(unit(page, '17 часов')).toBeFocused();
   await expect(control(page, 'Interval focus')).toContainText('focus:end:INPUT');
   await expect(control(page, 'Interval focus')).toContainText('focus:end:DIV');
-  await unit(page, 'hour 17').press('Escape');
+  await unit(page, '17 часов').press('Escape');
 
   await expect(end(page)).toBeFocused();
   await expect(popup(page)).toHaveCount(0);
@@ -850,9 +852,9 @@ for (const timezoneId of ['America/New_York', 'Pacific/Kiritimati']) {
     test('preserves both UTC dates and milliseconds through time-column edits', async ({ page }) => {
       await control(page, 'Precise interval milliseconds').check();
       await start(page).click();
-      await unit(page, 'hour 13').click();
+      await unit(page, '13 часов').click();
       await unit(page, 'ОК').click();
-      await unit(page, 'hour 19').click();
+      await unit(page, '19 часов').click();
       await unit(page, 'ОК').click();
 
       await expect(owner(page)).toHaveText('2024-09-15T13:23:44.567Z,2024-09-15T19:45:56.789Z');

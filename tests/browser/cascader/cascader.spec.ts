@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test';
+import clearIcons from '../../reference/ant-design-cascader-clear-6.7.3.json' with { type: 'json' };
 import { test, expect } from '../test';
 
 const control = (page: Page, name: string) => page.getByLabel(name, { exact: true });
@@ -151,6 +152,41 @@ test('Cascader conducts parent checkboxes, keeps missing values and displays SHO
   await control(page, 'Show child paths').check();
 
   await expect(tags(page)).toHaveText(['0', 'Japan', 'Hangzhou', 'Nanjing']);
+});
+
+test('Cascader keeps strict checks separate under both display strategies', async ({ page }) => {
+  await control(page, 'Multiple paths').check();
+  await control(page, 'Independent paths').check();
+  await button(page, 'Set missing path').click();
+  await input(page).click();
+  await row(page, 'Asia').click();
+
+  await expect(row(page, 'Japan')).toHaveAttribute('aria-checked', 'false');
+  await row(page, 'Japan').click();
+
+  await expect(owner(page)).toHaveText('[["missing",0],["asia"],["asia","japan"]]');
+  await expect(tags(page)).toHaveText(['0', 'Asia', 'Japan']);
+  await control(page, 'Show child paths').check();
+  await expect(tags(page)).toHaveText(['0', 'Asia', 'Japan']);
+
+  await input(page).click();
+  await row(page, 'Asia').locator('.ant-cascader-checkbox').click();
+  await expect(owner(page)).toHaveText('[["missing",0],["asia","japan"]]');
+  await expect(row(page, 'Asia')).toHaveAttribute('aria-checked', 'false');
+});
+
+test('CascaderPanel toggles only the requested path with checkStrictly', async ({ page }) => {
+  const panel = page.locator('.fixture-cascader-panel');
+  const asia = panel.getByRole('menuitemcheckbox', { name: 'Asia', exact: true });
+  await control(page, 'Multiple panel paths').check();
+  await control(page, 'Independent paths').check();
+
+  await asia.click();
+  await panel.getByRole('menuitemcheckbox', { name: 'Japan', exact: true }).click();
+  await expect(asia).toHaveAttribute('aria-checked', 'false');
+
+  await asia.locator('.ant-cascader-checkbox').click();
+  await expect(control(page, 'Panel value')).toHaveText('[["asia","japan"],["asia"]]');
 });
 
 test('Cascader expands multiple parent content without checking it and cleans a checked leaf', async ({ page }) => {
@@ -837,20 +873,20 @@ test('Cascader preserves source checkbox spacing around native row content', asy
   expect(gap).toBe(8);
 });
 
-test('Cascader preserves object and explicit empty clear icons without inheriting context icons', async ({ page }) => {
+test('Cascader inherits omitted clear icons and respects explicit overrides', async ({ page }) => {
   await button(page, 'Set owner path').click();
   const clear = root(page).getByRole('button', { name: 'Очистить', exact: true });
+  const provider = control(page, 'Styled cascader');
+  const action = select(page, 'Path clear icon');
 
-  await expect(clear.locator('svg')).toHaveCount(1);
-  await select(page, 'Path clear icon').selectOption('object');
+  for (const row of clearIcons.rows) {
+    await provider.setChecked(row.provider);
+    await action.selectOption({ label: JSON.stringify(row.allowClear) });
 
-  await expect(clear).toHaveText('×');
-  await control(page, 'Styled cascader').check();
-
-  await expect(clear).toHaveText('×');
-  await select(page, 'Path clear icon').selectOption('false');
-
-  await expect(clear).toHaveText('×');
+    await expect(clear.locator('svg')).toHaveCount(row.icon.svg);
+    await expect(clear).toHaveText(row.icon.text);
+    await expect(clear.locator('.custom-cascader-icon')).toHaveCount(row.icon.custom);
+  }
 });
 
 test('Cascader preserves native caret and selection arrows while editing a search query', async ({ page }) => {

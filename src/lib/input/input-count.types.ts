@@ -28,9 +28,11 @@ export interface InputCountConfig {
   exceedFormatter?: (value: string, info: { max: number; }) => string;
 }
 
-/** Clear button settings; disabled hides the button by saving it in DOM. */
+/** Clear button settings. A disabled button is omitted from the DOM. */
 export interface InputAllowClear {
   disabled?: boolean;
+  label?: string;
+  tabIndex?: number;
   clearIcon?: Exclude<RenderEmptyContent, true | undefined>;
 }
 

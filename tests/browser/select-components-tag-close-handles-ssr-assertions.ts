@@ -1,3 +1,4 @@
+import { currentSelectIconAttributes } from './select-icons-assertions';
 import { strict as assert } from 'node:assert';
 import { readSelectComponentsSSRFields } from './select-components-ssr-metrics';
 import { readSelectIconsSSR } from './select-icons-ssr-metrics';
@@ -89,7 +90,13 @@ export function verifyTagCloseHandleSSR(
       node.attributes.filter(([key]) => key !== 'class'),
       original.attributes.filter(([key]) => key !== 'class')
     );
-    assert.deepEqual(node.children, original.children);
+    const children = original.children.map(child => {
+      assert(child && typeof child === 'object' && 'attributes' in child);
+      const attributes = child.attributes;
+      assert(Array.isArray(attributes));
+      return { ...child, attributes: currentSelectIconAttributes(attributes) };
+    });
+    assert.deepEqual(node.children, children);
     assert.equal(node.text, original.text);
   });
   const inputs = source.state.calls.filter(call => call.kind === 'components.input');

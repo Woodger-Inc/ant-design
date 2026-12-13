@@ -790,7 +790,7 @@
         aria-hidden="true">{@render expandIcon(iconInfo)}</span>
       {:else if isMenuIconRenderer(expandIcon)}
         {@render expandContent(expandIcon.render(iconInfo))}
-      {:else if expandIcon && typeof expandIcon !== 'boolean'}
+      {:else if expandIcon === 0 || expandIcon && typeof expandIcon !== 'boolean'}
         {@render expandContent(expandIcon)}
       {:else if expandIcon !== false && expandIcon !== null}
         {#if dropdown}

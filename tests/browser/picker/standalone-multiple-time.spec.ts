@@ -38,7 +38,7 @@ async function act(action: string, root: Locator, popup: Locator) {
   switch (action) {
     case 'initial': return;
     case 'open': return root.click();
-    case 'hour': return popup.getByRole('button', { name: 'hour 16', exact: true }).click();
+    case 'hour': return popup.getByRole('button', { name: '16 часов', exact: true }).click();
     case 'confirm': return popup.locator('.ant-picker-ok button').click();
     case 'remove': return root.locator('[data-picker-tag-remove]').first().click();
     case 'clear': return root.locator('[data-picker-clear]').click();

@@ -96,7 +96,7 @@ for (const { sample, open, leaving, reopened } of cases) {
     if (sample.draft) {
       const choice = sample.chooseDate
         ? popup.locator('td[title="2024-06-22"] .ant-picker-cell-inner')
-        : popup.locator('ul[aria-label="hour"] li:is([data-value="11"],[data-picker-time-value="11"])');
+        : popup.locator('ul[data-type="hour"] li:is([data-value="11"],[data-picker-time-value="11"])');
       await choice.click();
       await page.evaluate(advanceTreeSelectMotionFrames, 22);
     }

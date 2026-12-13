@@ -113,5 +113,9 @@
   icon={icon === undefined ? directoryIcon : icon} prefixCls={prefix} {defaultExpandParent}
   expandedKeys={actualExpanded} selectedKeys={actualSelected}
   onExpand={expand} onSelect={select} bind:nativeElement bind:this={tree}
-  class={[`${prefix}-directory`, config.direction === 'rtl' && `${prefix}-directory-rtl`,
-    className]} />
+  class={[
+    `${prefix}-directory`,
+    config.direction === 'rtl' && `${prefix}-directory-rtl`,
+    'ant-tree-directory-css-var',
+    className
+  ]} />

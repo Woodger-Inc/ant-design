@@ -179,8 +179,14 @@
   }
 
   function deletePoint(index: number) {
+    if (colorList.length <= 2) {
+      return;
+    }
+
     const next = [...colorList];
     next.splice(index, 1);
+    if (activeIndex >= next.length) activeIndex = next.length - 1;
+
     const color = generateColor(next);
     onChange(color, 'delete');
   }

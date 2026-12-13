@@ -26,10 +26,15 @@ Listy displays a grouped list with sticky headers and virtual scrolling.
 The source types define the exact props, semantic slots, and refs. Items accepts
 a readonly array. RowKey is required. Grouping spans the full array in order
 of each group's first appearance, including interleaved entries. Title receives
-the original group objects, and itemRender gets the original entry index.
+the original group objects. Both `itemRender(item, index)` and a
+`rowKey(item, index)` callback get the original entry index.
 Keys preserve zero and the empty string. Duplicate keys keep the records and
 use internal occurrence keys to avoid a Svelte error. Use unique keys for
 correct identity. [Source types](../../../src/lib/listy/listy.types.ts)
+
+Set `rowHoverable={false}` to disable the default row highlight. Native
+attributes such as `title`, `data-*` and `aria-*` apply to the outer element
+in both modes.
 
 `itemRender` and `group.title` accept a Snippet or an object with a `render`
 method. The method can return text, numbers, Snippets, and nested arrays.
@@ -68,8 +73,14 @@ position during retries. Top alignment, including auto resolved to top, uses
 the item's current sticky group. A height estimate is used before the header
 is measured. A missing argument or null leaves raw mode alone and
 shows the virtual scrollbar. When both keys are supplied, raw mode chooses
-the item and virtual mode the group. Horizontal virtualization is outside
-the Listy API.
+the item and virtual mode the group.
+
+With `virtual` and a positive `height`, `scrollWidth` sets the content width
+in pixels. When it exceeds the viewport width, a horizontal scrollbar appears
+even if every row fits vertically. Rows and sticky group headers move together.
+`scrollTo({ left: 110 })` moves 110 pixels from the inline start in either
+direction. Raw mode ignores `scrollWidth` and uses native scrolling.
+[Browser checks](../../../tests/browser/listy/listy-horizontal.spec.ts)
 
 Ant Design React 6.6.8 can scroll to a previous index when the owner moves
 the requested key during alignment. An item that arrives in a sticky group
@@ -89,7 +100,7 @@ and the sticky clone's computed top overrides its slot's `top`.
 
 A nonempty prefixCls sets local classes. Empty and undefined inherit
 ConfigProvider.prefixCls. Raw and virtual roots, items, groups, sticky headers,
-and scrollbar use one prefix. Scoped CSS reproduces 16 upstream rules.
+and scrollbar use one prefix. Scoped CSS reproduces 17 upstream rules.
 Canonical token markers and variables and the rc-virtual-list scrollbar variable
 stay in place. A prefix change preserves DOM, refs, measurement cache, scroll,
 a row editor, draft, focus, and selection. The fixture is `?fixture=listy-prefix`.
@@ -128,6 +139,6 @@ React development warnings are outside the port. The main fixture is `?fixture=l
 Theme, visible window, and virtual content height are checked against the
 official UMD at `?fixture=listy-theme`. [Official UMD](../../../tests/browser/fixtures/ant-design-listy-theme-reference.json) · [Unit](../../../src/lib/theme/theme-listy-tokens-reference.test.ts) ·
 [SSR](../../../tests/package/listy/listy-theme.ssr.test.ts) · [Browser](../../../tests/browser/listy/listy-theme.spec.ts)
-The CSS recipe reproduces 16 rules without keyframes. The package includes
+The CSS recipe reproduces 17 rules without keyframes. The package includes
 MIT licenses for Listy and virtual-list. [CSS recipe](../../../tools/ant-design-css-recipes.json) · [CSS rules](../../../src/lib/vendor/listy.css) ·
 [Listy MIT license](../../../src/lib/vendor/LICENSE.rc-listy) · [Virtual-list MIT license](../../../src/lib/vendor/LICENSE.rc-virtual-list)

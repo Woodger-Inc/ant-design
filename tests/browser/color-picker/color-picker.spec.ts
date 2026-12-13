@@ -339,17 +339,33 @@ test('ColorPicker publishes palette movement before completing on pointer releas
     .toContainText('complete:rgb(96,109,128)');
 });
 
-test('ColorPicker preserves source keyboard gradient deletion including one remaining stop', async ({ page }) => {
+test('ColorPicker keeps two gradient stops on Delete and Backspace', async ({ page }) => {
   await page.getByRole('button', { name: 'Set gradient owner', exact: true }).click();
   await page.getByRole('button', { name: 'Color picker', exact: true }).click();
-  await page.locator('.ant-color-picker-gradient-slider input').first().press('Delete');
+  const popup = await settledPalette(page);
+  const gradient = popup.locator('.ant-color-picker-gradient-slider');
+  const bounds = await gradient.boundingBox();
+  if (!bounds) {
+    throw new Error('Missing gradient slider');
+  }
 
-  await expect(page.getByLabel('Color css', { exact: true }))
-    .toHaveText('linear-gradient(90deg, rgb(0,0,255) 100%)');
-  await expect(page.locator('.ant-color-picker-gradient-slider input')).toHaveCount(1);
-  await page.locator('.ant-color-picker-gradient-slider input').first().press('Backspace');
+  await page.mouse.click(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
+  const stops = gradient.locator('input');
+  await expect(stops).toHaveCount(3);
 
-  await expect(page.getByRole('button', { name: 'Color picker', exact: true })).toContainText('Прозрачный');
+  await stops.nth(1).press('Delete');
+  const events = page.getByLabel('Color events', { exact: true });
+  await expect(events).toContainText('complete:');
+  const before = await events.innerText();
+
+  for (const key of ['Delete', 'Backspace']) {
+    await stops.first().press(key);
+
+    await expect(stops).toHaveCount(2);
+    await expect(page.getByLabel('Color css', { exact: true }))
+      .toHaveText('linear-gradient(90deg, rgb(255,0,0) 0%, rgb(0,0,255) 100%)');
+    await expect(events).toHaveText(before);
+  }
 });
 
 test('ColorPicker keeps controlled display during drag and accepts a completion-only update', async ({ page }) => {

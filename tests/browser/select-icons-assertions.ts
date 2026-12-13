@@ -12,6 +12,20 @@ import { readSelectIcons, type SelectIconNode } from './select-icons-metrics.mjs
 import type { IconOwner, IconPoint, IconCase } from './select-icons-reference';
 import type { readSelectIconsSSR } from './select-icons-ssr-metrics';
 
+// The 6.6.8 component probes predate the decorative-icon accessibility fix.
+// Check the exact new attribute and order while retaining every other recorded attribute.
+export function currentSelectIconAttributes(attributes: string[][]): string[][] {
+  const glyph = attributes.find(([key]) => key === 'aria-label')?.[1];
+  const classes = attributes.find(([key]) => key === 'class')?.[1].split(/\s+/);
+  if (!glyph || !['down', 'search', 'loading'].includes(glyph)
+    || !classes?.includes('anticon-' + glyph) || attributes.some(([key]) => key === 'aria-hidden')) {
+    return attributes;
+  }
+
+  return attributes.flatMap(item => item[0] === 'aria-label'
+    ? [item, ['aria-hidden', 'true']] : [item]);
+}
+
 export interface IconNodeSpecification { role: unknown; raw: unknown }
 export interface NativeIconOwner extends IconOwner {
   alive: boolean; events: unknown[]; rawEvents: unknown[]; calls: SelectSurfaceProducerCall[]; lifecycle: unknown[];
@@ -335,7 +349,11 @@ function usesLegacyClear(owner: IconOwner, sample: SelectIconSample) {
   const provider = decodeSelectSurface(owner.authoredProvider) as { select?: { allowClear?: unknown } };
   const inner = decodeSelectSurface(owner.authoredInnerProvider) as typeof provider | undefined;
   const context = inner === undefined ? provider.select : inner.select;
-  return (own.allowClear ?? (sample.control === 'select' ? context?.allowClear : false)) === true;
+  const inherited = sample.control === 'select' ? context?.allowClear : undefined;
+  // A localized default applies to both boolean and object configurations.
+  const label = (option: unknown) => option && typeof option === 'object' && 'label' in option
+    ? option.label : undefined;
+  return Boolean(own.allowClear ?? inherited) && (label(own.allowClear) ?? label(inherited)) == null;
 }
 // Extract the remove action's label from the original control.
 function sourceRemoveLabel(node: SelectIconNode, nodes: readonly SelectIconNode[]) {
@@ -384,7 +402,7 @@ export function verifyIconNode(
   boundary?: IconBoundary
 ) {
   let actual = actualNode, source = sourceNode;
-  let currentAttrs = attrs(actual), originalAttrs = attrs(source);
+  let currentAttrs = attrs(actual), originalAttrs = currentSelectIconAttributes(attrs(source));
   let wrapper = false;
   // Check a complete class token without matching a longer class name.
   const hasClass = (name: string) => source.classes.includes(name);
@@ -612,7 +630,7 @@ export function verifySelectIconSSRNodes(
   const get = (attributes: string[][], key: string) => attributes.find(([name]) => name === key)?.[1];
   // Compare the rendered icon structure with the server reference.
   const compare = (a: SSRIconElement, b: SSRIconElement, point: string, feedbackSVG = false) => {
-    let x = clean(a.attributes), y = clean(b.attributes), tag = a.tag;
+    let x = clean(a.attributes), y = currentSelectIconAttributes(clean(b.attributes)), tag = a.tag;
     const classes = get(y, 'class')?.split(/\s+/) ?? [];
     // Match the expected icon role by its supplied name.
     const is = (name: string) => classes.includes(name);

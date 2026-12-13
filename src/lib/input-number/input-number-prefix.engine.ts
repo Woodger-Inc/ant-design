@@ -9,7 +9,8 @@ export function getInputNumberPrefixCss(prefix: string) {
   const scope = `:where([data-ant-input-number-prefix=${JSON.stringify(prefix)}])`;
   const children = new Set([
     '-input', '-actions', '-action', '-action-up', '-action-down',
-    '-action-up-disabled', '-action-down-disabled', '-prefix', '-suffix'
+    '-action-up-disabled', '-action-down-disabled', '-prefix', '-suffix',
+    '-clear-icon', '-clear-icon-hidden', '-clear-icon-has-suffix'
   ]);
 
   return template.replace(

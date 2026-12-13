@@ -26,6 +26,7 @@ export function buttonAppearance(
   context?: Pick<ButtonConfig, 'color' | 'variant'>
 ): { color: ButtonColor | 'link'; variant: ButtonVariant; } {
   let parsed: readonly [ButtonColor | 'link', ButtonVariant];
+  const resolvedVariant = variant ?? context?.variant;
   if (color && variant) {
     parsed = [color, variant];
   }
@@ -36,14 +37,14 @@ export function buttonAppearance(
   else if (variant === 'solid') {
     parsed = ['primary', 'solid'];
   }
-  else if (context?.color && context.variant) {
-    parsed = [context.color, context.variant];
+  else if (context?.color && resolvedVariant) {
+    parsed = [context.color, resolvedVariant];
   }
   else if (context?.variant === 'solid') {
     parsed = ['primary', 'solid'];
   }
   else {
-    parsed = ['default', 'outlined'];
+    parsed = ['default', resolvedVariant ?? 'outlined'];
   }
   return { color: parsed[0], variant: ghost && parsed[1] === 'solid' ? 'outlined' : parsed[1] };
 }

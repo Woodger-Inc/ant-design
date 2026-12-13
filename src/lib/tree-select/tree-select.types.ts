@@ -36,7 +36,9 @@ export type TreeSelectSuffix = Exclude<TreeSelectLabel, Snippet> | Snippet<[Tree
 };
 export interface TreeSelectAllowClear {
   clearIcon?: TreeSelectLabel;
-  label?: string;
+  disabled?: boolean;
+  tabIndex?: number;
+  label?: string | null;
 }
 /** Empty names use standard fields; key is always taken from value field. */
 export interface TreeSelectFieldNames {
@@ -150,6 +152,7 @@ export type TreeSelectSwitcherIcon = TreeSelectNodeIcon<TreeDataNode>;
 export interface TreeSelectConfig {
   class?: string;
   style?: CSSStyle;
+  allowClear?: boolean | TreeSelectAllowClear;
   variant?: Variant;
   classNames?: TreeSelectClassNames | (<ValueType extends TreeSelectValue, Data extends object,
     RootElement extends HTMLElement, EditorElement extends TreeSelectEditorElement>(
@@ -246,7 +249,7 @@ export interface TreeSelectProps<
   onClick?: DOMAttributes<RootElement | HTMLDivElement>['onclick'];
   placeholder?: TreeSelectLabel;
   prefix?: TreeSelectLabel;
-  /** Content, snippet, or a descriptor receiving field state. null/undefined use suffixIcon. */
+  /** Content, snippet, or a state-aware descriptor. Only undefined falls back to suffixIcon. */
   suffix?: TreeSelectSuffix;
   /** null hides the standard arrow. */
   suffixIcon?: TreeSelectLabel;

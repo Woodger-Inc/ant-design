@@ -1,6 +1,7 @@
 import type { ComponentProps, Snippet } from 'svelte';
 import type {
-  RenderEmptyContent, Table, TableColumn, TableExpandable, TableKey, TableRowSelectMethod,
+  RenderEmptyContent, Table, TableColumn, TableExpandable, TableExpandColumnTitleRender,
+  TableKey, TableRowSelectMethod,
   TableRowSelection, TableSelectionCellRender, TableSelectionItem, TableSelectionPreset,
   TableSelectionTitleRender
 } from '@woodger/antd';
@@ -32,7 +33,8 @@ export type TableSelectionContracts = [
   Assert<Equal<TableSelectionTitleRender, TitleRender>>,
   Assert<Equal<TableRowSelection<Row>['renderCell'], CellRender | undefined>>,
   Assert<Equal<TableRowSelection<Row>['columnTitle'], Exclude<RenderEmptyContent, Snippet> | TitleRender>>,
-  Assert<Equal<TableExpandable<Row>['columnTitle'], RenderEmptyContent>>,
+  Assert<Equal<TableExpandable<Row>['columnTitle'],
+    Exclude<RenderEmptyContent, Snippet> | TableExpandColumnTitleRender>>,
   Assert<Equal<TableSelectionItem['text'], RenderEmptyContent>>,
   Assert<Equal<TableRowSelection<Row>['onCell'], TableColumn<Row>['onCell']>>
 ];

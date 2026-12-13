@@ -72,10 +72,11 @@ Consumers own data loading, debounce, and stale-response protection.
 [Owner layer](../theme-context.md#layering-nested-panels) · [Select reference](select.md#popup-and-semantic-styling)
 
 `open` and `defaultOpen` request popup visibility. An empty result opens only
-with truthy local `notFoundContent`. This prop accepts `RenderEmptyContent`,
+with renderable local `notFoundContent`. This prop accepts `RenderEmptyContent`,
 including snippets in nested readonly arrays. For example, `[0, message]`
 renders the number and the snippet. `true` and an empty array open a blank
-listbox. `false`, `null`, `undefined`, `''`, and `0` keep an empty result closed.
+listbox. Numeric `0` is visible. `false`, `null`, `undefined`, and `''`
+keep an empty result closed.
 AutoComplete uses local content only. SSR leaves the popup closed until mount.
 `onOpenChange` reports requested changes, including a request declined by
 controlled `open={false}`. Include `'focus'` in `showAction` to request opening
@@ -243,9 +244,14 @@ the default editor or `components.input`.
 [Escape comparison](../../../tests/reference/ant-design-choice-escape-events-observation.json) ·
 [Synchronous opening comparison](../../../tests/reference/ant-design-choice-keyboard-owner-observation.json)
 
-AllowClear accepts a boolean or { clearIcon, label }. For nonempty text,
-rc-select calls onClear, change(undefined), change(''), and search('') in that
-order. Both change notifications and search keep their original listeners
+`allowClear` accepts a boolean or an object with `clearIcon`, `label`,
+`tabIndex`, and `disabled`. Individual fields inherit from
+`ConfigProvider.autoComplete.allowClear`. The editor inherits
+`ConfigProvider.select.autoComplete` unless overridden by the local
+`autoComplete` prop or native `autocomplete` attribute.
+
+For nonempty text, rc-select calls `onClear`, `change(undefined)`, `change('')`,
+and `search('')` in that order. Both change notifications and search keep their original listeners
 when the owner updates synchronously during clear. The empty query uses
 its option record from before `onClear`. A controlled handler commonly
 normalizes undefined to an empty string. OnInputKeyDown, onFocus, onBlur,

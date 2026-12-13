@@ -1,9 +1,9 @@
-/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.
+/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.
  * InputNumber: variants, spinner и prefix/suffix.
  * Существующие outlined/compact rules остаются в исходных vendor-файлах.
- * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz
+ * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz
  * Deprecated addon selectors исключены.
- * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa
+ * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488
  */
 .ant-input-number-outlined.ant-input-number-status-error:not(.ant-input-number-disabled) .ant-input-number-prefix,.ant-input-number-outlined.ant-input-number-status-error:not(.ant-input-number-disabled) .ant-input-number-suffix{color:var(--ant-color-error-affix);}
 .ant-input-number-outlined.ant-input-number-status-warning:not(.ant-input-number-disabled) .ant-input-number-prefix,.ant-input-number-outlined.ant-input-number-status-warning:not(.ant-input-number-disabled) .ant-input-number-suffix{color:var(--ant-color-warning-affix);}
@@ -61,11 +61,21 @@ input.ant-input-number-filled.ant-input-number-status-warning:not(.ant-input-num
 .ant-input-number.ant-input-number-borderless.ant-input-number-sm{padding-block:0;--ant-input-number-input-padding-block:calc(var(--ant-input-number-padding-block-sm) + var(--ant-line-width));}
 .ant-input-number.ant-input-number-borderless.ant-input-number-lg{padding-block:0;--ant-input-number-input-padding-block:calc(var(--ant-input-number-padding-block-lg) + var(--ant-line-width));}
 .ant-input-number.ant-input-number-mode-spinner{padding:0;width:auto;}
+.ant-input-number.ant-input-number-mode-spinner .ant-input-number-prefix{margin-inline-start:var(--ant-input-number-input-padding-inline);}
+.ant-input-number.ant-input-number-mode-spinner .ant-input-number-suffix{margin-inline-end:var(--ant-input-number-input-padding-inline);}
 .ant-input-number.ant-input-number-mode-spinner .ant-input-number-action{flex:none;padding-inline:var(--ant-input-number-input-padding-inline);}
 .ant-input-number.ant-input-number-mode-spinner .ant-input-number-action-up{border-inline-start:var(--ant-line-width) var(--ant-line-type) var(--ant-input-number-handle-border-color);}
 .ant-input-number.ant-input-number-mode-spinner .ant-input-number-action-down{border-inline-end:var(--ant-line-width) var(--ant-line-type) var(--ant-input-number-handle-border-color);}
 .ant-input-number.ant-input-number-mode-spinner .ant-input-number-input{text-align:center;padding-inline:var(--ant-input-number-input-padding-inline);}
+.ant-input-number .ant-input-number-clear-icon{margin:0;padding:0;line-height:0;color:var(--ant-color-text-quaternary);font-size:var(--ant-font-size-icon);vertical-align:-1px;cursor:pointer;transition:color var(--ant-motion-duration-slow);border:none;outline:none;background-color:transparent;}
+.ant-input-number .ant-input-number-clear-icon:hover{color:var(--ant-color-icon);}
+.ant-input-number .ant-input-number-clear-icon:focus-visible{color:var(--ant-color-icon);border-radius:var(--ant-border-radius-sm);outline:var(--ant-input-number-line-width-focus) solid var(--ant-color-primary-border);outline-offset:1px;transition:outline-offset 0s,outline 0s;}
+.ant-input-number .ant-input-number-clear-icon:active{color:var(--ant-color-text);}
+.ant-input-number .ant-input-number-clear-icon-hidden{visibility:hidden;}
+.ant-input-number .ant-input-number-clear-icon-has-suffix{margin:0 var(--ant-padding-xxs);}
 .ant-input-number .ant-input-number-prefix,.ant-input-number .ant-input-number-suffix{display:flex;flex:none;align-items:center;align-self:center;pointer-events:none;}
 .ant-input-number .ant-input-number-prefix{margin-inline-end:var(--ant-padding-xxs);}
 .ant-input-number .ant-input-number-suffix{height:100%;margin-inline-start:var(--ant-padding-xxs);transition:margin var(--ant-motion-duration-mid);}
-.ant-input-number:hover:not(.ant-input-number-without-controls) .ant-input-number-suffix{margin-inline-end:var(--ant-input-number-handle-width);}
+.ant-input-number .ant-input-number-suffix .ant-input-number-clear-icon{flex:none;pointer-events:auto;}
+.ant-input-number-mode-input:not(.ant-input-number-without-controls) .ant-input-number-suffix{margin-inline-end:var(--ant-input-number-handle-visible-width);}
+.ant-input-number-mode-input:not(.ant-input-number-without-controls):hover .ant-input-number-suffix,.ant-input-number-mode-input:not(.ant-input-number-without-controls).ant-input-number-focused .ant-input-number-suffix{margin-inline-end:var(--ant-input-number-handle-width);}

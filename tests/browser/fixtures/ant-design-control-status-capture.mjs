@@ -3,7 +3,7 @@ import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { directControlStatusClasses } from '../form-status-metrics.ts';
-import { antDesignReactReference, loadAntDesignReactScripts } from './ant-design-react-source.mjs';
+import { currentAntDesignReactReference as antDesignReactReference, loadAntDesignReactScripts } from './ant-design-react-source.mjs';
 
 const controlPrefixes = {
   mentions: 'ant-mentions', number: 'ant-input-number', select: 'ant-select',
@@ -95,7 +95,7 @@ async function capture(browser, scripts) {
 const output = process.argv[2];
 assert.ok(output, 'Pass the reference output path');
 const { version, revision, archives, locale, timeZone } = antDesignReactReference;
-const scripts = loadAntDesignReactScripts();
+const scripts = loadAntDesignReactScripts(antDesignReactReference);
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_EXECUTABLE_PATH,
   args: process.platform === 'linux' ? ['--enable-gpu', '--use-angle=vulkan'] : ['--enable-gpu']

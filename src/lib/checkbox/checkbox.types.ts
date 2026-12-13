@@ -44,7 +44,7 @@ export interface CheckboxProps extends Omit<
   checked?: boolean;
   /** Read at creation. Defaults to false and follows native reset without callbacks. */
   defaultChecked?: boolean;
-  /** Bindable mixed state. User toggles reset it, matching the existing API. */
+  /** User toggles reset a binding. A one-way true keeps the native mixed state. */
   indeterminate?: boolean;
   value?: CheckboxValue;
   children?: CheckboxContent;

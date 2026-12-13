@@ -45,6 +45,8 @@
     onfocus,
     'aria-invalid': ariaInvalid,
     style,
+    classNames,
+    styles,
     class: className = '',
     rootClassName,
     ...attributes
@@ -87,7 +89,22 @@
     [attributes['aria-describedby'], field?.describedBy].filter(Boolean).join(' ') || undefined
   );
 
+  const info = $derived<{ props: RadioGroupProps<Value> }>({
+    props: {
+      ...attributes, options, children, value: selected, defaultValue, disabled: resolvedDisabled,
+      id, onChange, onValueChange, prefixCls: customizePrefixCls, role, rootClassName,
+      class: className, style, classNames, styles, onfocus, 'aria-invalid': ariaInvalid,
+      size: resolvedSize, buttonStyle, block, name: nativeName, required: resolvedRequired,
+      optionType: optionType ?? 'default', orientation: resolvedOrientation,
+      vertical: resolvedOrientation === 'vertical', onFocus, onBlur, onMouseEnter, onMouseLeave,
+    }
+  });
+  const classes = $derived(typeof classNames === 'function' ? classNames(info) : classNames);
+  const slots = $derived(typeof styles === 'function' ? styles(info) : styles);
+
   provideRadioGroup<Value>({
+    get classes() { return classes; },
+    get styles() { return slots; },
     get value() {
       return selected;
     },
@@ -247,11 +264,12 @@
   bind:this={nativeElement}
   id={controlId}
   {name}
-  style={inlineStyleText(componentTheme.style, style) || undefined}
+  style={inlineStyleText(componentTheme.style, slots?.root, style) || undefined}
   {role}
   class={[
       `${prefixCls}-group ant-radio-css-var`,
       componentTheme.className,
+      classes?.root,
       `${prefixCls}-group-${buttonStyle}`,
       resolvedSize === 'small' && `${prefixCls}-group-small`,
       resolvedSize === 'large' && `${prefixCls}-group-large`,

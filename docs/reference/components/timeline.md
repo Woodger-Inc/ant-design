@@ -1,7 +1,9 @@
 # Timeline
 
 Timeline uses the shared Steps renderer with type=dot, as in Ant Design. The
-defaults are orientation=vertical, variant=outlined, and mode=start. The root
+defaults are orientation=vertical, variant=outlined, and mode=start. An explicit
+variant takes precedence over Form, `ConfigProvider.timeline.variant`, and the
+global variant. Unsupported variants fall back to `outlined`. The root
 is a passive ol and li structure without selection buttons, current-step ARIA,
 or localized Steps statuses. Class, rootClassName, native attributes, and
 bind:nativeElement apply to the ol. Title and content accept block snippets.

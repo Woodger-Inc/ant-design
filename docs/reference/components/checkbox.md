@@ -32,8 +32,8 @@ Reset and external prop updates leave `onCheckedChange` untouched.
 [React measurements](../../../tests/reference/ant-design-standalone-checkable-owner.json) ·
 [Browser tests](../../../tests/browser/checkable-owner.spec.ts)
 
-`indeterminate` sets the mixed state, supports binding, and clears on a user
-toggle. It leaves `checked` and FormData intact. A checked checkbox submits
+A user toggle clears `bind:indeterminate`. A one-way `indeterminate={true}`
+keeps the native mixed state through mouse and keyboard activation. It leaves `checked` and FormData intact. A checked checkbox submits
 `name=value`, with `on` as the default value. FormData excludes unchecked or
 disabled checkboxes.
 
@@ -48,7 +48,7 @@ The built-in `required` rule checks whether a value is present and accepts
 `onChange` receives `{ target, nativeEvent, stopPropagation, preventDefault }`
 with typed target.checked and target.value. The lowercase onchange remains a
 separate DOM event. The Checkbox callback runs before Group.onChange. A user
-toggle still calls onCheckedChange and resets indeterminate. NativeEvent is
+toggle still calls onCheckedChange and resets a bound indeterminate value. NativeEvent is
 the DOM change event. The label and input use the upstream click bubble lock,
 so one click bubbles out when the label is activated.
 

@@ -32,7 +32,8 @@
   const styles = $derived(nested ? semantic.styles.subMenu : semantic.styles);
   const selected = $derived(context.selected.includes(entry.key));
   const hasExtra = $derived(hasMenuExtra(item.extra));
-  const trailingIcon = $derived(item.itemIcon || context.itemIcon);
+  // An empty leaf icon inherits the branch setting. Numeric zero is visible content.
+  const trailingIcon = $derived(item.itemIcon === 0 ? 0 : item.itemIcon || context.itemIcon);
   const locked = $derived(inactive || context.locked);
   const id = $derived(inactive || context.exiting ? undefined : context.id(entry.key));
   const nativeTitle = $derived(typeof item.title === 'string' ? item.title : undefined);
@@ -246,7 +247,7 @@
     {#if typeof trailingIcon === 'function'}{@render trailingIcon(info)}
     {:else}<RenderContent value={trailingIcon.render(info)} />{/if}
   {:else if Array.isArray(trailingIcon)}<RenderContent value={trailingIcon} />
-  {:else if trailingIcon && typeof trailingIcon !== 'boolean'}{trailingIcon}{/if}{#if !locked
+  {:else if trailingIcon === 0 || trailingIcon && typeof trailingIcon !== 'boolean'}{trailingIcon}{/if}{#if !locked
     && context.tooltip !== false && (showTooltip || tooltipMounted || needsTooltipSemantics)}
   <MenuItemTooltip {element} {item} firstLevel={!entry.parent} {connectClick} />
 {/if}

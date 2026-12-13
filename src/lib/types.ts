@@ -81,7 +81,10 @@ export interface Locale {
   typography?: Partial<TypographyLocale>;
   /** Initial alias Ant Design; Local Text fields overlap typography. */
   Text?: Partial<TypographyLocale>;
+  Splitter?: { toggleStartPanel?: string; toggleEndPanel?: string; };
+  Input?: { otpCell?: string; };
   global?: {
+    clear?: string;
     show?: string;
     hide?: string;
     close?: string;
@@ -189,6 +192,9 @@ export interface TableLocale {
   loadingText: string;
   selectAll: string;
   selectRow: string;
+  selectedRow?: string;
+  expandAll?: string;
+  collapseAll?: string;
   selectionAll?: string;
   selectInvert?: string;
   selectNone?: string;
@@ -327,6 +333,9 @@ export const ruRU = {
     loadingText: 'Загрузка данных…',
     selectAll: 'Выбрать все строки на странице',
     selectRow: 'Выбрать строку',
+    selectedRow: 'Строка выбрана',
+    expandAll: 'Развернуть все строки',
+    collapseAll: 'Свернуть все строки',
     selectionAll: 'Выбрать все строки',
     selectInvert: 'Инвертировать выбор на странице',
     selectNone: 'Сбросить выбор',
@@ -428,6 +437,9 @@ export const enUS = {
     loadingText: 'Loading data…',
     selectAll: 'Select all rows on this page',
     selectRow: 'Select row',
+    selectedRow: 'Row selected',
+    expandAll: 'Expand all rows',
+    collapseAll: 'Collapse all rows',
     selectionAll: 'Select all data',
     selectInvert: 'Invert current page',
     selectNone: 'Clear all data',

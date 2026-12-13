@@ -96,10 +96,13 @@ export interface TabsMoreProps extends PopupMaskOptions, PopupTriggerEvents<HTML
    * Boolean overlaps the internal state, including onClose. The explicit undefined includes a
    * separate Trigger state: keyboard/onClose only changes open Tabs.
    */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  /** Compatibility name, used when open is absent. */
   visible?: boolean;
   /** Initial Trigger visibility when visible is explicitly undefined. Ignored after mount. */
   defaultPopupVisible?: boolean;
-  /** Like more in rc-tabs, replaces the internal pointer or dismiss callback. Supply visible for controlled operation. */
+  /** Compatibility name, used when onOpenChange is absent. */
   onVisibleChange?: (visible: boolean) => void;
   /** Reports completed visibility changes, before removing content on close. */
   afterOpenChange?: (open: boolean) => void;
@@ -212,7 +215,7 @@ export interface TabsProps extends Omit<HTMLAttributes<HTMLDivElement>, 'childre
   locale?: TabsLocale;
   more?: TabsMoreProps;
   /**
-   * More icon precedence: global tabs.more.icon ?? tabs.moreIcon. An explicit local more.icon
+   * Local moreIcon precedes provider tabs.more.icon and tabs.moreIcon. An explicit local more.icon
    * overrides them, including null, false, and undefined.
    */
   moreIcon?: TabsContent;

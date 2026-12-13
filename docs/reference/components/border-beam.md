@@ -26,6 +26,11 @@ SVG, and plain text receive no decoration and preserve the content. SSR emits no
 effect nodes of its own. Changing target or unmounting removes the owned layers
 while preserving controls and contents.
 
+`items` accepts an array of `BorderBeamItem` objects. Each object can override
+`color`, `lineWidth`, `outset`, and `size`. The array length takes precedence over
+`count`, including an empty array. The beams share the cycle duration and start
+at equally spaced phases.
+
 Count rounds down. A non-finite value or a number below 1 gives one beam.
 Negative animation delays distribute multiple beams through the cycle. The first
 keeps the delay from style. The others use the duration prop or the upstream

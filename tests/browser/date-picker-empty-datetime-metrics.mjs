@@ -49,8 +49,8 @@ export function readNativeEmptyDatetime() {
         rangeEnd: node.classList.contains('ant-picker-cell-range-end'),
         disabled: node.classList.contains('ant-picker-cell-disabled') })),
       columns: [...popup.querySelectorAll('ul.ant-picker-time-panel-column')].map(column => ({
-        type: column.getAttribute('aria-label'), unitAttribute: 'aria-label',
-        sourceDataTypeAttribute: column.getAttribute('data-type'), surface: describe(column),
+        type: column.getAttribute('data-type'), unitAttribute: 'data-type',
+        label: column.getAttribute('aria-label'), surface: describe(column),
         rows: [...column.children].map(node => ({ surface: describe(node),
           button: describe(node.querySelector('button')), valueAttribute: node.getAttribute('data-value'),
           nativeValueAttribute: node.getAttribute('data-picker-time-value'),

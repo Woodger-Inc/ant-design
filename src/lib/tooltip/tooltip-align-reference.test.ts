@@ -7,9 +7,9 @@ import type { TooltipAlignmentCase } from '../../../tests/browser/fixtures/toolt
 describe('Tooltip source align and placements', () => {
   it('pins geometry and callback payloads to the official archive', () => {
     expect(reference.reference).toMatchObject({
-      version: registry.upstream.version,
-      revision: registry.upstream.revision,
-      archiveSha256: registry.upstream.archiveSha256,
+      version: registry.baseline.version,
+      revision: registry.baseline.revision,
+      archiveSha256: registry.baseline.archiveSha256,
       source: 'package/dist/antd.min.js',
       documentMode: 'CSS1Compat',
       delegated: { tooltip: '1.5.2', trigger: '3.10.1' }

@@ -59,8 +59,8 @@ const token = theme.getDesignToken({
 ```
 
 The overrides input is left intact. Its reference is captured before invoking
-the algorithms, as in upstream getComputedToken. An empty array of algorithms
-throws a TypeError, matching the pinned cssinjs 2.1.2.
+the algorithms, as in upstream getComputedToken. An empty array selects
+the default algorithm. Dark mode reuses only the built-in preset palettes.
 
 ## Current scope
 
@@ -77,15 +77,15 @@ The AliasToken textDecoration fields use CSS strings.
 
 ## Reference and checks
 
-The port follows Ant Design 6.6.8 getDesignToken, algorithms, and alias formatter.
+The port follows Ant Design 6.7.3 getDesignToken, algorithms, and alias formatter.
 It also draws on @ant-design/colors 8.0.1, @ant-design/cssinjs 2.1.2, and
 @ant-design/fast-color 3.0.1, with no runtime dependency on those packages.
-[Upstream getDesignToken](https://github.com/ant-design/ant-design/blob/984592267de88fbf9cdaecc96a56629e721c709d/components/theme/getDesignToken.ts)
+[Upstream getDesignToken](https://github.com/ant-design/ant-design/blob/bf7ab6fd4f786344d96bc8b818e14bdb09150522/components/theme/getDesignToken.ts)
 
-The reference data comes from the official `package/dist/antd.min.js` after
+The reference data comes from the official `package/dist/antd.js` after
 SHA-256 verification of the npm archive. It records current map and alias
 fields for 24 configurations, including algorithm chains, a custom seed, all
-preset colors, transparency, sizes, motion and focus, overrides, and errors.
+preset colors, transparency, sizes, motion and focus, overrides, and an empty chain.
 The encoding preserves undefined, NaN, infinities, and negative zero as raw
 results. Tests also check key order. The saved reference runs offline without
 the upstream checkout. [Reference data](../../tests/reference/ant-design-theme-reference.json)

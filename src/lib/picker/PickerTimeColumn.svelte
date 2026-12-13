@@ -1,6 +1,8 @@
 <script lang="ts" generics="DateType extends object">
   import { untrack, type Snippet } from 'svelte';
   import RenderContent from '../RenderContent.svelte';
+  import { timeUnitFormatter } from './picker-locale.engine';
+  import { createTimeColumnKeyboard } from './time-picker-keyboard.model.svelte';
   import { connectTimePickerColumn } from './time-picker-column.dom';
   import type { TimePickerOption } from './time-picker.engine';
   import type { PickerTimeScrollMemory } from './picker-time-scroll.model.svelte';
@@ -51,6 +53,9 @@
 
   let element = $state<HTMLUListElement>();
   let firstClickEnabled = false;
+  let formatter = $derived(type === 'meridiem' ? undefined : timeUnitFormatter(locale.locale, type));
+  let keepFocusedRow: (() => void) | undefined;
+  const keyboard = createTimeColumnKeyboard(() => value, () => keepFocusedRow?.());
   let captureClosingPosition: (() => void) | undefined;
   let signature = $derived(options.map(option =>
     `${option.value},${option.label},${option.disabled}`).join(';'));
@@ -85,6 +90,7 @@
       const controller = connectTimePickerColumn(
         column, selected, options, () => scrollActive && changeOnScroll, next => onChange(next), scroll
       );
+      keepFocusedRow = controller.keepFocusedRow;
       captureClosingPosition = () => {
         controller.pauseSelection();
         if (memory && column.isConnected && column.getClientRects().length) {
@@ -93,6 +99,7 @@
       };
 
       return () => {
+        keepFocusedRow = undefined;
         captureClosingPosition = undefined;
         controller.disconnect();
       };
@@ -130,27 +137,6 @@
     };
   });
 
-  function handleKeydown(event: KeyboardEvent) {
-    if (!(event.target instanceof HTMLButtonElement)
-      || !event.target.hasAttribute('data-picker-time-control')) {
-      return;
-    }
-    if (!['ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) {
-      return;
-    }
-
-    const buttons = [...element!.querySelectorAll<HTMLButtonElement>(
-      'button[data-picker-time-control]:not(:disabled)'
-    )];
-    const index = buttons.indexOf(event.target);
-    const next = event.key === 'Home' ? 0
-      : event.key === 'End' ? buttons.length - 1
-        : (index + (event.key === 'ArrowDown' ? 1 : -1) + buttons.length) % buttons.length;
-    event.preventDefault();
-    buttons[next]?.click();
-    buttons[next]?.focus();
-  }
-
   function renderInfo(originNode: Snippet): TimePickerCellRenderInfo<DateType> {
     return {
       prefixCls, originNode, today, type: 'time', subType: type, locale, range
@@ -161,7 +147,8 @@
 <style>
   button {
     color: inherit;
-    width: 100%;
+    /* A native button needs an explicit minimum width where the source uses a block div. */
+    min-width: 100%;
     border: 0;
     background: transparent;
     font: inherit;
@@ -175,7 +162,8 @@
   }
 </style>
 
-<ul class={`${prefixCls}-time-panel-column`} data-type={type} aria-label={type} bind:this={element}>
+<ul class={`${prefixCls}-time-panel-column`} data-type={type}
+  aria-label={locale[`${type}Select`]} bind:this={element} onfocusout={keyboard.leave}>
   {#each options as option (option.value)}
     <li
       role="presentation"
@@ -200,17 +188,17 @@
       }}
       onmouseenter={() => onHover?.(option.value)}
       onmouseleave={() => onHover?.(null)}
-      onkeydown={handleKeydown}
+      onkeydown={keyboard.keydown}
     >
       {#snippet originNode()}
         <button
           type="button"
           class={`${prefixCls}-time-panel-cell-inner`}
-          data-picker-time-control
+          data-picker-time-control={option.value}
           disabled={option.disabled}
-          tabindex={value === option.value
-            || value === null && optionalValue === option.value ? 0 : -1}
-          aria-label={type === 'meridiem' ? option.label : `${type} ${option.value}`}
+          tabindex={keyboard.tabIndex(type, option.value, (value ?? optionalValue) === option.value)}
+          aria-label={typeof option.value === 'number'
+            ? formatter?.format(option.value) : option.value}
           aria-pressed={value === option.value}
         >{option.label}</button>
       {/snippet}

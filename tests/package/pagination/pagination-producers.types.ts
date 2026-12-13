@@ -1,5 +1,5 @@
 import type {
-  PaginationItemInfo, PaginationItemType, PaginationProps, PaginationSizeChangerInfo,
+  PaginationItemInfo, PaginationItemType, PaginationOnChangeInfo, PaginationProps, PaginationSizeChangerInfo,
   RenderEmptyContent, TablePaginationConfig
 } from '@woodger/antd';
 import type { Snippet } from 'svelte';
@@ -15,6 +15,9 @@ type Renderer<Args extends unknown[]> = Snippet<Args>
 type SizeRenderer = NonNullable<PaginationProps['components']>['sizeChanger'];
 
 export type PaginationProducerContracts = [
+  Assert<Equal<Parameters<NonNullable<PaginationProps['onChange']>>,
+    [number, number, PaginationOnChangeInfo?]>>,
+  Assert<Equal<TablePaginationConfig['onChange'], PaginationProps['onChange']>>,
   Assert<Equal<PaginationProps['itemRender'], Renderer<ItemArguments>>>,
   Assert<Equal<PaginationProps['showTotal'], Renderer<TotalArguments>>>,
   Assert<Equal<SizeRenderer, Renderer<SizeArguments>>>,

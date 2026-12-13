@@ -1,3 +1,4 @@
+import { currentIconMarkup } from '../../browser/select/select-icons-6.7-reference';
 import { render } from 'svelte/server';
 import type { ComponentProps } from 'svelte';
 import { expect, it, vi } from 'vitest';
@@ -36,7 +37,8 @@ for (const owner of cases) for (const source of owner.states) it(`matches all pu
       SelectIconsCase,
       { props: { sample: { ...sample, settings: authored.settings }, capture } }
     );
-    const actual = capture.read!(), view = readSelectSurfaceSSR(body), nodes = readSelectIconsSSR(body), original = readSelectIconsSSR(source.rawHtml);
+    const actual = capture.read!(), view = readSelectSurfaceSSR(body), nodes = readSelectIconsSSR(body);
+    const original = { ...readSelectIconsSSR(source.rawHtml), ...currentIconMarkup(owner.id, source.name) };
     for (const key of ['settings', 'model', 'open', 'query', 'authoredProvider', 'authoredInnerProvider'] as const)
       expect(actual[key], key).toEqual(source.state[key]);
     expect(normalizedSelectSurfaceAuthoredProps(actual.authoredProps)).toEqual(normalizedSelectSurfaceAuthoredProps(source.state.authoredProps));

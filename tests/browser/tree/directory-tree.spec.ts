@@ -1,6 +1,20 @@
 import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-directory-tree-reference.json' with { type: 'json' };
+import hover from '../../reference/ant-design-directory-tree-hover-6.7.3.json' with { type: 'json' };
 import { readDirectoryTree } from '../directory-tree-metrics';
+
+type Sample = (typeof reference.cases)[number];
+type Snapshot = Sample['initial'] | Sample['steps'][number]['result'];
+
+// Only the unselectable title adopts the new color. The original trace preserves
+// the selected foreground, which 6.7.3 loses when the cursor is over a row.
+function expectedDirectory(snapshot: Snapshot) {
+  const nodes = snapshot.nodes.map(node => node.title === 'Read only'
+    ? { ...node, color: hover.unselectableColor }
+    : node);
+
+  return { ...snapshot, nodes };
+}
 
 for (const [index, entry] of reference.cases.entries()) {
   test(`DirectoryTree matches Source selection, icons and styles for ${entry.sample.id}`,
@@ -10,7 +24,8 @@ for (const [index, entry] of reference.cases.entries()) {
         .selectOption(String(index));
       const prefix = `${'prefix' in entry.sample && entry.sample.prefix ? entry.sample.prefix : 'ant'}-tree`;
 
-      await expect.poll(() => page.evaluate(readDirectoryTree, prefix)).toEqual(entry.initial);
+      await expect.poll(() => page.evaluate(readDirectoryTree, prefix))
+        .toEqual(expectedDirectory(entry.initial));
 
       for (const step of entry.steps) {
         const target = page.getByText(step.action.title, { exact: true });
@@ -28,10 +43,43 @@ for (const [index, entry] of reference.cases.entries()) {
           await target.click({ modifiers, force });
         }
 
-        await expect.poll(() => page.evaluate(readDirectoryTree, prefix)).toEqual(step.result);
+        await expect.poll(() => page.evaluate(readDirectoryTree, prefix))
+          .toEqual(expectedDirectory(step.result));
       }
     });
 }
+
+test('DirectoryTree keeps the selected text and background together on hover', async ({ page }) => {
+  const index = reference.cases.findIndex(entry => entry.sample.id === hover.sample);
+  await page.goto('/?fixture=directory-tree');
+  await page.getByRole('combobox', { name: 'Directory sample', exact: true })
+    .selectOption(String(index));
+
+  const selected = page.locator('.tenant-tree-node-selected');
+  const row = page.locator('.tenant-tree-treenode-selected');
+  // The pseudo-element covers the row, so check its paint as well as the row background.
+  const selection = () => selected.evaluate(node => ({
+    hover: node.matches(':hover'),
+    color: getComputedStyle(node).color,
+    bg: getComputedStyle(node, '::before').backgroundColor
+  }));
+
+  await expect.poll(selection).toEqual(hover.before);
+  await expect(row).toHaveCSS('background-color', hover.before.bg);
+
+  await selected.hover();
+
+  await expect.poll(selection).toEqual({ ...hover.during, color: hover.before.color });
+  await expect(row).toHaveCSS('background-color', hover.during.bg);
+  await expect(selected).not.toHaveCSS('color', hover.during.color);
+
+  await page.getByText('Read only', { exact: true }).hover();
+
+  await expect.poll(selection).toEqual(hover.after);
+  await expect(row).toHaveCSS('background-color', hover.after.bg);
+  await expect(page.locator('.tenant-tree-treenode-unselectable [data-ant-tree-content]'))
+    .toHaveCSS('color', hover.unselectableColor);
+});
 
 test('DirectoryTree control release preserves the accepted keys and keeps Shift selection usable',
   async ({ page }) => {

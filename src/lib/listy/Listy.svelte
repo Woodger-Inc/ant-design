@@ -22,10 +22,12 @@
   let {
     items = [],
     rowKey,
+    rowHoverable = true,
     itemRender,
     group,
     sticky,
     height,
+    scrollWidth,
     virtual,
     onScroll,
     onscroll,
@@ -50,7 +52,8 @@
   let localStyles = $derived(resolve(styles));
   let mergedClasses = $derived({
     root: joinClasses([config.listy?.class, contextClasses.root, localClasses.root,
-      rootClassName, className, 'ant-listy-css-var', componentTheme.className]),
+      rootClassName, className, rowHoverable ? `${prefixCls}-hoverable` : undefined,
+      'ant-listy-css-var', componentTheme.className]),
     item: joinClasses([contextClasses.item, localClasses.item]),
     groupHeader: joinClasses([contextClasses.groupHeader, localClasses.groupHeader])
   });
@@ -66,10 +69,6 @@
     item: mergeInlineStyleLayers(contextStyles.item, localStyles.item),
     groupHeader: mergeInlineStyleLayers(contextStyles.groupHeader, localStyles.groupHeader)
   });
-  let forwarded = $derived(Object.fromEntries(Object.entries(attributes).filter(([name]) =>
-    name === 'id' || name === 'role' || name === 'tabindex'
-      || name.startsWith('aria-') || name.startsWith('data-')
-  )));
   let shared = $derived({
     items,
     rowKey,
@@ -77,13 +76,14 @@
     group,
     sticky,
     height,
+    scrollWidth,
     itemHeight: tokens.enabled ? listyItemHeight(tokens.state.token) : config.theme.compact ? 36 : 46,
     prefixCls,
     direction: config.direction,
     classNames: mergedClasses,
     styles: mergedStyles,
     onScroll: onScroll ?? onscroll,
-    attributes: { ...forwarded, 'data-ant-listy': '', 'data-ant-listy-prefix': prefixCls }
+    attributes: { ...attributes, 'data-ant-listy': '', 'data-ant-listy-prefix': prefixCls }
   });
 
   function joinClasses(values: (string | undefined)[]) {

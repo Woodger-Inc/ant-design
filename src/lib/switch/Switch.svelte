@@ -189,7 +189,8 @@
     // React derives which from keyCode. rc-switch uses those codes for LEFT and RIGHT.
     const code = event.keyCode;
     if (!resolvedDisabled && (code === 37 || code === 39)) {
-      change(code === 39, event);
+      const next = code === 39;
+      if (next !== resolvedChecked) change(next, event);
     }
 
     onKeyDown?.call(props, event);

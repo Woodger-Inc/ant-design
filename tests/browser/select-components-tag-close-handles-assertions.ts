@@ -2,7 +2,7 @@ import { strict as assert } from 'node:assert';
 import { isDeepStrictEqual as same } from 'node:util';
 import { decodeSelectSurface } from './select-surface-receipts';
 import { normalizedSelectSurfaceAuthoredProps, selectSurfaceEventValue, verifySelectSurfaceEventGraph } from './select-surface-assertions';
-import { verifyIconGraph } from './select-icons-assertions';
+import { currentSelectIconAttributes, verifyIconGraph } from './select-icons-assertions';
 import { verifySelectComponentsAttributes, verifySelectComponentsDOMAttributes, type ComponentsObservation } from './select-components-assertions';
 import { readSelectComponentsSSRFields } from './select-components-ssr-metrics';
 import { readTagCloseHandleSourceInfo, type SourceCSRCase, type TagCloseHandleDOMNode, type TagCloseHandleSourcePoint,
@@ -459,7 +459,8 @@ export function verifyTagCloseHandlePoint(
     const has = (name: string) => classes.includes(name);
     const expectedTag = has('ant-select-suffix') ? 'SPAN' : node.tag;
     assert.equal(current.tag, expectedTag);
-    let expected = node.attributes;
+    const iconAttributes = currentSelectIconAttributes(node.attributes);
+    let expected = iconAttributes;
     if (index === 0) {
       assert.deepEqual(node.inlineProperties, [{ name: 'width', value: '100%', priority: '' }]);
       assert.equal(privateRootStyles.length, 31);
@@ -590,10 +591,12 @@ export function verifyTagCloseHandlePoint(
       );
     }
     else if (['svg', 'path'].includes(node.tag.toLowerCase()) || has('anticon')) {
-      assert.equal(
-        current.html,
-        node.html
-      );
+      // The measured SVG stays intact. Only the decorative wrapper gained aria-hidden.
+      const glyph = attr(node, 'aria-label');
+      const attribute = `aria-label="${glyph}"`;
+      const expectedHTML = iconAttributes === node.attributes
+        ? node.html : node.html.replace(attribute, attribute + ' aria-hidden="true"');
+      assert.equal(current.html, expectedHTML);
     }
     if (contour) {
       const first = current.html.indexOf('>') + 1, last = current.html.lastIndexOf('</');

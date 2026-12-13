@@ -11,7 +11,9 @@ and agreed scope. A candidate entry is pending a scope decision. [Coverage summa
 the decisions behind the public Svelte API and selected behavior corrections.
 The [0.2.1 migration review](./review-0.2.1.md) classifies all 202 open entries
 and links each finding to evidence. The [follow-up](./verification-0.2.1.md)
-records the fixes, final comparisons and remaining differences.
+records the fixes, final comparisons and remaining differences. The
+[6.7.3 upgrade](upgrade-6.7.3.md) covers the subsequent source review, public
+changes and new comparisons.
 
 ## Project priorities
 
@@ -59,7 +61,7 @@ It reads the pinned archive and React UMD from `.upstream/artifacts`. Use
 `--artifacts` for a different directory. The script verifies the archive
 SHA-256 and repeats extraction before writing the submodules and test summary.
 
-The owner authorized autonomous porting of the current Ant Design 6.6.8 API.
+The owner authorized autonomous porting of the current Ant Design 6.7.3 API.
 Dependencies and reference readiness determine the component order. The goal
 is a complete Svelte 5 port with minimal structural and behavioral differences
 from React. Before implementation, move a candidate to target with specific
@@ -71,9 +73,13 @@ Preserve current Svelte contracts and agreed adaptations. The target library
 excludes deprecated APIs. Remove deprecated components, props, methods, values,
 and token aliases, including existing implementations. Remove their
 compatibility code, separate styles, tests, fixtures, and documentation.
-Keep current replacements. Use the pinned Ant Design 6.6.8 and applicable
+Keep current replacements. Use the pinned Ant Design 6.7.3 and applicable
 dependencies to establish deprecation. API age and an internal legacy name
 alone are insufficient.
+
+For the 0.2.3 upgrade, the [compatibility table](upgrade-6.7.3.md#compatibility)
+lists the specific names published in 0.2.2 that remain available to existing
+callers after upstream deprecation. Use the current names in new code.
 
 V1-ready assesses the first agreed scope. The final report separately accounts
 for the entire upstream API, remaining gaps, behavior differences, and checks
@@ -93,7 +99,7 @@ the component count unchanged. Default exports from *.component are Svelte
 component facades and count like direct *.svelte exports.
 Theme API and useToken belong to ConfigProvider and add no Svelte component.
 
-The pinned 6.6.8 catalog has 73 entries, including Icon, Util, and deprecated
+The pinned 6.7.3 catalog has 73 entries, including Icon, Util, and deprecated
 List. External Pro Components are outside the catalog. Row and Col belong to
 Grid. Deprecated BackTop is grouped within the catalog. Scope target marks
 an agreed scope, candidate marks a pending decision, and excluded requires
@@ -103,11 +109,11 @@ for an outstanding detailed audit. An unreviewed entry can still have a
 working v1 implementation.
 
 The catalog's Icon page documents the separate `@ant-design/icons` package,
-including its icon-font factory and two-tone helpers. The `antd` 6.6.8
+including its icon-font factory and two-tone helpers. The `antd` 6.7.3
 manifest lists that package as a dependency.
 The port tracks built-in glyphs under the components that render them and
 the shared namespace under ConfigProvider.
-[Pinned Icon documentation](https://github.com/ant-design/ant-design/blob/984592267de88fbf9cdaecc96a56629e721c709d/components/icon/index.en-US.md) ·
+[Pinned Icon documentation](https://github.com/ant-design/ant-design/blob/bf7ab6fd4f786344d96bc8b818e14bdb09150522/components/icon/index.en-US.md) ·
 [ConfigProvider](../config-provider.md)
 
 Shared upstream fields define version, Git revision, npm archive URL, and
@@ -125,7 +131,10 @@ registered type re-export and its source file. Package type checks cover
 the generated declarations.
 
 The `version` supporting export follows the installed package's manifest.
-`upstream.version` in the registry identifies the pinned React reference.
+`upstream.version` identifies the current React reference. The `baseline` record
+keeps the previous archive for historical captures. New reference tests import
+`current` from `tests/porting-registry.ts`. The default export serves 6.6.8
+comparisons, including those that record intentional differences.
 [Package version check](../../../tests/package/package-version.test.ts)
 
 The `compound-members` feature records selected properties of parent component
@@ -168,7 +177,7 @@ and results.
 
 ### Named component refs
 
-The port exports the names below from the Ant Design 6.6.8 package entry point.
+The port exports the names below from the Ant Design 6.7.3 package entry point.
 Each type describes the value of the existing Svelte binding after mount.
 
 | Binding | Types |
@@ -189,7 +198,7 @@ against the generated package declarations.
 
 ### Named configuration and item types
 
-These names from the 6.6.8 package entry point describe existing Svelte APIs.
+These names from the 6.7.3 package entry point describe existing Svelte APIs.
 
 | Published name | Svelte contract |
 | --- | --- |
@@ -772,7 +781,7 @@ preview is combined CSS, including CSS from module recipes. The --check
 option compares output with the current vendor file. The --write option
 explicitly writes it. Recipes and extraction are checked before any selected
 file is written. The command fetches the npm archive only with --fetch and
-from the pinned official URL. The offline cache at `.upstream/artifacts/antd-6.6.8.tgz`
+from the pinned official URL. The offline cache at `.upstream/artifacts/antd-6.7.3.tgz`
 is excluded from Git. Pass --archive=path for another local file. SHA-256
 verification always applies. The tool performs no package installation.
 

@@ -29,8 +29,11 @@ default until the next accepted change.
 Navigating calls `onChange(page, pageSize)`. Clicking the current
 page again emits no event. Changing the size calls
 `onShowSizeChange(previousCurrent, pageSize)` first and then
-`onChange(clampedCurrent, pageSize)`, keeping the page within bounds.
-Callbacks receive page numbers that account for the displayed range.
+`onChange(clampedCurrent, pageSize, { recommendPage })`. The first argument
+keeps the current page within bounds. `recommendPage` identifies the page
+containing the first item from the previous view. For example, changing
+from 10 to 20 items on page 6 recommends page 3, which contains item 51.
+Table forwards this optional third argument to `pagination.onChange`.
 
 The displayed page is clamped to `1…ceil(total / pageSize)`. Prop
 updates, including a reduced `total`, do not write the corrected value
@@ -42,7 +45,7 @@ upstream. Fractions are rounded down. `total` has a minimum of 0,
 at `Number.MAX_SAFE_INTEGER`. `NaN` and infinite values use defaults of
 0, 1, and 10 respectively. The page and navigation list contains at
 most nine items regardless of `total`. The page windows and jump
-boundaries come from `@rc-component/pagination` 1.4.0. With two jump
+boundaries follow `@rc-component/pagination` 1.7.0. With two jump
 buttons, three number buttons remain between them, including the
 current page. `showLessItems` reduces the buffer and jump step from 5 to
 3. `showPrevNextJumpers` controls jump visibility.
@@ -110,17 +113,18 @@ include it in an array. `info` holds `disabled`, `active`, `label`, `title`,
 and `onClick` for an authored native control. Wire the handler to that
 control to retain page changes and focus handling.
 
-A falsy value returned by `render`, such as `null`, `false`, `0`, or `''`,
-removes the item. Removing a jump also updates the window of visible
+Returning `null`, `undefined`, `false`, or `''` removes the item. Numeric
+`0` labels a previous, next or jump button, and hides a numbered page.
+Removing a jump also updates the window of visible
 page numbers and its adjacent item classes. A truthy array or a Snippet
 keeps the item even if it produces no content. The same rules apply to
 the pager in Table.
-[React measurements](../../../tests/reference/ant-design-pagination-producers-reference.json) ·
+[React measurements](../../../tests/browser/pagination/ant-design-pagination-producers-6.7.3.json) ·
 [Browser and hydration scenarios](../../../tests/browser/pagination/pagination-producers.spec.ts)
 
 `prevIcon`, `nextIcon`,
 `jumpPrevIcon`, and `jumpNextIcon` accept text, decorative snippets, and nested
-arrays. Numbers inside arrays render as text, including zero.
+arrays. Numbers render as text, including a standalone zero.
 The default paging arrows and ellipsis come from `@ant-design/icons-svg`
 4.6.0 and follow `ConfigProvider.iconPrefixCls` in Pagination and the pagers in
 Table and Transfer. RTL mirrors the single and double arrows. The ellipsis

@@ -1,5 +1,9 @@
 # CheckboxGroup
 
+Use `classNames` and `styles` for the `root`, `item`, `itemIcon`, and
+`itemLabel` slots. Callbacks receive the resolved group props, including
+the current selection. Individual checkbox styles take precedence.
+
 CheckboxGroup collects several checkboxes into one array field.
 `CheckboxGroupProps<Value>` and `CheckboxGroupOption<Value>` support string,
 number, and boolean. Options accepts primitives or objects of the form

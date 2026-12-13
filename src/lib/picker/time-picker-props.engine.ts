@@ -7,7 +7,7 @@ const timeOnly = new Set([
   'hourStep', 'minuteStep', 'secondStep', 'millisecondStep', 'showHour', 'showMinute',
   'showSecond', 'showMillisecond', 'use12Hours', 'hideDisabledOptions', 'defaultOpenValue',
   'changeOnScroll', 'previewValue',
-  'suffixIcon', 'prefix', 'classNames', 'styles',
+  'suffix', 'suffixIcon', 'prefix', 'classNames', 'styles',
   'cellRender', 'panelRender', 'renderExtraFooter', 'presets', 'onPickerValueChange', 'onPanelChange',
   'disabledDate', 'onCalendarChange', 'onChange', 'onclick', 'onClick', 'onFocus', 'onBlur',
   'onKeyDown', 'allowClear', 'status', 'multiple', 'mode', 'picker'

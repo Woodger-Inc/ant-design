@@ -88,10 +88,15 @@ export async function actDatePickerPresetTransitions(
     await page.locator('.' + prefix + '-dropdown td[title="' + action.value + '"]').hover();
   }
   else if (action.type === 'time-hover') {
-    const column = page.locator('.' + prefix + '-time-panel-column[aria-label="' + action.unit + '"]');
+    const column = page.locator('.' + prefix + '-time-panel-column[data-type="' + action.unit + '"]');
     const button = action.unit === 'meridiem'
-      ? column.getByRole('button', { name: String(action.value).toUpperCase(), exact: true })
-      : column.getByRole('button', { name: action.unit + ' ' + action.value, exact: true });
+      ? column.getByRole('button', { name: String(action.value).toLowerCase(), exact: true })
+      : column.getByRole('button', {
+        name: Number(action.value).toLocaleString('en-US', {
+          style: 'unit', unit: action.unit, unitDisplay: 'long'
+        }),
+        exact: true
+      });
     // Hover the real LI, including when its actual child button is disabled.
     await button.locator('..').hover();
   }

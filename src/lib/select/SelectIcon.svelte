@@ -42,6 +42,7 @@
   <span {...{
     role: 'img',
     'aria-label': name,
+    'aria-hidden': name === 'down' || name === 'loading' || name === 'search' || undefined,
     class: iconClass
   }}><svg {...icon.attrs} data-icon={name} width="1em" height="1em" fill="currentColor"
     aria-hidden="true"><path d={icon.path} /></svg></span>

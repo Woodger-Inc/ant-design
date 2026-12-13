@@ -135,8 +135,8 @@ The masked input test checks the saved endpoint date in the draft, committed
 value, and validation arguments. The recorded Ant Design 6.6.8 session uses
 the browser date for those typed candidates. [Mask reference notes](../../../tests/browser/fixtures/ant-design-date-picker-mask-source-notes.md)
 
-Configuration follows upstream. ConfigProvider.timePicker supplies icons,
-allowClear, and semantic classNames and styles. ConfigProvider.rangePicker
+`ConfigProvider.timePicker` supplies `suffix`, `allowClear` options,
+and semantic `classNames` and `styles`. ConfigProvider.rangePicker
 supplies variant, separator, class, and ordinary style. Single TimePicker
 style, class, and variant stay off the range wrapper. A nested rangePicker
 record replaces the parent. The semantic callback runs in one layer with
@@ -168,8 +168,8 @@ Clicking the separator or an icon keeps the focused endpoint and opens the
 panel. `onclick` takes precedence over `onClick` and runs after the open request.
 [Selector mouse callbacks](date-picker.md#selector-mouse-callbacks)
 
-`components.input` provides editors for both endpoints. `components.button`
-renders OK for the active endpoint. StartInput and endInput retain
+`components.input` provides editors for both endpoints. `components.nowButton`
+and `components.okButton` render Now and OK for the active endpoint. StartInput and endInput retain
 HTMLInputElement types. [Editor and button context](date-picker.md#editor-and-confirmation-button)
 
 `components.time` replaces the active endpoint panel. Snippet actions affect

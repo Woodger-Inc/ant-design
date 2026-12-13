@@ -1,6 +1,7 @@
 import type { Page } from '@playwright/test';
 import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-tabs-semantic-reference.json' with { type: 'json' };
+import { expectedTabIcons } from '../fixtures/tabs-semantic-presets';
 import indicatorReference from '../fixtures/ant-design-tab-indicator-width-reference.json'
   with { type: 'json' };
 
@@ -111,7 +112,7 @@ for (const sample of reference.cases) {
       await expect.poll(capture).toEqual({
         classes: sample.classes,
         metrics: expectedLayout(sample.metrics, indicatorFrame),
-        icons: sample.icons,
+        icons: expectedTabIcons(sample),
         info: sample.info
       });
     });

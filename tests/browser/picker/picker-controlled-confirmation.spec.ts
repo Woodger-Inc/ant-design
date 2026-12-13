@@ -19,7 +19,7 @@ async function act(page: Page, profile: Sample['profile'], action: string) {
   }
   else if (action.startsWith('hour:')) {
     const hour = action.split(':')[1];
-    const column = popup.locator('ul[data-type="hour"], ul[aria-label="hour"]');
+    const column = popup.locator('ul[data-type="hour"]');
     await column.getByText(hour, { exact: true }).evaluate(node => (node as HTMLButtonElement).click());
   }
   else if (action.startsWith('date:')) {

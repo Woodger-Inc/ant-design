@@ -14,6 +14,14 @@ import {
 
 test.use({ viewport: reference.reference.viewport, locale: 'en-US', reducedMotion: 'reduce' });
 
+// In 6.7 the nested listener runs immediately before each recorded Card change.
+// Owner traces with a callback revision store the key at the end of the event.
+function withNestedChanges(events: readonly (readonly unknown[])[]) {
+  return events.flatMap(event => event[0] === 'change'
+    ? [['nested-change', event.at(-1)], event]
+    : [event]);
+}
+
 test('Card keeps the nested owner choice until it changes or releases its key', async ({ page }) => {
   await page.goto('/card-tab-owner.html');
   const events = page.locator('#card-tab-events');
@@ -31,7 +39,7 @@ test('Card keeps the nested owner choice until it changes or releases its key', 
     }
 
     await expect(active, frame.action).toHaveText(frame.selected);
-    await expect(events, frame.action).toHaveText(JSON.stringify(frame.events));
+    await expect(events, frame.action).toHaveText(JSON.stringify(withNestedChanges(frame.events)));
   }
 });
 
@@ -44,7 +52,7 @@ test('Card updates its top-level binding before notifying onTabChange', async ({
 
   await expect(selected).toHaveText('Beta');
   await expect(page.locator('#card-tab-events')).toHaveText(JSON.stringify([
-    ['click', 'beta'], ['change', 'beta', 'beta']
+    ['click', 'beta'], ['nested-change', 'beta'], ['change', 'beta', 'beta']
   ]));
 });
 
@@ -101,7 +109,7 @@ for (const { scenario: input, initial, frames, errors } of profiles) {
     const binding: unknown[][] = [];
     for (const { action, events: next, ...state } of frames) {
       await activateCardTabOwner(page, action);
-      events.push(...next);
+      events.push(...withNestedChanges(next));
 
       await expect.poll(() => readCardTabOwner(page)).toEqual({ ...state, events });
       if (scenario.binding) {
@@ -140,7 +148,9 @@ test('Card keeps editable tab identity while moving commands into More', async (
   await expect(hidden).toHaveText(['Alpha', 'Gamma']);
   await menu.getByRole('button', { name: 'remove', exact: true }).last().click();
 
-  const selected = [['click', 'beta'], ['change', 'beta', 'beta'], ['remove', 'gamma']];
+  const selected = [
+    ['click', 'beta'], ['nested-change', 'beta'], ['change', 'beta', 'beta'], ['remove', 'gamma']
+  ];
   await expect(events).toHaveText(JSON.stringify(selected));
   await expect(hidden).toHaveText(['Alpha', 'Gamma']);
   await expect(beta).toHaveAttribute('aria-selected', 'true');
@@ -153,6 +163,7 @@ test('Card keeps editable tab identity while moving commands into More', async (
   await expect(root.getByRole('tab', { selected: true })).toHaveText('Gamma');
   expect(await beta.evaluate((tab, previous) => tab === previous, original)).toBe(true);
   await expect(events).toHaveText(JSON.stringify([
-    ...selected, ['click', 'gamma'], ['change', 'gamma', 'gamma'], ['add', 'button']
+    ...selected, ['click', 'gamma'], ['nested-change', 'gamma'], ['change', 'gamma', 'gamma'],
+    ['add', 'button']
   ]));
 });

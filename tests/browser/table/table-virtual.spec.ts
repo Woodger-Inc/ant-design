@@ -112,6 +112,30 @@ async function act(page: Page, action: Action, index: number) {
   }
 }
 
+for (const profile of ['reset', 'keep-scroll']) {
+  test(`respects reduced motion synchronously for ${profile} sorting`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(`/?fixture=table-virtual&profile=${profile}`);
+    const viewport = page.locator('[data-ant-table-virtual]');
+    await viewport.evaluate(element => { element.scrollTop = 150; });
+    await expect(viewport).toHaveJSProperty('scrollTop', 150);
+
+    const rank = page.getByRole('button', { name: 'Rank', exact: true });
+    const position = await rank.evaluate(button => {
+      const holder = button.closest('[data-ant-table-virtual]');
+      if (!(button instanceof HTMLButtonElement) || !holder) {
+        throw new Error('Missing the virtual table sort control');
+      }
+
+      button.click();
+      return holder.scrollTop;
+    });
+
+    await expect(page.locator('#virtual-table-changes')).toHaveText('[["sort"]]');
+    expect(position).toBe(profile === 'reset' ? 0 : 150);
+  });
+}
+
 for (const { profile, states } of source.cases) {
   test(`virtual Table matches the independent ${profile.id} profile`, async ({ page }) => {
     await page.goto(`/?fixture=table-virtual&profile=${profile.id}`);

@@ -1,5 +1,9 @@
 # Splitter
 
+Collapse buttons use `locale.Splitter.toggleStartPanel` and
+`locale.Splitter.toggleEndPanel`. A custom icon's root `aria-label` takes
+precedence when mounted. Touch cancellation ends the active resize gesture.
+
 Splitter supports Ant Design panel sizing, drag, lazy updates, collapse, and
 styling. [Props and callbacks](../../../src/lib/splitter/splitter.types.ts)
 

@@ -29,8 +29,8 @@ remain available. Size accepts medium, and htmlSize sets native size separately.
 
 `status` accepts `success`, `validating`, `warning`, `error`, and an
 empty string. Omit it to inherit FormItem. An empty status on Input,
-Password, Search, or TextArea clears its visual status class while keeping
-FormItem's error accessibility. OTP resolves an empty status from FormItem.
+Password, Search, TextArea, or OTP clears its visual status class while
+keeping FormItem's error accessibility.
 [Pinned status comparison](../../../tests/browser/form/form-status.spec.ts)
 
 In a native form, Input and InputSearch use the current text as the browser's
@@ -52,10 +52,11 @@ element. The affix wrapper focuses the input after its descendants' click
 handlers when the click reaches the mounted wrapper. Use SpaceCompact or
 SpaceAddon for external composition.
 
-AllowClear accepts a boolean or { disabled, clearIcon }. Omitted fields inherit
-ConfigProvider.input.allowClear. Explicit false disables the control. The default
+`allowClear` accepts a boolean or `{ disabled, clearIcon, tabIndex, label }`. Missing
+fields inherit `ConfigProvider.input.allowClear`. Both `false` and `disabled: true`
+omit the button. `label` overrides the localized name. The default
 icon is the close-circle SVG. `clearIcon` accepts the same content as an affix.
-An explicit falsy icon uses '✖'. Upstream line-height:0 is sized for SVG. Set dimensions and
+A numeric zero renders as text. Other empty icons use '✖'. Upstream line-height:0 is sized for SVG. Set dimensions and
 line height on a text icon. The clear button stays mounted with a hidden class for
 empty, readonly, or disabled values. Mousedown prevents blur. Clearing focuses
 the field and calls onValueChange(''), onChange(click), and onClear without

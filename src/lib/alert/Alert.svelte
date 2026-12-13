@@ -5,6 +5,7 @@
   import Icon from '../icon/Icon.svelte';
   import { defaultIconPrefix, prefixedIconClass } from '../icon/icon-prefix.engine';
   import { useConfig } from '../config-provider/config-context';
+  import { useComponentVariant } from '../config-provider/variant.svelte';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
   import type { CSSStyle } from '../style/inline-style.types';
@@ -50,6 +51,9 @@
   } = $derived(props);
 
   const config = useConfig();
+  const appearanceVariant = useComponentVariant(
+    'alert', () => variant, ['outlined', 'filled'], 'outlined'
+  );
   const designTheme = useDesignTokenContext();
   const componentTheme = useComponentTheme('Alert');
   let root = $state<HTMLDivElement>();
@@ -61,7 +65,7 @@
   const hasCustomPrefix = $derived(prefix !== 'ant-alert');
   const iconPrefix = $derived(config.iconPrefixCls === defaultIconPrefix ? undefined : config.iconPrefixCls);
   let prefixCss = $derived(runtimeStyles && getAlertPrefixCss(prefix, iconPrefix));
-  let resolvedVariant = $derived(variant ?? config.alert?.variant ?? 'outlined');
+  let resolvedVariant = $derived(appearanceVariant.variant);
   let resolvedType = $derived(type ?? (banner ? 'warning' : 'info'));
   let hasIcon = $derived(banner && showIcon === undefined ? true : showIcon);
   let closeConfig = $derived(resolveAlertClose(props, config.alert));

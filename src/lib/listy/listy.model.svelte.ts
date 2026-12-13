@@ -16,13 +16,16 @@ import type { ListyKey, ListyScrollAlign, ListyScrollToConfig } from './listy.ty
 export function createListyVirtual<T, K extends ListyKey>(options: {
   rows: () => readonly ListyRow<T, K>[];
   height: () => number | undefined;
+  width: () => number | undefined;
   estimate: () => number;
   sticky: () => boolean;
 }) {
   let heights = $state.raw(new Map<string, number>());
   let top = $state(0);
+  let left = $state(0);
   let innerHeight = $state(0);
   let holderHeight = $state(untrack(() => options.height() ?? 0));
+  let holderWidth = $state(0);
   let flash = $state(0);
   let moving = $state(false);
   let connected = $state(false);
@@ -32,8 +35,9 @@ export function createListyVirtual<T, K extends ListyKey>(options: {
   let scrollRevision = 0;
   const nodes = new Map<string, HTMLElement>();
   const range = $derived(listyWindow(
-    options.rows(), heights, options.estimate(), options.height(), top, innerHeight
+    options.rows(), heights, options.estimate(), options.height(), top, innerHeight, options.width()
   ));
+  const maximumX = $derived(Math.max(0, (options.width() ?? 0) - holderWidth));
   const sizes = $derived(listySizes(options.rows(), heights, options.estimate()));
   const headers = $derived(options.rows().filter(
     (row): row is ListyHeader<T, K> => row.type === 'group'
@@ -52,6 +56,20 @@ export function createListyVirtual<T, K extends ListyKey>(options: {
       flash++;
     }
   }
+
+  /** Both directions store the distance from the inline start as a positive offset. */
+  function syncLeft(next: number) {
+    const value = Math.max(0, Math.min(next, maximumX));
+    if (left !== value) {
+      left = value;
+      flash++;
+    }
+  }
+
+  $effect(() => {
+    void maximumX;
+    untrack(() => syncLeft(left));
+  });
 
   function measure() {
     measurementRevision++;
@@ -85,8 +103,9 @@ export function createListyVirtual<T, K extends ListyKey>(options: {
     }
     if (inner) innerHeight = inner.offsetHeight;
     if (holder) {
-      const rectangle = holder.getBoundingClientRect().height;
-      holderHeight = holder.offsetHeight === Math.round(rectangle) ? rectangle : holder.offsetHeight;
+      const { height, width } = holder.getBoundingClientRect();
+      holderHeight = holder.offsetHeight === Math.round(height) ? height : holder.offsetHeight;
+      holderWidth = holder.offsetWidth === Math.round(width) ? width : holder.offsetWidth;
     }
   }
 
@@ -187,6 +206,7 @@ export function createListyVirtual<T, K extends ListyKey>(options: {
       void alignTo(listyTag(config.groupKey, 'group'), config.align, config.offset ?? 0);
     }
     else if ('top' in config || 'left' in config) {
+      if (config.left !== undefined) syncLeft(config.left);
       scrollTo(config.top);
     }
     else if ('key' in config) {
@@ -211,6 +231,9 @@ export function createListyVirtual<T, K extends ListyKey>(options: {
   return {
     get range() { return range; },
     get top() { return top; },
+    get left() { return left; },
+    get maximumX() { return maximumX; },
+    get holderWidth() { return holderWidth; },
     get holderHeight() { return holderHeight; },
     get sticky() { return sticky; },
     get connected() { return connected; },
@@ -222,6 +245,7 @@ export function createListyVirtual<T, K extends ListyKey>(options: {
     measure,
     collect,
     sync,
+    syncLeft,
     scrollTo,
     flashScrollbar() { flash++; },
     scrollBy(delta: number) { sync(top + delta); }

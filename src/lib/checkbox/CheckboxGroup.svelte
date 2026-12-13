@@ -43,6 +43,8 @@
     onfocus,
     'aria-invalid': ariaInvalid,
     style,
+    classNames,
+    styles,
     class: className = '',
     ...attributes
   }: CheckboxGroupProps<Value> = $props();
@@ -81,7 +83,19 @@
     [attributes['aria-describedby'], field?.describedBy].filter(Boolean).join(' ') || undefined
   );
 
+  const info = $derived<{ props: CheckboxGroupProps<Value> }>({
+    props: {
+      ...attributes, options, children, value: checkedValues, defaultValue, disabled: resolvedDisabled,
+      id, name, onChange, onValueChange, prefixCls: customizePrefixCls, role, rootClassName,
+      class: className, style, classNames, styles, onfocus, 'aria-invalid': ariaInvalid,
+    }
+  });
+  const classes = $derived(typeof classNames === 'function' ? classNames(info) : classNames);
+  const slots = $derived(typeof styles === 'function' ? styles(info) : styles);
+
   provideCheckboxGroup<Value>({
+    get classes() { return classes; },
+    get styles() { return slots; },
     get value() {
       return checkedValues;
     },
@@ -228,11 +242,12 @@
   bind:this={nativeElement}
   id={controlId}
   {name}
-  style={inlineStyleText(componentTheme.style, style) || undefined}
+  style={inlineStyleText(componentTheme.style, slots?.root, style) || undefined}
   {role}
   class={[
       `${prefixCls}-group ant-checkbox-css-var`,
       componentTheme.className,
+      classes?.root,
       config.direction === 'rtl' && `${prefixCls}-group-rtl`,
       className,
       rootClassName

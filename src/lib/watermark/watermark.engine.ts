@@ -38,12 +38,12 @@ export function getWatermarkFont(
   ratio = 1,
   lineHeight?: number
 ): string {
-  return `${font
-    .fontStyle} normal ${font
-      .fontWeight} ${Number(font
-        .fontSize) * ratio}px${lineHeight === undefined
-          ? ''
-          : `/${lineHeight}px`} ${font.fontFamily}`;
+  // Canvas ignores the entire font shorthand if it starts with an invalid style.
+  const style = font.fontStyle === 'none' ? 'normal' : font.fontStyle;
+  const height = lineHeight === undefined ? '' : `/${lineHeight}px`;
+  const size = Number(font.fontSize) * ratio;
+
+  return `${style} normal ${font.fontWeight} ${size}px${height} ${font.fontFamily}`;
 }
 
 // Account for tile gaps when positioning the watermark layer.

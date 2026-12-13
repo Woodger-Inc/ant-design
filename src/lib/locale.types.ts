@@ -15,7 +15,8 @@ type SourcePaginationLocale = Pick<PaginationLocale,
   | 'prev_page' | 'next_page' | 'prev_5' | 'next_5' | 'prev_3' | 'next_3'>;
 
 type SourceTableLocale = Pick<TableLocale,
-  'filterTitle' | 'filterReset' | 'filterEmptyText' | 'emptyText' | 'selectAll' | 'cancelSort'> & {
+  'selectRow' | 'selectedRow' | 'selectionMenu' | 'expandAll' | 'collapseAll'
+  | 'filterTitle' | 'filterReset' | 'filterEmptyText' | 'emptyText' | 'selectAll' | 'cancelSort'> & {
   filterConfirm: string;
   filterCheckAll: string;
   filterSearchPlaceholder: string;
@@ -44,7 +45,16 @@ export interface AntDesignLocale {
   Select?: Record<string, unknown>;
   Upload?: UploadLocale;
   Empty?: Partial<EmptyLocale>;
-  global?: { placeholder?: string; close?: string; sortable?: string; show?: string; hide?: string; };
+  Splitter?: Locale['Splitter'];
+  Input?: Locale['Input'];
+  global?: {
+    placeholder?: string;
+    clear?: string;
+    close?: string;
+    sortable?: string;
+    show?: string;
+    hide?: string;
+  };
   Icon?: { icon?: string; };
   Text?: Partial<TypographyLocale>;
   Form?: FormLocale;

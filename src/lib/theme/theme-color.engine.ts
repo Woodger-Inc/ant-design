@@ -2,7 +2,7 @@
 // light or dark generators.
 
 import { FastColor } from '../color/fast-color.engine';
-import { generatePalette } from './theme-palette.engine';
+import { generatePalette, getDarkPalette } from './theme-palette.engine';
 import { presetColors } from './theme-token.types';
 import { defaultPresetColors } from './theme-seed';
 import type { ColorMapToken, ColorNeutralMapToken, SeedToken } from './theme-token.types';
@@ -106,7 +106,7 @@ export const generateLightNeutralColors: GenerateNeutralColorMap = (
 
 // Build the dark theme's numbered palette against its background.
 export const generateDarkColorPalettes: GenerateColorMap = (baseColor: string) => {
-  const colors = generatePalette(baseColor, { theme: 'dark' });
+  const colors = getDarkPalette(baseColor);
   return {
     1: colors[0],
     2: colors[1],

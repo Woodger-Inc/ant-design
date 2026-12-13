@@ -110,6 +110,7 @@ export type {
 } from './mentions/mentions.types';
 export { default as AutoComplete } from './auto-complete/AutoComplete.svelte';
 export type {
+  AutoCompleteConfig,
   AutoCompleteProps,
   AutoCompleteRef,
   AutoCompleteItem,
@@ -987,6 +988,8 @@ export type {
 } from './checkbox/checkbox.types';
 export type {
   CheckboxGroupProps,
+  CheckboxGroupSlots,
+  CheckboxGroupSemantic,
   CheckboxGroupOption,
   CheckboxOptionType,
   CheckboxGroupValue
@@ -994,6 +997,8 @@ export type {
 export type {
   RadioProps,
   RadioGroupProps,
+  RadioGroupSlots,
+  RadioGroupSemantic,
   RadioOption,
   RadioValue,
   RadioContent,
@@ -1033,6 +1038,7 @@ export type {
 } from './switch/switch.types';
 export type { PaginationProps } from './pagination/Pagination.svelte';
 export type {
+  PaginationOnChangeInfo,
   PaginationComponentConfig,
   PaginationContent,
   PaginationSemantic,
@@ -1093,6 +1099,9 @@ export type {
   TableLayout,
   TableAlign,
   TableDataIndex,
+  TableExpandControlInfo,
+  TableExpandControlRender,
+  TableExpandColumnTitleRender,
   TableExpandIconInfo,
   TableExpandIconRender,
   TableExpandable,
@@ -1262,6 +1271,7 @@ export type {
 export { default as BorderBeam } from './border-beam/BorderBeam.svelte';
 export type {
   BorderBeamProps,
+  BorderBeamItem,
   BorderBeamConfig,
   BorderBeamColor,
   BorderBeamGradient
@@ -1440,6 +1450,7 @@ export { default as TypographyLink } from './typography/TypographyLink.svelte';
 export type {
   TypographyProps,
   TypographyBlockProps,
+  TypographyShimmerConfig,
   TypographyTextProps,
   TypographyTitleProps,
   TypographyParagraphProps,

@@ -29,15 +29,15 @@ async function readRows(page: Page) {
       text: key === 'sample-branch' ? text?.trimEnd() : text,
       last: last instanceof Element ? last.tagName : last?.textContent,
       custom: marker ? { ...marker.dataset } : null,
+      ariaDisabled: element.getAttribute('aria-disabled'),
       primary: Boolean(element.querySelector('[data-main-icon]'))
     }];
   }).sort((a, b) => a.key.localeCompare(b.key)));
 }
 
-// Does not include aria-disabled from React: global disabled turns off all lines Native Menu.
+// DOM order differs between inline rows and portalled submenus.
 function visibleContent(reference: typeof source.cases[number]['initial']) {
-  return reference.map(({ ariaDisabled: _disabled, ...entry }) => entry)
-    .sort((a, b) => a.key.localeCompare(b.key));
+  return [...reference].sort((a, b) => a.key.localeCompare(b.key));
 }
 
 test.use({ viewport: { width: 1100, height: 700 }, reducedMotion: 'reduce' });

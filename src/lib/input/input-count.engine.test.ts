@@ -75,8 +75,11 @@ describe('Input clear configuration', () => {
     () => {
       const inherited = { disabled: true, clearIcon: 'context' };
 
-      expect(resolveInputClear(undefined, inherited)).toEqual(inherited);
-      expect(resolveInputClear(true, inherited)).toEqual(inherited);
+      expect(resolveInputClear(undefined, inherited)).toBe(false);
+      expect(resolveInputClear(true, inherited)).toBe(false);
+      expect(resolveInputClear({ tabIndex: 0, clearIcon: 0 }, {
+        label: 'Remove', tabIndex: -1, clearIcon: 'context'
+      })).toEqual({ label: 'Remove', tabIndex: 0, clearIcon: 0 });
       expect(resolveInputClear({ disabled: false, clearIcon: null }, inherited)).toEqual({
         disabled: false,
         clearIcon: null

@@ -2,7 +2,9 @@
 import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
-import { antDesignReactReference, loadAntDesignReactScripts } from './ant-design-react-source.mjs';
+import {
+  currentAntDesignReactReference as antDesignReactReference, loadAntDesignReactScripts
+} from './ant-design-react-source.mjs';
 import {
   menuIconPhases, menuIconProfiles, menuIconValues, menuIconViewport, observeMenuIconRenders
 } from '../menu/menu-icon-render-driver.ts';
@@ -125,7 +127,7 @@ async function capture(browser, scripts, profile) {
 
 const output = process.argv[2];
 assert.ok(output, 'Pass the output path');
-const scripts = loadAntDesignReactScripts();
+const scripts = loadAntDesignReactScripts(antDesignReactReference);
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_EXECUTABLE_PATH,
   args: process.platform === 'linux' ? ['--enable-gpu', '--use-angle=vulkan'] : ['--enable-gpu']

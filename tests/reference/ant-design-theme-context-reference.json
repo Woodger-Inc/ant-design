@@ -1,9 +1,9 @@
 {
   "reference": {
-    "version": "6.6.8",
-    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
-    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
-    "source": "package/dist/antd.min.js",
+    "version": "6.7.3",
+    "revision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
+    "archiveSha256": "f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488",
+    "source": "package/dist/antd.js",
     "operation": "ConfigProvider + public theme.useToken",
     "currentApiScope": "Current API only: deprecated input profiles and output fields/declarations are excluded. Remaining measured values are retained. Private _tokenKey is outside value conformance because its input fields were removed; public scope hash is compared."
   },
@@ -1223,7 +1223,7 @@
         "boxShadowTabsOverflowRight": "var(--ant-box-shadow-tabs-overflow-right)",
         "boxShadowTabsOverflowTop": "var(--ant-box-shadow-tabs-overflow-top)",
         "boxShadowTabsOverflowBottom": "var(--ant-box-shadow-tabs-overflow-bottom)",
-        "_hashId": "1y106cm"
+        "_hashId": "1rwa7y7"
       },
       "cssVarKeys": [
         "blue",
@@ -1627,7 +1627,7 @@
         "boxShadowTabsOverflowBottom",
         "_hashId"
       ],
-      "hashId": "css-1y106cm",
+      "hashId": "css-1rwa7y7",
       "map": {
         "blue": "#1677FF",
         "purple": "#722ED1",
@@ -3160,7 +3160,7 @@
         "boxShadowTabsOverflowRight": "var(--ant-box-shadow-tabs-overflow-right)",
         "boxShadowTabsOverflowTop": "var(--ant-box-shadow-tabs-overflow-top)",
         "boxShadowTabsOverflowBottom": "var(--ant-box-shadow-tabs-overflow-bottom)",
-        "_hashId": "1y106cm"
+        "_hashId": "1rwa7y7"
       },
       "cssVarKeys": [
         "blue",
@@ -3564,7 +3564,7 @@
         "boxShadowTabsOverflowBottom",
         "_hashId"
       ],
-      "hashId": "css-1y106cm",
+      "hashId": "css-1rwa7y7",
       "map": {
         "blue": "#1677FF",
         "purple": "#722ED1",
@@ -5102,7 +5102,7 @@
         "boxShadowTabsOverflowRight": "var(--ant-box-shadow-tabs-overflow-right)",
         "boxShadowTabsOverflowTop": "var(--ant-box-shadow-tabs-overflow-top)",
         "boxShadowTabsOverflowBottom": "var(--ant-box-shadow-tabs-overflow-bottom)",
-        "_hashId": "1y106cm"
+        "_hashId": "1rwa7y7"
       },
       "cssVarKeys": [
         "blue",
@@ -5506,7 +5506,7 @@
         "boxShadowTabsOverflowBottom",
         "_hashId"
       ],
-      "hashId": "css-1y106cm",
+      "hashId": "css-1rwa7y7",
       "map": {
         "blue": "#1677FF",
         "purple": "#722ED1",
@@ -7043,7 +7043,7 @@
         "boxShadowTabsOverflowRight": "var(--ant-box-shadow-tabs-overflow-right)",
         "boxShadowTabsOverflowTop": "var(--ant-box-shadow-tabs-overflow-top)",
         "boxShadowTabsOverflowBottom": "var(--ant-box-shadow-tabs-overflow-bottom)",
-        "_hashId": "1y106cm"
+        "_hashId": "1rwa7y7"
       },
       "cssVarKeys": [
         "blue",
@@ -7447,7 +7447,7 @@
         "boxShadowTabsOverflowBottom",
         "_hashId"
       ],
-      "hashId": "css-1y106cm",
+      "hashId": "css-1rwa7y7",
       "map": {
         "blue": "#1677FF",
         "purple": "#722ED1",
@@ -8984,7 +8984,7 @@
         "boxShadowTabsOverflowRight": "var(--ant-box-shadow-tabs-overflow-right)",
         "boxShadowTabsOverflowTop": "var(--ant-box-shadow-tabs-overflow-top)",
         "boxShadowTabsOverflowBottom": "var(--ant-box-shadow-tabs-overflow-bottom)",
-        "_hashId": "1y106cm"
+        "_hashId": "1rwa7y7"
       },
       "cssVarKeys": [
         "blue",
@@ -9388,7 +9388,7 @@
         "boxShadowTabsOverflowBottom",
         "_hashId"
       ],
-      "hashId": "css-1y106cm",
+      "hashId": "css-1rwa7y7",
       "map": {
         "blue": "#1677FF",
         "purple": "#722ED1",
@@ -10926,7 +10926,7 @@
         "boxShadowTabsOverflowRight": "var(--ant-box-shadow-tabs-overflow-right)",
         "boxShadowTabsOverflowTop": "var(--ant-box-shadow-tabs-overflow-top)",
         "boxShadowTabsOverflowBottom": "var(--ant-box-shadow-tabs-overflow-bottom)",
-        "_hashId": "1y106cm"
+        "_hashId": "1rwa7y7"
       },
       "cssVarKeys": [
         "blue",
@@ -11330,7 +11330,7 @@
         "boxShadowTabsOverflowBottom",
         "_hashId"
       ],
-      "hashId": "css-1y106cm",
+      "hashId": "css-1rwa7y7",
       "map": {
         "blue": "#1677FF",
         "purple": "#722ED1",
@@ -12865,7 +12865,7 @@
         "boxShadowTabsOverflowRight": "var(--ant-box-shadow-tabs-overflow-right)",
         "boxShadowTabsOverflowTop": "var(--ant-box-shadow-tabs-overflow-top)",
         "boxShadowTabsOverflowBottom": "var(--ant-box-shadow-tabs-overflow-bottom)",
-        "_hashId": "1y106cm"
+        "_hashId": "1rwa7y7"
       },
       "cssVarKeys": [
         "blue",
@@ -13269,7 +13269,7 @@
         "boxShadowTabsOverflowBottom",
         "_hashId"
       ],
-      "hashId": "css-1y106cm",
+      "hashId": "css-1rwa7y7",
       "map": {
         "blue": "#1677FF",
         "purple": "#722ED1",
@@ -14804,7 +14804,7 @@
         "boxShadowTabsOverflowRight": "var(--ant-box-shadow-tabs-overflow-right)",
         "boxShadowTabsOverflowTop": "var(--ant-box-shadow-tabs-overflow-top)",
         "boxShadowTabsOverflowBottom": "var(--ant-box-shadow-tabs-overflow-bottom)",
-        "_hashId": "kvb6q6"
+        "_hashId": "u9jqis"
       },
       "cssVarKeys": [
         "blue",
@@ -16746,7 +16746,7 @@
         "boxShadowTabsOverflowRight": "var(--test-box-shadow-tabs-overflow-right)",
         "boxShadowTabsOverflowTop": "var(--test-box-shadow-tabs-overflow-top)",
         "boxShadowTabsOverflowBottom": "var(--test-box-shadow-tabs-overflow-bottom)",
-        "_hashId": "1rtjlej"
+        "_hashId": "1pau5v9"
       },
       "cssVarKeys": [
         "blue",
@@ -17150,7 +17150,7 @@
         "boxShadowTabsOverflowBottom",
         "_hashId"
       ],
-      "hashId": "css-1rtjlej",
+      "hashId": "css-1pau5v9",
       "map": {
         "blue": "#1677FF",
         "purple": "#722ED1",
@@ -18688,7 +18688,7 @@
         "boxShadowTabsOverflowRight": "var(--box-shadow-tabs-overflow-right)",
         "boxShadowTabsOverflowTop": "var(--box-shadow-tabs-overflow-top)",
         "boxShadowTabsOverflowBottom": "var(--box-shadow-tabs-overflow-bottom)",
-        "_hashId": "175ywht"
+        "_hashId": "1w9chh5"
       },
       "cssVarKeys": [
         "blue",
@@ -19092,7 +19092,7 @@
         "boxShadowTabsOverflowBottom",
         "_hashId"
       ],
-      "hashId": "css-175ywht",
+      "hashId": "css-1w9chh5",
       "map": {
         "blue": "#1677FF",
         "purple": "#722ED1",
@@ -20630,7 +20630,7 @@
         "boxShadowTabsOverflowRight": "var(--ant-box-shadow-tabs-overflow-right)",
         "boxShadowTabsOverflowTop": "var(--ant-box-shadow-tabs-overflow-top)",
         "boxShadowTabsOverflowBottom": "var(--ant-box-shadow-tabs-overflow-bottom)",
-        "_hashId": "1y106cm"
+        "_hashId": "1rwa7y7"
       },
       "cssVarKeys": [
         "blue",
@@ -21034,7 +21034,7 @@
         "boxShadowTabsOverflowBottom",
         "_hashId"
       ],
-      "hashId": "css-1y106cm",
+      "hashId": "css-1rwa7y7",
       "map": {
         "blue": "#1677FF",
         "purple": "#722ED1",
@@ -22579,7 +22579,7 @@
         "boxShadowTabsOverflowRight": "var(--ant-box-shadow-tabs-overflow-right)",
         "boxShadowTabsOverflowTop": "var(--ant-box-shadow-tabs-overflow-top)",
         "boxShadowTabsOverflowBottom": "var(--ant-box-shadow-tabs-overflow-bottom)",
-        "_hashId": "1y106cm"
+        "_hashId": "1rwa7y7"
       },
       "cssVarKeys": [
         "blue",
@@ -22983,7 +22983,7 @@
         "boxShadowTabsOverflowBottom",
         "_hashId"
       ],
-      "hashId": "css-1y106cm",
+      "hashId": "css-1rwa7y7",
       "map": {
         "blue": "#1677FF",
         "purple": "#722ED1",
@@ -24528,7 +24528,7 @@
         "boxShadowTabsOverflowRight": "var(--ant-box-shadow-tabs-overflow-right)",
         "boxShadowTabsOverflowTop": "var(--ant-box-shadow-tabs-overflow-top)",
         "boxShadowTabsOverflowBottom": "var(--ant-box-shadow-tabs-overflow-bottom)",
-        "_hashId": "1y106cm"
+        "_hashId": "1rwa7y7"
       },
       "cssVarKeys": [
         "blue",
@@ -24932,7 +24932,7 @@
         "boxShadowTabsOverflowBottom",
         "_hashId"
       ],
-      "hashId": "css-1y106cm",
+      "hashId": "css-1rwa7y7",
       "map": {
         "blue": "#1677FF",
         "purple": "#722ED1",
@@ -26481,7 +26481,7 @@
         "boxShadowTabsOverflowRight": "var(--ant-box-shadow-tabs-overflow-right)",
         "boxShadowTabsOverflowTop": "var(--ant-box-shadow-tabs-overflow-top)",
         "boxShadowTabsOverflowBottom": "var(--ant-box-shadow-tabs-overflow-bottom)",
-        "_hashId": "1y106cm"
+        "_hashId": "1rwa7y7"
       },
       "cssVarKeys": [
         "blue",
@@ -26885,7 +26885,7 @@
         "boxShadowTabsOverflowBottom",
         "_hashId"
       ],
-      "hashId": "css-1y106cm",
+      "hashId": "css-1rwa7y7",
       "map": {
         "blue": "#1677FF",
         "purple": "#722ED1",
@@ -28431,7 +28431,7 @@
         "boxShadowTabsOverflowRight": "var(--reset-box-shadow-tabs-overflow-right)",
         "boxShadowTabsOverflowTop": "var(--reset-box-shadow-tabs-overflow-top)",
         "boxShadowTabsOverflowBottom": "var(--reset-box-shadow-tabs-overflow-bottom)",
-        "_hashId": "wwb37h"
+        "_hashId": "mn26b3"
       },
       "cssVarKeys": [
         "blue",
@@ -30394,7 +30394,7 @@
         "boxShadowTabsOverflowRight": "var(--ant-box-shadow-tabs-overflow-right)",
         "boxShadowTabsOverflowTop": "var(--ant-box-shadow-tabs-overflow-top)",
         "boxShadowTabsOverflowBottom": "var(--ant-box-shadow-tabs-overflow-bottom)",
-        "_hashId": "1y106cm"
+        "_hashId": "1rwa7y7"
       },
       "cssVarKeys": [
         "blue",
@@ -30798,7 +30798,7 @@
         "boxShadowTabsOverflowBottom",
         "_hashId"
       ],
-      "hashId": "css-1y106cm",
+      "hashId": "css-1rwa7y7",
       "map": {
         "blue": "#1677FF",
         "purple": "#722ED1",
@@ -32755,7 +32755,7 @@
         "boxShadowTabsOverflowRight": "var(--ant-box-shadow-tabs-overflow-right)",
         "boxShadowTabsOverflowTop": "var(--ant-box-shadow-tabs-overflow-top)",
         "boxShadowTabsOverflowBottom": "var(--ant-box-shadow-tabs-overflow-bottom)",
-        "_hashId": "1y106cm"
+        "_hashId": "1rwa7y7"
       },
       "cssVarKeys": [
         "blue",
@@ -33159,7 +33159,7 @@
         "boxShadowTabsOverflowBottom",
         "_hashId"
       ],
-      "hashId": "css-1y106cm",
+      "hashId": "css-1rwa7y7",
       "map": {
         "blue": "#1677FF",
         "purple": "#722ED1",
@@ -35108,7 +35108,7 @@
         "boxShadowTabsOverflowRight": "var(--ant-box-shadow-tabs-overflow-right)",
         "boxShadowTabsOverflowTop": "var(--ant-box-shadow-tabs-overflow-top)",
         "boxShadowTabsOverflowBottom": "var(--ant-box-shadow-tabs-overflow-bottom)",
-        "_hashId": "1y106cm"
+        "_hashId": "1rwa7y7"
       },
       "cssVarKeys": [
         "blue",
@@ -35512,7 +35512,7 @@
         "boxShadowTabsOverflowBottom",
         "_hashId"
       ],
-      "hashId": "css-1y106cm",
+      "hashId": "css-1rwa7y7",
       "map": {
         "blue": "#1677FF",
         "purple": "#722ED1",
@@ -37462,7 +37462,7 @@
         "boxShadowTabsOverflowRight": "var(--ant-box-shadow-tabs-overflow-right)",
         "boxShadowTabsOverflowTop": "var(--ant-box-shadow-tabs-overflow-top)",
         "boxShadowTabsOverflowBottom": "var(--ant-box-shadow-tabs-overflow-bottom)",
-        "_hashId": "1y106cm"
+        "_hashId": "1rwa7y7"
       },
       "cssVarKeys": [
         "blue",
@@ -37866,7 +37866,7 @@
         "boxShadowTabsOverflowBottom",
         "_hashId"
       ],
-      "hashId": "css-1y106cm",
+      "hashId": "css-1rwa7y7",
       "map": {
         "blue": "#1677FF",
         "purple": "#722ED1",
@@ -39410,7 +39410,7 @@
         "boxShadowTabsOverflowRight": "var(--ant-box-shadow-tabs-overflow-right)",
         "boxShadowTabsOverflowTop": "var(--ant-box-shadow-tabs-overflow-top)",
         "boxShadowTabsOverflowBottom": "var(--ant-box-shadow-tabs-overflow-bottom)",
-        "_hashId": "1y106cm"
+        "_hashId": "1rwa7y7"
       },
       "cssVarKeys": [
         "blue",
@@ -39814,7 +39814,7 @@
         "boxShadowTabsOverflowBottom",
         "_hashId"
       ],
-      "hashId": "css-1y106cm",
+      "hashId": "css-1rwa7y7",
       "map": {
         "blue": "#1677FF",
         "purple": "#722ED1",
@@ -41768,7 +41768,7 @@
         "boxShadowTabsOverflowRight": "var(--ant-box-shadow-tabs-overflow-right)",
         "boxShadowTabsOverflowTop": "var(--ant-box-shadow-tabs-overflow-top)",
         "boxShadowTabsOverflowBottom": "var(--ant-box-shadow-tabs-overflow-bottom)",
-        "_hashId": "1y106cm"
+        "_hashId": "1rwa7y7"
       },
       "cssVarKeys": [
         "blue",
@@ -42172,7 +42172,7 @@
         "boxShadowTabsOverflowBottom",
         "_hashId"
       ],
-      "hashId": "css-1y106cm",
+      "hashId": "css-1rwa7y7",
       "map": {
         "blue": "#1677FF",
         "purple": "#722ED1",
@@ -44134,7 +44134,7 @@
         "boxShadowTabsOverflowRight": "var(--ant-box-shadow-tabs-overflow-right)",
         "boxShadowTabsOverflowTop": "var(--ant-box-shadow-tabs-overflow-top)",
         "boxShadowTabsOverflowBottom": "var(--ant-box-shadow-tabs-overflow-bottom)",
-        "_hashId": "1y106cm"
+        "_hashId": "1rwa7y7"
       },
       "cssVarKeys": [
         "blue",
@@ -44538,7 +44538,7 @@
         "boxShadowTabsOverflowBottom",
         "_hashId"
       ],
-      "hashId": "css-1y106cm",
+      "hashId": "css-1rwa7y7",
       "map": {
         "blue": "#1677FF",
         "purple": "#722ED1",
@@ -46091,7 +46091,7 @@
         "boxShadowTabsOverflowRight": "var(--ant-box-shadow-tabs-overflow-right)",
         "boxShadowTabsOverflowTop": "var(--ant-box-shadow-tabs-overflow-top)",
         "boxShadowTabsOverflowBottom": "var(--ant-box-shadow-tabs-overflow-bottom)",
-        "_hashId": "1y106cm"
+        "_hashId": "1rwa7y7"
       },
       "cssVarKeys": [
         "blue",
@@ -46495,7 +46495,7 @@
         "boxShadowTabsOverflowBottom",
         "_hashId"
       ],
-      "hashId": "css-1y106cm",
+      "hashId": "css-1rwa7y7",
       "map": {
         "blue": "#1677FF",
         "purple": "#722ED1",

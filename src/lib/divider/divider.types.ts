@@ -48,4 +48,4 @@ export interface DividerProps extends Omit<
  * Root style: provider styles.root → provider style → local styles.root → local style.
  * Callbacks receive the same normalized props as local semantic callbacks.
  */
-export type DividerConfig = Pick<DividerProps, 'class' | 'style' | 'classNames' | 'styles'>;
+export type DividerConfig = Pick<DividerProps, 'variant' | 'class' | 'style' | 'classNames' | 'styles'>;

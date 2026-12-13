@@ -13,6 +13,8 @@
   import type { PickerLocale } from './picker-locale.types';
   import { createDatePickerEngine, timeColumns } from './date-picker.engine';
   import { createTimePickerEngine, timeFormat, timePickerOptions } from './time-picker.engine';
+  import { timeUnitFormatter } from './picker-locale.engine';
+  import { createTimeColumnKeyboard } from './time-picker-keyboard.model.svelte';
   import { createTimeColumnScrollSelection } from './time-picker-column.dom';
   import type { TimePickerColumnType } from './time-picker.types';
   import type { DatePickerDisabledTime, DatePickerTimeConfig, DatePickerProps,
@@ -96,6 +98,11 @@
     HTMLUListElement, ReturnType<typeof createTimeColumnScrollSelection>
   >();
 
+  const keyboard = createTimeColumnKeyboard(() => selectedValue, column => {
+    alignedPositions.set(column, column.scrollTop);
+    scrollSelections.get(column)?.cancel();
+  });
+
   /** A deferred selection uses the current draft, just like clicking a cell. */
   function watchColumnScroll(column: HTMLUListElement, unit: TimePickerColumnType) {
     const selection = createTimeColumnScrollSelection(
@@ -143,8 +150,7 @@
 
   // The scroll restore key includes the selected value and option labels.
   function readColumn(column: HTMLUListElement) {
-    const unit = column.getAttribute('aria-label') as
-      'hour' | 'minute' | 'second' | 'millisecond' | 'meridiem';
+    const unit = column.dataset.type as TimePickerColumnType;
     const selected = selectedValue === null ? null : unit === 'meridiem'
       ? fields.getHour(selectedValue) < 12 ? 'am' : 'pm' : dates.getTimeUnit(selectedValue, unit);
     // DatePicker completes the panel time from defaultOpenValue or fills it with zeros. The numeric
@@ -170,8 +176,9 @@
     if (!scrollMemory || !column.isConnected || column.clientHeight === 0) {
       return;
     }
-    // Rule 2: aria-label uses the unit name on every ul selected by captureScroll.
-    const unit = column.getAttribute('aria-label')!;
+    const unit = column.dataset.type;
+    if (!unit) return;
+
     const signature = scrollValues.get(column);
     if (signature && signature === readColumn(column).signature) {
       scrollMemory.set(unit, { signature, top: column.scrollTop });
@@ -210,7 +217,9 @@
     const frame = view.requestAnimationFrame(() => {
       const units = new Set<string>();
       for (const column of host.querySelectorAll<HTMLUListElement>(':scope > div > ul')) {
-        const unit = column.getAttribute('aria-label')!;
+        const unit = column.dataset.type;
+        if (!unit) continue;
+
         units.add(unit);
         const state = readColumn(column);
         const selected = scrollMemory || cellRender ? state.target : column.querySelector<HTMLLIElement>(
@@ -256,36 +265,6 @@
         item => column.unit !== 'hour' || !config.use12Hours || (item < 12) === (fields.getHour(value) < 12)
       );
   }
-  function keyboard(event: KeyboardEvent, target = event.currentTarget as HTMLButtonElement) {
-    if (!['ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) {
-      return;
-    }
-
-    const column = cellRender ? (event.currentTarget as HTMLLIElement).parentElement
-      : target.closest('ul');
-    if (!column) {
-      return;
-    }
-
-    const buttons = [
-      ...column.querySelectorAll<HTMLButtonElement>(cellRender
-        ? 'button[data-picker-time-control]:not(:disabled)' : 'button:not(:disabled)')
-    ];
-    const index = buttons.indexOf(target);
-    const next = event.key === 'Home'
-      ? 0
-      : event.key === 'End'
-        ? buttons.length - 1
-        : (index + (event.key === 'ArrowDown' ? 1 : -1) + buttons.length) % buttons.length;
-    event.preventDefault();
-    buttons[next]?.click();
-    buttons[next]?.focus();
-  }
-  function cellKeyboard(event: KeyboardEvent) {
-    const target = event.target;
-    if (target instanceof HTMLButtonElement && target.hasAttribute('data-picker-time-control'))
-      keyboard(event, target);
-  }
   let dynamic = $derived(disabledTime?.(value));
   let restrictions = $derived(
     {
@@ -312,7 +291,8 @@
 <style>
   button {
     color:inherit;
-    width:100%;
+    /* A native button needs an explicit minimum width where the source uses a block div. */
+    min-width:100%;
     border:0;
     background:transparent;
     font:inherit;
@@ -333,7 +313,9 @@
         : '\u00a0'}</div></div>
   <div class={[`${prefixCls}-content`, classNames?.content]} style={styles?.content}>
     {#each columns as column (column.unit)}
-      <ul class={`${prefixCls}-time-panel-column`} aria-label={column.unit}
+      {@const formatter = timeUnitFormatter(locale.locale, column.unit)}
+      <ul class={`${prefixCls}-time-panel-column`} data-type={column.unit}
+        aria-label={locale[`${column.unit}Select`]} onfocusout={keyboard.leave}
         {@attach scrollActive && config.changeOnScroll ? node => watchColumnScroll(node, column.unit) : undefined}
         onscroll={event => handleColumnScroll(event.currentTarget)}>
         {#each items(column) as item (item)}
@@ -347,7 +329,7 @@
               onclick={cellRender ? () => {
                 if (!unavailable) onSelect(dates.setTimeUnit(value, column.unit, item));
               } : undefined}
-              onkeydown={cellRender ? cellKeyboard : undefined}
+              onkeydown={cellRender ? keyboard.keydown : undefined}
               onmouseenter={onHover && (() => onHover?.(timePickerColumnDate(value, selectedValue, column.unit, item)))} onmouseleave={onHover && (() => onHover?.(null))} data-picker-time-cell-selected={(selectedValue && dates.getTimeUnit(selectedValue, column.unit)) === item || undefined} class={[
                 `${prefixCls}-time-panel-cell`,
                 (selectedValue && dates.getTimeUnit(selectedValue, column.unit)) === item && `${prefixCls}-time-panel-cell-selected`,
@@ -356,9 +338,11 @@
               ]} style={styles?.item}>
               {#snippet originNode()}
                 <button type="button" class={`${prefixCls}-time-panel-cell-inner`}
-                  data-picker-time-control={cellRender ? '' : undefined}
-                  disabled={unavailable} tabindex={dates.getTimeUnit(activeValue, column.unit) === item ? 0 : -1}
-                  onkeydown={cellRender ? undefined : keyboard} aria-label={`${column.unit} ${item}`}
+                  data-picker-time-control={item}
+                  disabled={unavailable}
+                  tabindex={keyboard.tabIndex(column.unit, item, dates.getTimeUnit(activeValue, column.unit) === item)}
+                  onkeydown={cellRender ? undefined : keyboard.keydown}
+                  aria-label={formatter.format(item)}
                   aria-pressed={(selectedValue && dates.getTimeUnit(selectedValue, column.unit)) === item}
                   onclick={cellRender ? undefined : () => onSelect(dates.setTimeUnit(value, column.unit, item))}>{label}</button>
               {/snippet}
@@ -371,7 +355,8 @@
       </ul>
     {/each}
     {#if showColumns && config.use12Hours}
-      <ul class={`${prefixCls}-time-panel-column`} aria-label="meridiem"
+      <ul class={`${prefixCls}-time-panel-column`} data-type="meridiem"
+        aria-label={locale.meridiemSelect} onfocusout={keyboard.leave}
         {@attach scrollActive && config.changeOnScroll ? node => watchColumnScroll(node, 'meridiem') : undefined}
         onscroll={event => handleColumnScroll(event.currentTarget)}>
         {#each [0, 12] as hour}
@@ -385,7 +370,7 @@
             onclick={cellRender ? () => {
               if (!unavailable) onSelect(fields.setHour(value, fields.getHour(value) % 12 + hour));
             } : undefined}
-            onkeydown={cellRender ? cellKeyboard : undefined}
+            onkeydown={cellRender ? keyboard.keydown : undefined}
             onmouseenter={onHover && (() => onHover?.(timePickerColumnDate(value, selectedValue, 'meridiem', hour === 0 ? 'am' : 'pm')))} onmouseleave={onHover && (() => onHover?.(null))} data-picker-time-cell-selected={!!selectedValue && (fields.getHour(selectedValue) < 12) === (hour === 0) || undefined} class={[
               `${prefixCls}-time-panel-cell`,
               unavailable && `${prefixCls}-time-panel-cell-disabled`,
@@ -395,9 +380,11 @@
             ]} style={styles?.item}>
             {#snippet originNode()}
               <button type="button" class={`${prefixCls}-time-panel-cell-inner`}
-                data-picker-time-control={cellRender ? '' : undefined}
-                disabled={unavailable} tabindex={(fields.getHour(activeValue) < 12) === (hour === 0) ? 0 : -1}
-                onkeydown={cellRender ? undefined : keyboard}
+                data-picker-time-control={meridiem}
+                disabled={unavailable}
+                tabindex={keyboard.tabIndex('meridiem', meridiem, (fields.getHour(activeValue) < 12) === (hour === 0))}
+                aria-label={meridiem}
+                onkeydown={cellRender ? undefined : keyboard.keydown}
                 aria-pressed={!!selectedValue && (fields.getHour(selectedValue) < 12) === (hour === 0)}
                 onclick={cellRender ? undefined : () => onSelect(fields.setHour(value, fields.getHour(value) % 12 + hour))}>{meridiemLabel(hour)}</button>
             {/snippet}

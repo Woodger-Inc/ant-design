@@ -70,7 +70,7 @@ export interface DropdownMenuProps extends Omit<MenuProps, 'items' | 'nativeElem
 }
 
 export type DropdownSlots<Value = string> = Partial<Record<
-  'root' | 'item' | 'itemTitle' | 'itemIcon' | 'itemContent', Value
+  'root' | 'menu' | 'item' | 'itemTitle' | 'itemIcon' | 'itemContent', Value
 >>;
 export type DropdownSemantic<Value = string> = DropdownSlots<Value>
   | ((info: { props: DropdownProps; }) => DropdownSlots<Value> | undefined);

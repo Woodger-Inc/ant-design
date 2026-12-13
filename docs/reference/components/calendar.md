@@ -45,8 +45,9 @@ follows the clicked cell after the callbacks finish.
 [React measurements](../../../tests/reference/ant-design-calendar-owner-reference.json) ·
 [Chromium](../../../tests/browser/calendar/calendar-owner.spec.ts)
 
-`validRange` compares full timestamps inclusively before calling
-`disabledDate`. Whether a month is disabled is calculated from its
+`validRange` includes both boundary days regardless of the time of day.
+`disabledDate` still receives the original cell value for every day inside
+the range. Whether a month is disabled is calculated from its
 first and last days with their time preserved. Dates within the month
 are not scanned. A range inside one month can therefore disable the
 entire month, as in rc-picker. Years and months in the header are

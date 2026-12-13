@@ -127,6 +127,12 @@ export function createAnchorRuntime(root: HTMLElement, notify: (href: string) =>
         ?? options.targetOffset
         ?? options.offsetTop
         ?? 0);
+      if (view.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+        if (target === view) view.scrollTo(view.pageXOffset, to);
+        else (target as HTMLElement).scrollTop = to;
+        return;
+      }
+
       const started = Date.now();
       const ownGeneration = generation;
       animating = true;

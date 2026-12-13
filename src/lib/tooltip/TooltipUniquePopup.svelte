@@ -1,6 +1,6 @@
 <script lang="ts">
   import '../style/base.css';
-  import '../vendor/tooltip.css';
+  import './tooltip.css';
   import '../popup/overlay-motion.css';
   import '../vendor/overlay-color.css';
   // One native surface supplies a shared background for tooltips and cards. Content mounts in the

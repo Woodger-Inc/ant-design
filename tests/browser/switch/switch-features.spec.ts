@@ -19,7 +19,7 @@ test(
 );
 
 test(
-  'Switch arrows emit repeated source changes before key callbacks without a click',
+  'Switch arrows skip redundant changes while retaining key callbacks without a click',
   async ({ page }) => {
     const control = page.getByRole('switch', { name: 'Source switch', exact: true });
     await control.press('ArrowRight');
@@ -32,7 +32,7 @@ test(
     await control.press('ArrowRight');
 
     await expect(page.getByLabel('Source switch events', { exact: true }))
-      .toHaveText('checked:true|change:true:keydown:BUTTON|source-key:ArrowRight|native-key:ArrowRight');
+      .toHaveText('source-key:ArrowRight|native-key:ArrowRight');
 
     await control.press('ArrowLeft');
 

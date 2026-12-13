@@ -18,7 +18,8 @@ it('accepts value-producing renderers and applies their scope to server-rendered
   expect(markup).toMatch(/<b data-rendered-menu-icon="expand">\+<\/b>branch:inner:idle:0/);
   expect(markup).toMatch(/<b data-rendered-menu-icon="expand">\+<\/b>provider:sibling:idle:0/);
   expect(markup).toMatch(/<em data-rendered-menu-icon="item">\*<\/em>leaf:leaf:active:0/);
-  expect(markup).toMatch(/<em data-rendered-menu-icon="item">\*<\/em>branch:42:idle:0/);
+  expect(markup).toMatch(/Inherited<\/span>\s*0\s*<\/li>/);
+  expect(markup).not.toContain('branch:42:idle:0');
 });
 
 it('renders numeric zero without falling back to the default expand arrow', () => {

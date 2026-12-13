@@ -31,7 +31,6 @@
   import {
     cascaderActiveRow,
     cascaderChecks,
-    cascaderClearIcon,
     cascaderColumns,
     cascaderDisplay,
     cascaderFields,
@@ -76,7 +75,8 @@
     splitSelectTokens, type SelectEditorPaste
   } from '../select/select-token.engine';
   import {
-    resolveSelectSuffix, resolveSelectSuffixOverride, resolveSelectTagRemoveIcon,
+    isSelectContent, resolveSelectClear, resolveSelectSuffix, resolveSelectSuffixOverride,
+    resolveSelectTagRemoveIcon,
     selectRemoveFallbackClass
   } from '../select/select-icons.engine';
   import SelectComponent from '../select/SelectComponent.svelte';
@@ -125,6 +125,7 @@
     value,
     defaultValue,
     multiple,
+    checkStrictly = false,
     onChange,
     fieldNames,
     changeOnSelect = false,
@@ -143,7 +144,7 @@
     open,
     defaultOpen = false,
     onOpenChange,
-    allowClear = true,
+    allowClear,
     onClear,
     placeholder,
     prefix,
@@ -252,10 +253,12 @@
   let isMultiple = $derived(Boolean(multiple));
   let internalValue = $state.raw<CascaderInternalPath[]>(untrack(() => cascaderRawValues(defaultValue)));
   let paths = $derived(value === undefined ? internalValue : cascaderRawValues(value));
-  let checks = $derived(cascaderChecks(paths, isMultiple, options, fields, index));
+  // Strict checks keep both a branch and its children in the display and change payload.
+  let strategy = $derived(isMultiple && checkStrictly ? undefined : showCheckedStrategy);
+  let checks = $derived(cascaderChecks(paths, isMultiple && !checkStrictly, options, fields, index));
   let displayPaths = $derived([
     ...checks.missing,
-    ...cascaderCheckedPaths(checks.checked, showCheckedStrategy, index)
+    ...cascaderCheckedPaths(checks.checked, strategy, index)
   ]);
   let searchLimitReached = $derived(
     !panel && isMultiple && isSelectCountReached(displayPaths.length, maxCount)
@@ -294,7 +297,7 @@
   let resolvedSize = $derived(size ?? compact?.size
     ?? config.componentSize);
   let resolvedStatus = $derived(
-    status || ('status' in itemStatus ? itemStatus.status : field?.status)
+    status ?? ('status' in itemStatus ? itemStatus.status : field?.status)
   );
   let resolvedVariant = $derived(variantContext.variant);
   type SemanticInfo = CascaderSemanticInfo<OptionType, Multiple, ValueField, EditorElement>;
@@ -340,7 +343,7 @@
     hasSearchProducer ? cascaderPrefix : undefined
   ));
   let emptyOptions = $derived(!(search ? rows : options).length);
-  let suppressed = $derived(notFoundContent !== undefined && !notFoundContent && emptyOptions);
+  let suppressed = $derived(notFoundContent !== undefined && !isSelectContent(notFoundContent) && emptyOptions);
   let visible = $derived.by(() => {
     // Source prepares produced search labels even before the menu mounts.
     if (hasSearchProducer) {
@@ -403,7 +406,7 @@
       fields,
       index,
       checks,
-      strategy: showCheckedStrategy,
+      strategy,
       multiple: isMultiple,
       onChange
     };
@@ -496,10 +499,14 @@
   let activeId = $derived(activeRow && popupMenuId ? optionId(activeRow) : undefined);
   let expand = $derived(expandIcon ?? context?.expandIcon);
   let loadingNode = $derived(loadingIcon ?? context?.loadingIcon);
-  let clearIcon = $derived(cascaderClearIcon(allowClear, context?.clearIcon));
-  let clearLabel = $derived(
-    (typeof allowClear === 'object' ? allowClear?.label : undefined) ?? config.locale.clearText
-  );
+  let clearIcon = $derived(resolveSelectClear({
+    allowClear,
+    contextAllowClear: context?.allowClear ?? true,
+    contextClearIcon: context?.clearIcon,
+    disabled: blocked,
+    displayCount: display.length,
+    searchValue: search
+  }, clearGlyph, config.locale.clearText));
   let tagRemoveIcon = $derived(removeIcon === undefined ? context?.removeIcon : removeIcon);
   // Cascader resolves the loading glyph using nullish fallback before delegating to Select.
   let fallbackSuffix = $derived(resolveSelectSuffix({
@@ -513,14 +520,26 @@
     info: { searchValue: search, open: visible, focused, showSearch: canSearch, loading },
     hasFeedback: feedback.hasFeedback
   }, { down: suffixDown, search: suffixSearch, loading: suffixLoading }));
-  let authoredSuffix = $derived(suffix != null ? resolveSelectSuffixOverride(suffix, {
-    searchValue: search,
-    open: suffixMounted && visible,
-    focused,
-    showSearch: canSearch,
-    loading
-  }) : undefined);
-  let hasClear = $derived(Boolean(allowClear) && !blocked && Boolean(display.length || search));
+  let authoredSuffix = $derived.by(() => {
+    const open = suffixMounted && visible;
+    let content = suffix;
+    // The provider replaces the resting arrow. Keep authored controls out of the hidden icon span.
+    if (content === undefined && suffixIcon === undefined && !loading && !(open && canSearch)) {
+      content = context?.suffix;
+    }
+    if (content === undefined) {
+      return undefined;
+    }
+
+    return resolveSelectSuffixOverride(content, {
+      searchValue: search,
+      open,
+      focused,
+      showSearch: canSearch,
+      loading
+    }, feedback.hasFeedback);
+  });
+  let hasClear = $derived(clearIcon.visible);
   let rootAttributes = $derived(panel || children ? attributes : Object.fromEntries(
     Object.entries(attributes).filter(([key]) => !key.startsWith('aria-')
       && !['role', 'tabindex', 'autofocus', 'inputmode'].includes(key))
@@ -1852,6 +1871,7 @@
   }
 </style>
 
+{#snippet clearGlyph()}<Icon name="close-circle-filled" iconName="close-circle" />{/snippet}
 {#snippet suffixDown()}<Icon name="down" iconName="down" />{/snippet}
 {#snippet suffixSearch()}<Icon name="search" iconName="search" />{/snippet}
 {#snippet suffixLoading()}<Icon name="loading" iconName="loading" />{/snippet}
@@ -1969,7 +1989,7 @@
         'aria-expanded': visible, 'aria-controls': listId
       })}
     {:else}
-      {#if prefix != null}<span class={[`prefix ${selectPrefix}-prefix`, classes.prefix]}
+      {#if isSelectContent(prefix)}<span class={[`prefix ${selectPrefix}-prefix`, classes.prefix]}
         style={css.prefix}><RenderContent value={prefix} /></span>{/if}
       <div bind:this={contentElement} data-ant-path-choice-content
         data-ant-path-choice-content-has-search-value={showsQuery || undefined} class={[
@@ -2088,20 +2108,24 @@
       {#if authoredSuffix?.visible}
         <div bind:this={authoredSuffixElement} class={['suffix', 'authored-suffix', `${selectPrefix}-suffix`,
           loading && `${selectPrefix}-suffix-loading`, classes.suffix]} style={css.suffix}>
-          <RenderContent value={authoredSuffix.content} />
+          <RenderContent value={authoredSuffix.content} />{#if authoredSuffix.appendFeedback && feedback.icon}
+            <FormFeedbackIcon descriptor={feedback.icon} />
+          {/if}
         </div>
       {/if}
-      {#if hasClear}<button bind:this={clearButton} type="button" class={`clear ${selectPrefix}-clear`}
-        aria-label={clearLabel} onmousedown={event => event.preventDefault()}
-        onclick={handleClickClear}>
-        {#if clearIcon === undefined}<Icon name="close-circle-filled" iconName="close-circle" />
-        {:else}<RenderContent value={clearIcon} />{/if}
-      </button>{/if}
       {#if !authoredSuffix && fallbackSuffix.visible}
         <span class={[`suffix ${selectPrefix}-suffix`, loading && `${selectPrefix}-suffix-loading`, classes.suffix]}
           style={css.suffix} aria-hidden="true"><RenderContent value={fallbackSuffix.content} />{#if
           fallbackSuffix.appendFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}</span>
       {/if}
+      {#if hasClear}<button bind:this={clearButton} type="button" class={`clear ${selectPrefix}-clear`}
+        aria-label={clearIcon.label} tabindex={clearIcon.tabIndex}
+        onkeydown={event => {
+          if (event.key === 'Enter' || event.key === ' ') event.stopPropagation();
+        }}
+        onmousedown={event => event.preventDefault()} onclick={handleClickClear}>
+        <RenderContent value={clearIcon.content} />
+      </button>{/if}
     {/if}
   </div>
   <NoCompactStyle>

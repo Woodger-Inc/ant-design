@@ -44,6 +44,8 @@ for (const { profile, states, rows, changes } of source.cases) {
     await page.goto(fixture + profile.id);
     const panel = await openFilter(page);
     const search = panel.getByRole('textbox', { name: 'Search in filters', exact: true });
+    const rawSearches: { query: string; node: boolean; type: string }[] = [];
+    const customMenu = profile.customSearch && profile.mode === 'menu';
 
     for (const { action, state } of states) {
       if (action === 'open-branch') {
@@ -51,10 +53,13 @@ for (const { profile, states, rows, changes } of source.cases) {
       }
       else if (action !== 'open') {
         await search.fill(action);
+        if (customMenu && action) rawSearches.push({ query: action, node: true, type: 'strong' });
       }
 
+      // Only the custom menu query changed since the original 6.6.8 capture.
+      const expected = customMenu ? { ...state, searches: rawSearches } : state;
       await expect.poll(() => page.evaluate(snapshot, profile), { message: JSON.stringify(action) })
-        .toEqual(state);
+        .toEqual(expected);
     }
 
     const role = profile.nested ? 'menuitemcheckbox' : profile.single ? 'radio' : 'checkbox';

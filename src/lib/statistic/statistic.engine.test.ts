@@ -3,6 +3,9 @@ import { formatStatisticValue } from './statistic.engine';
 
 describe('formatStatisticValue', () => {
   it.each([
+    [1e-7, 8, '.', { integer: '0', decimal: '.00000010' }],
+    [1e21, 1, '.', { integer: '1,000,000,000,000,000,000,000', decimal: '.0' }],
+    ['1e-7', 2, '.', { text: '1e-7' }],
     [112893.129, 2, '-unused', { integer: '112,893', decimal: '-unused12' }],
     [-112893.129, 2, '.', { integer: '-112,893', decimal: '.12' }],
     [

@@ -42,6 +42,7 @@
     onFocus,
     onBlur,
     onfocus,
+    'aria-invalid': ariaInvalid,
     nativeElement = $bindable(),
     prefixCls: customizePrefixCls,
     class: className = '',
@@ -73,7 +74,7 @@
     hasFeedback: { value: false }, icon: { value: undefined }
   }));
   provideFormItemStatus(Object.create(itemStatus, {
-    status: { get: () => status || itemStatus.status }
+    status: { get: () => status ?? itemStatus.status }
   }));
   // FormItem owns the group, so individual inputs do not share id, name, or required. Cells inherit
   // visual status but not the root OTP's id, name, ref, or blur binding.
@@ -103,7 +104,8 @@
   let blocked = $derived(
     disabled ?? field?.disabled ?? form?.disabled ?? config.componentDisabled
   );
-  let resolvedStatus = $derived(status || field?.status);
+  const cellLabel = $derived(config.locale.Input?.otpCell ?? 'Character ${index} of ${total}');
+  let resolvedStatus = $derived(status ?? field?.status);
   let appearance = $derived(variantContext.variant);
   let info = $derived<{ props: InputOTPProps; }>({
     props: {
@@ -254,7 +256,7 @@
   aria-labelledby={attributes['aria-labelledby']
     ?? (attributes['aria-label'] != null ? undefined : field?.labelledBy)}
   data-ant-form-invalid={field?.invalid || resolvedStatus === 'error'
-    || attributes['aria-invalid'] === true || attributes['aria-invalid'] === 'true' || undefined}
+    || ariaInvalid === true || ariaInvalid === 'true' || undefined}
   aria-describedby={[attributes['aria-describedby'], field?.describedBy].filter(Boolean).join(' ') || undefined}
   onfocus={handleRootFocus}
   class={[
@@ -279,7 +281,9 @@
       bind:inputElement={elements[index]}
       size={resolvedSize}
       disabled={blocked}
-      status={status || undefined}
+      {status}
+      aria-label={cellLabel.replaceAll('${index}', String(index + 1)).replaceAll('${total}', String(length))}
+      aria-invalid={ariaInvalid ?? (resolvedStatus === 'error' || undefined)}
       variant={appearance}
       {mask}
       {type}

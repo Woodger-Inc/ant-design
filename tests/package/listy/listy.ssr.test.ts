@@ -33,6 +33,32 @@ describe('Listy public package', () => {
     expect(body).not.toContain('data-key=');
   });
 
+  it('uses original indexes for grouped keys and forwards native raw-list attributes', () => {
+    const props: ListyProps<number> = {
+      items: [0, 1, 0],
+      rowKey: (item, index) => `${item}-${index}`,
+      itemRender,
+      group: { key: item => item, title: { render: key => String(key) } },
+      rowHoverable: false,
+      scrollWidth: 700,
+      title: 'Note',
+      'aria-label': 'Grouped',
+      'data-list': 'raw'
+    };
+
+    const { body } = render(Listy<number>, { props });
+
+    expect(body.match(/data-key="item:[^"]+"/g)).toEqual([
+      'data-key="item:0-0"', 'data-key="item:0-2"', 'data-key="item:1-1"'
+    ]);
+    expect(body).toContain('title="Note"');
+    expect(body).toContain('aria-label="Grouped"');
+    expect(body).toContain('data-list="raw"');
+    expect(body).not.toContain('ant-listy-hoverable');
+    expect(body).not.toContain('width:700px');
+    expect(body).not.toContain('scrollWidth');
+  });
+
   it('merges inherited semantics while callbacks receive raw virtual props', () => {
     const body = render(ListyFixture).body;
 

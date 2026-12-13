@@ -172,7 +172,7 @@ export interface TableColumn<Row extends object> {
   filterMultiple?: boolean;
   /** Choosing a filter view. @defaultValue 'menu' */
   filterMode?: TableFilterMode;
-  /** Shows the search field. In the tree, the search highlights matches. */
+  /** The predicate receives the unmodified input. In tree mode, matches are highlighted. */
   filterSearch?: TableFilterSearch;
   /** Adds an indication of the active filter regardless of the selected values. */
   filtered?: boolean;
@@ -336,6 +336,29 @@ export type TableExpandIconRender<Row extends object = object> =
     render: (info: TableExpandIconInfo<Row>, origin: Snippet) => RenderEmptyContent;
   };
 
+/** Row and page controls share activation semantics. Only a row has an associated record. */
+export type TableExpandControlInfo<Row extends object = object> = {
+  prefixCls: string;
+  expanded: boolean;
+  expandable: boolean;
+  disabled: boolean;
+  onClick: (event?: Event) => void;
+} & (
+  | { type: 'row'; record: Row; ariaControls?: string }
+  | { type: 'all'; record?: never; ariaControls?: never }
+);
+
+/** Provides a custom control with the original button and its current state. */
+export type TableExpandControlRender<Row extends object = object> =
+  Snippet<[info: TableExpandControlInfo<Row>, origin: Snippet]> | {
+    render: (info: TableExpandControlInfo<Row>, origin: Snippet) => RenderEmptyContent;
+  };
+
+/** The header can place the page control next to a custom title. */
+export type TableExpandColumnTitleRender = Snippet<[info: { expandIcon?: Snippet }]> | {
+  render: (info: { expandIcon?: Snippet }) => RenderEmptyContent;
+};
+
 export interface TableExpandable<Row extends object> {
   /** Provides a detail row. Tree expansion uses the row's children when omitted. */
   expandedRowRender?: TableExpandedRowRender<Row>;
@@ -343,8 +366,12 @@ export interface TableExpandable<Row extends object> {
   forceRender?: boolean;
   /** Classes of details and nested entries. */
   expandedRowClassName?: string | ((record: Row, index: number, indent: number) => string);
-  /** Replaces the toggle and receives the default button in origin. */
+  /** Existing row-only renderer. components.ExpandIcon takes precedence. */
   expandIcon?: TableExpandIconRender<Row>;
+  /** Toggle eligible details on the current page. Tree branches are unaffected. */
+  showExpandAll?: boolean;
+  /** Called before onExpandedRowsChange for a page-wide request. */
+  onExpandAll?: (expanded: boolean) => void;
   /** Managed keys; the new value is taken by the owner through onExpandedRowsChange. */
   expandedRowKeys?: readonly TableKey[];
   /** Initial keys; subsequent changes do not reinitialize the state. */
@@ -362,8 +389,8 @@ export interface TableExpandable<Row extends object> {
   onExpand?: (expanded: boolean, record: Row) => void;
   onExpandedRowsChange?: (keys: TableKey[]) => void;
   rowExpandable?: (record: Row) => boolean;
-  /** Expand column header content. The number 0 renders as text. */
-  columnTitle?: RenderEmptyContent;
+  /** Static content replaces the automatic page control. A renderer can include it. */
+  columnTitle?: Exclude<RenderEmptyContent, Snippet> | TableExpandColumnTitleRender;
   columnWidth?: number | string;
   fixed?: TableFixed;
 }
@@ -468,8 +495,9 @@ export interface TableSummaryConfig<Row extends object> {
   render: Snippet<[data: readonly Row[]]>;
 }
 
-/** Authored rows for tfoot. Put cell contents inside a TableSummaryCell. */
-export type TableSummaryContent = Snippet | boolean | null | undefined | readonly TableSummaryContent[];
+/** A numeric total gets its own spanning cell so tfoot remains valid during hydration. */
+export type TableSummaryContent = Snippet | number | boolean | null | undefined
+  | readonly TableSummaryContent[];
 
 /** Produces summary rows while Table owns their placement. */
 export interface TableSummaryContentConfig<Row extends object> {
@@ -563,6 +591,8 @@ export interface TableBodyComponents {
 }
 
 export interface TableComponents<Row extends object> {
+  /** Renders individual row controls and the optional page-wide control. */
+  ExpandIcon?: TableExpandControlRender<Row>;
   /** Enables page slicing and renders the configured top and bottom pagers. */
   pagination?: typeof Pagination;
   /** Renders the trigger and panel for columns with filter options or a custom dropdown. */

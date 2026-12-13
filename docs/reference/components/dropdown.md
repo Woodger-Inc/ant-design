@@ -1,5 +1,8 @@
 # Dropdown
 
+Use `classNames.menu` and `styles.menu` for the menu root. The `root` slot
+continues to style the outer popup. Individual item slots apply to submenus too.
+
 ```svelte
 <script lang="ts">
   import { Button, Dropdown } from '@woodger/antd';

@@ -51,7 +51,7 @@ async function performAction(page: Page, action: string) {
   }
   else if (action.startsWith('hour:')) {
     const hour = action.split(':')[1];
-    await popup.locator('ul[aria-label="hour"]').getByText(hour, { exact: true })
+    await popup.locator('ul[data-type="hour"]').getByText(hour, { exact: true })
       .evaluate(button => (button as HTMLButtonElement).click());
   }
   else {

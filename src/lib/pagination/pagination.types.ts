@@ -6,6 +6,11 @@ import type { CSSStyle } from '../style/inline-style.types';
 export type PaginationItemType = 'page' | 'prev' | 'next' | 'jump-prev' | 'jump-next';
 export type PaginationContent = Exclude<RenderEmptyContent, undefined>;
 
+export interface PaginationOnChangeInfo {
+  /** Page containing the first item displayed before a page size change. */
+  recommendPage: number;
+}
+
 type PaginationRenderer<Args extends unknown[]> = Snippet<Args>
   | { render(...args: Args): RenderEmptyContent; };
 
@@ -99,7 +104,8 @@ export interface PaginationProps {
   size?: ComponentSize;
   /** Snake_case aliases; locale.page – suffix, config.locale.pagination.page – former label. */
   locale?: Partial<PaginationLocale>;
-  onChange?: (page: number, pageSize: number) => void;
+  /** Only page size changes include the recommended page. */
+  onChange?: (page: number, pageSize: number, info?: PaginationOnChangeInfo) => void;
   onShowSizeChange?: (current: number, pageSize: number) => void;
   /** OriginalElement – finished native button; info replaces cloneElement/LI click. */
   itemRender?: PaginationRenderer<[

@@ -218,7 +218,7 @@ export interface FormProps<Values extends FormValues> extends Omit<
   /** Adds colon to the horizontal label; undefined inherits ConfigProvider.form, then true. */
   colon?: boolean;
   /** Label alignment; undefined inherits ConfigProvider.form, then right. */
-  labelAlign?: 'left' | 'right';
+  labelAlign?: 'start' | 'end' | 'left' | 'right';
   /** Translation of the text of the label; undefined inherits ConfigProvider.form, then false. */
   labelWrap?: boolean;
   /** Columns label on ColProps; FormItem replaces the whole object, including {}. */

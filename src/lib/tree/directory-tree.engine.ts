@@ -3,7 +3,7 @@
 import { getTreeChildren } from './tree.engine';
 import type { TreeFieldNames, TreeKey } from './tree.types';
 
-// DirectoryTree/dictUtil Ant Design 6.6.8; MIT, vendor/LICENSE.ant-design.
+// DirectoryTree/dictUtil Ant Design 6.7.3; MIT, vendor/LICENSE.ant-design.
 function traverse<Data extends object>(
   nodes: readonly Data[],
   visit: (node: Data) => boolean,
@@ -36,6 +36,7 @@ export function getDirectoryRangeKeys<Data extends object>(
     return [startKey];
   }
 
+  const expanded = new Set(expandedKeys);
   const keys: TreeKey[] = [];
   let record: 'none' | 'start' | 'end' = 'none';
 
@@ -61,7 +62,7 @@ export function getDirectoryRangeKeys<Data extends object>(
       && Reflect.get(node, 'selectable') !== false) {
       keys.push(key);
     }
-    return expandedKeys.includes(key);
+    return expanded.has(key);
   }, fieldNames);
 
   return keys;
@@ -73,17 +74,15 @@ export function getDirectorySelectedNodes<Data extends object>(
   keys: readonly TreeKey[],
   fieldNames?: TreeFieldNames
 ): Data[] {
-  const remaining = [...keys];
+  const remaining = new Set(keys);
   const nodes: Data[] = [];
 
   traverse(treeData, node => {
     const key = nodeKey(node, fieldNames);
-    const index = key === undefined ? -1 : remaining.indexOf(key);
-    if (index !== -1) {
+    if (key !== undefined && remaining.delete(key)) {
       nodes.push(node);
-      remaining.splice(index, 1);
     }
-    return remaining.length > 0;
+    return remaining.size > 0;
   }, fieldNames);
 
   return nodes;

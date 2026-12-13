@@ -78,14 +78,14 @@
     }
   });
 
-  /** The custom predicate receives a normalized query in a menu. */
+  /** Normalization applies to the blank check and built-in matcher only. */
   function matchesMenu(option: TableFilterOption) {
     if (!normalizedQuery) {
       return true;
     }
 
     return typeof search === 'function'
-      ? search(normalizedQuery, option)
+      ? search(query, option)
       : matchesTableFilterText(option.text, normalizedQuery);
   }
 

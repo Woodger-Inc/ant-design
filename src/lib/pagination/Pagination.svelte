@@ -293,8 +293,8 @@
     // A suppressed jump makes room for one more number in the page window.
     const jumpContent = resolveJumpContent();
     const jumpers = Boolean(showPrevNextJumpers) && (jumpContent ? {
-      'jump-prev': Boolean(jumpContent['jump-prev']),
-      'jump-next': Boolean(jumpContent['jump-next'])
+      'jump-prev': hasNavigationContent(jumpContent['jump-prev']),
+      'jump-next': hasNavigationContent(jumpContent['jump-next'])
     } : true);
     const items = simple ? [] : getPaginationItems(pagination, showLessItems, jumpers);
     return { totalContent, jumpContent, items };
@@ -333,6 +333,11 @@
   /** Uses the same normalized owner props for class and style callbacks. */
   function resolve<Value>(value: PaginationSemantic<Value> | undefined) {
     return (typeof value === 'function' ? value({ props: semanticProps }) : value) ?? {};
+  }
+
+  /** A zero is a visible label for a navigation control, even in an overflow slot. */
+  function hasNavigationContent(value: PaginationContent | undefined) {
+    return value === 0 || Boolean(value);
   }
 
   function resolveJumpContent() {
@@ -394,6 +399,8 @@
 
     const previous = pagination.current;
     const next = getPaginationState(pagination.total, previous, value);
+    const firstIndex = (previous - 1) * pagination.pageSize;
+    const recommendPage = Math.min(next.pageCount, Math.floor(firstIndex / next.pageSize) + 1);
     // Function bindings and the size callback can replace props during this action.
     const notifySize = onShowSizeChange;
     const notifyChange = onChange;
@@ -401,7 +408,7 @@
     pageSizeState.set(next.pageSize);
     currentState.set(next.current);
     notifySize?.(previous, next.pageSize);
-    notifyChange?.(next.current, next.pageSize);
+    notifyChange?.(next.current, next.pageSize, { recommendPage });
   }
 
   /** A labeled Select value wraps the same option key used by the plain selector. */
@@ -675,13 +682,16 @@
             {@const { label, icon } = jumps[item]}
             {#snippet jumpItem(body: Snippet)}
               <li class={[`${prefixCls}-${item}`,
-                  (icon === undefined || Boolean(icon))
+                  (icon === undefined || hasNavigationContent(icon))
                     && `${prefixCls}-${item}-custom-icon`]}
                 title={showTitle ? label : undefined}>
                 {@render body()}
               </li>
             {/snippet}
-            {#if jumpContent}
+            {#if jumpContent?.[item] === 0}
+              <PaginationControl page={jumps[item].page} type={item} disabled={blocked} {label}
+                prefix={prefixCls} {rtl} icon={0} frame={jumpItem} onClick={jumpActions[item]} />
+            {:else if jumpContent}
               {#snippet producedJump()}<RenderContent value={jumpContent[item]} />{/snippet}
               {@render jumpItem(producedJump)}
             {:else}

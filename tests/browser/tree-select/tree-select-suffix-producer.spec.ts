@@ -1,3 +1,4 @@
+import { treeSelectProducerSlots } from './tree-select-6.7-reference';
 import type { Page } from '@playwright/test';
 import reference from '../../reference/ant-design-tree-select-suffix-producer-reference.json'
   with { type: 'json' };
@@ -27,11 +28,14 @@ async function expectFrame(page: Page, frame: Frame) {
 for (const source of reference.cases) {
   test('TreeSelect computes the suffix for ' + source.profile, async ({ page }) => {
     await page.goto('/?fixture=tree-select-suffix-producer&profile=' + source.profile);
-    await expectFrame(page, source.initial);
+    const slots = treeSelectProducerSlots(source.profile);
+    await expectFrame(page, { ...source.initial, surface: { ...source.initial.surface, ...slots } });
 
     if (source.fallback) {
       await page.getByRole('button', { name: 'Use fallback' }).dispatchEvent('click');
-      await expectFrame(page, source.fallback);
+      await expectFrame(page, {
+        ...source.fallback, surface: { ...source.fallback.surface, ...slots }
+      });
     }
 
     const live = source.live;

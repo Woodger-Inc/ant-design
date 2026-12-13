@@ -135,7 +135,9 @@
   let clear = $derived(resolveInputClear(allowClear, config.input?.allowClear));
   let maximum = $derived(maxLength ?? attributes.maxlength ?? undefined);
   let counter = $derived(inputCountInfo(text, count, showCount, maximum));
-  let wrapped = $derived(Boolean(prefix || suffix || clear || counter.show || feedback.hasFeedback));
+  const hasSuffix = $derived(suffix === 0 || Boolean(suffix));
+  const hasPrefix = $derived(prefix === 0 || Boolean(prefix));
+  let wrapped = $derived(Boolean(hasPrefix || hasSuffix || clear || counter.show || feedback.hasFeedback));
   let canClear = $derived(Boolean(clear && !clear.disabled && !blocked && !read && text));
   let info = $derived({
     props: {
@@ -450,9 +452,8 @@
     {...(attributes.autofocus !== undefined || autoFocus !== undefined
         ? { autofocus: attributes.autofocus ?? autoFocus }
         : {})}
-    aria-invalid={field?.invalid || resolvedStatus === 'error'
-        || attributes['aria-invalid']
-        || undefined}
+    aria-invalid={attributes['aria-invalid'] ?? (field?.invalid || resolvedStatus === 'error'
+        || undefined)}
     aria-describedby={[attributes['aria-describedby'], field?.describedBy].filter(
         Boolean
       )
@@ -536,7 +537,7 @@
           resolvedSize === 'small' && `${componentPrefix}-affix-wrapper-sm`,
           resolvedSize === 'large' && `${componentPrefix}-affix-wrapper-lg`,
           config.direction === 'rtl' && `${componentPrefix}-affix-wrapper-rtl`,
-          (suffix || feedback.hasFeedback
+          (hasSuffix || feedback.hasFeedback
             || counter.show)
           && clear
           && text
@@ -544,7 +545,7 @@
           rootClasses
         ]}
       style={rootStyle}>
-      {#if prefix}<span
+      {#if hasPrefix}<span
         class={[
             `${componentPrefix}-prefix`,
             contextClasses?.prefix,
@@ -553,7 +554,7 @@
         style={inlineStyleText(contextStyles?.prefix, localStyles?.prefix)}
       ><RenderContent value={prefix} /></span>{/if}
       {@render control()}
-      {#if suffix || counter.show || clear || feedback.hasFeedback}
+      {#if hasSuffix || counter.show || clear || feedback.hasFeedback}
         <span
           class={[
               `${componentPrefix}-suffix`,
@@ -564,11 +565,11 @@
           {#if clear}<button
             bind:this={clearButton}
             type="button"
-            aria-label={config.locale.clearText}
+            aria-label={clear.label ?? config.locale.clearText} tabindex={clear.tabIndex}
             class={[
                 `${componentPrefix}-clear-icon`,
                 !canClear && `${componentPrefix}-clear-icon-hidden`,
-                (suffix || counter.show || feedback.hasFeedback) && `${componentPrefix}-clear-icon-has-suffix`,
+                (hasSuffix || counter.show || feedback.hasFeedback) && `${componentPrefix}-clear-icon-has-suffix`,
                 contextClasses?.clear,
                 localClasses?.clear
               ]}
@@ -576,11 +577,11 @@
             onmousedown={event => event.preventDefault()}
             onclick={handleClear}>
             {#if clear.clearIcon === undefined}<Icon name="close-circle-filled" iconName="close-circle" />
-            {:else}<RenderContent value={clear.clearIcon || '✖'} />{/if}
+            {:else}<RenderContent value={clear.clearIcon === 0 ? 0 : clear.clearIcon || '✖'} />{/if}
           </button>{/if}{#if counter.show}<span
             class={[
                 `${componentPrefix}-show-count-suffix`,
-                (suffix || feedback.hasFeedback) && `${componentPrefix}-show-count-has-suffix`,
+                (hasSuffix || feedback.hasFeedback) && `${componentPrefix}-show-count-has-suffix`,
                 contextClasses?.count,
                 localClasses?.count
               ]}

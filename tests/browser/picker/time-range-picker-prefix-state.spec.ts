@@ -78,10 +78,10 @@ for (const controlled of [true, false]) {
         expect(await selection(start(page))).toEqual([1, 4, 'backward']);
       }
       else {
-        await unit(page, 'minute 35').click();
+        await unit(page, '35 минут').click();
         await page.mouse.move(1270, 890);
         await expect(start(page)).toHaveValue('10:35');
-        await expect(unit(page, 'minute 35')).toHaveAttribute('aria-pressed', 'true');
+        await expect(unit(page, '35 минут')).toHaveAttribute('aria-pressed', 'true');
       }
       const prior = await retain(page), caret = await selection(start(page));
       const beforeEvents = await control(page, 'Interval events').textContent();
@@ -97,7 +97,7 @@ for (const controlled of [true, false]) {
         await expectRetained(page, prior);
         expect(await selection(start(page))).toEqual(caret);
         if (draft === 'minute 35')
-          await expect(unit(page, 'minute 35')).toHaveAttribute('aria-pressed', 'true');
+          await expect(unit(page, '35 минут')).toHaveAttribute('aria-pressed', 'true');
         await expect(control(page, 'Interval value refs')).toHaveText('true,true,true');
         await expect(control(page, 'Interval events')).toHaveText(beforeEvents!);
         await expect(control(page, 'Interval focus')).toHaveText(beforeFocus!);
@@ -114,8 +114,8 @@ test('TimeRangePicker resyncs a valid draft when the owner supplies a new array 
   await page.mouse.move(1270, 890);
 
   await expect(start(page)).toHaveValue('12:35');
-  await expect(unit(page, 'hour 12')).toHaveAttribute('aria-pressed', 'true');
-  await expect(unit(page, 'minute 35')).toHaveAttribute('aria-pressed', 'true');
+  await expect(unit(page, '12 часов')).toHaveAttribute('aria-pressed', 'true');
+  await expect(unit(page, '35 минут')).toHaveAttribute('aria-pressed', 'true');
   const prior = await retain(page);
   const beforeEvents = await control(page, 'Interval events').textContent();
   try {
@@ -125,8 +125,8 @@ test('TimeRangePicker resyncs a valid draft when the owner supplies a new array 
     await expect(control(page, 'Interval value refs')).toHaveText('false,true,true');
     await expect(start(page)).toHaveValue('10:23');
     await expect(end(page)).toHaveValue('17:45');
-    await expect(unit(page, 'hour 10')).toHaveAttribute('aria-pressed', 'true');
-    await expect(unit(page, 'minute 23')).toHaveAttribute('aria-pressed', 'true');
+    await expect(unit(page, '10 часов')).toHaveAttribute('aria-pressed', 'true');
+    await expect(unit(page, '23 минуты')).toHaveAttribute('aria-pressed', 'true');
     await expectRetained(page, prior);
     await expect(control(page, 'Interval events')).toHaveText(beforeEvents!);
     await expect(control(page, 'Interval events')).not.toContainText('change:');

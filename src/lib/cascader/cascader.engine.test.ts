@@ -3,7 +3,6 @@ import { createRawSnippet } from 'svelte';
 import {
   cascaderChecks,
   cascaderCheckedPaths,
-  cascaderClearIcon,
   cascaderColumns,
   cascaderDisplay,
   cascaderFields,
@@ -19,6 +18,7 @@ import {
   searchCascader,
   toggleCascader
 } from './cascader.engine';
+import { resolveSelectClear } from '../select/select-icons.engine';
 import type { CascaderInternalPath, CascaderOption, CascaderPath } from './cascader.types';
 
 const options: CascaderOption[] = [
@@ -40,15 +40,15 @@ const checks = (paths: CascaderInternalPath[], multiple = true) =>
   cascaderChecks(paths, multiple, options, fields, index);
 
 describe('Cascader paths and checks', () => {
-  it('preserves Ant boolean clear icons and rc-select object and falsy fallbacks', () => {
+  it('inherits the Cascader clear icon until a local override is supplied', () => {
     const icon = createRawSnippet(() => ({ render: () => '<span>Clear</span>' }));
+    const input = { displayCount: 1, searchValue: '', contextClearIcon: icon };
 
-    expect(cascaderClearIcon(true, undefined)).toBeUndefined();
-    expect(cascaderClearIcon(true, icon)).toBe(icon);
-    expect(cascaderClearIcon({}, icon)).toBe('×');
-    expect(cascaderClearIcon({ clearIcon: icon }, undefined)).toBe(icon);
-    for (const empty of [null, false, 0, ''] as const) {
-      expect(cascaderClearIcon({ clearIcon: empty }, icon)).toBe('×');
+    expect(resolveSelectClear({ ...input, allowClear: true }, 'default').content).toBe(icon);
+    expect(resolveSelectClear({ ...input, allowClear: {} }, 'default').content).toBe(icon);
+    expect(resolveSelectClear({ ...input, allowClear: { clearIcon: 0 } }, 'default').content).toBe(0);
+    for (const clearIcon of [null, false, ''] as const) {
+      expect(resolveSelectClear({ ...input, allowClear: { clearIcon } }, 'default').content).toBe('×');
     }
   });
 
@@ -119,6 +119,19 @@ describe('Cascader paths and checks', () => {
 
     expect(result).toEqual([['p', 'locked'], ['p', 'checkbox'], ['p', 'b']]);
     expect(checks(result).half).toEqual([key(['p'])]);
+  });
+
+  it('keeps strict checks independent across branches, missing values and tag removal', () => {
+    const strict = checks([['p', 'a'], ['missing']], false);
+    expect(strict.half).toEqual([]);
+
+    const withParent = toggleCascader(['p'], strict, undefined, index);
+    expect(withParent).toEqual([['missing'], ['p', 'a'], ['p']]);
+
+    const both = checks(withParent, false);
+    expect(both.half).toEqual([]);
+    expect(toggleCascader(['p', 'a'], both, undefined, index)).toEqual([['missing'], ['p']]);
+    expect(toggleCascader(['missing'], both, undefined, index)).toEqual([['p', 'a'], ['p']]);
   });
 
   it('removes missing values without changing remaining checks or publishing unknown nodes', () => {

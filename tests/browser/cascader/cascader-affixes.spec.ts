@@ -1,3 +1,4 @@
+import { cascaderAffixFrame } from './cascader-affix-6.7-reference';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { createServer as createHttpServer } from 'node:http';
 import { tmpdir } from 'node:os';
@@ -41,13 +42,14 @@ function readAffixes(root: Locator) {
   });
 }
 
-for (const { profile, dom } of reference.matrix) {
+for (const { profile, dom: baseline } of reference.matrix) {
+  const dom = cascaderAffixFrame(profile.id, baseline);
   test('Cascader renders the measured suffix and clear label for ' + profile.id, async ({ page }) => {
     await page.goto(route + profile.id);
     const root = page.locator('.affix-probe');
     const editor = root.getByRole('combobox');
     await expect(editor).toBeAttached();
-    const legacy = profile.variant === 'default' || profile.variant === 'null';
+    const legacy = profile.variant === 'default';
     const suffix = dom.suffix && (legacy ? { ...dom.suffix, tag: 'SPAN' } : dom.suffix);
 
     await expect.poll(() => readAffixes(root)).toEqual({ ...dom, suffix });
@@ -112,6 +114,9 @@ function nativeFrame(profile: string, frame: Frame) {
   }
   if (profile === 'search-only' && frame.action === 'pointer-up') {
     return { ...frame, events: [['clear'], ['change', null, null], ['search', ''], ['open', false]] };
+  }
+  if (frame.action === 'fallback') {
+    return { ...frame, suffix: null };
   }
   if (frame.action === 'keyboard-clear') {
     return { ...frame, open: false, info: ['', false, true, true, true, true],

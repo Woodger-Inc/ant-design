@@ -23,7 +23,8 @@ test(
     await expect(input).toHaveAttribute('maxlength', '24');
     await expect(input).toHaveAttribute('autocomplete', 'off');
     await expect(input.locator('..')).toHaveClass(/ant-input-compact-first-item/);
-    await expect(input.locator('..')).toHaveClass(/search-input-owner/);
+    await expect(root).toHaveClass(/search-input-owner/);
+    await expect(input.locator('..')).not.toHaveClass(/search-input-owner/);
     await expect(button).toHaveClass(/ant-btn-compact-last-item/);
     await expect(button).toHaveClass(/ant-btn-icon-only/);
     await expect(button).toHaveAttribute('type', 'button');

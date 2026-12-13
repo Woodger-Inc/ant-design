@@ -147,8 +147,11 @@ CSS object replaces its popup slot and leaves the other slots inherited.
 `ConfigProvider.iconPrefixCls` sets the namespace for the built-in clock and
 clear icons and the range separator. [Icon measurements](../../../tests/reference/ant-design-picker-icon-prefix.json)
 
-Prefix, suffixIcon, and allowClear.clearIcon accept text, numbers, snippets,
-and nested readonly arrays. TimeRangePicker uses the shared RangePicker
+`prefix`, `suffix`, and `allowClear.clearIcon` accept text, numbers, snippets,
+and nested readonly arrays. `suffixIcon` remains a fallback for `suffix`.
+`allowClear` accepts `disabled`, `label`, and `tabIndex` alongside `clearIcon`.
+Each setting inherits independently from `ConfigProvider.timePicker`.
+TimeRangePicker uses the shared RangePicker
 separator settings. [RangePicker separator](range-picker.md)
 
 `cellRender`, `panelRender`, and `renderExtraFooter` accept
@@ -180,8 +183,8 @@ alias on TimePicker takes precedence over `onClick` and receives the selector
 as `currentTarget`.
 [Selector mouse callbacks](date-picker.md#selector-mouse-callbacks)
 
-`components.input` replaces the time editor. `components.button` gets the OK
-label and normal confirmation attributes. [Editor and button context](date-picker.md#editor-and-confirmation-button)
+`components.input` replaces the time editor. `components.nowButton` and
+`components.okButton` replace Now and OK independently. [Editor and button context](date-picker.md#editor-and-confirmation-button)
 
 `components.time` replaces the columns and keeps ordinary drafts and
 confirmation. A panel can request a calendar mode through onModeChange.
@@ -201,8 +204,18 @@ When the replacement navigates, replacing callbacks in `onPickerValueChange`
 preserves the viewed time. The following `onPanelChange` uses the current
 handler while mounted and the last mounted handler if the picker was removed.
 
-The accessibility adaptation uses native unit buttons, arrows, Home and End,
-ArrowDown from input, Enter and Tab, and Escape with focus restoration.
+The time columns use native buttons with `aria-pressed`. ArrowDown from
+the editor enters the panel. ArrowUp and ArrowDown move focus between
+available rows and wrap at both ends. Home and End reach the first and
+last enabled rows. These keys leave the draft unchanged. Enter or Space
+selects the focused unit. Escape restores editor focus.
+
+`locale.lang` supplies the column names through `hourSelect`, `minuteSelect`,
+`secondSelect`, `millisecondSelect`, and `meridiemSelect`. Numeric options
+use the active language's units and plural forms. Labels are centered in the
+space left by the scrollbar. Use `styles.popup.item.textAlign` to override
+the alignment. [Picker control tests](../../../tests/browser/picker/picker-controls.spec.ts)
+
 Popup uses the library's native popover lifecycle. All four picker components
 use classNames.popup.root for popup class. ShowNow controls Today and Now.
 DisabledTime sets time constraints, and allowClear.clearIcon sets the clear
@@ -211,8 +224,8 @@ and the second onKeyDown argument were removed. Themes, compact, RTL, status,
 and size inherit current contexts.
 
 TimePicker and TimeRangePicker accept `error`, `warning`, `success`,
-`validating`, and `''` in `status`. Omission and `''` inherit the FormItem
-status. [Form status and feedback](../forms.md#status-and-feedback-icons)
+`validating`, and `''` in `status`. Omit the prop to inherit the FormItem
+status or pass `''` to suppress the status class. [Form status and feedback](../forms.md#status-and-feedback-icons)
 
 In the single-value editor, Enter and Tab handle confirmation before
 `onKeyDown`. Escape rolls back the calendar, reports the key with the draft

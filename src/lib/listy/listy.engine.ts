@@ -54,7 +54,7 @@ export function listyRows<T, K extends ListyKey>(
 
   // The title stores the same line objects that fall into the flat list.
   function append(item: T, index: number) {
-    const key = typeof rowKey === 'function' ? rowKey(item) : item[rowKey];
+    const key = typeof rowKey === 'function' ? rowKey(item, index) : item[rowKey];
     const taggedKey = listyTag(key, 'item');
     const row: ListyItem<T> = {
       type: 'item', item, index, taggedKey, renderKey: identity(taggedKey)
@@ -106,10 +106,11 @@ export function listyWindow(
   estimate: number,
   height: number | undefined,
   scrollTop: number,
-  innerHeight: number
+  innerHeight: number,
+  scrollWidth?: number
 ) {
   return virtualListWindow(
-    rows, row => row.taggedKey, heights, estimate, height, scrollTop, innerHeight
+    rows, row => row.taggedKey, heights, estimate, height, scrollTop, innerHeight, true, scrollWidth
   );
 }
 

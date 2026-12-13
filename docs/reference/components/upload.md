@@ -1,5 +1,9 @@
 # Upload / UploadDragger
 
+The root `onFocus` callback observes focus entering any descendant in select,
+drag or picture layouts. Image detection ignores the query and fragment even
+when they contain slashes.
+
 Upload selects and uploads files. UploadDragger also accepts drag
 and drop. `UPLOAD_LIST_IGNORE` excludes a file from the list.
 
@@ -408,7 +412,7 @@ validated `file.url`. The attributes apply to the linked name.
 `linkProps.onclick` runs before `onPreview`.
 `preventDefault()` cancels preview. Returning `false` and
 `stopPropagation()` alone do not cancel it. Invalid JSON
-throws `SyntaxError` as upstream. Attribute changes preserve
+leaves the file visible without any extra link attributes. Attribute changes preserve
 link and input DOM. [19 upstream cases and five transitions](../../../tests/browser/fixtures/ant-design-upload-link-props-reference.json)
 · [Browser tests](../../../tests/browser/upload/upload-link-props.spec.ts) · [SSR tests](../../../tests/package/upload/upload-link-props.ssr.test.ts)
 

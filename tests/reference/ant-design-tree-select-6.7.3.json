@@ -1,0 +1,55 @@
+{
+  "reference": {"version": "6.7.3", "react": "18.3.1", "revision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522", "select": "1.12.1", "treeSelect": "1.19.0", "tree": "1.5.3", "archiveSha256": "f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488", "errors": [], "method": "Changed slots from the TreeSelect semantic, surface and suffix producer cases. Browser DOM and server markup were captured independently using the published UMD."},
+  "producer": [
+    {"id": "false", "slots": {"arrow": false, "affix": null}},
+    {"id": "zero", "slots": {"arrow": true, "affix": {"text": "0", "art": [], "className": true, "loading": false, "feedback": false}}},
+    {"id": "empty", "slots": {"arrow": false, "affix": null}},
+    {"id": "feedback", "slots": {"arrow": true, "affix": {"text": "", "art": [], "className": true, "loading": false, "feedback": true}}}
+  ],
+  "semantic": [
+    {"id": "single-empty", "step": 0, "slots": {"popup": {"classes": ["semantic-root-class", "semantic-provider-popup-root", "semantic-local-popup-root"], "styles": {"--semantic-local": "popup-root", "--semantic-popup-priority": "local"}}}},
+    {"id": "single-empty", "step": 1, "slots": {"popup": {"classes": ["semantic-root-class", "semantic-provider-popup-root", "semantic-local-popup-root"], "styles": {"--semantic-local": "popup-root", "--semantic-popup-priority": "local"}}}},
+    {"id": "single-empty", "step": 2, "slots": {"popup": {"classes": ["semantic-root-class", "semantic-provider-popup-root", "semantic-local-popup-root"], "styles": {"--semantic-local": "popup-root", "--semantic-popup-priority": "local"}}}},
+    {"id": "placeholder-rich", "step": -1, "slots": {"popup": {"classes": ["semantic-root-class", "semantic-local-popup-root"], "styles": {"--semantic-local": "popup-root", "--semantic-popup-priority": "local"}}}},
+    {"id": "multiple-summary", "step": -1, "slots": {"popup": {"classes": ["semantic-root-class", "semantic-provider-popup-root", "semantic-local-popup-root"], "styles": {"--semantic-local": "popup-root", "--semantic-popup-priority": "local"}}}},
+    {"id": "multiple-placeholder", "step": 0, "slots": {"popup": {"classes": ["semantic-root-class", "semantic-local-popup-root"], "styles": {"--semantic-local": "popup-root", "--semantic-popup-priority": "local"}}}},
+    {"id": "multiple-placeholder", "step": 1, "slots": {"popup": {"classes": ["semantic-root-class", "semantic-local-popup-root"], "styles": {"--semantic-local": "popup-root", "--semantic-popup-priority": "local"}}}},
+    {"id": "multiple-placeholder", "step": 2, "slots": {"popup": {"classes": ["semantic-root-class", "semantic-local-popup-root"], "styles": {"--semantic-local": "popup-root", "--semantic-popup-priority": "local"}}}},
+    {"id": "provider-shorthand", "step": -1, "slots": {"popup": {"classes": ["semantic-root-class", "semantic-provider-popup-root", "semantic-local-popup-root"], "styles": {"--semantic-local": "popup-root", "--semantic-popup-priority": "local"}}}},
+    {"id": "local-shorthand", "step": -1, "slots": {"popup": {"classes": ["semantic-root-class", "semantic-provider-popup-root", "semantic-local-popup-root"], "styles": {"--semantic-local": "popup-root", "--semantic-popup-priority": "local"}}}},
+    {"id": "provider-inherited", "step": -1, "slots": {"popup": {"classes": ["semantic-root-class", "semantic-provider-popup-root"], "styles": {"--semantic-popup-priority": "provider", "--semantic-provider": "popup-root"}}}},
+    {"id": "provider-replaced", "step": -1, "slots": {"popup": {"classes": ["semantic-root-class", "semantic-inner-popup-root"], "styles": {"--semantic-inner": "popup-root", "--semantic-popup-priority": "inner"}}}},
+    {"id": "provider-plain-fields", "step": -1, "slots": {"control": {"classes": ["semantic-plain-provider", "semantic-direct", "semantic-root-class"], "styles": {"--semantic-inline": "root", "--semantic-plain-provider": "ignored", "--semantic-priority": "inline"}}}},
+    {"id": "callbacks-default", "step": 0, "slots": {"popup": {"classes": ["semantic-root-class", "semantic-provider-popup-root", "semantic-local-popup-root"], "styles": {"--semantic-local": "popup-root", "--semantic-popup-priority": "local"}}}},
+    {"id": "callbacks-form", "step": -1, "slots": {"popup": {"classes": ["semantic-root-class", "semantic-provider-popup-root", "semantic-local-popup-root"], "styles": {"--semantic-local": "popup-root", "--semantic-popup-priority": "local"}}}},
+    {"id": "popup-live", "step": -1, "slots": {"popup": {"classes": ["semantic-root-class", "semantic-provider-popup-root", "semantic-local-popup-root"], "styles": {"--semantic-local": "popup-root", "--semantic-popup-priority": "local"}}}},
+    {"id": "popup-live", "step": 0, "slots": {"popup": {"classes": ["semantic-root-class", "semantic-provider-popup-root", "semantic-local-popup-root"], "styles": {"--semantic-local": "popup-root", "--semantic-popup-priority": "local"}}}},
+    {"id": "popup-live", "step": 1, "slots": {"popup": {"classes": ["semantic-root-class", "semantic-provider-popup-root", "semantic-updated-popup-root"], "styles": {"--semantic-popup-priority": "updated", "--semantic-updated": "popup-root"}}}},
+    {"id": "popup-live", "step": 2, "slots": {"popup": {"classes": ["semantic-root-class", "semantic-provider-popup-root", "semantic-updated-popup-root"], "styles": {"--semantic-popup-priority": "updated", "--semantic-updated": "popup-root"}}}},
+    {"id": "popup-live", "step": 3, "slots": {"popup": {"classes": ["semantic-root-class", "semantic-provider-popup-root", "semantic-updated-popup-root"], "styles": {"--semantic-popup-priority": "updated", "--semantic-updated": "popup-root"}}}},
+    {"id": "popup-numeric-width", "step": -1, "slots": {"popup": {"classes": ["semantic-root-class", "semantic-provider-popup-root", "semantic-local-popup-root"], "styles": {"--semantic-local": "popup-root", "--semantic-popup-priority": "local"}}}},
+    {"id": "popup-bounds", "step": -1, "slots": {"popup": {"classes": ["semantic-root-class", "semantic-provider-popup-root", "semantic-local-popup-root"], "styles": {"--semantic-local": "popup-root", "--semantic-popup-priority": "local"}}}},
+    {"id": "popup-bounds", "step": 0, "slots": {"popup": {"classes": ["semantic-root-class", "semantic-provider-popup-root", "semantic-updated-popup-root"], "styles": {"--semantic-popup-priority": "updated", "--semantic-updated": "popup-root"}}}},
+    {"id": "switcher-provider", "step": -1, "slots": {"popup": {"classes": ["semantic-root-class", "semantic-provider-popup-root"], "styles": {"--semantic-popup-priority": "provider", "--semantic-provider": "popup-root"}}}},
+    {"id": "switcher-provider", "step": 0, "slots": {"popup": {"classes": ["semantic-root-class", "semantic-provider-popup-root"], "styles": {"--semantic-popup-priority": "provider", "--semantic-provider": "popup-root"}}}},
+    {"id": "switcher-provider", "step": 1, "slots": {"popup": {"classes": ["semantic-root-class", "semantic-provider-popup-root"], "styles": {"--semantic-popup-priority": "provider", "--semantic-provider": "popup-root"}}}},
+    {"id": "switcher-provider", "step": 2, "slots": {"popup": {"classes": ["semantic-root-class", "semantic-provider-popup-root"], "styles": {"--semantic-popup-priority": "provider", "--semantic-provider": "popup-root"}}}},
+    {"id": "switcher-provider", "step": 3, "slots": {"popup": {"classes": ["semantic-root-class", "semantic-provider-popup-root"], "styles": {"--semantic-popup-priority": "provider", "--semantic-provider": "popup-root"}}}},
+    {"id": "switcher-render", "step": -1, "slots": {"popup": {"classes": ["semantic-root-class", "semantic-provider-popup-root", "semantic-local-popup-root"], "styles": {"--semantic-local": "popup-root", "--semantic-popup-priority": "local"}}}},
+    {"id": "switcher-array", "step": -1, "slots": {"popup": {"classes": ["semantic-root-class", "semantic-provider-popup-root"], "styles": {"--semantic-popup-priority": "provider", "--semantic-provider": "popup-root"}}}},
+    {"id": "switcher-false", "step": -1, "slots": {"popup": {"classes": ["semantic-root-class", "semantic-provider-popup-root"], "styles": {"--semantic-popup-priority": "provider", "--semantic-provider": "popup-root"}}}},
+    {"id": "switcher-zero", "step": -1, "slots": {"popup": {"classes": ["semantic-root-class", "semantic-provider-popup-root"], "styles": {"--semantic-popup-priority": "provider", "--semantic-provider": "popup-root"}}}}
+  ],
+  "serverSemantic": [
+    {"id": "provider-plain-fields", "step": -1, "slots": {"control": {"classes": ["semantic-plain-provider", "semantic-direct", "semantic-root-class"], "styles": {"--semantic-inline": "root", "--semantic-plain-provider": "ignored", "--semantic-priority": "inline"}}}}
+  ],
+  "surfaceAndServer": [
+    {"id": "affix-zero", "step": -1, "slots": {"order": ["prefix", "content", "suffix"], "prefix": {"text": "0", "icons": [], "rich": []}, "suffix": {"text": "0", "icons": [], "rich": []}}},
+    {"id": "affix-false", "step": -1, "slots": {"showArrow": false}},
+    {"id": "affix-empty", "step": -1, "slots": {"showArrow": false}},
+    {"id": "icon-false", "step": -1, "slots": {"showArrow": false, "order": ["prefix", "content"], "suffix": null, "suffixLoading": false}},
+    {"id": "icon-empty", "step": -1, "slots": {"showArrow": false, "order": ["content"], "suffix": null}},
+    {"id": "clear-empty", "step": -1, "slots": {"clear": {"text": "", "icons": ["close-circle"], "rich": [], "label": "Clear", "tag": "BUTTON"}}},
+    {"id": "clear-empty-label", "step": -1, "slots": {"clear": {"text": "0", "icons": [], "rich": [], "label": "", "tag": "BUTTON"}}}
+  ]
+}

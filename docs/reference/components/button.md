@@ -18,8 +18,10 @@ taking precedence. Bind:nativeElement exposes the actual button or anchor.
 
 A complete color and variant pair takes precedence over type and danger.
 Without the pair, explicit type or danger uses the upstream shorthand mapping.
-Variant=solid on its own selects primary. Other incomplete pairs fall back to
-ConfigProvider.button or default and outlined, as in Ant Design 6.6.8. Color
+`variant="solid"` on its own selects primary. Otherwise the variant follows
+the local prop, Form, `ConfigProvider.button`, then the global provider.
+An unsupported variant falls back to `outlined`. A button with `href`
+respects `tabindex` unless disabled or loading. Color
 includes default, primary, danger, and 13 preset colors. Ghost turns solid into
 outlined and enables a transparent background. Text and link variants skip ghost.
 Square uses the regular border radius without a separate shape class. Block

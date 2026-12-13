@@ -37,7 +37,7 @@ test(
     const popup = page.getByRole('dialog');
 
     await popup.getByRole('button', { name: '2026-10-20', exact: true }).click();
-    await popup.getByRole('button', { name: 'minute 45', exact: true }).click();
+    await popup.getByRole('button', { name: '45 минут', exact: true }).click();
 
     await expect(page.getByLabel('Picker datetime value', { exact: true }))
       .toHaveText('2026-10-15T10:20:30.123Z');
@@ -57,7 +57,7 @@ test(
     const input = page.getByRole('combobox', { name: 'Calendar datetime', exact: true });
 
     await input.click();
-    await page.getByRole('button', { name: 'hour 15', exact: true }).click();
+    await page.getByRole('button', { name: '15 часов', exact: true }).click();
     await input.press('Escape');
 
     await expect(input).toHaveValue('2026-10-15 10:20:30');
@@ -212,8 +212,8 @@ test('DatePicker applies date and dependent time constraints before commit', asy
   await date.press('Escape');
   await page.getByRole('combobox', { name: 'Calendar datetime', exact: true }).click();
 
-  await expect(page.getByRole('button', { name: 'hour 11', exact: true })).toBeDisabled();
-  await expect(page.getByRole('button', { name: 'minute 25', exact: true }))
+  await expect(page.getByRole('button', { name: '11 часов', exact: true })).toBeDisabled();
+  await expect(page.getByRole('button', { name: '25 минут', exact: true }))
     .toBeDisabled();
 });
 
@@ -292,7 +292,7 @@ test(
     const input = page.getByRole('combobox', { name: 'Calendar datetime', exact: true });
 
     await input.click();
-    await page.getByRole('button', { name: 'minute 21', exact: true }).click();
+    await page.getByRole('button', { name: '21 минута', exact: true }).click();
     await page.getByRole('button', { name: 'ОК', exact: true }).click();
 
     await expect(page.getByLabel('Picker datetime value', { exact: true }))
@@ -335,7 +335,7 @@ test(
     const input = page.getByRole('combobox', { name: 'Calendar datetime', exact: true });
 
     await input.click();
-    await page.getByRole('button', { name: 'minute 24', exact: true }).click();
+    await page.getByRole('button', { name: '24 минуты', exact: true }).click();
 
     await expect(page.getByLabel('Picker datetime value', { exact: true }))
       .toHaveText('2026-10-15T10:20:30.123Z');
@@ -438,8 +438,8 @@ test(
   async ({ page }) => {
     await page.getByRole('combobox', { name: 'Calendar datetime', exact: true }).click();
 
-    const column = page.getByRole('list', { name: 'minute', exact: true });
-    const selected = column.getByRole('button', { name: 'minute 20', exact: true });
+    const column = page.getByRole('list', { name: 'Select a minute', exact: true });
+    const selected = column.getByRole('button', { name: '20 минут', exact: true });
 
     await expect.poll(async () => {
       const area = (await column.boundingBox())!;

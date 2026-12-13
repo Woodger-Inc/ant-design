@@ -27,10 +27,10 @@ arrays for keys and `treeData`, following the upstream controlled API.
 
 Pass `undefined` to release control. Releasing `selectedKeys` starts
 local selection empty. Releasing `checkedKeys` clears both checked and
-half-checked keys. Releasing `expandedKeys` preserves the last expanded
-keys with `autoExpandParent=false` and clears them with `autoExpandParent=true`.
-Default keys apply only at initialization.
-[Ant Design React observations](../../../tests/reference/ant-design-tree-key-release-reference.json)
+half-checked keys. Releasing `expandedKeys` collapses all branches, including
+when `autoExpandParent=false`. An explicit `undefined` at mount leaves
+the corresponding defaults in effect. Default keys apply only at initialization.
+[Ant Design React 6.7.3 observations](../../../tests/reference/ant-design-tree-key-release-6.7.3.json)
 · [Browser tests](../../../tests/browser/tree/tree-key-release.spec.ts)
 
 `defaultExpandParent=true` expands ancestors of the initial expanded
@@ -128,6 +128,10 @@ unfocusable trees omit the tab stop.
 
 `onFocus` and `onBlur` receive native events from the selector.
 `onKeyDown` runs after keyboard navigation or selection.
+When checking is off, a row with `selectable=false` uses the
+`treenode-unselectable` styling. A focusable control in a title can
+receive focus without activating or scrolling to the first row.
+
 `onMouseDown` runs before a row press moves focus, so
 `preventDefault()` can cancel the focus move. `onContextMenu`
 follows the node's `onRightClick`. Native lowercase handlers remain
@@ -467,7 +471,9 @@ the owner hides its handle. [Published React handle measurements](../../../tests
 `allowDrop({ dragNode, dropNode, dropPosition })` receives original
 data objects and relative position -1, 0, or 1. Position depends
 on the vertical half of `event.target`, horizontal movement,
-expanded branches, and indent. Level transitions, RTL, and
+expanded branches, and indent. The upper half of the first child
+targets a gap before that child, even below a nested parent.
+Level transitions, RTL, and
 virtual windows are supported. Disabled nodes cannot start a
 drag and can still be drop targets. Check `dropNode.disabled`
 in `allowDrop` when needed. The Ant wrapper fixes the indicator
@@ -475,7 +481,9 @@ and overrides inherited rc `dropIndicatorRender`.
 
 `onDragStart`, `onDragEnter`, `onDragOver`, `onDragLeave`, and
 `onDragEnd` receive `{event,node}` with a native DragEvent and
-canonical key and state. `onDragEnter` adds `expandedKeys` before
+canonical key and state. The browser compatibility payload is set
+before `onDragStart` so a custom `text/plain` value survives.
+`onDragEnter` adds `expandedKeys` before
 the delayed expansion. After 800ms, `onExpand` receives
 `expanded=true`, with the key added if the node has children.
 A leaf can leave the set unchanged. Hover alone does not load
@@ -513,7 +521,8 @@ Svelte handles the recorded rc-tree 1.4.0 cases as follows.
 - Window dragend retains the source node even if its DOM has left
   the virtual window.
 - Unmount cancels the expansion timer and listeners and prevents
-  late callbacks.
+  late callbacks. Ant Design 6.7.3 with rc-tree 1.5.3 also cancels
+  pending expansion on unmount.
 - The drop container keeps key 0, and the handle updates its
   namespace when the prefix changes.
 
@@ -613,8 +622,16 @@ expansion, icons, and directory tokens.
 [15 upstream scenarios](../../../tests/browser/fixtures/ant-design-directory-tree-reference.json) · [Browser tests](../../../tests/browser/tree/directory-tree.spec.ts)
 · [SSR tests](../../../tests/package/tree/directory-tree.ssr.test.ts)
 
+Selected rows keep `directoryNodeSelectedColor` over `directoryNodeSelectedBg`
+during hover, including in RTL with a custom prefix. In
+[React 6.7.3](../../../tests/reference/ant-design-directory-tree-hover-6.7.3.json)
+the generic Tree hover color can obscure the text on a dark selection.
+A non-checkable tree still uses the new muted color for unselectable titles.
+
 Leaving controlled mode for selection or expansion preserves the last accepted keys.
 Ant Design 6.6.8 with rc-tree 1.4.0 loses safe arrays on this
 transition and the next Shift click fails on
-`undefined.includes`. Both original observations are kept
-separately. [Upstream observations](../../../tests/browser/fixtures/ant-design-directory-tree-control-release-observation.json)
+`undefined.includes`. In 6.7.3, Shift no longer throws, but the last accepted
+selection can disappear and the next range can skip visible children.
+[6.7.3 comparison](../ant-design-porting/upgrade-6.7.3.md#rechecking-previous-differences) ·
+[6.6.8 observations](../../../tests/browser/fixtures/ant-design-directory-tree-control-release-observation.json)

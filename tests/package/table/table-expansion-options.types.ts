@@ -1,7 +1,8 @@
 import type { Snippet } from 'svelte';
 import type {
   ConfigProviderProps, RenderEmptyContent, TableConfig, TableExpandable, TableExpandedRowRender,
-  TableExpandIconInfo, TableExpandIconRender
+  TableExpandIconInfo, TableExpandIconRender, TableComponents, TableExpandControlInfo,
+  TableExpandControlRender, TableExpandColumnTitleRender
 } from '@woodger/antd';
 
 interface Row { key: number; name: string; }
@@ -20,6 +21,12 @@ export type TableExpansionContracts = [
   Assert<Equal<TableExpandable<Row>['expandedRowRender'], Details | undefined>>,
   Assert<Equal<TableExpandIconRender<Row>, Icon>>,
   Assert<Equal<TableExpandable<Row>['expandIcon'], Icon | undefined>>,
+  Assert<Equal<TableComponents<Row>['ExpandIcon'], TableExpandControlRender<Row> | undefined>>,
+  Assert<Equal<Extract<TableExpandControlInfo<Row>, { type: 'row' }>['record'], Row>>,
+  Assert<Equal<Extract<TableExpandControlInfo<Row>, { type: 'all' }>['record'], undefined>>,
+  Assert<Equal<TableExpandable<Row>['onExpandAll'], ((expanded: boolean) => void) | undefined>>,
+  Assert<TableExpandColumnTitleRender extends TableExpandable<Row>['columnTitle'] ? true : false>,
+  Assert<RenderEmptyContent extends TableExpandable<Row>['columnTitle'] ? true : false>,
   Assert<Equal<NonNullable<TableConfig['expandable']>['expandIcon'], TableExpandIconRender | undefined>>,
   Assert<Equal<TableExpandIconInfo<Row>['record'], Row>>,
   Assert<Equal<ConfigProviderProps['table'], TableConfig | undefined>>

@@ -1,3 +1,4 @@
+import type { AutoCompleteConfig } from '../auto-complete/auto-complete.types';
 import type { SelectConfig } from '../select/select.types';
 import type { UploadConfig } from '../upload/upload.types';
 import type { FormConfig } from '../form/form.types';
@@ -92,6 +93,7 @@ export interface ConfigContext {
   readonly layout?: LayoutConfig;
   /** Scope of the registered Grid media rules for the current theme. */
   readonly gridMediaScope?: string;
+  readonly autoComplete?: AutoCompleteConfig;
   readonly select?: SelectConfig;
   readonly treeSelect?: TreeSelectConfig;
   readonly tree?: TreeConfig;

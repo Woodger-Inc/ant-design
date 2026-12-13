@@ -1,7 +1,9 @@
+import { treeSelectStyleSlots } from '../../browser/tree-select/tree-select-6.7-reference';
 import { render } from 'svelte/server';
 import { describe, expect, expectTypeOf, it, vi } from 'vitest';
 import type { TreeSelectClassNames, TreeSelectProps, TreeSelectSemanticInfo, TreeSelectStyles } from '@woodger/antd';
-import registry from '../../porting-registry';
+import registry, { current } from '../../porting-registry';
+import changes from '../../reference/ant-design-tree-select-6.7.3.json';
 import browser from '../../browser/fixtures/ant-design-tree-select-semantic-reference.json';
 import reference from '../../browser/fixtures/ant-design-tree-select-semantic-ssr-reference.json';
 import { treeSelectSemanticSamples } from '../../browser/fixtures/tree-select-semantic-cases';
@@ -42,6 +44,12 @@ describe('TreeSelect semantics on the server', () => {
         treeSelect: '1.16.1', select: '1.10.1', tree: '1.4.0', react: '18.3.1', errors: [] });
       expect(capture.cases.map(entry => entry.id)).toEqual(treeSelectSemanticSamples.map(entry => entry.id));
     }
+    expect(changes.reference).toMatchObject({
+      version: current.upstream.version,
+      revision: current.upstream.revision,
+      archiveSha256: current.upstream.archiveSha256,
+      errors: []
+    });
     expect(reference.reference.domAvailableDuringRender).toBe(false);
   });
 
@@ -57,7 +65,7 @@ describe('TreeSelect semantics on the server', () => {
       const parts = (part: string) => tags.filter(tag => classes(tag).includes(`${prefix}-${part}`));
       const [control] = tags.filter(tag => classes(tag).includes(prefix));
       const [input] = parts('input');
-      const expected = entry.view;
+      const expected = { ...entry.view, ...treeSelectStyleSlots(entry.id, -1, true) };
       expect(project(control)).toEqual(expected.control);
       expect(project(input)).toEqual(expected.input);
       expect(input).not.toMatch(/\s(?:classNames|styles|switcherIcon|treeLine)=/i);
@@ -81,7 +89,12 @@ describe('TreeSelect semantics on the server', () => {
       expect(expected.popup).toBeNull();
       if (sample.initialOpen) {
         expect(popup).toContain('popover="manual" hidden');
-        expect(project(popup)).toEqual(browser.cases.find(item => item.id === entry.id)!.initial.popup);
+        const initial = browser.cases.find(item => item.id === entry.id)?.initial;
+        if (!initial) {
+          throw new Error(`Missing initial TreeSelect browser trace for ${entry.id}`);
+        }
+        const slots = { ...initial, ...treeSelectStyleSlots(entry.id) };
+        expect(project(popup)).toEqual(slots.popup);
       }
       else {
         expect(popup).toBeUndefined();

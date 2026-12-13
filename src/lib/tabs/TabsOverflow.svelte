@@ -172,8 +172,11 @@
   let triggerPrefix = $derived(more && Object.hasOwn(more, 'prefixCls')
     ? more.prefixCls ?? 'rc-dropdown' : dropdownPrefix);
   let available = $derived(items.length > 0 && !mobile);
-  let dropdownVisible = $derived(more && Object.hasOwn(more, 'visible')
-    ? more.visible : Boolean(items.length && open));
+  const dropdownVisible = $derived.by(() => {
+    if (more && Object.hasOwn(more, 'open')) return more.open;
+    if (more && Object.hasOwn(more, 'visible')) return more.visible;
+    return Boolean(items.length && open);
+  });
   let previousDropdownVisible = untrack(() => dropdownVisible);
   let visible = $derived(!mobile && (dropdownVisible ?? triggerOpen));
   let focusReady = $derived(visible && shown && dropdownVisible !== undefined);
@@ -942,7 +945,10 @@
     }
     finally {
       triggerOpen = next;
-      if (options && 'onVisibleChange' in options) {
+      if (options && 'onOpenChange' in options) {
+        options.onOpenChange?.(next);
+      }
+      else if (options && 'onVisibleChange' in options) {
         options.onVisibleChange?.(next);
       }
       else {

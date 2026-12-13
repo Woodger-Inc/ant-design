@@ -82,7 +82,7 @@ describe('Table server rendering', () => {
     });
 
     expect(body).toContain('aria-checked="mixed"');
-    expect(body).toContain('aria-label="Выбрать строку 0"');
+    expect(body).toContain('aria-label="Строка выбрана 0"');
     expect(body).toContain('ant-table-row-selected');
     const disabledInput = body.match(/<input\b[^>]*>/g)?.find(
       (input) => input.includes('aria-label="Выбрать строку 1"')

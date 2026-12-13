@@ -1,6 +1,6 @@
 import { render } from 'svelte/server';
 import { describe, expect, it, vi } from 'vitest';
-import registry from '../../porting-registry';
+import { current as registry } from '../../porting-registry';
 import reference from '../../browser/fixtures/ant-design-badge-digit-motion-reference.json';
 import BadgeDigitCase from '../../browser/fixtures/BadgeDigitCase.svelte';
 import type { BadgeDigitCase as Sample } from '../../browser/fixtures/badge-digit-motion-presets';
@@ -11,7 +11,7 @@ describe('Badge digit motion SSR', () => {
       version: registry.upstream.version,
       revision: registry.upstream.revision,
       archiveSha256: registry.upstream.archiveSha256,
-      source: 'package/dist/antd.min.js'
+      source: 'package/dist/antd.js'
     });
   });
 

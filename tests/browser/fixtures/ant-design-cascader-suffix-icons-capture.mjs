@@ -4,9 +4,11 @@ import { writeFileSync } from 'node:fs';
 import { runInContext } from 'node:vm';
 import { chromium } from '@playwright/test';
 import {
-  antDesignReactReference, createAntDesignReactServerContext, loadAntDesignReactScripts
+  antDesignReactReference as baseline, currentAntDesignReactReference,
+  createAntDesignReactServerContext, loadAntDesignReactScripts
 } from './ant-design-react-source.mjs';
 
+const antDesignReactReference = process.argv.includes('--current') ? currentAntDesignReactReference : baseline;
 const viewport = { width: 800, height: 520 };
 const profiles = [
   { id: 'inherit' },
@@ -116,7 +118,7 @@ async function captureCase(browser, scripts, profile, html) {
 
 /** Renders each scenario in the official server build before capturing its live frames. */
 async function capture(browser, scripts) {
-  const server = createAntDesignReactServerContext();
+  const server = createAntDesignReactServerContext(antDesignReactReference);
   runInContext(`(${installFixture})(${JSON.stringify({ provider })})`, server);
   const cases = [];
   for (const profile of profiles) {
@@ -129,7 +131,7 @@ async function capture(browser, scripts) {
 
 const output = process.argv[2];
 assert.ok(output, 'Pass the reference output path');
-const scripts = loadAntDesignReactScripts();
+const scripts = loadAntDesignReactScripts(antDesignReactReference);
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH });
 try {
   const cases = await capture(browser, scripts);

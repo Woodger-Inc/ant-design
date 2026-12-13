@@ -1,5 +1,8 @@
 # Slider
 
+Pass `ariaDescribedByForHandle` as a description id or as an array of ids
+in handle order. Form help and error ids remain associated with each handle.
+
 By default, Slider selects one number through `bind:value` and
 `onValueChange(value)`. `defaultValue` is captured when a standalone
 control is created and defaults to 0. With a binding, set the

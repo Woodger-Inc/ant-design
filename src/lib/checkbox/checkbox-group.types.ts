@@ -20,6 +20,12 @@ export interface CheckboxGroupOption<Value extends CheckboxGroupValue = string> 
 export type CheckboxOptionType<Value extends CheckboxGroupValue = CheckboxGroupValue> =
   CheckboxGroupOption<Value>;
 
+export type CheckboxGroupSlots<T = string> = Partial<Record<
+  'root' | 'item' | 'itemIcon' | 'itemLabel', T
+>>;
+export type CheckboxGroupSemantic<Value extends CheckboxGroupValue, T = string> = CheckboxGroupSlots<T>
+  | ((info: { props: CheckboxGroupProps<Value>; }) => CheckboxGroupSlots<T>);
+
 /** Typed array of values and independent native checkboxes for FormData. */
 export interface CheckboxGroupProps<Value extends CheckboxGroupValue = string> extends Omit<
   HTMLFieldsetAttributes,
@@ -42,5 +48,7 @@ export interface CheckboxGroupProps<Value extends CheckboxGroupValue = string> e
   /** Bindable fieldset with the existing native form, reset, and disabled contracts. */
   nativeElement?: HTMLFieldSetElement;
   class?: string;
+  classNames?: CheckboxGroupSemantic<Value>;
+  styles?: CheckboxGroupSemantic<Value, CSSStyle>;
   style?: CSSStyle;
 }

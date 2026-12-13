@@ -5,7 +5,12 @@ import {
   observePaginationProducers, paginationProducerModes, paginationProducerRows,
   paginationProducerViewport
 } from '../pagination/pagination-producers-driver.ts';
-import { antDesignReactReference, loadAntDesignReactScripts } from './ant-design-react-source.mjs';
+import {
+  antDesignReactReference, currentAntDesignReactReference, loadAntDesignReactScripts
+} from './ant-design-react-source.mjs';
+
+const current = process.argv.includes('--current');
+const source = current ? currentAntDesignReactReference : antDesignReactReference;
 
 /** Mounts public React Pagination and Table from the verified published scripts. */
 async function mount(page) {
@@ -18,7 +23,7 @@ async function mount(page) {
     function Owner() {
       const [mode, updateMode] = React.useState('Full');
       const [events, updateEvents] = React.useState([]);
-      const record = (name, current, size) => updateEvents(list => [...list, [name, current, size]]);
+      const record = (name, ...args) => updateEvents(list => [...list, [name, ...args]]);
 
       /** Returns the original or authored node, including scalar and empty outputs. */
       function itemRender(page, type, original) {
@@ -57,7 +62,7 @@ async function mount(page) {
       const options = { defaultCurrent: 6, itemRender, showTotal };
       const primary = h(antd.Pagination, { ...options, total: 200, showSizeChanger: true,
         simple: mode === 'Simple', components: { sizeChanger: SizeChanger },
-        onChange: (page, size) => record('primary', page, size),
+        onChange: (...args) => record('primary', ...args),
         onShowSizeChange: (page, size) => record('size', page, size) });
       const table = h(antd.Table, { columns, dataSource: records, pagination: { ...options,
         showSizeChanger: false, onChange: (page, size) => record('table', page, size) } });
@@ -71,12 +76,12 @@ async function mount(page) {
     ReactDOM.flushSync(() => root.render(h(Owner)));
     return antd.version;
   }, { modes: paginationProducerModes, records: paginationProducerRows });
-  assert.equal(version, antDesignReactReference.version);
+  assert.equal(version, source.version);
 }
 
 /** Collects the fixture observations with all source warnings and errors treated as failures. */
 async function capture(browser, scripts) {
-  const { locale, timeZone } = antDesignReactReference;
+  const { locale, timeZone } = source;
   const page = await browser.newPage({ viewport: paginationProducerViewport, locale, timezoneId: timeZone });
   page.setDefaultTimeout(8000);
   const diagnostics = [];
@@ -104,12 +109,15 @@ async function capture(browser, scripts) {
 
 const output = process.argv[2];
 assert.ok(output, 'Pass an output path');
-const scripts = loadAntDesignReactScripts();
-const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH });
+const scripts = loadAntDesignReactScripts(source);
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM_EXECUTABLE_PATH,
+  args: process.argv.slice(3).filter(argument => argument !== '--current')
+});
 try {
   const frames = await capture(browser, scripts);
   assert.deepEqual(await capture(browser, scripts), frames);
-  const reference = { ...antDesignReactReference, rcPagination: '1.4.0', repeat: 2,
+  const reference = { ...source, rcPagination: current ? '1.7.0' : '1.4.0', repeat: 2,
     viewport: paginationProducerViewport, browser: browser.version() };
   const metadata = JSON.stringify(reference, null, 2).replaceAll('\n', '\n  ');
   const rows = frames.map(frame => '    ' + JSON.stringify(frame)).join(',\n');

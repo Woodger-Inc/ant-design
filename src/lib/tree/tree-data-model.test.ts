@@ -67,9 +67,9 @@ function snapshot(
 describe('Ant Design Tree.useTree source conformance', () => {
   it('pins data entities, updates and inherited-key observations to the studied source', () => {
     expect(reference.reference).toMatchObject({
-      version: registry.upstream.version,
-      revision: registry.upstream.revision,
-      archiveSha256: registry.upstream.archiveSha256,
+      version: registry.baseline.version,
+      revision: registry.baseline.revision,
+      archiveSha256: registry.baseline.archiveSha256,
       delegate: '@rc-component/tree 1.4.0'
     });
     expect(reference.cases).toHaveLength(5);

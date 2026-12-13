@@ -12,6 +12,19 @@ describe('BorderBeam engine', () => {
     expect([1, 1.9, 3, 3.9].map(getBorderBeamCount)).toEqual([1, 1, 3, 3]);
   });
 
+  it('phases beams by item count and preserves zero overrides', () => {
+    const style = getBorderBeamStyle({
+      className: 'beam', count: 6, color: 'red', size: 9, lineWidth: 4, outset: 10,
+      items: [{}, { color: 'blue', lineWidth: 0, outset: 0 }]
+    }, [1, 1, 1, 1], 1);
+
+    expect(style).toContain('blue 0%');
+    expect(style).toContain('line-width:0px');
+    expect(style).toContain('inset-offset:-0px');
+    expect(style).toContain('size:9px');
+    expect(style).toContain('delay:-3s');
+  });
+
   it('reserves a transparent tail for solid colors and leaves empty colors to the theme', () => {
     expect(getBorderBeamGradient()).toBeUndefined();
     expect(getBorderBeamGradient([])).toBeUndefined();

@@ -1,5 +1,8 @@
 # Statistic
 
+Very small and large numbers expand to decimal digits before grouping and
+applying `precision`. A string such as `"1e-7"` remains literal text.
+
 ```svelte
 <Statistic title="Balance" value="123456.789" precision={2} suffix="₽" />
 ```

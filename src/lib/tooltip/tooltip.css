@@ -1,0 +1,6 @@
+@import '../vendor/tooltip.css';
+
+/* The vendor display rule overrides hidden before hydration loads the scoped styles. */
+[data-ant-tooltip][hidden] {
+  display: none;
+}

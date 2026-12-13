@@ -14,7 +14,7 @@ export interface ColorPickerSlots<SlotValue = string> {
   body?: SlotValue;
   content?: SlotValue;
   description?: SlotValue;
-  popup?: { root?: SlotValue; };
+  popup?: { root?: SlotValue; container?: SlotValue; };
 }
 export interface ColorPickerStyles extends ColorPickerSlots<CSSStyle> {
   popupOverlayInner?: CSSStyle;

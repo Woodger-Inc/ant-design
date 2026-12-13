@@ -26,9 +26,11 @@ function isTimeOnlyFormat(format: string): boolean {
 
 // Checks the time on the border date. Formats with an explicit date, offset, or timestamp are dealt
 // with directly, since the values of these fields are specified by the text itself.
-function parseTimeRangeFormat(text: string, format: string, boundary: Dayjs): Dayjs | null {
+function parseTimeRangeFormat(
+  text: string, format: string, language: string, boundary: Dayjs
+): Dayjs | null {
   if (!isTimeOnlyFormat(format)) {
-    return dayjs(text, format, true);
+    return dayjs(text, format, language, true);
   }
 
   const date = boundary.locale('en').format(calendarFormat);
@@ -36,8 +38,10 @@ function parseTimeRangeFormat(text: string, format: string, boundary: Dayjs): Da
   const inputFormat = `${calendarFormat} ${format}`;
 
   // If the consumer has connected UTC, we extract the time fields regardless of the browser zone.
-  const parsed = typeof dayjs.utc === 'function'
-    ? dayjs.utc(input, inputFormat, true) : dayjs(input, inputFormat, true);
+  // The UTC plugin forwards every argument to customParseFormat. Its declarations omit
+  // the locale overload, so only widen the parser signature here.
+  const parse = typeof dayjs.utc === 'function' ? dayjs.utc as typeof dayjs : dayjs;
+  const parsed = parse(input, inputFormat, language, true);
   if (!parsed.isValid()) {
     return null;
   }
@@ -45,7 +49,7 @@ function parseTimeRangeFormat(text: string, format: string, boundary: Dayjs): Da
   // The transfer preserves the Dayjs border regime. The transition to daylight saving time can
   // shift the clock during installation, so we check the final fields with disassembled input.
   const value = pickerCalendarValue(boundary, parsed);
-  return timePickerSameValue(value, parsed) ? value : null;
+  return timePickerSameValue(value, parsed) ? value.locale(language) : null;
 }
 
 // Tries each format separately. Clock-only input inherits the edited endpoint's date and mode.
@@ -57,7 +61,8 @@ export function parseTimeRangeInput(
 ): Dayjs | null {
   // Parses time on the endpoint's calendar day to account for local clock transitions.
   const parseFormat = currentBoundary?.isValid()
-    ? (input: string, format: string) => parseTimeRangeFormat(input, format, currentBoundary)
+    ? (input: string, format: string, language: string) =>
+      parseTimeRangeFormat(input, format, language, currentBoundary)
     : undefined;
 
   for (const format of formats) {

@@ -47,6 +47,8 @@
   import { isPickerFocusWithin } from './picker-popup.dom';
   import NoCompactStyle from '../space/NoCompactStyle.svelte';
   import RenderContent from '../RenderContent.svelte';
+  import { pickerClearOptions, pickerSuffixContent } from './picker-adornments.engine';
+  import PickerCurrentButton from './PickerCurrentButton.svelte';
   import PickerConfirmButton from './PickerConfirmButton.svelte';
   import PickerEditor from './PickerEditor.svelte';
   import PickerPanelReplacement from './PickerPanelReplacement.svelte';
@@ -107,6 +109,7 @@
     size,
     status,
     prefix: prefixContent,
+    suffix,
     suffixIcon,
     variant,
     locale,
@@ -253,7 +256,7 @@
   let showNow = $derived(providedShowNow === undefined ? true : providedShowNow);
   let resolvedSize = $derived(size ?? compact?.size ?? config.componentSize);
   let resolvedStatus = $derived((time ? time.status : status)
-    || ('status' in itemStatus ? itemStatus.status : field?.status));
+    ?? ('status' in itemStatus ? itemStatus.status : field?.status));
   let now = $state.raw(untrack(() => adapter.getNow()));
   let draft = $state.raw<DateType | null>(untrack(() => mergedValue));
   let internalPanel = $state.raw(
@@ -400,21 +403,14 @@
     pickerRootStyle(componentTheme.style, semantic?.styles.root, style, Boolean(time))
   );
   let timeCellRender = $derived(rootTimeProps?.cellRender ?? time?.cellRender);
-  let localClearConfig = $derived(time ? time.allowClear : allowClear);
-  let providerClearConfig = $derived(pickerConfig?.allowClear);
-  let clearEnabled = $derived(localClearConfig ?? providerClearConfig ?? true);
-  let clearContent = $derived.by(() => {
-    const local = typeof localClearConfig === 'object' ? localClearConfig?.clearIcon : undefined;
-    const context = typeof providerClearConfig === 'object'
-      ? providerClearConfig?.clearIcon : undefined;
-    return local !== undefined ? local : context;
-  });
+  let clearOptions = $derived(pickerClearOptions(
+    time ? time.allowClear : allowClear, pickerConfig?.allowClear
+  ));
+  let clearContent = $derived(clearOptions.clearIcon);
   let leadingContent = $derived(time ? time.prefix : prefixContent);
   let showLeadingContent = $derived(leadingContent != null && leadingContent !== ''
     && leadingContent !== false && (!time || leadingContent !== true));
-  let suffixContent = $derived(time
-    ? time.suffixIcon === undefined ? pickerConfig?.suffixIcon : time.suffixIcon
-    : suffixIcon !== undefined ? suffixIcon : pickerConfig?.suffixIcon);
+  let suffixContent = $derived(pickerSuffixContent(time ?? { suffix, suffixIcon }, pickerConfig));
   let placeholderText = $derived.by(() => {
     if (attributes.placeholder != null) {
       return attributes.placeholder;
@@ -2370,17 +2366,8 @@
     opacity:1;
     outline:2px solid var(--ant-color-primary);
   }
-  [data-picker-current] {
-    padding:0;
-    border:0;
-    background:transparent;
-    color:var(--ant-color-link);
-    font:inherit;
-    cursor:pointer;
-  }
-  [data-picker-current]:disabled {
-    color:var(--ant-color-text-disabled);
-    cursor:not-allowed;
+  [data-picker-ranges] {
+    list-style:none;
   }
   [data-picker-presets] button {
     width:100%;
@@ -2472,26 +2459,27 @@
               {@render renderedPanel.renderExtraFooter(panelMode)}
             {:else}<RenderContent value={authoredPanel.footer} />{/if}
           </div>{/if}
-          {#if (panelConfirm || withTime) && (panelConfirm || showCurrent)}<ul class={`${prefix}-ranges`}>
-            {#if showCurrent}<li class={`${prefix}-now`}><button
-              type="button"
-              data-picker-current
+          {#if (panelConfirm || withTime) && (panelConfirm || showCurrent)}<ul data-picker-ranges class={`${prefix}-ranges`}>
+            {#if showCurrent}<li class={`${prefix}-now`}><PickerCurrentButton
+              component={components?.nowButton}
               class={`${prefix}-now-btn`}
               disabled={pickerDateDisabled(now, restrictions)}
               onclick={() => selectCurrentDate(true)}
-            >{withTime ? actualLocale.now : actualLocale.today}</button></li>{/if}
-            {#if panelConfirm}<li class={`${prefix}-ok`}><PickerConfirmButton component={components?.button}
+              children={withTime ? actualLocale.now : actualLocale.today}
+            /></li>{/if}
+            {#if panelConfirm}<li class={`${prefix}-ok`}><PickerConfirmButton
+              component={components?.okButton ?? components?.button}
               disabled={readConfirmDisabled()} onclick={() => {
                 finish(true);
                 if (!destroyed) input?.focus();
               }} children={actualLocale.ok} /></li>{/if}
-          </ul>{:else if showCurrent}<button
-            type="button"
-            data-picker-current
+          </ul>{:else if showCurrent}<PickerCurrentButton
+            component={components?.nowButton}
             class={`${prefix}-today-btn`}
             disabled={pickerDateDisabled(now, restrictions)}
             onclick={() => selectCurrentDate(false)}
-          >{actualLocale.today}</button>{/if}
+            children={actualLocale.today}
+          />{/if}
         </div>{/if}
       </div></div>
 {/snippet}
@@ -2548,14 +2536,16 @@
               {:else}<RenderContent value={authoredPanel.footer} />{/if}
             </div>
           {/if}
-          {#if panelConfirm || showCurrent}<ul class={`${prefix}-ranges`}>
-            {#if showCurrent}<li class={`${prefix}-now`}><button
-              type="button"
-              data-picker-current class={`${prefix}-now-btn`}
-              disabled={time && timePickerDateDisabled(now, time)}
+          {#if panelConfirm || showCurrent}<ul data-picker-ranges class={`${prefix}-ranges`}>
+            {#if showCurrent}<li class={`${prefix}-now`}><PickerCurrentButton
+              component={components?.nowButton}
+              class={`${prefix}-now-btn`}
+              disabled={!!time && timePickerDateDisabled(now, time)}
               onclick={handleSelectCurrentTime}
-            >{actualLocale.now}</button></li>{/if}
-            {#if panelConfirm}<li class={`${prefix}-ok`}><PickerConfirmButton component={components?.button}
+              children={actualLocale.now}
+            /></li>{/if}
+            {#if panelConfirm}<li class={`${prefix}-ok`}><PickerConfirmButton
+              component={components?.okButton ?? components?.button}
               disabled={readConfirmDisabled()}
               onclick={() => finish(true)}
               children={actualLocale.ok}
@@ -2588,12 +2578,15 @@
     itemStyle={semantic?.styles.popup.item}
   />{/if}
 {/snippet}{#snippet clearButton()}
-  {#if clearEnabled && (multipleOptions ? multiplePicker.values.length : hoverValue || draft)
+  {#if clearOptions.enabled && (multipleOptions ? multiplePicker.values.length : hoverValue || draft)
       && !blocked}
     <button
       type="button"
-      data-picker-clear class={`${prefix}-clear`}
-      aria-label={actualLocale.clear}
+      data-picker-clear
+      class={[`${prefix}-clear`, semantic?.classes.suffix]}
+      style={semantic?.styles.suffix}
+      tabindex={clearOptions.tabIndex}
+      aria-label={clearOptions.label ?? actualLocale.clear ?? 'Clear'}
       onclick={handleClearSelection}
     >{#if clearContent === null
         || typeof clearContent === 'boolean' || clearContent === ''}<span class={`${prefix}-clear-btn`}></span>
@@ -2605,7 +2598,7 @@
     <span
       class={[`${prefix}-suffix`, semantic?.classes.suffix]}
       style={semantic?.styles.suffix}
-      aria-hidden="true"
+      aria-hidden={suffixContent === undefined || suffixContent === true ? true : undefined}
     >
       {#if suffixContent === undefined || suffixContent === true}
         <OutlinedIcon name={time ? 'clock-circle' : 'calendar'} />{#if feedback.hasFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}

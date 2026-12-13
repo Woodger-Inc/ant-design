@@ -42,7 +42,7 @@ function readScripts() {
 
 /** Captures the serializable public catalog in an isolated UMD runtime. */
 function captureLocales(scripts) {
-  const context = createContext({ setTimeout, clearTimeout, console });
+  const context = createContext({ URL, setTimeout, clearTimeout, console });
   context.self = context.window = context;
   for (const [filename, script] of scripts) runInContext(script, context, { filename });
 

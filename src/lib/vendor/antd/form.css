@@ -1,4 +1,7 @@
-/* Ant Design 6.6.8 under MIT. See ../LICENSE.ant-design and shared.css for source details. */
+/* Ant Design 6.7.3 under MIT. See ../LICENSE.ant-design.
+ * Canonical subset based on shared.css, updated from https://registry.npmjs.org/antd/-/antd-6.7.3.tgz
+ * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488
+ */
 .ant-form-css-var {
   font-family:var(--ant-font-family);
   font-size:var(--ant-font-size);
@@ -76,7 +79,7 @@
   text-align:end;
   vertical-align:middle;
 }
-.ant-form-item:where(:not([data-ant-form-prefix])) .ant-form-item-label-left:where(:not([data-ant-form-prefix])){text-align:start;}
+.ant-form-item:where(:not([data-ant-form-prefix])) .ant-form-item-label-start:where(:not([data-ant-form-prefix])),.ant-form-item:where(:not([data-ant-form-prefix])) .ant-form-item-label-left:where(:not([data-ant-form-prefix])){text-align:start;}
 .ant-form-item:where(:not([data-ant-form-prefix])) .ant-form-item-label-wrap:where(:not([data-ant-form-prefix])) {
   overflow:unset;
   line-height:var(--ant-line-height);
@@ -114,7 +117,6 @@
   margin-inline-start:var(--ant-margin-xxs);
   color:var(--ant-color-text-description);
 }
-.ant-form-item:where(:not([data-ant-form-prefix])) .ant-form-item-label:where(:not([data-ant-form-prefix])) >label .ant-form-item-optional:where(:not([data-ant-form-prefix])).ant-form-item-required-mark-hidden:where(:not([data-ant-form-prefix])){display:none;}
 .ant-form-item:where(:not([data-ant-form-prefix])) .ant-form-item-label:where(:not([data-ant-form-prefix])) >label .ant-form-item-tooltip:where(:not([data-ant-form-prefix])) {
   color:var(--ant-color-text-description);
   cursor:help;

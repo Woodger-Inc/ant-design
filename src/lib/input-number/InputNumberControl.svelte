@@ -16,6 +16,8 @@
   import { useFormItemStatusContext } from '../form/form-item-status';
   import { useFormFeedback } from '../form/form-feedback-context';
   import FormFeedbackIcon from '../form/FormFeedbackIcon.svelte';
+  import { resolveInputClear } from '../input/input-count.engine';
+  import Icon from '../icon/Icon.svelte';
   import RenderContent from '../RenderContent.svelte';
   import { formatInputNumber, normalizeInputNumber } from './input-number.engine';
   import {
@@ -91,7 +93,7 @@
   let resolvedValue = $derived(inputNumberValue(decimal, props.stringMode ?? false));
   let size = $derived(props.size ?? compact?.size ?? config.componentSize);
   let status = $derived(
-    props.status || ('status' in itemStatus ? itemStatus.status : field?.status)
+    props.status ?? ('status' in itemStatus ? itemStatus.status : field?.status)
   );
   let disabled = $derived(props.disabled ?? field?.disabled ?? form?.disabled
     ?? config.componentDisabled);
@@ -123,6 +125,9 @@
   let upValue = $derived(stepInputNumberValue(decimal, 1, options));
   let downValue = $derived(stepInputNumberValue(decimal, -1, options));
   let editor = $state.raw(untrack(() => ({ text: formatValue(decimal), dirty: false })));
+  const clear = $derived(resolveInputClear(props.allowClear, config.inputNumber?.allowClear));
+  const canClear = $derived(!disabled && !readonly && editor.text !== '');
+  const hasSuffix = $derived(props.suffix !== undefined || feedback.hasFeedback);
   let parsed = $derived(parseInputNumberValue(editor.text, props));
   let outOfRange = $derived(!decimal.isInvalidate() && !isInputNumberValueInRange(decimal, options)
     || !parsed.isInvalidate() && !isInputNumberValueInRange(parsed, options));
@@ -159,7 +164,7 @@
     'value', 'defaultValue', 'stringMode', 'min', 'max', 'step', 'precision', 'decimalSeparator',
     'formatter', 'parser', 'controls', 'upHandler', 'downHandler', 'keyboard', 'changeOnWheel',
     'changeOnBlur', 'mode', 'size',
-    'status', 'variant', 'readOnly', 'readonly', 'disabled', 'prefix', 'suffix',
+    'allowClear', 'onClear', 'status', 'variant', 'readOnly', 'readonly', 'disabled', 'prefix', 'suffix',
     'rootClassName', 'prefixCls', 'class', 'style', 'classNames',
     'styles', 'name',
     'inputElement', 'nativeElement', 'ref', 'autoFocus', 'autoComplete', 'tabIndex', 'maxLength',
@@ -380,6 +385,25 @@
 
       return result;
     };
+  }
+
+  function clearValue() {
+    if (!alive || !clear || !canClear) {
+      return;
+    }
+
+    const notify = props.onClear;
+    cancelInputFrame();
+    const empty = inputNumberDecimal(null, props.stringMode ?? false);
+    const publish = prepareValueChange();
+    publish(empty);
+
+    // A controlled parent may keep its value. Reformat only the accepted number.
+    if (alive) {
+      editor = { text: formatValue(decimal), dirty: false };
+      control?.focus();
+    }
+    notify?.();
   }
 
   function collect(text: string) {
@@ -714,9 +738,20 @@
       if (!disabled && !readonly) collect(event.currentTarget.value);
       if (alive) props.oncompositionend?.(event);
     }} />
-  {#if props.suffix !== undefined || feedback.hasFeedback}
+  {#if clear || hasSuffix}
     <div class={[`${prefixCls}-suffix`, 'input-number-suffix', classes.suffix]}
-      style={styles.suffix}><RenderContent value={props.suffix} />{#if feedback.hasFeedback && feedback.icon}<FormFeedbackIcon
+      style={styles.suffix}>{#if clear}<button
+        type="button"
+        aria-label={clear.label ?? config.locale.clearText}
+        tabindex={clear.tabIndex}
+        class={[
+          `${prefixCls}-clear-icon`,
+          !canClear && `${prefixCls}-clear-icon-hidden`,
+          hasSuffix && `${prefixCls}-clear-icon-has-suffix`
+        ]}
+        onclick={clearValue}
+      >{#if clear.clearIcon === undefined}<Icon name="close-circle-filled" iconName="close-circle" />
+        {:else}<RenderContent value={clear.clearIcon} />{/if}</button>{/if}<RenderContent value={props.suffix} />{#if feedback.hasFeedback && feedback.icon}<FormFeedbackIcon
       descriptor={feedback.icon} />{/if}
     </div>
   {/if}

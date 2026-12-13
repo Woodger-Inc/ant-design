@@ -1,10 +1,10 @@
-/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.
+/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.
  * Steps: все варианты, maxCount и progress.
  * Корни ограничены :where(.ant-steps-css-var); role-button selectors адаптированы
  * к классу интерактивного шага с нативной кнопкой.
- * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz
+ * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz
  * Deprecated token declarations исключены; актуальные CSS variables сохранены.
- * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa
+ * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488
  */
 .ant-steps:where(.ant-steps-css-var){font-family:var(--ant-font-family);font-size:var(--ant-font-size);box-sizing:border-box;}
 .ant-steps:where(.ant-steps-css-var)::before,.ant-steps:where(.ant-steps-css-var)::after{box-sizing:border-box;}
@@ -35,9 +35,9 @@
 .ant-steps:where(.ant-steps-css-var){--ant-cmp-steps-icon-size-max:max(var(--ant-cmp-steps-icon-size), var(--ant-cmp-steps-icon-size-active, var(--ant-cmp-steps-icon-size)));}
 .ant-steps:where(.ant-steps-css-var) .ant-steps-item-icon{margin-block-start:calc((var(--ant-cmp-steps-heading-height) - var(--ant-cmp-steps-icon-size)) / 2);}
 .ant-steps-title-horizontal{--ant-cmp-steps-title-horizontal-item-margin:var(--ant-margin);--ant-cmp-steps-title-horizontal-rail-margin:var(--ant-margin);--ant-cmp-steps-title-horizontal-title-height:var(--ant-font-height-lg);--ant-cmp-steps-heading-height:max(var(--ant-cmp-steps-icon-size), var(--ant-cmp-steps-title-horizontal-title-height));}
-.ant-steps-title-horizontal.ant-steps-horizontal .ant-steps-item:not(:first-child),.ant-steps-title-horizontal.ant-steps-horizontal-alternate .ant-steps-item:not(:first-child){margin-inline-start:var(--ant-cmp-steps-title-horizontal-item-margin);}
-.ant-steps-title-horizontal.ant-steps-horizontal .ant-steps-item:last-child,.ant-steps-title-horizontal.ant-steps-horizontal-alternate .ant-steps-item:last-child{flex:0 1 auto;}
-.ant-steps-title-horizontal.ant-steps-horizontal .ant-steps-item-wrapper,.ant-steps-title-horizontal.ant-steps-horizontal-alternate .ant-steps-item-wrapper{column-gap:var(--ant-margin-xs);}
+.ant-steps-title-horizontal.ant-steps-horizontal .ant-steps-item:not(:first-child){margin-inline-start:var(--ant-cmp-steps-title-horizontal-item-margin);}
+.ant-steps-title-horizontal.ant-steps-horizontal .ant-steps-item:last-child{flex:0 1 auto;}
+.ant-steps-title-horizontal.ant-steps-horizontal .ant-steps-item-wrapper{column-gap:var(--ant-margin-xs);}
 .ant-steps-title-horizontal.ant-steps-vertical .ant-steps-item-wrapper{column-gap:var(--ant-margin);}
 .ant-steps-title-horizontal.ant-steps-vertical .ant-steps-item-empty-header .ant-steps-item-header{min-height:auto;}
 .ant-steps-title-horizontal.ant-steps-vertical .ant-steps-item-empty-header .ant-steps-item-content{margin-top:calc((var(--ant-cmp-steps-heading-height) - var(--ant-font-height)) / 2);}

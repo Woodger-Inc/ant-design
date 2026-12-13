@@ -1,4 +1,7 @@
-/* Ant Design 6.6.8 under MIT. See ../LICENSE.ant-design and shared.css for source details. */
+/* Ant Design 6.7.3 under MIT. See ../LICENSE.ant-design.
+ * Canonical subset based on shared.css, updated from https://registry.npmjs.org/antd/-/antd-6.7.3.tgz
+ * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488
+ */
 .ant-select-css-var {
   font-family:var(--ant-font-family);
   font-size:var(--ant-font-size);
@@ -48,7 +51,7 @@
   font-size:var(--ant-font-size-icon);
   font-family:inherit;
   font-style:normal;
-  line-height:1;
+  line-height:0;
   text-align:center;
   text-transform:none;
   appearance:none;
@@ -58,6 +61,13 @@
   transition:color var(--ant-motion-duration-mid) ease,opacity var(--ant-motion-duration-mid) ease;
   text-rendering:auto;
   transform:translateZ(0);
+}
+.ant-select .ant-select-clear:focus-visible {
+  color:var(--ant-color-icon);
+  border-radius:var(--ant-border-radius-sm);
+  outline:var(--ant-select-line-width-focus) solid var(--ant-color-primary-border);
+  outline-offset:1px;
+  transition:outline-offset 0s,outline 0s;
 }
 .ant-select .ant-select-clear:before{display:block;}
 .ant-select .ant-select-clear:hover{color:var(--ant-color-icon);}
@@ -73,12 +83,12 @@
     margin-inline-end:var(--ant-select-show-arrow-padding-inline-end);
   }
 }
-.ant-select:hover .ant-select-clear{opacity:1;}
-.ant-select:hover .ant-select-suffix:not(:last-child) {
+.ant-select:hover .ant-select-clear,.ant-select:focus-within .ant-select-clear{opacity:1;}
+.ant-select:hover .ant-select-suffix:not(:last-child),.ant-select:focus-within .ant-select-suffix:not(:last-child) {
   opacity:0;
   pointer-events:none;
 }
-.ant-select:hover.ant-select-allow-clear:not(.ant-select-show-arrow):not(.ant-select-customize) .ant-select-content{margin-inline-end:var(--ant-select-show-arrow-padding-inline-end);}
+.ant-select:hover.ant-select-allow-clear:not(.ant-select-show-arrow):not(.ant-select-customize) .ant-select-content,.ant-select:focus-within.ant-select-allow-clear:not(.ant-select-show-arrow):not(.ant-select-customize) .ant-select-content{margin-inline-end:var(--ant-select-show-arrow-padding-inline-end);}
 .ant-select-status-error.ant-select-has-feedback .ant-select-clear,.ant-select-status-warning.ant-select-has-feedback .ant-select-clear,.ant-select-status-success.ant-select-has-feedback .ant-select-clear,.ant-select-status-validating.ant-select-has-feedback .ant-select-clear{inset-inline-end:calc(calc(var(--ant-padding-sm) - var(--ant-line-width)) + var(--ant-font-size) + var(--ant-padding-xs));}
 .ant-select-dropdown {
   box-sizing:border-box;

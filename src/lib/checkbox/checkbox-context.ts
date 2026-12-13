@@ -1,8 +1,12 @@
+import type { CheckboxGroupSlots } from './checkbox-group.types';
+import type { CSSStyle } from '../style/inline-style.types';
 import { getContext, setContext } from 'svelte';
 import type { CheckboxGroupValue } from './checkbox-group.types';
 
 interface CheckboxGroupContext<Value extends CheckboxGroupValue = CheckboxGroupValue> {
   readonly value: readonly Value[];
+  readonly classes?: CheckboxGroupSlots;
+  readonly styles?: CheckboxGroupSlots<CSSStyle>;
   readonly defaultValue: readonly Value[];
   readonly name?: string;
   readonly formFieldId?: string;

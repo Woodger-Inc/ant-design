@@ -59,7 +59,7 @@ export async function actTimeScroll(page: Page, action: ScrollAction, index: num
     }, action);
   }
   const column = page.locator('.ant-picker-dropdown:visible '
-    + 'ul.ant-picker-time-panel-column[aria-label="' + action.column + '"]');
+    + 'ul.ant-picker-time-panel-column[data-type="' + action.column + '"]');
   const before = await measureWheelColumn(column);
   await recordNextWheel(column);
 

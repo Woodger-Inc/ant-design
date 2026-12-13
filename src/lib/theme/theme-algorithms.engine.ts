@@ -1,6 +1,6 @@
 import { defaultPresetColors } from './theme-seed';
 import { presetPalettes, presetPrimaryColors } from './theme-palettes';
-import { generatePalette } from './theme-palette.engine';
+import { generatePalette, getDarkPalette } from './theme-palette.engine';
 import {
   generateLightColorPalettes,
   generateLightNeutralColors,
@@ -30,7 +30,7 @@ function getPresetTokens(seed: SeedToken, dark = false): ColorPalettes {
     const color = name === 'pink' ? defaultPresetColors.pink : seed[name];
     let colors: readonly string[];
     if (dark) {
-      colors = generatePalette(color, { theme: 'dark' });
+      colors = getDarkPalette(color);
     }
     else if (color === presetPrimaryColors[name]) {
       colors = presetPalettes[name];

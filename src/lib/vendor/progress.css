@@ -1,8 +1,8 @@
-/* Ant Design 6.6.8 — MIT; см. LICENSE.ant-design.
+/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.
  * Progress: line/circle CSS, steps, success segment и percentPosition.
  * Root reset ограничен marker; namespace CSS variables сохранён.
- * https://registry.npmjs.org/antd/-/antd-6.6.8.tgz
- * SHA-256: 8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa
+ * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz
+ * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488
  */
 .ant-progress:where(.ant-progress-css-var){font-family:var(--ant-font-family);font-size:var(--ant-font-size);box-sizing:border-box;}
 .ant-progress:where(.ant-progress-css-var)::before,.ant-progress:where(.ant-progress-css-var)::after{box-sizing:border-box;}
@@ -36,7 +36,6 @@
 .ant-progress-circle.ant-progress-status-exception .ant-progress-body:not(.ant-progress-circle-gradient) .ant-progress-circle-path{stroke:var(--ant-color-error);}
 .ant-progress-circle.ant-progress-status-success .ant-progress-body:not(.ant-progress-circle-gradient) .ant-progress-circle-path{stroke:var(--ant-color-success);}
 .ant-progress-inline-circle{line-height:1;}
-.ant-progress-inline-circle .ant-progress-inner{vertical-align:bottom;}
 .ant-progress:where(.ant-progress-css-var) .ant-progress-steps{display:inline-block;}
 .ant-progress:where(.ant-progress-css-var) .ant-progress-steps-body{display:flex;flex-direction:row;align-items:center;gap:calc(var(--ant-margin-xxs) / 2);}
 .ant-progress:where(.ant-progress-css-var) .ant-progress-steps-body .ant-progress-indicator{margin-inline-start:var(--ant-margin-xs);}

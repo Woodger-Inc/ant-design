@@ -118,7 +118,7 @@ test('Badge digit motion settles from a real transitionend before the fallback',
   await expect(page.getByLabel('Digit transition events', { exact: true })).toHaveText('1');
   await expect(page.locator('.ant-scroll-number-only-unit')).toHaveCount(1);
   await expect(page.locator('.ant-scroll-number-only')).toHaveCSS('transition', 'none');
-  expect(await timers(page)).toBe(1);
+  expect(await timers(page)).toBe(0);
 
   await page.getByRole('button', { name: 'Unmount digit badge', exact: true }).click();
 

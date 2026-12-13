@@ -78,7 +78,7 @@ for (const sample of pickerPopupRetentionCases) {
     originalFooter = await footer.elementHandle();
     await footer.fill('Edited footer');
     await footer.evaluate((node: HTMLInputElement) => node.setSelectionRange(2, 6));
-    const minute = popup.locator('.ant-picker-time-panel-column[aria-label="minute"]');
+    const minute = popup.locator('.ant-picker-time-panel-column[data-type="minute"]');
     if (sample.family === 'time' || sample.family === 'time-range') {
       await minute.evaluate(node => { node.scrollTop = 112; });
     }

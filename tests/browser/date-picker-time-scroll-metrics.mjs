@@ -62,7 +62,7 @@ export function readNativeTimeScroll() {
       ancestors,
       panels: [...popup.querySelectorAll('.ant-picker-panel,.ant-picker-time-panel')].map(describe),
       columns: [...popup.querySelectorAll('ul.ant-picker-time-panel-column')].map(column => ({
-        type: column.getAttribute('aria-label'), unitAttribute: 'aria-label', surface: describe(column),
+        type: column.getAttribute('data-type'), unitAttribute: 'data-type', surface: describe(column),
         rows: [...column.querySelectorAll('li')].map(row => ({
           surface: describe(row), valueAttribute: row.getAttribute('data-value'),
           button: describe(row.querySelector('button')),

@@ -1,3 +1,4 @@
+import { treeSelectAffixSlots } from '../../browser/tree-select/tree-select-6.7-reference';
 import { render } from 'svelte/server';
 import type { Snippet } from 'svelte';
 import { describe, expect, expectTypeOf, it, vi } from 'vitest';
@@ -60,7 +61,7 @@ describe('TreeSelect control slots and custom popup on the server', () => {
       const input = html.match(/<input\b(?=[^>]*data-ant-tree-choice-input)[^>]*>/)?.[0] ?? '';
       const classes = attr(control, 'class').split(' ');
       const open = Boolean(sample.defaultOpen && !sample.disabled);
-      const view = entry.view;
+      const view = { ...entry.view, ...treeSelectAffixSlots(entry.id) };
       const project = (value: { text: string; rich: readonly string[]; icons: readonly string[]; }) => ({ text: value.text,
         rich: value.rich, icons: value.icons.length });
       expect(attr(input, 'aria-expanded')).toBe(String(open));

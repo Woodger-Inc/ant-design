@@ -113,6 +113,11 @@ export interface TypographyProps extends Omit<
 }
 
 /** General operations Text/Title/Paragraph/Link, including the original order of decorations. */
+export interface TypographyShimmerConfig {
+  /** Seconds spent moving and waiting. A single number sets only motion time. */
+  duration?: number | readonly [motionTime: number, waitTime: number];
+}
+
 export interface TypographyBlockProps extends TypographyProps {
   actions?: { placement?: 'start' | 'end'; };
   editable?: boolean | TypographyEditConfig;
@@ -120,6 +125,7 @@ export interface TypographyBlockProps extends TypographyProps {
   type?: TypographyType;
   /** Typographic design; does not disable action buttons. */
   disabled?: boolean;
+  shimmer?: boolean | TypographyShimmerConfig;
   ellipsis?: boolean | TypographyEllipsisConfig;
   code?: boolean;
   mark?: boolean;

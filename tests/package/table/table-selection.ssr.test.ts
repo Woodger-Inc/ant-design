@@ -54,6 +54,24 @@ it('exposes the builtin selection commands on the generic Table export', () => {
     .toEqual(['SELECT_ALL', 'SELECT_INVERT', 'SELECT_NONE']);
 });
 
+it.each(['checkbox', 'radio'] as const)('localizes %s labels while retaining overrides', type => {
+  const { body } = render(Table<{ key: number }>, {
+    props: {
+      columns: [{ key: 'key', dataIndex: 'key' }],
+      dataSource: [{ key: 0 }, { key: 1 }, { key: 2 }],
+      defaultSelectedRowKeys: [0],
+      locale: { selectRow: 'Choose', selectedRow: 'Chosen' },
+      rowSelection: {
+        type,
+        getCheckboxProps: row => row.key === 2 ? { 'aria-label': 'Custom' } : {}
+      }
+    }
+  });
+
+  expect(snapshot(body).rows.map(row => row.label))
+    .toEqual([type === 'radio' ? 'Choose 0' : 'Chosen 0', 'Choose 1', 'Custom']);
+});
+
 it.each(['checkbox', 'radio'] as const)('renders %s selection content from objects', type => {
   interface Row { key: string; }
   const dataSource = [{ key: 'one' }, { key: 'two' }];

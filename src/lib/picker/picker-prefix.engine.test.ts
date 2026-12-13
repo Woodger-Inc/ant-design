@@ -14,7 +14,10 @@ describe('Date/Time picker prefix stylesheet', () => {
     expect(css).toContain('.dates-time-panel-cell-selected');
     expect(css).toContain('[class^="dates"]');
     expect(css).toContain('--suite-date-picker-affix-color');
-    expect(css).toContain('.suite-tag-blue');
+    expect(css).toContain('.suite-slide-down-enter');
+    expect(css).toContain('.dates-ranges .dates-now:disabled');
+    expect(css).not.toContain('.ant-picker-now');
+    expect(css).not.toContain('.ant-tag-blue');
     expect(css).toContain('--ant-date-picker-active-bg');
     expect(css).not.toContain('--ant-date-picker-affix-color');
     expect(css).not.toContain('.ant-picker-time-panel');

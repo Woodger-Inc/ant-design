@@ -22,17 +22,6 @@ import type { TreeDataNode } from '../tree/tree.types';
 export const CASCADER_SHOW_PARENT = 'SHOW_PARENT';
 export const CASCADER_SHOW_CHILD = 'SHOW_CHILD';
 
-/** undefined uses the Ant icon. An allowClear object is passed to rc-select without inheritance. */
-export function cascaderClearIcon(
-  allowClear: boolean | { clearIcon?: CascaderContent; },
-  context: CascaderContent | undefined
-): CascaderContent | undefined {
-  if (allowClear && typeof allowClear === 'object') {
-    return allowClear.clearIcon || '×';
-  }
-  return context === undefined ? undefined : context || '×';
-}
-
 // Resolves each field name independently. Missing or empty names use defaults.
 export function cascaderFields(fields?: CascaderFieldNames): Required<CascaderFieldNames> {
   return {
@@ -141,10 +130,10 @@ export function cascaderIndex<OptionType extends CascaderOptionData>(
 
 export type CascaderIndex = ReturnType<typeof cascaderIndex>;
 
-// Separates paths absent from options and runs conduction only for multiple selection.
+// Separate missing paths before propagating non-strict multiple checks through the tree.
 export function cascaderChecks(
   paths: readonly CascaderInternalPath[],
-  multiple: boolean,
+  conduct: boolean,
   options: readonly CascaderOptionData[],
   fields: Required<CascaderFieldNames>,
   index: CascaderIndex
@@ -159,7 +148,7 @@ export function cascaderChecks(
       missing.push(path);
     }
   }
-  const checks = multiple && paths.length
+  const checks = conduct && paths.length
     ? conductTreeCheck(existing, index.tree)
     : { checked: existing, halfChecked: [] };
   return { checked: checks.checked.map(String), half: checks.halfChecked.map(String), missing };
@@ -184,13 +173,13 @@ export function cascaderStrategy(
   });
 }
 
-// Converts tree checked state to paths using only the selected display strategy.
+// An absent strategy preserves each independent check in the owner's order.
 export function cascaderCheckedPaths(
   checked: readonly string[],
-  strategy: CascaderStrategy,
+  strategy: CascaderStrategy | undefined,
   index: CascaderIndex
 ): CascaderInternalPath[] {
-  const visibleKeys = cascaderStrategy(checked, strategy, index);
+  const visibleKeys = strategy === undefined ? checked : cascaderStrategy(checked, strategy, index);
   return visibleKeys.map(readPath);
 
   // Rule 2: Valid checked values come from the same index as paths. Preserve the original entry
@@ -205,7 +194,7 @@ export function cascaderCheckedPaths(
 export function toggleCascader(
   path: CascaderInternalPath,
   checks: ReturnType<typeof cascaderChecks>,
-  strategy: CascaderStrategy,
+  strategy: CascaderStrategy | undefined,
   index: CascaderIndex
 ): CascaderInternalPath[] {
   const key = cascaderPathKey(path);
@@ -218,6 +207,10 @@ export function toggleCascader(
   }
 
   const keys = checked ? checks.checked.filter(value => value !== key) : [...checks.checked, key];
+  if (strategy === undefined) {
+    return [...checks.missing, ...cascaderCheckedPaths(keys, strategy, index)];
+  }
+
   const next = conductTreeCheck(keys, index.tree, checked ? checks.half : undefined);
   const checkedKeys = next.checked.map(String);
   return [...checks.missing, ...cascaderCheckedPaths(checkedKeys, strategy, index)];

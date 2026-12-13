@@ -25,7 +25,7 @@ async function settle(page: Page) {
 async function readOtp(page: Page, phase: string) {
   await settle(page);
   return page.locator('#separator-otp').evaluate((root, phase) => {
-    const cells = [...root.querySelectorAll<HTMLInputElement>('input[aria-label^="OTP Input "]')];
+    const cells = [...root.querySelectorAll<HTMLInputElement>('input.ant-otp-input')];
     const focusedIndex = cells.findIndex(cell => cell === document.activeElement);
     const focused = cells[focusedIndex];
     const separators = [];
@@ -42,7 +42,7 @@ async function readOtp(page: Page, phase: string) {
           padding: [style.paddingInlineStart, style.paddingInlineEnd]
         });
       }
-      else if (child.querySelector('input[aria-label^="OTP Input "]')) {
+      else if (child.querySelector('input.ant-otp-input')) {
         cellCount++;
       }
     }
@@ -61,7 +61,7 @@ async function readOtp(page: Page, phase: string) {
 /** Проверяет живую смену содержимого, границы length и завершение кода с клавиатуры. */
 export async function observeOtpSeparators(page: Page) {
   const initial = await readOtp(page, 'initial');
-  const middle = page.getByRole('textbox', { name: 'OTP Input 2', exact: true });
+  const middle = page.getByRole('textbox', { name: /^(Character 2 of 4|OTP Input 2)$/ });
   const draft = page.locator('[data-gap-draft="1"]');
   await draft.fill('Kept draft');
   await middle.focus();
@@ -70,7 +70,7 @@ export async function observeOtpSeparators(page: Page) {
     const root = document.getElementById('separator-otp');
     const draft = root?.querySelector('[data-gap-draft="1"]');
     return { root, draft, separator: draft?.parentElement,
-      cell: root?.querySelector('input[aria-label="OTP Input 2"]') };
+      cell: root?.querySelector('input[aria-label^="Character 2 of "],input[aria-label="OTP Input 2"]') };
   });
 
   try {
@@ -84,14 +84,14 @@ export async function observeOtpSeparators(page: Page) {
         const currentDraft = current?.querySelector('[data-gap-draft="1"]');
         return {
           root: root === current,
-          cell: cell === current?.querySelector('input[aria-label="OTP Input 2"]'),
+          cell: cell === current?.querySelector('input[aria-label^="Character 2 of "],input[aria-label="OTP Input 2"]'),
           separator: separator === currentDraft?.parentElement,
           draft: draft === currentDraft
         };
       }));
     }
 
-    const third = page.getByRole('textbox', { name: 'OTP Input 3', exact: true });
+    const third = page.getByRole('textbox', { name: /^(Character 3 of 4|OTP Input 3)$/ });
     await third.focus();
     await page.keyboard.type('34');
     frames.push(await readOtp(page, 'finish'));
