@@ -23,7 +23,7 @@ export interface FormContext {
   readonly submitting: boolean;
   readonly layout: 'vertical' | 'horizontal' | 'inline';
   readonly colon?: boolean;
-  readonly labelAlign?: 'left' | 'right';
+  readonly labelAlign?: 'start' | 'end' | 'left' | 'right';
   readonly labelWrap?: boolean;
   readonly labelCol?: ColProps;
   readonly wrapperCol?: ColProps;

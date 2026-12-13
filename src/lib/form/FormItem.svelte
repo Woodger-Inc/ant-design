@@ -78,7 +78,7 @@
     /** Local field layout. Otherwise it inherits the nearest Form's layout, with vertical layout when standalone. */
     layout?: 'horizontal' | 'vertical';
     /** Local label alignment overrides the nearest Form. */
-    labelAlign?: 'left' | 'right';
+    labelAlign?: 'start' | 'end' | 'left' | 'right';
     /** Label columns replace all of Form.labelCol, including when explicitly set to {}. */
     labelCol?: ColProps;
     /** Control columns replace Form.wrapperCol. Nested Items do not inherit them. */
@@ -272,7 +272,14 @@
     validateStatus, errors, warnings, touched: meta?.touched, validating: meta?.validating,
     hasFeedback: Boolean(hasFeedback), validated: meta?.validated
   }));
-  let status = $derived(ownStatus ?? (!hasLayout ? parentStatus.status : undefined));
+  const status = $derived.by(() => {
+    // An edited noStyle field can be implicitly successful while its parent still has errors.
+    if (noStyle && parentStatus.status && validateStatus === undefined && ownStatus === 'success') {
+      return parentStatus.status;
+    }
+
+    return ownStatus ?? (!hasLayout ? parentStatus.status : undefined);
+  });
   let ownFeedback = $derived.by<{ hasFeedback: boolean; icon?: FormFeedbackIcon; }>(() => {
     const enabled = Boolean(hasFeedback);
     if (!enabled || !ownStatus) {
@@ -638,6 +645,29 @@
     }
   };
 
+  // A snippet's own control id is only available after mounting. Track id changes
+  // and keyed replacements without changing the generated help and error ids.
+  let controlId = $state<string>();
+  $effect(() => {
+    const host = content;
+    if (!host || !hasName || !hasLabel || htmlFor !== undefined) {
+      controlId = undefined;
+      return;
+    }
+
+    const sync = () => {
+      const control = host.querySelector(
+        'input[id]:not([type=hidden]), textarea[id], select[id], button[id], [role=group][id]'
+      );
+      controlId = control?.closest('[data-ant-form-item]') === itemElement ? control?.id : undefined;
+    };
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(host, { attributeFilter: ['id'], childList: true, subtree: true });
+
+    return () => observer.disconnect();
+  });
+
   function focusGroupLabel(label: HTMLLabelElement) {
     function handleClick(event: MouseEvent) {
       if (!event.defaultPrevented && !label.control) {
@@ -698,11 +728,12 @@
       {#if hasLabel}
         <Col {...prefixAttributes} {...resolvedLabelCol} class={[
           `${componentPrefix}-item-label`,
-          resolvedLabelAlign === 'left' && `${componentPrefix}-item-label-left`,
+          (resolvedLabelAlign === 'left' || resolvedLabelAlign === 'start')
+            && `${componentPrefix}-item-label-start ${componentPrefix}-item-label-left`,
           form?.labelWrap === true && `${componentPrefix}-item-label-wrap`,
           resolvedLabelCol?.class
         ].filter(Boolean).join(' ')}>
-          <NoFormItemBinding><label {...prefixAttributes} for={hasName ? id : htmlFor} id={labelledBy}
+          <NoFormItemBinding><label {...prefixAttributes} for={htmlFor ?? (hasName ? controlId ?? id : undefined)} id={labelledBy}
             class={[
               form?.classNames?.label,
               isRequired && `${componentPrefix}-item-required`,

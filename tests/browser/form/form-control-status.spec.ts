@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 import reference from '../../reference/ant-design-control-status.json' with { type: 'json' };
-import registry from '../../porting-registry';
+import { current as registry } from '../../porting-registry';
 import { directControlStatusClasses } from '../form-status-metrics';
 import { expect, test } from '../test';
 
@@ -44,14 +44,14 @@ test('picker status updates keep the active draft and accessible FormItem errors
   await editor.evaluate((node: HTMLInputElement) => node.setSelectionRange(2, 5));
   const original = await editor.elementHandle();
 
-  for (const [local, resolved] of [['success', 'success'], ['validating', 'validating'], ['', 'error']]) {
+  for (const [local, resolved] of [['success', 'success'], ['validating', 'validating'], ['', '']]) {
     await controlStatus.evaluate((node: HTMLSelectElement, status) => {
       node.value = status;
       node.dispatchEvent(new Event('change', { bubbles: true }));
     }, local);
 
     await expect.poll(() => page.evaluate(directControlStatusClasses, { date: 'ant-picker' }))
-      .toEqual({ date: [`ant-picker-status-${resolved}`] });
+      .toEqual({ date: resolved ? [`ant-picker-status-${resolved}`] : [] });
     await expect(editor).toBeFocused();
     await expect(editor).toHaveValue(draft);
     await expect(editor).toHaveAttribute('aria-invalid', 'true');

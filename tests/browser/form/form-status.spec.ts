@@ -126,7 +126,7 @@ test('Input variants accept direct success and validating status', async ({ page
     for (const [kind, source] of Object.entries(sample.controls)) {
       const item = page.locator(`.status-control-${kind}`);
       const editors = item.locator('input,textarea');
-      const expected = sample.scenario === 'empty-under-error' && kind !== 'otp' ? '' : source;
+      const expected = sample.scenario === 'empty-under-error' ? '' : source;
       await expect.poll(() => editors.evaluateAll(nodes => nodes.map(node => {
         const root = node.closest('.ant-input-affix-wrapper') ?? node;
         const status = [...root.classList].find(name => name.startsWith('ant-input-status-'));

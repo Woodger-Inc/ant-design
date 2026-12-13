@@ -1316,7 +1316,10 @@ is explicitly false.
 ### Labels and columns
 
 Form.colon, labelAlign, and labelWrap inherit from ConfigProvider.form.
-Colon defaults to true, labelAlign to right, and labelWrap to false.
+Colon defaults to true, labelAlign to end, and labelWrap to false.
+Use `start` and `end` for logical alignment. `left` and `right` are compatibility
+names. A mounted FormItem label follows an explicit editor id, including later
+id changes. Set `htmlFor` to choose the target explicitly during SSR.
 Local FormItem.colon and labelAlign take precedence over Form. When adding
 a colon, the last `:` or `：` and surrounding spaces are removed from
 the label text. Its original title is kept. LabelWrap allows wrapping,
@@ -1426,8 +1429,8 @@ aria-invalid in the absence of model errors.
 
 Select, AutoComplete, TreeSelect, Cascader, InputNumber, Mentions, Transfer,
 and the date and time pickers accept `error`, `warning`, `success`,
-`validating`, and `''` in `status`. An omitted or empty value inherits the
-FormItem status. A nonempty value sets the control's visual status. FormItem
+`validating`, and `''` in `status`. An omitted value inherits the
+FormItem status. An explicit empty string clears the visual status. FormItem
 still supplies its feedback icon and error description. The Input family
 documents its own empty-status behavior.
 [Input status](./components/input.md) · [React status measurements](../../tests/reference/ant-design-control-status.json)
