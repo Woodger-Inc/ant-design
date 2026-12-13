@@ -85,10 +85,11 @@
     aria-current={active ? 'page' : undefined} onclick={handleClick}
     class={type === 'page' ? 'page-button' : type.startsWith('jump-')
       ? `${prefix}-item-link jump-button` : `${prefix}-item-link`}>
-    {#if icon !== undefined}
+    {#if produced === 0}0
+    {:else if icon !== undefined}
       {#if typeof icon === 'function'}{@render icon()}
       {:else if Array.isArray(icon)}<RenderContent value={icon} />
-      {:else if typeof icon !== 'boolean' && icon}{icon}{/if}
+      {:else if typeof icon !== 'boolean'}{icon}{/if}
     {:else if type === 'page'}{page}
     {:else if type.startsWith('jump-')}
       <PaginationJumpIcon {direction} {prefix} />
@@ -100,12 +101,12 @@
 
 {#snippet controlContent()}
   {#if typeof itemRender === 'function'}{@render itemRender(page, type, originalElement, info)}
-  {:else if producer}<RenderContent value={produced} />
+  {:else if producer && produced !== 0}<RenderContent value={produced} />
   {:else}{@render originalElement()}{/if}
 {/snippet}
 
 <!-- The value-producing form controls the whole item, including its list wrapper. -->
-{#if !producer || produced}
+{#if !producer || produced || (type !== 'page' && produced === 0)}
   {#if frame}{@render frame(controlContent)}
   {:else}{@render controlContent()}{/if}
 {/if}

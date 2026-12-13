@@ -9,6 +9,7 @@
 
   let mode = $state<(typeof paginationProducerModes)[number]>('Full');
   let disabled = $state(false);
+  let tableSizes = $state(false);
   let events = $state<unknown[][]>([]);
   const theme = { token: { motion: false } };
   const columns: TableColumn<(typeof paginationProducerRows)[number]>[] = [
@@ -73,18 +74,19 @@
       <Pagination total={200} defaultCurrent={6} showSizeChanger {showTotal} {itemRender}
         {components} {disabled} simple={mode === 'Simple'}
         onShowSizeChange={(page, size) => events.push(['size', page, size])}
-        onChange={(page, size) => events.push(['primary', page, size])} />
+        onChange={(...args) => events.push(['primary', ...args])} />
     </div>
     <div id="producer-table">
       <Table components={{ pagination: Pagination }}
         {columns} dataSource={paginationProducerRows} pagination={{ defaultCurrent: 6,
-        showSizeChanger: false, itemRender, showTotal,
-        onChange: (page, size) => events.push(['table', page, size]) }} />
+        showSizeChanger: tableSizes, components, itemRender, showTotal,
+        onChange: (...args) => events.push(['table', ...args]) }} />
     </div>
   </ConfigProvider>
   {#each paginationProducerModes as value (value)}
     <button type="button" onclick={() => { mode = value; }}>{value}</button>
   {/each}
   <button type="button" onclick={() => { disabled = !disabled; }}>Toggle disabled</button>
+  <button type="button" onclick={() => { tableSizes = !tableSizes; }}>Toggle table sizes</button>
   <output data-pager-events>{JSON.stringify(events)}</output>
 </section>

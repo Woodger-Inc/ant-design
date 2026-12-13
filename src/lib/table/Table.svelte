@@ -13,6 +13,7 @@
   import { createBreakpoint } from '../grid/grid-breakpoint.model.svelte';
   import { getGridMediaQueries } from '../grid/grid.engine';
   import { getPaginationState } from '../pagination/pagination.engine';
+  import type { PaginationOnChangeInfo } from '../pagination/pagination.types';
   import {
     getTableColumnLayout, getTableColumnOrder, resolveTableColumns, type TableHeading, type TableLeaf,
     type TableServiceColumn
@@ -1071,9 +1072,9 @@
       onShowSizeChange(previous: number, size: number) {
         options?.onShowSizeChange?.(previous, size);
       },
-      onChange(page: number, size: number) {
+      onChange(page: number, size: number, ...info: [PaginationOnChangeInfo?]) {
         // Read the method on the captured settings object so it retains its receiver.
-        options?.onChange?.(page, size);
+        options?.onChange?.(page, size, ...info);
         applyPageRequest(page, size);
         publish?.(page, size);
       }

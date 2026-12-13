@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { createServer as createHttpServer } from 'node:http';
 import { fileURLToPath } from 'node:url';
 import { createServer, type ViteDevServer } from 'vite';
-import source from '../../reference/ant-design-pagination-producers-reference.json' with { type: 'json' };
+import source from './ant-design-pagination-producers-6.7.3.json' with { type: 'json' };
 import type { renderPaginationProducers } from '../fixtures/pagination-producers.server';
 import { expect, test } from '../test';
 import { observePaginationProducers } from './pagination-producers-driver';
@@ -58,6 +58,26 @@ test('hydrates the original page and matches React item, total and size outputs'
   finally {
     await original.dispose();
   }
+});
+
+test('forwards the first visible record recommendation only on size changes', async ({ page }) => {
+  await page.goto(route);
+  await page.addScriptTag(client);
+  await page.getByRole('button', { name: 'Toggle table sizes' }).click();
+  const table = page.locator('#producer-table');
+  const size = table.locator('[data-produced-size]');
+
+  await size.click();
+  await expect(table.locator('tbody td').first()).toHaveText('Record 101');
+  await size.click();
+  await expect(table.locator('tbody td').first()).toHaveText('Record 51');
+  await table.locator('.ant-pagination-next button').click();
+
+  await expect(page.locator('[data-pager-events]')).toHaveText(JSON.stringify([
+    ['table', 6, 20, { recommendPage: 3 }],
+    ['table', 6, 10, { recommendPage: 11 }],
+    ['table', 7, 10]
+  ]));
 });
 
 test('uses native keyboard activation and disabled controls with computed content', async ({ page }) => {
