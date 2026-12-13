@@ -299,13 +299,13 @@
     const next = { expandedKeys, autoExpandParent, selectedKeys, checkedKeys, treeData, fieldNames };
     untrack(() => {
       const expansionChanged = next.expandedKeys !== previous.expandedKeys
-        || next.autoExpandParent !== previous.autoExpandParent;
+        || (expandedKeys !== undefined && next.autoExpandParent !== previous.autoExpandParent);
       if (autoExpandParent && (expansionChanged || next.fieldNames !== previous.fieldNames)) {
         const keys = expandedKeys ?? (expansionChanged ? [] : expanded);
         expanded = expandTreeParents(keys, index);
       }
-      else if (expansionChanged && expandedKeys !== undefined) {
-        expanded = [...expandedKeys];
+      else if (expansionChanged) {
+        expanded = expandedKeys === undefined ? [] : [...expandedKeys];
       }
 
       if (next.selectedKeys !== previous.selectedKeys) {
@@ -423,6 +423,9 @@
   }
   $effect(() => {
     const key = activeKey;
+    if (key !== undefined) {
+      current = null;
+    }
     if (key != null) {
       untrack(() => {
         if (height) viewport.scrollTo({ key, offset: itemScrollOffset });
@@ -546,7 +549,7 @@
   function handleFocusIn(event: SelectorEvent<FocusEvent>) {
     const notify = disposed ? undefined : onFocus;
     focused = true;
-    if (!pointerFocus && active === null && !blocked) {
+    if (event.target === event.currentTarget && !pointerFocus && active === null && !blocked) {
       setActive(
         selected.find(key => visible.some(entry => entry.key === key)) ?? visible[0]?.key ?? null
       );
@@ -782,9 +785,10 @@
   {@const isLeaf = leaf(entry)}
   {@const unavailable = blocked || Boolean(entry.node.disabled || _nodeDisabled?.(entry.node))}
   {@const hasCheck = checkable && entry.node.checkable !== false}
+  {@const canSelect = entry.node.selectable ?? selectable}
   {@const nodeDraggable = drag.draggable(entry)}
   {@const nodeAttributes = Object.fromEntries(Object.entries(entry.node).filter(([name]) => name.startsWith('data-') || name.startsWith('aria-')))}
-  <div id={nodeId(entry.key)} role="treeitem" tabindex={nodeDraggable && !unavailable ? -1 : undefined} aria-labelledby={nodeAttributes['aria-label'] === undefined ? `${nodeId(entry.key)}-title` : undefined} aria-level={entry.level + 1} aria-posinset={entry.index + 1} aria-setsize={entry.siblings} aria-expanded={isLeaf ? undefined : node.expanded} aria-selected={(entry.node.selectable ?? selectable) && !unavailable
+  <div id={nodeId(entry.key)} role="treeitem" tabindex={nodeDraggable && !unavailable ? -1 : undefined} aria-labelledby={nodeAttributes['aria-label'] === undefined ? `${nodeId(entry.key)}-title` : undefined} aria-level={entry.level + 1} aria-posinset={entry.index + 1} aria-setsize={entry.siblings} aria-expanded={isLeaf ? undefined : node.expanded} aria-selected={canSelect && !unavailable
       ? node.selected
       : undefined} aria-checked={hasCheck && !unavailable
           ? node.halfChecked ? 'mixed' : node.checked
@@ -793,6 +797,7 @@
         `${componentPrefix}-treenode`,
         `${componentPrefix}-treenode-switcher-${node.expanded ? 'open' : 'close'}`,
         unavailable && `${componentPrefix}-treenode-disabled`,
+        !checkable && !canSelect && `${componentPrefix}-treenode-unselectable`,
         node.selected && `${componentPrefix}-treenode-selected`,
         node.checked && `${componentPrefix}-treenode-checkbox-checked`,
         node.halfChecked && `${componentPrefix}-treenode-checkbox-indeterminate`,

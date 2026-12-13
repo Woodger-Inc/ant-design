@@ -66,6 +66,34 @@ describe('Tree drag data boundaries', () => {
     expect(getTreeDragChildren(index.roots[0])).toEqual([1n, 'leaf', 2]);
   });
 
+  it('inserts before the first child of an expanded parent', () => {
+    const source = { key: 'source' };
+    const first = { key: 'first' };
+    const index = buildTreeEntities([{ key: 0, children: [first] }, source]);
+    const result = resolveTreeDrop({
+      index,
+      visible: flattenTree(index, [0]),
+      expandedKeys: [0],
+      dragNode: source,
+      targetKey: first.key,
+      startX: 100,
+      clientX: 100,
+      clientY: 1,
+      rect: { top: 0, height: 24 },
+      indent: 24,
+      rtl: false,
+      allowDrop: ({ dropNode, dropPosition }) => dropNode === first && dropPosition === -1
+    });
+
+    expect(result).toMatchObject({
+      dropTargetKey: 'first',
+      dragOverNodeKey: 'first',
+      dropPosition: -1,
+      dropContainerKey: 0,
+      dropAllowed: true
+    });
+  });
+
   it('preserves a zero container key instead of the Source null fallback', () => {
     const index = buildTreeEntities(treeDragData());
     const result = resolveTreeDrop({

@@ -27,10 +27,10 @@ arrays for keys and `treeData`, following the upstream controlled API.
 
 Pass `undefined` to release control. Releasing `selectedKeys` starts
 local selection empty. Releasing `checkedKeys` clears both checked and
-half-checked keys. Releasing `expandedKeys` preserves the last expanded
-keys with `autoExpandParent=false` and clears them with `autoExpandParent=true`.
-Default keys apply only at initialization.
-[Ant Design React observations](../../../tests/reference/ant-design-tree-key-release-reference.json)
+half-checked keys. Releasing `expandedKeys` collapses all branches, including
+when `autoExpandParent=false`. An explicit `undefined` at mount leaves
+the corresponding defaults in effect. Default keys apply only at initialization.
+[Ant Design React 6.7.3 observations](../../../tests/reference/ant-design-tree-key-release-6.7.3.json)
 · [Browser tests](../../../tests/browser/tree/tree-key-release.spec.ts)
 
 `defaultExpandParent=true` expands ancestors of the initial expanded
@@ -128,6 +128,10 @@ unfocusable trees omit the tab stop.
 
 `onFocus` and `onBlur` receive native events from the selector.
 `onKeyDown` runs after keyboard navigation or selection.
+When checking is off, a row with `selectable=false` uses the
+`treenode-unselectable` styling. A focusable control in a title can
+receive focus without activating or scrolling to the first row.
+
 `onMouseDown` runs before a row press moves focus, so
 `preventDefault()` can cancel the focus move. `onContextMenu`
 follows the node's `onRightClick`. Native lowercase handlers remain
@@ -467,7 +471,9 @@ the owner hides its handle. [Published React handle measurements](../../../tests
 `allowDrop({ dragNode, dropNode, dropPosition })` receives original
 data objects and relative position -1, 0, or 1. Position depends
 on the vertical half of `event.target`, horizontal movement,
-expanded branches, and indent. Level transitions, RTL, and
+expanded branches, and indent. The upper half of the first child
+targets a gap before that child, even below a nested parent.
+Level transitions, RTL, and
 virtual windows are supported. Disabled nodes cannot start a
 drag and can still be drop targets. Check `dropNode.disabled`
 in `allowDrop` when needed. The Ant wrapper fixes the indicator
@@ -475,7 +481,9 @@ and overrides inherited rc `dropIndicatorRender`.
 
 `onDragStart`, `onDragEnter`, `onDragOver`, `onDragLeave`, and
 `onDragEnd` receive `{event,node}` with a native DragEvent and
-canonical key and state. `onDragEnter` adds `expandedKeys` before
+canonical key and state. The browser compatibility payload is set
+before `onDragStart` so a custom `text/plain` value survives.
+`onDragEnter` adds `expandedKeys` before
 the delayed expansion. After 800ms, `onExpand` receives
 `expanded=true`, with the key added if the node has children.
 A leaf can leave the set unchanged. Hover alone does not load

@@ -2,7 +2,11 @@
 import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
-import { antDesignReactReference, loadAntDesignReactScripts } from './ant-design-react-source.mjs';
+import {
+  antDesignReactReference,
+  currentAntDesignReactReference,
+  loadAntDesignReactScripts
+} from './ant-design-react-source.mjs';
 import {
   loadingBranches,
   observeTreeKeyRelease,
@@ -16,7 +20,9 @@ import {
   treeSelectReleaseData
 } from '../tree/tree-key-release-driver.ts';
 
-const { version, locale, timeZone } = antDesignReactReference;
+const current = process.argv.includes('--current');
+const upstream = current ? currentAntDesignReactReference : antDesignReactReference;
+const { version, locale, timeZone } = upstream;
 const viewport = { width: 900, height: 620 };
 
 /** Mounts a React Tree or TreeSelect and an owner that can omit the controlled props. */
@@ -183,7 +189,7 @@ async function capture(browser, scripts, scenario, sample) {
 
 const output = process.argv[2];
 assert.ok(output, 'Pass the output path');
-const scripts = loadAntDesignReactScripts();
+const scripts = loadAntDesignReactScripts(upstream);
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH });
 
 try {
@@ -200,7 +206,10 @@ try {
   }
   assert.deepEqual(runs[0], runs[1]);
 
-  const reference = { ...antDesignReactReference, rcTree: '1.4.0', rcTreeSelect: '1.16.1', viewport,
+  const dependencies = current
+    ? { rcTree: '~1.5.3', rcTreeSelect: '~1.19.0' }
+    : { rcTree: '1.4.0', rcTreeSelect: '1.16.1' };
+  const reference = { ...upstream, ...dependencies, viewport,
     browser: browser.version(), repeat: runs.length };
   const header = JSON.stringify(reference, null, 2).replaceAll('\n', '\n  ');
   const samples = runs[0].map(({ scenario, steps }) => {

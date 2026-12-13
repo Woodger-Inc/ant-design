@@ -1,4 +1,4 @@
-// @rc-component/tree 1.4.0; MIT, vendor/LICENSE.rc-tree.
+// @rc-component/tree 1.5.x; MIT, vendor/LICENSE.rc-tree.
 import type { TreeEntity, TreeIndex } from './tree.engine';
 import type { TreeAllowDrop, TreeDropPosition, TreeKey } from './tree.types';
 
@@ -47,7 +47,9 @@ export function resolveTreeDrop<Data extends object>(options: TreeDropOptions<Da
   });
   const expanded = new Set(expandableKeys);
   const firstHalf = clientY < rect.top + rect.height / 2;
-  if (firstHalf) {
+  // The row above a first child is its parent, not an earlier sibling.
+  const dropBeforeTarget = firstHalf && target.index === 0;
+  if (firstHalf && !dropBeforeTarget) {
     const position = visible.findIndex(entry => entry.key === targetKey);
     target = visible[Math.max(0, position - 1)];
   }
@@ -65,8 +67,7 @@ export function resolveTreeDrop<Data extends object>(options: TreeDropOptions<Da
     ? options.allowDrop({ dragNode, dropNode: target.node, dropPosition }) : true;
   let position: TreeDropPosition = 0;
   let allowed = true;
-  if (target.index === 0 && target.level === 0 && firstHalf && allow(-1)
-    && target.key === targetKey) {
+  if (dropBeforeTarget && allow(-1) && target.key === targetKey) {
     position = -1;
   }
   else if (over.children.length && expanded.has(over.key)) {
