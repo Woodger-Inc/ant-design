@@ -554,6 +554,10 @@ options and active option stay in place. Select sends no empty
 `onSearch` event. With a nonempty single-mode query, the same applies
 when the parent declines a close request after blur. Returning focus
 to the editor synchronously during that blur cancels the request.
+Removing the field with this draft cancels the pending request too.
+With an empty query, the native editor can still request a close
+during removal, while it is connected.
+[Hydrated disposal with and without a query](../../../tests/browser/popup/popup-overflow-hydration.spec.ts)
 
 If the parent keeps a searchable single Select closed, the local query
 stays visible in place of the placeholder or selected label. Blur and

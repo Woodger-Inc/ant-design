@@ -63,8 +63,17 @@ async function settle(page: Parameters<typeof actPopupOverflow>[0]) {
   throw Error('Hydrated popup overflow state did not settle');
 }
 
-for (const sample of popupOverflowSamples.filter(sample => sample.live)) {
-  test(`${sample.family} strictly hydrates live popupOverflow and preserves its public controls`, async ({ page }) => {
+const hydrationCases = popupOverflowSamples.filter(sample => sample.live).flatMap(sample => {
+  const scenarios = [{ sample, clearQuery: false }];
+  if (sample.family === 'select') scenarios.push({ sample, clearQuery: true });
+  return scenarios;
+});
+
+for (const { sample, clearQuery } of hydrationCases) {
+  const title = clearQuery
+    ? 'select closes synchronously on hydrated disposal after clearing the search'
+    : `${sample.family} strictly hydrates live popupOverflow and preserves its public controls`;
+  test(title, async ({ page }) => {
     const source = reference.cases.find(entry => entry.id === sample.id)!;
     const module = await server.ssrLoadModule(fileURLToPath(new URL(
       '../fixtures/popup-overflow-hydration.server.ts',
@@ -201,17 +210,28 @@ for (const sample of popupOverflowSamples.filter(sample => sample.live)) {
         expect(await bindings()).toEqual(expectedBindings(expected.query));
       }
       const last = source.steps.at(-1)!;
-      const events = popupOverflowNativeView(
+      const finalView = popupOverflowNativeView(
         last.view,
         sample.id,
         last.action as PopupOverflowAction
-      ).events;
+      );
+      if (clearQuery) {
+        await actPopupOverflow(page, { type: 'fill', text: '' });
+        expect(await bindings()).toEqual(expectedBindings(''));
+      }
+
+      const events = clearQuery ? [...finalView.events, ['search', '']] : finalView.events;
+      const focused = finalView.editor?.focused === true;
+      expect(await page.evaluate(() => window.popupOverflowHydration!.query()))
+        .toBe(clearQuery ? '' : finalView.query);
+      expect(await page.evaluate(() => document.activeElement === window.popupOverflowHydration!.editor))
+        .toBe(focused);
       expect(await page.evaluate(() => window.popupOverflowHydration!.events())).toEqual(events);
       expect(await page.evaluate(() => window.popupOverflowHydration!.editor.getAttribute('aria-expanded'))).toBe('true');
-      const focused = await page.evaluate(() => document.activeElement === window.popupOverflowHydration!.editor);
-      // Exact 1fb Select/AutoComplete CSR baselines: connected blur closes their open owners.
-      // Source views/events above stay unchanged; this assertion covers the existing Native disposal.
-      const closesOnDispose = focused && (sample.family === 'select' || sample.family === 'auto-complete');
+
+      // A controlled Select with a draft defers dismissal to allow refocus.
+      // Disposal cancels that task. With no draft, connected blur still closes synchronously.
+      const closesOnDispose = focused && (clearQuery || sample.family === 'auto-complete');
       const disposedEvents = closesOnDispose ? [...events, ['open', false]] : events;
       await page.evaluate(async () => {
         const state = window.popupOverflowHydration!;
