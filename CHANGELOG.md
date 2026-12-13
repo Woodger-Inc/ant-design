@@ -14,6 +14,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Date and time pickers avoid reading disposed state when a callback
+  removes the focused field or panel, including range selection.
 - FormItem keeps label column offsets in both directions and with custom
   prefixes, regardless of the order in which Form and Grid styles load.
 - Select and AutoComplete preserve the query when replacing a focused

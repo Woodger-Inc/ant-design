@@ -80,7 +80,9 @@ A popup opened by a control in the picker panel belongs to the picker,
 even when it mounts in a separate portal. Pressing inside that popup or
 moving focus to it keeps the panel open. Leaving it requests closure
 after focus settles. Focus callbacks on the selector and panel report
-native events from their own DOM.
+native events from their own DOM. If a callback removes the focused field,
+its final native blur stays local. The portal listener does not query the
+removed picker's visibility.
 [Outside press and owned focus comparison](../../../tests/reference/ant-design-picker-outside-press-reference.json)
 
 Disabling an open picker settles the draft through the same close rules.
