@@ -172,7 +172,7 @@ export interface TableColumn<Row extends object> {
   filterMultiple?: boolean;
   /** Choosing a filter view. @defaultValue 'menu' */
   filterMode?: TableFilterMode;
-  /** Shows the search field. In the tree, the search highlights matches. */
+  /** The predicate receives the unmodified input. In tree mode, matches are highlighted. */
   filterSearch?: TableFilterSearch;
   /** Adds an indication of the active filter regardless of the selected values. */
   filtered?: boolean;
@@ -468,8 +468,9 @@ export interface TableSummaryConfig<Row extends object> {
   render: Snippet<[data: readonly Row[]]>;
 }
 
-/** Authored rows for tfoot. Put cell contents inside a TableSummaryCell. */
-export type TableSummaryContent = Snippet | boolean | null | undefined | readonly TableSummaryContent[];
+/** A numeric total gets its own spanning cell so tfoot remains valid during hydration. */
+export type TableSummaryContent = Snippet | number | boolean | null | undefined
+  | readonly TableSummaryContent[];
 
 /** Produces summary rows while Table owns their placement. */
 export interface TableSummaryContentConfig<Row extends object> {

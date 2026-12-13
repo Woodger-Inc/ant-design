@@ -34,7 +34,7 @@
   } from './table-semantic.engine';
   import {
     changeTableSorts, getControlledTableSorts, getInitialTableSorts, getTableColumnTitleSorts,
-    isTableMultipleSorter, isTableSortable, tableSortDirections, type TableSortState
+    isTableMultipleSorter, isTableSortable, resolveTableSorts, tableSortDirections, type TableSortState
   } from './table-sorter.engine';
   import { createTableSelection } from './table-selection.model.svelte';
   import { createTableCustomBody } from './table-custom-body.model.svelte';
@@ -74,7 +74,8 @@
     TableRowProps,
     TableScrollConfig,
     TableSorter,
-    TableSortOrder
+    TableSortOrder,
+    TableSummaryContent
   } from './table.types';
   import Icon from '../icon/Icon.svelte';
   import TableSortButton from './TableSortButton.svelte';
@@ -207,12 +208,12 @@
   const multipleSort = $derived(dataColumns.some(isTableMultipleSorter));
   const activeSorts = $derived.by(() => {
     if (controlledSorts.length) {
-      return controlledSorts;
+      return resolveTableSorts(dataColumns, controlledSorts, mode, true);
     }
     if (sorter !== undefined) {
       return sorter ? [sorter] : [];
     }
-    return localSorts;
+    return resolveTableSorts(dataColumns, localSorts, mode, false);
   });
   // Keep data and control state on the table when the owner swaps a view.
   // Without a pager every matching row must remain reachable.
@@ -283,7 +284,7 @@
     summary && typeof summary === 'object' && !summaryRender && 'renderContent' in summary
       ? summary.renderContent(panelData) : undefined
   );
-  const hasSummary = $derived(Boolean(summaryRender || summaryContent));
+  const hasSummary = $derived(Boolean(summaryRender || summaryContent) || summaryContent === 0);
   const summaryPlacement = $derived.by(() => {
     if (!hasSummary) {
       return undefined;
@@ -2041,11 +2042,22 @@
   {/if}
 {/snippet}
 
+{#snippet summaryRows(content: TableSummaryContent)}
+  {#if Array.isArray(content)}
+    {#each content as row}{@render summaryRows(row)}{/each}
+  {:else if typeof content === 'number'}
+    <tr><td data-ant-table-part="summary-cell" class={`${prefix}-cell`}
+      colspan={columnCount}>{content}</td></tr>
+  {:else if typeof content === 'function'}
+    {@render content()}
+  {/if}
+{/snippet}
+
 {#snippet tableSummary(fixed: 'top' | 'bottom' | undefined)}
   {#if hasSummary}
     <tfoot data-ant-table-part="summary" data-fixed={fixed} class={`${prefix}-summary`}>
       {#if summaryRender}{@render summaryRender(panelData)}
-      {:else}<RenderContent value={summaryContent} />{/if}
+      {:else}{@render summaryRows(summaryContent)}{/if}
     </tfoot>
   {/if}
 {/snippet}

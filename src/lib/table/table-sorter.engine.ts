@@ -34,7 +34,7 @@ export function isTableMultipleSorter<Row extends object>(column: TableColumn<Ro
   return sortPriority(column) !== undefined;
 }
 
-/** Removes the initial criteria from all leaves, including responsive. */
+/** Reads initial criteria from grouped and leaf columns, including responsive ones. */
 export function getInitialTableSorts<Row extends object>(
   columns: readonly TableColumn<Row>[], initial: TableSorter | null | undefined
 ): TableSortState[] {
@@ -50,22 +50,45 @@ export function getInitialTableSorts<Row extends object>(
     }
 
     const order = column.defaultSortOrder;
-    if (!column.children && column.sorter && order) {
+    if (column.sorter && order) {
       sorts.push({ columnKey: column.key, order });
     }
   }
   return sorts;
 }
 
-/** The managed list includes empty states and applies Source compatibility rules. */
+/** An explicit null order still gives the column owner control of sorting. */
 export function getControlledTableSorts<Row extends object>(
   columns: readonly TableColumn<Row>[], mode: TableMode
 ): TableSortState[] {
   const sorts: TableSortState[] = [];
-  let accepting: 'first' | 'multiple' | 'closed' = 'first';
 
   for (const column of columns) {
-    if (!('sortOrder' in column) || (!column.children && !isTableSortable(column, mode))) {
+    if ('sortOrder' in column && (column.children || isTableSortable(column, mode))) {
+      sorts.push({ columnKey: column.key, order: column.sortOrder ?? null });
+    }
+  }
+  return sorts;
+}
+
+/** Recheck active criteria against the current columns without mutating the stored orders. */
+export function resolveTableSorts<Row extends object>(
+  columns: readonly TableColumn<Row>[],
+  states: readonly TableSortState[],
+  mode: TableMode,
+  controlled: boolean
+): TableSortState[] {
+  const byKey = new Map(columns.map(column => [column.key, column]));
+  const sorts: TableSortState[] = [];
+  let accepting: 'first' | 'multiple' | 'closed' = 'first';
+
+  for (const state of states) {
+    const column = byKey.get(state.columnKey);
+    if (!column || !(controlled && column.children) && !isTableSortable(column, mode)) {
+      continue;
+    }
+    if (!state.order) {
+      sorts.push(state);
       continue;
     }
 
@@ -74,10 +97,8 @@ export function getControlledTableSorts<Row extends object>(
       accepting = 'closed';
     }
 
-    const order = accepting === 'closed' ? null : column.sortOrder ?? null;
-    sorts.push({ columnKey: column.key, order });
-
-    if (accepting === 'first' && order) {
+    sorts.push(accepting === 'closed' ? { ...state, order: null } : state);
+    if (accepting === 'first') {
       accepting = multiple ? 'multiple' : 'closed';
     }
   }
@@ -115,7 +136,7 @@ export function changeTableSorts<Row extends object>(
 
   const byKey = new Map(columns.map(item => [item.key, item]));
   const available = current.filter(state => byKey.has(state.columnKey));
-  const first = available[0];
+  const first = available.find(state => state.order);
   if (!first || sortPriority(byKey.get(first.columnKey)) === undefined) {
     return [next];
   }

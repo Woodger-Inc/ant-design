@@ -25,6 +25,19 @@ it.each(samples)('renders value-producing panels and %s summary placement', (pro
   }
 });
 
+it('keeps a zero aggregate inside a valid summary row', () => {
+  const props: TableProps<{ key: number }> = {
+    columns: [{ key: 'key', dataIndex: 'key' }, { key: 'label' }],
+    dataSource: [],
+    summary: { renderContent: rows => rows.length }
+  };
+
+  const { body } = render(Table<{ key: number }>, { props });
+  const markup = body.replace(/<!--[\s\S]*?-->/g, '').replace(/>\s+</g, '><');
+
+  expect(markup).toMatch(/<tfoot[^>]*><tr><td[^>]*colspan="2">0<\/td><\/tr><\/tfoot>/);
+});
+
 it('supplies empty page data while rendering zero and omitting an empty summary', () => {
   interface Row { key: string; }
   const title = vi.fn(() => 0);

@@ -1084,7 +1084,9 @@ and emit no extra `onChange`. The comparison uses
 and `footer`. In virtual mode, it receives the whole page.
 The Snippet or `summary.renderContent(data)` result renders in `tfoot`.
 The method can return row Snippets, including nested arrays of rows.
-Put text and numbers inside `TableSummaryCell` to keep valid table markup.
+A numeric result, including `0`, renders in a cell spanning the visible
+columns so the table keeps valid markup during hydration. Put custom
+content inside `TableSummaryCell`.
 A result of `null`, `undefined`, or `false` omits the summary.
 `TableSummary` groups rows, and `TableSummaryRow` passes
 attributes and events to its `tr`.
@@ -1530,9 +1532,9 @@ displays `---`. The filter criterion still comes from `value`.
 `filterSearch: true` matches strings and numbers. A menu
 hides nonmatching items, and a tree highlights matches.
 `filterSearch(input, option)` receives the original option,
-including a Snippet or array in `text`. Menu search lowercases
-and trims the query. Tree search passes field text as
-entered. Search retains checks. The query clears on close
+including a Snippet or array in `text`. Custom menu and tree predicates
+receive the query exactly as entered. The built-in menu matcher trims
+and lowercases it. Search retains checks. The query clears on close
 or reset, and tree expansion persists.
 [Reference](../../../tests/browser/fixtures/ant-design-table-filter-content-reference.json) · [Chromium](../../../tests/browser/table/table-filter-content.spec.ts) · [SSR](../../../tests/package/table/table-filter-content.ssr.test.ts)
 
@@ -1738,8 +1740,11 @@ On click, `onChange` gets requested criteria and the resulting
 the owner updates the column. Without controlled columns,
 a supplied root `sorter` sets one criterion. For initial
 state, `defaultSorter` takes precedence over
-`column.defaultSortOrder`. Both are read at table creation.
-A removed criterion is skipped while its column is absent.
+`column.defaultSortOrder` on a group or leaf. Both are read at table
+creation. Active orders use the current column comparators and priorities.
+Removing a sorter or changing `multiple` rechecks which criteria apply.
+An inactive single-column sorter no longer cancels a subsequent active
+multi-column order. [React measurements](../../../tests/browser/table/ant-design-table-mixed-sort-6.7.3.json)
 
 The setter for `bind:sorter` can reject or adjust the displayed
 order. The original `onChange` still receives the requested sort
