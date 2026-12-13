@@ -610,7 +610,8 @@ test('TimeRangePicker resolves a single semantic layer and supports nested range
   await expect(root).toHaveClass(/local-interval-medium variant-raw/);
   await expect(root).toHaveCSS('outline-offset', '8px');
   await expect(root.locator('.local-interval-prefix')).toHaveText('At');
-  await expect(root.locator('.local-interval-suffix')).toHaveText('T');
+  await expect(root.locator('.ant-picker-suffix.local-interval-suffix')).toHaveText('T');
+  await expect(root.locator('.ant-picker-clear.local-interval-suffix')).toHaveText('C');
   await end(page).click();
 
   await expect(popup(page)).toHaveClass(/local-interval-popup/);

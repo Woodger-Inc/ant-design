@@ -924,7 +924,9 @@ the parent setting in full.
 or use an object with `clearIcon`, `disabled`, `label`, and `tabIndex`.
 Each omitted option inherits from the provider. `disabled: true` hides
 only the clear button. Its accessible name defaults to `locale.lang.clear`.
-The icon accepts the same content as `prefix`.
+The icon accepts the same content as `prefix`. The `suffix` semantic class
+and style apply to both the trailing icon and the clear button in all
+four date and time pickers.
 
 DatePicker and RangePicker resolve `suffix` before the existing
 `suffixIcon` alias. Both local props take priority over

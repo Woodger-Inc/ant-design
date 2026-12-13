@@ -45,6 +45,16 @@ async function typeInAuthoredEditor(page: Page, editor: Locator) {
   await expect(editor).toBeFocused();
 }
 type SourcePhase = Pick<(typeof sourceFacts.cases)[number]['first']['firstwrap'], 'cells' | 'locales'>;
+// The pinned 6.7.3 UMD inserts these labels after monthBeforeYear in both
+// picker families. Preserve the archived key order and format overrides.
+const columnLabels = {
+  hourSelect: 'Select an hour',
+  minuteSelect: 'Select a minute',
+  secondSelect: 'Select a second',
+  millisecondSelect: 'Select a millisecond',
+  meridiemSelect: 'Select a meridiem'
+};
+
 function sourceOptional(value: string | { $: string }) {
   if (typeof value === 'string') {
     return value;
@@ -83,9 +93,16 @@ async function assertSourceCells(page: Page, source: SourcePhase) {
     else {
       throw Error('Source cell must contain a temporal or scalar snapshot');
     }
-    const locale = source.locales.find(item => item.identity === original.localeIdentity)!;
-    expect(Object.keys(cell.locale)).toEqual(locale.ownKeys);
-    expect(cell.locale).toEqual(locale.plain);
+    const locale = source.locales.find(item => item.identity === original.localeIdentity);
+    if (!locale) {
+      throw new Error('Missing captured locale for cell ' + index);
+    }
+    const keys = locale.ownKeys.flatMap(key =>
+      key === 'monthBeforeYear' ? [key, ...Object.keys(columnLabels)] : [key]
+    );
+
+    expect(Object.keys(cell.locale)).toEqual(keys);
+    expect(cell.locale).toEqual({ ...locale.plain, ...columnLabels });
     expect(cell.today).toBe(original.today.temporal.iso);
     for (let previous = 0; previous < index; previous++) {
       expect(cell.todayIdentity === actual[previous].todayIdentity)
@@ -287,7 +304,7 @@ for (const owner of owners) {
     for (const cell of cells) {
       expect(cell.locale.fieldTimeFormat).toBe('HH:mm:ss');
       expect(cell.locale.fieldDateTimeFormat).toBe('YYYY-MM-DD HH:mm:ss');
-      expect(cell.locale).toEqual(source.formatOnly!.locales[0].plain);
+      expect(cell.locale).toEqual({ ...source.formatOnly!.locales[0].plain, ...columnLabels });
     }
   });
   if (datetime) test(`DatePicker calendar uses the panel time template ${owner}`, async ({ page }) => {

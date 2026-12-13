@@ -344,7 +344,8 @@ test('TimePicker combines source semantic layers, themes, RTL and nested config 
   await expect(root).toHaveCSS('outline-offset', '8px');
   await expect(root).toHaveAttribute('dir', 'rtl');
   await expect(root.locator('.local-time-prefix')).toHaveText('At');
-  await expect(root.locator('.local-time-suffix')).toHaveText('T');
+  await expect(root.locator('.ant-picker-suffix.local-time-suffix')).toHaveText('T');
+  await expect(root.locator('.ant-picker-clear.local-time-suffix')).toHaveText('C');
   await input(page).click();
 
   await expect(popup(page)).toHaveClass(/context-time-popup/);
