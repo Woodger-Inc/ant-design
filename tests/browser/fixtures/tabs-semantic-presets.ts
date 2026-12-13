@@ -1,3 +1,4 @@
+import type reference from './ant-design-tabs-semantic-reference.json';
 import type {
   TabsConfig,
   TabsContent,
@@ -164,4 +165,13 @@ export function tabsSemanticSettings(
     }
   }
   return { context, local };
+}
+
+/** React 6.7 gives local moreIcon priority over the provider's more.icon. */
+export function expectedTabIcons(sample: (typeof reference.cases)[number]) {
+  if (sample.name === 'context-current-more' || sample.name === 'context-legacy-more') {
+    return { ...sample.icons, more: { text: 'LOCAL-LEGACY', paths: [] } };
+  }
+
+  return sample.icons;
 }

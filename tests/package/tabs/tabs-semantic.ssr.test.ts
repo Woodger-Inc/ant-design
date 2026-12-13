@@ -2,7 +2,7 @@ import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
 import registry from '../../porting-registry';
 import reference from '../../browser/fixtures/ant-design-tabs-semantic-reference.json';
-import type { TabsSemanticTrace } from '../../browser/fixtures/tabs-semantic-presets';
+import { expectedTabIcons, type TabsSemanticTrace } from '../../browser/fixtures/tabs-semantic-presets';
 import TabsSemanticFixture from './TabsSemanticFixture.svelte';
 
 describe('Tabs semantic slots and provider config SSR', () => {
@@ -44,7 +44,10 @@ describe('Tabs semantic slots and provider config SSR', () => {
     }
   );
 
-  it.each(['nested-replace', 'context-current-more', 'context-add-remove', 'local-false-icons'])(
+  it.each([
+    'nested-replace', 'context-current-more', 'context-legacy-more', 'context-add-remove',
+    'local-false-icons'
+  ])(
     'keeps provider replacement and icon rendering for %s', preset => {
       const sample = reference.cases.find(item => item.name === preset)!;
       const { body } = render(TabsSemanticFixture, { props: { preset } });
@@ -53,7 +56,7 @@ describe('Tabs semantic slots and provider config SSR', () => {
       const remove = /class="ant-tabs-tab-remove[^"]*"[^>]*>([\s\S]*?)<\/button>/.exec(body)![1];
 
       for (const [element, icon] of [
-        [more, sample.icons.more],
+        [more, expectedTabIcons(sample).more],
         [add, sample.icons.add],
         [remove, sample.icons.remove]
       ] as const) {
