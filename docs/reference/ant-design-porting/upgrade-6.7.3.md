@@ -1,6 +1,6 @@
 # Ant Design React 6.6.8 to 6.7.3
 
-The reference for `@woodger/antd` 0.3.0 is
+The reference for `@woodger/antd` 0.2.3 is
 [Ant Design 6.7.3](https://github.com/ant-design/ant-design/tree/bf7ab6fd4f786344d96bc8b818e14bdb09150522).
 Applications keep their named imports from `@woodger/antd`. The Svelte package
 has no new runtime dependencies or entry points.
@@ -98,9 +98,9 @@ shimmer keyframes. See [source and regeneration instructions](readme.md).
 ## Compatibility
 
 The following names were part of the 0.2.2 public API. They still work in
-0.3.0 so applications can migrate one control at a time.
+0.2.3 so applications can migrate one control at a time.
 
-| Component | Existing code | Preferred in 0.3.0 |
+| Component | Existing code | Preferred in 0.2.3 |
 | --- | --- | --- |
 | Select, AutoComplete, Cascader, TreeSelect | `suffixIcon` | `suffix` |
 | Tabs | `more.visible`, `more.onVisibleChange` | `more.open`, `more.onOpenChange` |

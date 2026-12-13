@@ -77,7 +77,7 @@ Keep current replacements. Use the pinned Ant Design 6.7.3 and applicable
 dependencies to establish deprecation. API age and an internal legacy name
 alone are insufficient.
 
-For the 0.3.0 upgrade, the [compatibility table](upgrade-6.7.3.md#compatibility)
+For the 0.2.3 upgrade, the [compatibility table](upgrade-6.7.3.md#compatibility)
 lists the specific names published in 0.2.2 that remain available to existing
 callers after upstream deprecation. Use the current names in new code.
 
