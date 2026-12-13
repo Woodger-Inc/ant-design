@@ -1,10 +1,10 @@
 {
   "reference": {
-    "version": "6.6.8",
-    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
-    "archiveSha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
-    "source": "package/dist/antd.min.js",
-    "browser": "156.0.8078.4",
+    "version": "6.7.3",
+    "revision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
+    "archiveSha256": "f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488",
+    "source": "package/dist/antd.js",
+    "browser": "159.0.8154.58",
     "clock": "paused; 32ms after each step; source motion:false"
   },
   "cases": [
@@ -1349,85 +1349,29 @@
           },
           "snapshot": {
             "sup": true,
-            "text": "8901234567",
+            "text": "78",
             "title": "8",
             "focused": true,
             "digits": [
               {
                 "id": 2,
-                "transform": "translateY(900%)",
+                "transform": "translateY(-100%)",
                 "transition": "",
                 "height": "20px",
                 "units": [
-                  {
-                    "value": "8",
-                    "top": "-900%",
-                    "left": "0px",
-                    "position": "absolute",
-                    "current": false
-                  },
-                  {
-                    "value": "9",
-                    "top": "-800%",
-                    "left": "0px",
-                    "position": "absolute",
-                    "current": false
-                  },
-                  {
-                    "value": "0",
-                    "top": "-700%",
-                    "left": "0px",
-                    "position": "absolute",
-                    "current": false
-                  },
-                  {
-                    "value": "1",
-                    "top": "-600%",
-                    "left": "0px",
-                    "position": "absolute",
-                    "current": false
-                  },
-                  {
-                    "value": "2",
-                    "top": "-500%",
-                    "left": "0px",
-                    "position": "absolute",
-                    "current": false
-                  },
-                  {
-                    "value": "3",
-                    "top": "-400%",
-                    "left": "0px",
-                    "position": "absolute",
-                    "current": false
-                  },
-                  {
-                    "value": "4",
-                    "top": "-300%",
-                    "left": "0px",
-                    "position": "absolute",
-                    "current": false
-                  },
-                  {
-                    "value": "5",
-                    "top": "-200%",
-                    "left": "0px",
-                    "position": "absolute",
-                    "current": false
-                  },
-                  {
-                    "value": "6",
-                    "top": "-100%",
-                    "left": "0px",
-                    "position": "absolute",
-                    "current": false
-                  },
                   {
                     "value": "7",
                     "top": "",
                     "left": "",
                     "position": "",
-                    "current": true
+                    "current": false
+                  },
+                  {
+                    "value": "8",
+                    "top": "100%",
+                    "left": "0px",
+                    "position": "absolute",
+                    "current": false
                   }
                 ]
               }

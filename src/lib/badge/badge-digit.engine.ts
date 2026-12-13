@@ -3,7 +3,7 @@ interface BadgeDigitState {
   transform: string | undefined;
 }
 
-/** SingleNumber 6.6.8 plan with target units and container offsets in hundreds of percent. */
+/** SingleNumber plan with target units and container offsets in hundreds of percent. */
 export function getBadgeDigitState(
   originValue: string,
   originCount: number,

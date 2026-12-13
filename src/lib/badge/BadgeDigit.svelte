@@ -13,13 +13,18 @@
   let plan = $derived(getBadgeDigitState(value, count, previousValue, previousCount));
 
   $effect(() => {
+    // A stationary digit still needs the new count to choose the next scroll direction.
+    const nextCount = Math.abs(count);
     const nextValue = numericValue;
-    // The upstream effect depends only on value and captures the count from its render.
-    const nextCount = untrack(() => Math.abs(count));
-    const timer = setTimeout(() => {
-      previousValue = nextValue;
-      previousCount = nextCount;
-    }, 1000);
+    if (!plan.transform) {
+      // A sign or nonnumeric character is NaN. Repeated NaN writes retrigger the plan.
+      if (!Object.is(previousValue, nextValue)) previousValue = nextValue;
+      if (!Object.is(previousCount, nextCount)) previousCount = nextCount;
+      return;
+    }
+
+    // A new count or transitionend cancels the fallback for the previous target.
+    const timer = setTimeout(handleTransitionEnd, 1000);
     return () => clearTimeout(timer);
   });
 
