@@ -82,7 +82,7 @@ describe('Calendar date engine', () => {
     expect(value.format('YYYY-MM-DDTHH:mm:ss.SSSZ')).toBe('2024-03-31T12:34:56.789+02:00');
   });
 
-  it('restricts dates by inclusive timestamps and short-circuits the user predicate outside range', () => {
+  it('includes both boundary days and only calls disabledDate inside the range', () => {
     const start = dayjs.utc('2024-02-15T12:34:56.789Z');
     const end = start.add(10, 'day');
     const queried: string[] = [];
@@ -91,17 +91,21 @@ describe('Calendar date engine', () => {
       return value.date() === 20;
     };
 
-    expect(calendarDateDisabled(start.subtract(1, 'millisecond'), [start, end], disabledDate, date))
+    expect(calendarDateDisabled(start.subtract(1, 'day'), [start, end], disabledDate, date))
       .toBe(true);
+    expect(calendarDateDisabled(start.startOf('day'), [start, end], disabledDate, date)).toBe(false);
     expect(calendarDateDisabled(start, [start, end], disabledDate, date)).toBe(false);
     expect(calendarDateDisabled(start.date(20), [start, end], disabledDate, date)).toBe(true);
     expect(calendarDateDisabled(end, [start, end], disabledDate, date)).toBe(false);
-    expect(calendarDateDisabled(end.add(1, 'millisecond'), [start, end], disabledDate, date))
+    expect(calendarDateDisabled(end.endOf('day'), [start, end], disabledDate, date)).toBe(false);
+    expect(calendarDateDisabled(end.add(1, 'day'), [start, end], disabledDate, date))
       .toBe(true);
     expect(queried).toEqual([
+      '2024-02-15T00:00:00.000Z',
       '2024-02-15T12:34:56.789Z',
       '2024-02-20T12:34:56.789Z',
-      '2024-02-25T12:34:56.789Z'
+      '2024-02-25T12:34:56.789Z',
+      '2024-02-25T23:59:59.999Z'
     ]);
   });
 

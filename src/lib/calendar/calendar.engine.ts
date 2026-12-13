@@ -97,15 +97,25 @@ export function calendarSetYear<T>(
   return next;
 }
 
-// Checks validRange bounds before calling the consumer's disabledDate.
+// Calendar 6.7.3 includes both boundary days even when the grid keeps a different time.
 export function calendarDateDisabled<T>(
   value: T,
   range: [T, T] | undefined,
   disabledDate: ((value: T) => boolean) | undefined,
   date: GenerateConfig<T>
 ): boolean {
-  return !!(range && (date.isAfter(range[0], value) || date.isAfter(value, range[1])))
-    || !!disabledDate?.(value);
+  if (range) {
+    const [start, end] = range;
+
+    if (date.isAfter(start, value) && !calendarSameDate(value, start, date)) {
+      return true;
+    }
+    if (date.isAfter(value, end) && !calendarSameDate(value, end, date)) {
+      return true;
+    }
+  }
+
+  return !!disabledDate?.(value);
 }
 
 // Treats the month as unavailable when both endpoints are disabled.
