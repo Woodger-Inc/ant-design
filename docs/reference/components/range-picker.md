@@ -251,7 +251,8 @@ Clear retains the initiating `onClear` even when `onChange` replaces handlers.
 `components.input` receives `range: 'start' | 'end'` for each endpoint.
 Classes, mask, and form attributes go in attributes. StartInput and endInput
 bindings still expose HTMLInputElement. Connect a custom textarea through
-register. Replace OK through components.button. [Editor and button context](date-picker.md#editor-and-confirmation-button)
+register. Use `components.nowButton` for Today or Now and
+`components.okButton` for OK. [Editor and button context](date-picker.md#editor-and-confirmation-button)
 
 Both range calendars use the snippet for the current mode. Range identifies the
 active endpoint. The second calendar's pickerValue is shifted to the next

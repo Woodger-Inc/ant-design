@@ -4,7 +4,7 @@ import type { TimeRangePickerRuntimeProps } from './time-range-picker.types';
 const timeOnly = new Set([
   'hourStep', 'minuteStep', 'secondStep', 'millisecondStep', 'showHour', 'showMinute',
   'showSecond', 'showMillisecond', 'use12Hours', 'hideDisabledOptions', 'defaultOpenValue',
-  'changeOnScroll', 'suffixIcon', 'prefix', 'classNames', 'styles',
+  'changeOnScroll', 'suffix', 'suffixIcon', 'prefix', 'classNames', 'styles',
   'cellRender', 'panelRender', 'onPickerValueChange', 'onPanelChange', 'disabledDate',
   'onclick', 'onClick', 'onFocus', 'onBlur', 'onKeyDown', 'onfocus', 'onblur',
   'allowClear', 'status', 'placeholder', 'renderExtraFooter', 'disabledTime', 'mode', 'picker'

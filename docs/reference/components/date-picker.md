@@ -733,8 +733,8 @@ initial value. The consumer handles wire-format conversion,
 as upstream.
 
 DatePicker and RangePicker, including generated pickers, accept `error`,
-`warning`, `success`, `validating`, and `''` in `status`. Omission and `''`
-inherit the FormItem status. [Form status and feedback](../forms.md#status-and-feedback-icons)
+`warning`, `success`, `validating`, and `''` in `status`. Omit the prop to
+inherit the FormItem status or pass `''` to suppress the status class. [Form status and feedback](../forms.md#status-and-feedback-icons)
 
 Enter opens or commits valid input. ArrowDown moves focus
 to the calendar. Arrows, PageUp, PageDown, Home, and End
@@ -816,7 +816,9 @@ the default readonly field as in Ant Design React.
 <DatePicker components={{ input: editor }} />
 ```
 
-`components.button` replaces OK in a confirmation panel.
+`components.nowButton` replaces Today or Now. `components.okButton`
+replaces OK and takes priority over the existing `components.button` alias.
+All four pickers and the generated picker family accept these overrides.
 Pass `'button'` for a native button or a Snippet receiving
 `DatePickerButtonContext`. The context exposes `attributes`
 with `type="button"`, `disabled`, and `onclick`.
@@ -907,7 +909,7 @@ and time columns, and `body` styles the calendar. Week numbers
 are outside the `item` slot.
 
 `ConfigProvider.datePicker` supplies shared `classNames`,
-`styles`, `suffixIcon`, and `allowClear` for both fields and
+`styles`, `suffix`, and `allowClear` for both fields and
 `class`, `style`, and `variant` for single DatePicker.
 RangePicker takes plain `class`, `style`, `variant`, and
 `separator` from `ConfigProvider.rangePicker`. Classes combine.
@@ -917,16 +919,16 @@ omitted setting. An explicit object, including `{}`, replaces
 the parent setting in full.
 [Measured CSS object styles](../../../tests/browser/picker/picker-style.spec.ts)
 
-`allowClear` accepts a boolean or `{ clearIcon }`. The icon accepts the
-same content as `prefix`. The local
-value overrides the provider. When enabled, a local icon
-takes precedence and an omitted icon inherits. Clearing is
-enabled by default. The button retains an accessible name
-from the locale.
+`allowClear` defaults to `true`. Pass `false` to remove the clear button
+or use an object with `clearIcon`, `disabled`, `label`, and `tabIndex`.
+Each omitted option inherits from the provider. `disabled: true` hides
+only the clear button. Its accessible name defaults to `locale.lang.clear`.
+The icon accepts the same content as `prefix`.
 
-DatePicker and RangePicker support `suffixIcon`. The local prop
-overrides `ConfigProvider.datePicker.suffixIcon`. `true` or
-`undefined` shows the calendar and Form feedback.
+DatePicker and RangePicker resolve `suffix` before the existing
+`suffixIcon` alias. Both local props take priority over
+`ConfigProvider.datePicker.suffix` and its alias. `true` or an omitted
+suffix shows the calendar and Form feedback.
 `null`, `false`, and the empty string hide the entire suffix.
 Text, a number including 0, a snippet, or a nested readonly array replaces
 the generated suffix and feedback. TimePicker and TimeRangePicker

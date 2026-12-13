@@ -35,9 +35,9 @@ export interface DatePickerEditorContext {
 /** Replacement of a native editor or snippet with its own design. */
 export type DatePickerEditor = 'input' | 'textarea' | Snippet<[DatePickerEditorContext]>;
 
-/** Confirmation button attributes and label from the current locale. */
+/** Footer button attributes and label from the current locale. */
 export interface DatePickerButtonContext {
-  attributes: Pick<HTMLButtonAttributes, 'type' | 'disabled' | 'onclick'>;
+  attributes: Pick<HTMLButtonAttributes, 'type' | 'disabled' | 'class' | 'onclick'>;
   children: string;
 }
 
@@ -114,5 +114,10 @@ export type PickerModeFooter<Mode extends DatePickerMode> = {
 export interface DatePickerComponents<DateType extends object = Dayjs> extends Partial<Record<DatePickerPanelMode, DatePickerPanel<DateType>>> {
   /** In a solitary field and at both limits of the range. */
   input?: DatePickerEditor;
+  /** Replaces the current date or time action, including Today. */
+  nowButton?: 'button' | Snippet<[DatePickerButtonContext]>;
+  /** Replaces the confirmation action only. */
+  okButton?: 'button' | Snippet<[DatePickerButtonContext]>;
+  /** Compatibility fallback when okButton is omitted. */
   button?: 'button' | Snippet<[DatePickerButtonContext]>;
 }

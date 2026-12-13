@@ -2,7 +2,7 @@ import type { Dayjs } from 'dayjs';
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
 import type {
-  DatePickerMode, DatePickerMultipleProps, DatePickerProps, DatePickerTimeConfig
+  DatePickerAllowClear, DatePickerMode, DatePickerMultipleProps, DatePickerProps, DatePickerTimeConfig
 } from './date-picker.types';
 import type {
   PickerCellRender, PickerExtraFooter, PickerModeFooter, PickerPanelRender
@@ -80,8 +80,9 @@ export interface TimePickerConfig {
   variant?: DatePickerProps['variant'];
   classNames?: TimePickerConfigSemantic;
   styles?: TimePickerConfigSemantic<CSSStyle>;
+  suffix?: TimePickerContent;
   suffixIcon?: TimePickerContent | true;
-  allowClear?: boolean | { clearIcon?: TimePickerContent; };
+  allowClear?: DatePickerAllowClear;
 }
 
 /** Choosing time through the date adapter; date, UTC/timezone and accuracy are not serialized by the component. */
@@ -89,7 +90,7 @@ export interface TimePickerProps<
   Mode extends DatePickerMode = 'time', DateType extends object = Dayjs
 > extends Omit<
   DatePickerProps<DateType>,
-  'showTime' | 'allowClear' | 'onCalendarChange' | 'classNames' | 'styles'
+  'showTime' | 'onCalendarChange' | 'classNames' | 'styles'
     | 'onPanelChange' | 'onPickerValueChange' | 'disabledDate' | 'onChange'
     | 'prefix' | 'onclick' | 'mode' | 'multiple' | 'cellRender' | 'picker' | 'renderExtraFooter'
     | 'onFocus' | 'onBlur'
@@ -102,9 +103,6 @@ export interface TimePickerProps<
   previewValue?: false | 'hover';
   /** Select the nearest authorized unit via 300 ms after manual scrolling. */
   changeOnScroll?: boolean;
-  /** Default true; the object configures the clearing icon. */
-  allowClear?: boolean | { clearIcon?: TimePickerContent; };
-  suffixIcon?: TimePickerContent | true;
   prefix?: TimePickerContent;
   classNames?: TimePickerSemantic<DateType>;
   styles?: TimePickerSemantic<DateType, CSSStyle>;

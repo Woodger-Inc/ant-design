@@ -94,7 +94,15 @@ export interface DatePickerSlots<Value = string> {
 export type DatePickerSemantic<Props extends object = DatePickerProps, Value = string> =
   DatePickerSlots<Value> | ((info: { props: Props; }) => DatePickerSlots<Value> | undefined);
 
-export type DatePickerAllowClear = boolean | { clearIcon?: InputContent; };
+export type DatePickerAllowClear = boolean | {
+  clearIcon?: InputContent;
+  /** Hide the clear button without disabling the editor. */
+  disabled?: boolean;
+  /** Accessible button name. Defaults to the localized clear label. */
+  label?: string;
+  /** Tab order of the clear button, independent of the editor. */
+  tabIndex?: number;
+};
 
 /** Focus in the picker editor or within its popup panel. */
 export type DatePickerFocusEvent = FocusEvent & { currentTarget: EventTarget & HTMLElement; };
@@ -113,6 +121,8 @@ export interface DatePickerConfig {
   variant?: DatePickerProps['variant'];
   classNames?: DatePickerSemantic<DatePickerProps | DatePickerMultipleProps | RangePickerProps>;
   styles?: DatePickerSemantic<DatePickerProps | DatePickerMultipleProps | RangePickerProps, CSSStyle>;
+  suffix?: InputContent;
+  /** Compatibility alias. A local suffix takes precedence. */
   suffixIcon?: InputContent;
   allowClear?: DatePickerAllowClear;
 }
@@ -166,10 +176,12 @@ export interface DatePickerProps<DateType extends object = Dayjs> extends Omit<
   /** @defaultValue true */
   showNow?: boolean;
   size?: ComponentSize;
-  /** Visual status. An empty or omitted value inherits the FormItem status. */
+  /** Visual status. An omitted value inherits the FormItem status. An empty string suppresses it. */
   status?: FormValidateStatus;
   prefix?: InputContent;
   /** true and undefined show the calendar and Form feedback. null, false, and '' hide the suffix. */
+  suffix?: InputContent;
+  /** Compatibility alias. A local suffix takes precedence. */
   suffixIcon?: InputContent;
   /** Local styling overrides Form and ConfigProvider. Defaults to outlined. */
   variant?: 'outlined' | 'borderless' | 'filled' | 'underlined';

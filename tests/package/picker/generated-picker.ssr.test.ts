@@ -234,3 +234,31 @@ it.each(original.packets)('renders $profile.id through the generated public pick
     }
   }
 );
+
+it('applies suffix and clear settings to every generated field without leaking native props', () => {
+  const Picker = generatePicker(opaquePickerAdapter);
+  const value = opaqueDate('2024-06-15T13:10:18Z');
+  const end = opaqueDate('2024-06-23T14:26:40Z');
+  const options = {
+    suffix: 'Current',
+    suffixIcon: 'Previous',
+    allowClear: { clearIcon: 'Remove', label: 'Reset date', tabIndex: -1 }
+  };
+  const range: RangePickerProps<OpaquePickerDate> = { ...options, value: [value, end] };
+
+  const fields = [
+    render(Picker, { props: { ...options, value } }),
+    render(Picker.TimePicker, { props: { ...options, value } }),
+    render(Picker.RangePicker, { props: range }),
+    render(Picker.RangePicker, { props: { ...options, picker: 'time', value: [value, end] } })
+  ];
+
+  for (const { body } of fields) {
+    expect(body).toContain('Current');
+    expect(body).not.toContain('Previous');
+    expect(body).toContain('Remove');
+    expect(body).toMatch(/<button[^>]*aria-label="Reset date"/);
+    expect(body).toMatch(/<button[^>]*tabindex="-1"/);
+    expect(body).not.toMatch(/<input[^>]*\bsuffix(?:Icon)?=/i);
+  }
+});

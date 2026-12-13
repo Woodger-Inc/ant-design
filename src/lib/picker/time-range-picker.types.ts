@@ -31,7 +31,7 @@ export interface TimeRangePickerProps<
   Mode extends DatePickerMode = 'time', DateType extends object = Dayjs
 > extends Omit<
   RangePickerProps<DateType>,
-  'showTime' | 'allowClear' | 'disabledDate' | 'disabledTime'
+  'showTime' | 'disabledDate' | 'disabledTime'
     | 'onPickerValueChange' | 'onPanelChange' | 'prefix' | 'onclick'
     | 'onfocus' | 'onblur' | 'onFocus' | 'onBlur'
     | 'multiple' | 'placeholder' | 'renderExtraFooter' | 'classNames' | 'styles'
@@ -41,8 +41,6 @@ export interface TimeRangePickerProps<
   /** Fills only the panel and candidate OK; the single date refers to the start. */
   defaultOpenValue?: DateType | [DateType, DateType];
   changeOnScroll?: boolean;
-  allowClear?: boolean | { clearIcon?: TimePickerContent; };
-  suffixIcon?: TimePickerContent;
   prefix?: TimePickerContent;
   classNames?: TimeRangePickerSemantic<DateType>;
   styles?: TimeRangePickerSemantic<DateType, CSSStyle>;
