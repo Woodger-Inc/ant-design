@@ -10,8 +10,8 @@ export type CSSVariableToken = Partial<{
 
 /**
  * Reactive result of theme.useToken(). Call during component initialization. Read fields in
- * $derived or markup to retain the link to ConfigProvider. cssVar holds Ant Design 6.6.8's
- * transformed token rather than { prefix, key }.
+ * $derived or markup to retain the link to ConfigProvider. cssVar holds the transformed token.
+ * The CSS class in hashId depends on the reference version and the theme settings.
  */
 export interface ThemeTokenResult {
   readonly theme: DerivativeTheme;

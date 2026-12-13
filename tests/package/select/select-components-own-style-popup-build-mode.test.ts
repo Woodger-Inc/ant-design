@@ -1,10 +1,14 @@
 import { expect, it } from 'vitest';
 import { verifyOwnStylePopupClassNames } from '../../browser/select-components-own-style-init-assertions';
 
-// Exact recorded popup classes from both frozen ordinary owners in the own-style
-// Source corpus and Native second capture. No layout fixture or generated CSS.
-const dev = 'css-dev-only-do-not-override-1y106cm', prod = 'css-1y106cm';
-const source = ['ant-select-dropdown', 'select-icons', 'ant-select-css-var', dev, 'ant-select-dropdown-placement-bottomLeft'];
+// Compare the frozen 6.6.8 source against the current useToken hash without accepting arbitrary classes.
+const sourceDev = 'css-dev-only-do-not-override-1y106cm';
+const dev = 'css-dev-only-do-not-override-1rwa7y7';
+const prod = 'css-1rwa7y7';
+const source = [
+  'ant-select-dropdown', 'select-icons', 'ant-select-css-var', sourceDev,
+  'ant-select-dropdown-placement-bottomLeft'
+];
 const native = {
   select: ['popup', 'ant-select-dropdown', 'ant-select-css-var', 'ant-select-source-popup', 'ant-select-dropdown-placement-bottomLeft', 'select-icons', dev],
   autocomplete: ['popup', 'ant-select-dropdown', 'ant-select-css-var', 'select-icons', dev, 'ant-select-source-popup', 'ant-select-dropdown-placement-bottomLeft']
@@ -41,7 +45,7 @@ for (const control of ['select', 'autocomplete'] as const) {
     [swapped[0], swapped[1]] = [swapped[1], swapped[0]];
     const invalid = [production.map(name => name === prod ? 'css-otherhash' : name),
       production.map(name => name === prod ? 'css-dev-only-do-not-override-otherhash' : name),
-      production.map(name => name === prod ? 'unknown-1y106cm' : name),
+      production.map(name => name === prod ? 'unknown-1rwa7y7' : name),
       production.filter(name => name !== prod), [...production, prod], [...production, dev], swapped];
     for (const classes of invalid) {
       expect(() => verifyOwnStylePopupClassNames(
@@ -61,7 +65,7 @@ for (const control of ['select', 'autocomplete'] as const) {
 
     expect(() => verifyOwnStylePopupClassNames(
       production,
-      source.map(name => name === dev ? prod : name),
+      source.map(name => name === sourceDev ? 'css-1y106cm' : name),
       control,
       'Source PROD',
       'production'

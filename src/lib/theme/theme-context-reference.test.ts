@@ -50,13 +50,13 @@ function config(input: SerializedConfig): ThemeConfig {
   };
 }
 
-describe('Ant Design 6.6.8 official UMD ConfigProvider/useToken conformance', () => {
+describe('Ant Design 6.7.3 official UMD ConfigProvider/useToken conformance', () => {
   it('uses the pinned source artifact and public hook output', () => {
     expect(reference.reference).toMatchObject({
-      version: '6.6.8',
-      revision: '984592267de88fbf9cdaecc96a56629e721c709d',
-      archiveSha256: '8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa',
-      source: 'package/dist/antd.min.js'
+      version: '6.7.3',
+      revision: 'bf7ab6fd4f786344d96bc8b818e14bdb09150522',
+      archiveSha256: 'f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488',
+      source: 'package/dist/antd.js'
     });
     expect(reference.cases).toHaveLength(23);
   });
