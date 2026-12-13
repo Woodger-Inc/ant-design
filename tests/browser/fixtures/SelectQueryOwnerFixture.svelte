@@ -1,6 +1,6 @@
 <script lang="ts">
   import { flushSync, untrack } from 'svelte';
-  import { Select } from '@woodger/antd';
+  import { Select, type SelectSuffixInfo } from '@woodger/antd';
 
   let { mode, editor, reaction }: { mode: string; editor: string; reaction: string } = $props();
   type Option = { value: string; label: string; marker: number };
@@ -8,7 +8,15 @@
   type OptionOutput = Partial<Option> | Partial<Option>[] | undefined;
   const Field = Select<string, 'multiple' | 'tags' | undefined, Option>;
   const fieldMode = $derived(mode === 'single' ? undefined : mode === 'tags' ? 'tags' : 'multiple');
-  let value = $state<Model>(untrack(() => fieldMode ? ['alpha'] : 'alpha'));
+  let value = $state<Model>(untrack(() => {
+    if (reaction === 'tag-metadata') return [];
+    return fieldMode ? ['alpha'] : 'alpha';
+  }));
+  let acceptedQuery = $state('');
+  const searchValue = $derived.by(() => {
+    if (reaction === 'clear-max-count') return 'draft';
+    if (reaction === 'controlled-choice') return acceptedQuery;
+  });
   let revision = $state(0);
   let mounted = $state(true);
   let applied = false;
@@ -21,6 +29,11 @@
     { value: 'beta', label: 'Beta', marker: revision }
   ]);
   const handlers = $derived(callbacks(revision));
+
+  /** Exposes the current public suffix metadata without counting renderer calls. */
+  function suffix(info: SelectSuffixInfo) {
+    return JSON.stringify([info.searchValue, info.open, info.focused]);
+  }
 
   /** Commit new props at the named callback boundary while the gesture is running. */
   function updateOwner(boundary: 'clear' | 'change' | 'search' | 'value' | 'open', query?: string) {
@@ -64,6 +77,7 @@
       },
       onSearch(query: string) {
         events.push(['search', ownerRevision, query]);
+        if (reaction === 'controlled-choice') acceptedQuery = query;
         updateOwner('search', query);
       },
       onClear() {
@@ -108,10 +122,11 @@
     onDeselect={handlers.onDeselect}
     onBlur={handlers.onBlur}
     onbeforeinput={reaction === 'type-cancel-beforeinput' ? event => event.preventDefault() : undefined}
+    suffix={reaction === 'tag-metadata' || reaction === 'controlled-choice' ? suffix : undefined}
     showSearch={{
-      filterOption: false,
+      filterOption: reaction === 'tag-metadata' ? undefined : false,
       onSearch: handlers.onSearch,
-      searchValue: reaction === 'clear-max-count' ? 'draft' : undefined
+      searchValue
     }}
     components={editor === 'component' ? { input: 'input' } : undefined}
   />

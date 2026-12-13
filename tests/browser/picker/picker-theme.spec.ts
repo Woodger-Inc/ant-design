@@ -34,11 +34,15 @@ for (const sample of reference.cases) {
 
   for (const [mode, expected] of Object.entries(sample.popups)) {
     test(`Picker ${mode} popup theme matches source for ${sample.name}`, async ({ page }) => {
+      // The reference has only the control's 16px inset. An extra page gutter reduces
+      // the space available to calendars with no explicit cell width.
+      await page.locator('main').evaluate(main => { main.style.paddingInlineStart = '0'; });
       await page.getByLabel('Picker theme preset', { exact: true }).selectOption(sample.name);
       await page.getByLabel('Picker theme popup', { exact: true }).selectOption(mode);
-      await page.locator(`[data-picker-theme="normal"] [data-picker-input="${mode}"]`)
-        .scrollIntoViewIfNeeded();
+      const trigger = page.locator(`[data-picker-theme="normal"] [data-picker-input="${mode}"] .ant-picker`);
+      await trigger.scrollIntoViewIfNeeded();
 
+      expect(await trigger.evaluate(node => node.getBoundingClientRect().left)).toBe(16);
       await expect(page.locator('.theme-picker-popup')).toBeVisible();
 
       await expect.poll(() => page.evaluate(snapshotPickerThemePopup)).toEqual(expected);

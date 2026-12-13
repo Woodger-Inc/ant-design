@@ -312,6 +312,11 @@ resolved node. Client content mounts in its first selected host.
 If the owner creates a new destination with `open`, Drawer can
 replace a provisional panel before presenting the native dialog.
 Hydration moves the existing server panel and keeps its fields.
+Changing the host inside `afterOpenChange(true)` happens after that
+first opening has finished. Both React and Svelte create a new panel
+and report one opening in each host. The new panel owns focus and
+Escape restores the original opener.
+[Hydration and replacement](../../../tests/browser/drawer/drawer-focus-hydration.spec.ts) ·
 [Container timing](../../../tests/browser/drawer/drawer-container-timing.spec.ts) ·
 [First mount measurements](../../../tests/reference/ant-design-popup-mount-host-observation.json) ·
 [Prop update comparison](../../../tests/browser/dialog/dialog-container-update.spec.ts) ·
@@ -377,10 +382,16 @@ ancestor's border box. This also accounts for rounded corners set through
 stylesheet rules, including `calc()` and `min()` with instance variables.
 [React measurements of SVG instances](../../../tests/reference/ant-design-drawer-svg-instance-reference.json)
 
-For resources whose outlines are opaque to the Drawer, the browser applies
-the SVG clip when an affine mapping is available. A URL requiring projected
-text outlines or geometry from an external file can still leave the Drawer
-painted outside the author's clip. If the clip combines multiple
+A local dialog keeps SVG text and its positioned `tspan` runs in the active
+layer. The original SVG outside a modal dialog becomes inert, which can
+otherwise leave the painted text unclickable. Under perspective the browser
+clips small affine regions of the surface. It resolves an external SVG against
+the original border box, including `objectBoundingBox` units.
+[Mask clicks and live SVG paint](../../../tests/browser/dialog/dialog-svg-clip.spec.ts)
+
+Projection is approximate near a perspective horizon. Subdivision stops
+after five levels. External shapes extending outside the reference box and
+text on a path can still differ. If an SVG instance combines multiple
 shapes, contains nested clips, extends beyond the border, or the browser
 cannot measure SVG intersections,
 Drawer falls back to the bounds and available style values. In those cases

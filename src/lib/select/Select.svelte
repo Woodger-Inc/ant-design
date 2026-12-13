@@ -109,6 +109,7 @@
   import {
     createSelectEditorAutofocus, selectEditorAutofocus, selectEditorAutofocusAttributes
   } from './select-editor-focus.dom';
+  import { trackSelectEditorReplacement } from './select-editor-replacement.model.svelte';
 
   type RawValue = Value | string;
   type OptionValue = Mode extends 'tags' ? RawValue : Value;
@@ -303,6 +304,7 @@
   let reference = $derived(rootSlot ? selectComponentNativeElement(customRoot?.registration) : defaultReference);
   let control = $derived((rootSlot ? selectComponentInputElement(customRoot?.registration)
     : inputSlot ? selectComponentInputElement(customInput?.registration) : defaultControl) as HTMLInputElement | undefined);
+  const replacingEditor = trackSelectEditorReplacement(() => inputSlot, () => control);
   let rootContext = $derived(rootSlot ? componentRootContext() : undefined);
   let inputContext = $derived(inputSlot ? componentInputContext() : undefined);
   const componentInputStyle = createSelectComponentInputStyle();
@@ -1117,6 +1119,8 @@
     }
     focused = false;
     resetEditorKeyState();
+    if (replacingEditor(event)) return;
+
     const state = committedBlurState;
     const disabled = editorBlurDisabled;
     finishEditorBlurQuery(state);
@@ -1130,7 +1134,7 @@
     }
   }
   function componentPublicBlur(event: FocusEvent) {
-    if (componentDestroyed || editorBlurDisabled || isPopupEvent(event)) {
+    if (componentDestroyed || editorBlurDisabled || isPopupEvent(event) || replacingEditor(event)) {
       return;
     }
 
@@ -2521,6 +2525,8 @@
     const origin = tabKeyDown ? 'tab' : 'editor';
     focused = false;
     resetEditorKeyState();
+    if (replacingEditor(event)) return;
+
     const disabled = editorBlurDisabled;
     const next = event.relatedTarget;
     const state = committedBlurState;

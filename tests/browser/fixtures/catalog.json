@@ -2006,6 +2006,16 @@
     "root": "theme-tokens-fixture"
   },
   {
+    "id": "config-virtual",
+    "module": "./ConfigVirtualFixture.svelte",
+    "root": "config-virtual-fixture"
+  },
+  {
+    "id": "theme-factory-roots",
+    "module": "./ThemeFactoryRoots.svelte",
+    "root": "theme-factory-roots"
+  },
+  {
     "id": "theme-context",
     "module": "./ThemeContextFixtures.svelte",
     "root": "theme-context-fixture"
@@ -3927,6 +3937,11 @@
     "id": "select-components-modes",
     "module": "./SelectComponentsModesFixtures.svelte",
     "root": "select-components-modes-fixture"
+  },
+  {
+    "id": "choice-editor-replacement",
+    "module": "./ChoiceEditorReplacement.svelte",
+    "root": "choice-editor-replacement"
   },
   {
     "id": "select-components-modes-composite-safe",

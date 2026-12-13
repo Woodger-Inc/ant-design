@@ -420,3 +420,50 @@ test('the source clock switch passes an undefined format to a custom adapter', (
   expect(dayjsReopen?.fields).toEqual([['2024-06-15', true, 'opaque']]);
   expect(dayjs.errors).toEqual([]);
 });
+
+test('generatePicker keeps the accepted clock and event order across a calendar visit', async ({
+  page
+}) => {
+  const [strict, stock] = readPickerGeneratorTimeSwitch().passes[0];
+  const confirm = strict.steps.find(step => step.action === 'confirm');
+  if (!confirm) throw new Error('Missing clock confirmation in the adapter capture');
+
+  const confirmedCount = confirm.state.events.length;
+  await page.goto('/?fixture=generated-picker&profile=switch-time');
+  const editor = page.locator('#start');
+  const original = await editor.elementHandle();
+  const popup = page.locator('[data-picker-popup]');
+  const log = page.locator('#generated-events');
+
+  for (const [index, step] of stock.steps.entries()) {
+    const { action, state } = step;
+    if (action === 'switch-date' || action === 'switch-time') {
+      await page.locator('#switch-time').click();
+    }
+    else if (action === 'clear') {
+      await editor.hover();
+      await page.locator('[data-picker-clear]').click();
+    }
+    else if (action !== 'initial') {
+      await act(page, popup, action, false);
+    }
+
+    await expect(editor, action).toHaveValue(state.fields[0][0]);
+    expect(await editor.evaluate((node, old) => node === old, original), action).toBe(true);
+
+    // The strict React adapter fails on calendar reopen. Dayjs supplies the remaining
+    // visibility events. Keep comparing the opaque values emitted before that failure.
+    const strictEvents = strict.steps[index].state.events;
+    const events = JSON.parse(await log.innerText()) as unknown[][];
+    const confirmation = strictEvents.slice(0, confirmedCount);
+    expect(projectEvents(events.slice(0, confirmedCount), true, 'root-time'), action).toEqual(confirmation);
+    expect(events.map(event => event[0]), action).toEqual(state.events.map(event => event[0]));
+    expect(events.filter(event => event[0] === 'open'), action)
+      .toEqual(state.events.filter(event => event[0] === 'open'));
+    if (action === 'clear') {
+      expect(events.slice(-2)).toEqual([
+        ['calendar', null, '', { source: 'time' }], ['change', null, '']
+      ]);
+    }
+  }
+});

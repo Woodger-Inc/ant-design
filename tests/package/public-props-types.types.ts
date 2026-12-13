@@ -1,12 +1,14 @@
 import type { Snippet } from 'svelte';
 import { expectTypeOf } from 'vitest';
 import type {
-  AlertErrorBoundary, CascaderAutoProps, CascaderPanelAutoProps, CheckableTag, CheckableTagGroup,
+  AlertErrorBoundary, BreadcrumbItem, BreadcrumbMenuProps, CardProps, CascaderAutoProps,
+  CascaderPanelAutoProps, CheckableTag, CheckableTagGroup,
   CheckableTagGroupProps, CheckableTagProps, CheckboxOptionType,
-  DraggerProps, ErrorBoundaryProps, GetProp, GetProps, Image, LayoutSider, MentionProps, Mentions,
+  DraggerProps, DropdownMenuProps, DropdownProps, ErrorBoundaryProps, GetProp, GetProps, Image,
+  LayoutSider, MentionProps, Mentions,
   Menu, MenuItemProps, MessageArgsProps, MessageInstance, Modal, ModalFuncProps, ModalLocale,
   NotificationArgsProps, NotificationInstance, PlaceholderType, SiderProps, SubMenuProps, Table,
-  TableColumnProps, Tag, TagType, Timeline, TimelineItemProps, Tree, TreeNodeProps,
+  TableColumnProps, TabsProps, Tag, TagType, Timeline, TimelineItemProps, Tree, TreeNodeProps,
   TreeUseTreeConfig, UploadDragger, createTree
 } from '@woodger/antd';
 
@@ -17,6 +19,12 @@ expectTypeOf<PlaceholderType>().toEqualTypeOf<GetProp<typeof Image, 'placeholder
 expectTypeOf<CheckboxOptionType['value']>().toEqualTypeOf<string | number | boolean>();
 expectTypeOf<CheckboxOptionType<number>['value']>().toEqualTypeOf<number>();
 expectTypeOf<TimelineItemProps>().toEqualTypeOf<GetProp<typeof Timeline, 'items'>[number]>();
+
+// Card creates the items. Breadcrumb supplies the trigger and resolves command links.
+expectTypeOf<CardProps['tabProps']>().toEqualTypeOf<Partial<Omit<TabsProps, 'items'>> | undefined>();
+expectTypeOf<BreadcrumbItem['dropdownProps']>()
+  .toEqualTypeOf<Partial<Omit<DropdownProps, 'children' | 'menu'>> | undefined>();
+expectTypeOf<keyof BreadcrumbMenuProps>().toEqualTypeOf<keyof DropdownMenuProps>();
 
 type MenuEntry = GetProp<typeof Menu, 'items'>[number];
 expectTypeOf<MenuItemProps>().toEqualTypeOf<Extract<MenuEntry, { type?: 'item' }>>();

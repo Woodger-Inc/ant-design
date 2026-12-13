@@ -120,3 +120,81 @@ test('cancelling beforeinput at an ancestor also preserves the closed selection'
     events: [], revision: 0, model: 'alpha', query: 'Alpha', expanded: 'false', focused: true
   });
 });
+
+for (const mode of ['single', 'multiple', 'tags']) {
+  test(`Select keeps controlled search ownership through selection and close in ${mode}`, async ({
+    page
+  }) => {
+    await page.goto(`/select-query-owner.html?mode=${mode}&reaction=controlled-choice`);
+    const editor = page.locator('#owner-editor');
+    const suffix = page.locator('.ant-select-suffix');
+    const alpha = { value: 'alpha', label: 'Alpha', marker: 0 };
+    const beta = { value: 'beta', label: 'Beta', marker: 0 };
+    const single = mode === 'single';
+    const model = single ? 'beta' : ['alpha', 'beta'];
+    const selection = [
+      ['search', 0, 'be'], ['open', 0, true],
+      ['change', 0, model, single ? beta : [alpha, beta]], ['select', 0, 'beta', beta]
+    ];
+    await editor.focus();
+    await page.keyboard.insertText('be');
+
+    await page.locator('.ant-select-item-option').filter({ hasText: 'Beta' }).click();
+    await drainSelectSurface(page);
+
+    if (!single) {
+      await expect.poll(() => snapshot(page)).toEqual({
+        events: selection, revision: 0, model, query: 'be', expanded: 'true', focused: true
+      });
+      await editor.press('Escape');
+      await drainSelectSurface(page);
+    }
+
+    // A local searchValue owner keeps its text on close, even while the editor shows a label.
+    await expect(suffix).toHaveText(JSON.stringify(['be', false, true]));
+    await expect.poll(() => snapshot(page)).toEqual({
+      events: [...selection, ['open', 0, false]], revision: 0, model,
+      query: single ? 'Beta' : mode === 'tags' ? 'be' : '', expanded: 'false', focused: true
+    });
+  });
+}
+
+for (const timing of ['same task', 'settled']) {
+  test(`Select tags keeps the active raw option after Escape and Enter in ${timing} input`,
+    async ({ page }) => {
+      await page.goto('/select-query-owner.html?mode=tags&reaction=tag-metadata');
+      const editor = page.locator('#owner-editor');
+      const suffix = page.locator('.ant-select-suffix');
+      const raw = '  novel  ';
+      await editor.focus();
+      await page.keyboard.insertText(raw);
+      await expect(suffix).toHaveText(JSON.stringify([raw, true, true]));
+
+      if (timing === 'same task') {
+        await editor.evaluate(node => {
+          for (const key of ['Escape', 'Enter']) {
+            for (const type of ['keydown', 'keyup']) {
+              const event = new KeyboardEvent(type, { key, code: key, bubbles: true, cancelable: true });
+              node.dispatchEvent(event);
+            }
+          }
+        });
+      }
+      else {
+        await editor.press('Escape');
+        await drainSelectSurface(page);
+        await expect(suffix).toHaveText(JSON.stringify([raw, false, true]));
+        await editor.press('Enter');
+      }
+      await drainSelectSurface(page);
+
+      await expect(suffix).toHaveText(JSON.stringify(['', true, true]));
+      await expect.poll(() => snapshot(page)).toEqual({
+        events: [
+          ['search', 0, raw], ['open', 0, true], ['open', 0, false], ['open', 0, true],
+          ['change', 0, [raw], [{}]], ['select', 0, raw, {}]
+        ],
+        revision: 0, model: [raw], query: '', expanded: 'true', focused: true
+      });
+    });
+}

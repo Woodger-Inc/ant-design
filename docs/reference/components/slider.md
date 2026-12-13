@@ -471,8 +471,10 @@ and keeps the thumb's focus and tooltip description.
 [React measurements](../../../tests/reference/ant-design-slider-tooltip-host-observation.json) ·
 [Browser comparison](../../../tests/browser/slider/slider-tooltip-host.spec.ts)
 
-The rest of `SliderTooltipProps` remains in the migration audit.
-[Slider coverage](../ant-design-porting/status.md)
+Slider supplies the handle, formatted title and visibility, and sets the
+root slot class. It has no separate trigger wrapper. Use `formatter`,
+`open`, `rootClassName` and `styles` for these customizations.
+[Public tooltip options](../../../tests/package/delegated-popup-props.types.ts)
 
 Local `prefixCls` changes BEM classes for both modes, tracks,
 marks and dots, and handles. The empty string and `undefined`

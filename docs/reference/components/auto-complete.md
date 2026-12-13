@@ -312,6 +312,11 @@ and bypasses both editor renderers. The port uses string values.
 [Icon settings](select.md#icons-and-clearing) ·
 [Field replacement API](select.md#replacing-the-root-and-input)
 
+Replacing a focused `components.input` preserves the accepted text without
+an extra `onBlur`. The public `focus()` method follows the new editor.
+Setting the controlled value to `null` clears the replacement textarea.
+[Editor replacement and ref cleanup](../../../tests/browser/select/choice-editor-replacement.spec.ts)
+
 With components.input, the editor wrapper keeps at least one text line of
 height after typing and for a nonempty initial value. Set styles.content.minHeight
 for a different minimum. In React 6.6.8, an absolute editor without that setting

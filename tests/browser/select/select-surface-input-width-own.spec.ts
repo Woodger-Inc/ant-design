@@ -9,11 +9,19 @@ import { verifySelectSurfaceEventGraph } from '../select-surface-assertions';
 import { settleNativeInputWidthOwn, verifyNativeInputWidthOwn, type NativeInputWidthOwnOwner } from '../select-surface-input-width-own-native-assertions';
 
 test.use({ viewport: omissionGeometry.viewport });
-for (const original of selectSurfaceInputWidthOwnReference.cases) {
-  test(`Select preserves actual authored input width history for ${original.id}`, async (
-    { page },
-    testInfo
-  ) => {
+const scenarios = selectSurfaceInputWidthOwnReference.cases.flatMap(original => {
+  const cases = [{ original, clearQuery: false }];
+  if (original.id === 'select-surface-input-width-own-numeric20') {
+    cases.push({ original, clearQuery: true });
+  }
+  return cases;
+});
+
+for (const { original, clearQuery } of scenarios) {
+  const title = clearQuery
+    ? 'Select closes on removal after clearing the query across authored width changes'
+    : `Select preserves actual authored input width history for ${original.id}`;
+  test(title, async ({ page }, testInfo) => {
     const sample = inputWidthOwnSamples.find(sample => sample.id === original.id)!;
     const trace: unknown[] = [], failures: string[] = [];
     await page.goto('/?fixture=select-surface-omission');
@@ -96,11 +104,16 @@ for (const original of selectSurfaceInputWidthOwnReference.cases) {
         await page.mouse.move(0, 0);
         await verify(step, `${index}/${JSON.stringify(step.action)}`);
       }
+      if (clearQuery) {
+        await actSelectSurface(page, { type: 'fill', text: '' });
+        await drainSelectSurface(page);
+      }
       const beforeDispose = await capture.evaluate(value => value.read());
       const disposalState = await retained.evaluate(value => ({ focused: document.activeElement === value.editor,
         rootConnected: Boolean(value.root?.isConnected), editorConnected: Boolean(value.editor?.isConnected) }));
-      const focusedWidthUnmount = inputWidthOwnSamples.some(sample => sample.id === original.id) && beforeDispose.open
-        && disposalState.focused && disposalState.rootConnected && disposalState.editorConnected;
+      expect(disposalState).toEqual({ focused: true, rootConnected: true, editorConnected: true });
+      expect(beforeDispose.open).toBe(true);
+      expect(beforeDispose.query).toBe(clearQuery ? '' : 'WWWWWW');
       await capture.evaluate(value => value.dispose());
       await expect(page.locator('[data-surface-case]')).toHaveCount(0);
       await drainSelectSurface(page);
@@ -126,11 +139,12 @@ for (const original of selectSurfaceInputWidthOwnReference.cases) {
       expect(disposed.owner.alive).toBe(false);
       expect(disposed.owner.events.slice(0, beforeDispose.events.length)).toEqual(beforeDispose.events);
       expect(disposed.owner.rawEvents.slice(0, beforeDispose.rawEvents.length)).toEqual(beforeDispose.rawEvents);
+      // Removal cancels a deferred search close. An empty editor closes during connected blur.
       const extraEvents = disposed.owner.events.slice(beforeDispose.events.length);
       const extraRawEvents = disposed.owner.rawEvents.slice(beforeDispose.rawEvents.length);
-      expect(extraEvents.map(decodeSelectSurface)).toEqual(focusedWidthUnmount ? [['open', false]] : []);
-      expect(extraRawEvents.length).toBe(focusedWidthUnmount ? 1 : 0);
-      if (focusedWidthUnmount) {
+      expect(extraEvents.map(decodeSelectSurface)).toEqual(clearQuery ? [['open', false]] : []);
+      expect(extraRawEvents.length).toBe(clearQuery ? 1 : 0);
+      if (clearQuery) {
         verifySelectSurfaceEventGraph(extraRawEvents[0],
           createSelectSurfaceRecorder().raw(['open', false]), 'existing connected Native width input unmount close');
       }

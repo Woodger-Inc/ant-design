@@ -165,7 +165,9 @@ Fixtures are `?fixture=breadcrumb`, `?fixture=breadcrumb-theme`, and
 `?fixture=breadcrumb-config`. Unit, SSR, and Chromium tests cover routes,
 parameters, separators, Snippets, styles, menus, canceled navigation, and
 production hydration. The `breadcrumb` recipe extracts 21 rules without
-keyframes. The full Menu API remains in the migration scope.
+keyframes. Breadcrumb supplies the Dropdown trigger and menu.
+Its [nested menu options](../../../tests/package/public-props-types.types.ts)
+share the Dropdown menu keys, with route-aware items and click handlers.
 
 `prefixCls` sets the root, item, link, overlay, and separator classes.
 `undefined` and the empty string inherit `ConfigProvider.prefixCls`

@@ -134,7 +134,7 @@ outside this boundary. Successful SSR preserves DOM, focus, and selection
 on hydration, after which the fallback can be shown.
 
 Svelte uses the available JavaScript `Error.stack` in place of React's
-`componentStack`. React recovery diagnostics are pending. These framework
+`componentStack`. React recovery diagnostics are outside the port. These framework
 differences are separated from the official scenarios and SSR, hydration,
 and lifecycle tests. The shared ConfigProvider prefix is supported.
 [16 official scenarios](../../../tests/browser/fixtures/ant-design-alert-boundary-reference.json)

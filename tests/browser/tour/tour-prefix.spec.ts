@@ -21,6 +21,43 @@ for (const entry of reference.cases) {
   });
 }
 
+for (const prefix of ['ant-tour', 'guide']) {
+  test(`Tour keeps Button interaction colors on a primary panel with ${prefix}`, async ({ page }) => {
+    if (prefix === 'ant-tour') {
+      await page.goto('/?fixture=tour-theme');
+      await page.getByLabel('Tour theme preset', { exact: true }).selectOption('default');
+      await page.getByLabel('Tour theme mode', { exact: true }).selectOption('primary');
+    }
+    else {
+      await page.goto('/?fixture=tour-prefix');
+      await page.getByRole('combobox', { name: 'Tour prefix sample', exact: true })
+        .selectOption('primary');
+    }
+
+    const next = page.locator(`.${prefix}-next-btn`);
+    const colors = () => next.evaluate(node => {
+      const style = getComputedStyle(node);
+      return [style.color, style.borderTopColor, style.backgroundColor];
+    });
+    const idle = ['rgb(22, 119, 255)', 'rgba(0, 0, 0, 0)', 'rgb(255, 255, 255)'];
+    const background = 'rgb(240, 240, 240)';
+
+    await expect.poll(colors).toEqual(idle);
+    await next.hover();
+    await expect.poll(colors).toEqual(['rgb(64, 150, 255)', 'rgb(64, 150, 255)', background]);
+
+    await page.mouse.down();
+    try {
+      await expect.poll(colors).toEqual(['rgb(9, 88, 217)', 'rgb(9, 88, 217)', background]);
+    }
+    finally {
+      await page.mouse.move(0, 0);
+      await page.mouse.up();
+    }
+    await expect.poll(colors).toEqual(idle);
+  });
+}
+
 async function setPrefix(page: Page, value: string, local = false) {
   await page.getByRole('textbox', {
     name: local ? 'Local Tour prefix value' : 'Live Tour prefix value', exact: true

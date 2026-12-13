@@ -7,6 +7,31 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+## [0.2.2]
+
+### Added
+
+- Rate accepts ordered transform alternatives and CSSObject wrappers for
+  `theme.components.Rate.starHoverScale` on hover and keyboard focus.
+
+### Fixed
+
+- Tour keeps Button text and border colors on Next during hover and press
+  in primary panels, regardless of stylesheet order.
+- Date and time pickers avoid reading disposed state when a callback
+  removes the focused field or panel, including range selection.
+- FormItem keeps label column offsets in both directions and with custom
+  prefixes, regardless of the order in which Form and Grid styles load.
+- Select and AutoComplete preserve the query when replacing a focused
+  `components.input` editor. Replacement no longer emits a spurious blur
+  or submits an unfinished tag.
+- RangePicker applies changes to `disabledDate` to the retained calendar
+  and its Today or Now action without losing the displayed range context.
+- Upload keeps actions on the intended file when a picture card or circle is
+  too small to fit its controls.
+- Drawer and Modal respect SVG text and external clip paths on perspective
+  containers. Clicking outside the clip preserves the focused editor and selection.
+
 ## [0.2.1]
 
 ### Fixed

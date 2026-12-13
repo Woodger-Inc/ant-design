@@ -123,6 +123,10 @@ Card owns items, class, onChange, and tabBarExtraContent. Other supported
 tabProps pass through.
 This includes the overflow popup namespace in `tabProps.more.prefixCls`
 and the navigation direction in `tabProps.direction`.
+In [editable tabs](../../../tests/browser/card/card-tab-owner.spec.ts),
+resizing the card preserves the selected tab and its focus. Removing
+a hidden tab from More calls `tabProps.onEdit` with the tab key.
+The owner decides whether to update `tabList`.
 
 The top-level `activeTabKey` takes precedence over `tabProps.activeKey`,
 including when the top-level key is an empty string. Clicking another tab

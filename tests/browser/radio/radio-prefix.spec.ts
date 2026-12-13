@@ -98,3 +98,26 @@ for (const sample of ['vertical', 'vertical-badge']) {
     await expect.poll(async () => (await metrics()).slice(0, 2)).toEqual([canonical, canonical]);
   });
 }
+
+test('Badge-wrapped RadioButtons share one pixel at each horizontal join', async ({ page }) => {
+  await page.goto('/?fixture=radio-prefix');
+  await page.getByRole('combobox', { name: 'Radio prefix sample', exact: true }).selectOption('badge');
+  const group = page.locator('[data-radio-prefix-scope="normal"] .fixture-radio-group');
+  const borders = () => group.locator('label').evaluateAll(labels =>
+    labels.map((label, index) => {
+      const style = getComputedStyle(label);
+      const previous = labels[index - 1];
+      const overlap = previous
+        ? previous.getBoundingClientRect().right - label.getBoundingClientRect().left
+        : 0;
+      return [style.borderInlineStartWidth, style.borderInlineEndWidth, overlap];
+    })
+  );
+  const expected = [['1px', '1px', 0], ['1px', '1px', 1], ['1px', '1px', 1]];
+  await expect.poll(borders).toEqual(expected);
+
+  await group.getByText('Beta').click();
+
+  await expect(group.getByRole('radio', { name: 'Beta' })).toBeChecked();
+  await expect.poll(borders).toEqual(expected);
+});

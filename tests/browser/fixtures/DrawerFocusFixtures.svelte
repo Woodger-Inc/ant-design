@@ -12,9 +12,10 @@
   type Options = Pick<DrawerProps, 'autoFocus' | 'keyboard' | 'mask' | 'focusable'>;
 
   const profiles = new Map(reference.cases.map(({ profile }) => [profile.name, profile]));
-  let { initialProfile = 'default', initialOpen = false }: {
+  let { initialProfile = 'default', initialOpen = false, moveAfterOpen = false }: {
     initialProfile?: string;
     initialOpen?: boolean;
+    moveAfterOpen?: boolean;
   } = $props();
 
   let profile = $state.raw<Profile>(untrack(() => find(initialProfile)));
@@ -26,6 +27,7 @@
   let events = $state<Action[]>([]);
   let custom = $state<HTMLDivElement>();
   let shadow = $state.raw<ShadowRoot>();
+  let openingHosts = $state<string[]>([]);
   let shadowEnabled = $state(false);
   let extraOverlays = $state(false);
   let cover = $state(false);
@@ -33,9 +35,29 @@
   const getContainer = $derived.by<DrawerProps['getContainer']>(() => {
     if (shadowEnabled) return () => shadow ?? document.body;
     if (profile.container === 'inline') return false;
-    if (profile.container === 'custom') return () => custom ?? document.body;
+    if (moveAfterOpen && !openingHosts.length) return () => document.body;
+    if (moveAfterOpen || profile.container === 'custom') return () => custom ?? document.body;
     return undefined;
   });
+
+  /** Switches the destination from the first visibility callback, after the portal has committed. */
+  function settled(id: Id, next: boolean) {
+    events.push(['settled', id, next]);
+    if (!moveAfterOpen || id !== 'a' || !next) return;
+
+    const input = document.querySelector<HTMLInputElement>('#a-last');
+    if (!input) throw new Error('Missing hydrated Drawer input');
+
+    const host = input.closest('dialog')?.parentElement;
+    if (!host) throw new Error('Missing hydrated Drawer host');
+
+    openingHosts.push(host.id || host.localName);
+    if (openingHosts.length === 1) {
+      input.focus();
+      input.value = 'edited';
+      input.setSelectionRange(1, 4);
+    }
+  }
 
   function find(name: string) {
     const result = profiles.get(name);
@@ -94,7 +116,7 @@
     getContainer={first ? getContainer : undefined}
     destroyOnHidden
     onClose={() => events.push(['request', id])}
-    afterOpenChange={next => events.push(['settled', id, next])}
+    afterOpenChange={next => settled(id, next)}
   >
     <label>First {id}<input id={`${id}-first`} value="first" /></label>
     <label>Last {id}<input id={`${id}-last`} value="draft" /></label>
@@ -145,7 +167,8 @@
   <button type="button" data-testid="use-extra" onclick={() => { extraOverlays = true; }}>
     Use extra overlays
   </button>
-  <output data-testid="drawer-focus-events" hidden>{JSON.stringify(events)}</output>
+  <output data-testid="drawer-focus-events" data-opening-hosts={openingHosts.join(',')} hidden
+    >{JSON.stringify(events)}</output>
   <output data-testid="outside-clicks" hidden>{outsideClicks}</output>
   <div id="focus-shadow" {@attach installShadow}></div>
   <button id="before" type="button" onclick={() => { open = true; }}>Open focus drawer</button>

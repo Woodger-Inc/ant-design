@@ -449,6 +449,90 @@
         "samePanel": true,
         "hidden": true
       }
+    },
+    "plain": {
+      "opening": {
+        "geometry": {
+          "anchor": [
+            490,
+            920,
+            288,
+            32
+          ],
+          "popup": [
+            490,
+            788,
+            288,
+            128
+          ],
+          "size": [
+            288,
+            128
+          ],
+          "minWidth": 288,
+          "placement": "topLeft",
+          "range": null
+        },
+        "opacity": 0.625,
+        "phase": "author-fade-appear-active",
+        "samePanel": true
+      },
+      "settled": {
+        "geometry": {
+          "anchor": [
+            490,
+            920,
+            288,
+            32
+          ],
+          "popup": [
+            490,
+            788,
+            288,
+            128
+          ],
+          "size": [
+            288,
+            128
+          ],
+          "minWidth": 288,
+          "placement": "topLeft",
+          "range": null
+        },
+        "opacity": 1,
+        "phase": null,
+        "samePanel": true
+      },
+      "leaving": {
+        "geometry": {
+          "anchor": [
+            490,
+            920,
+            288,
+            32
+          ],
+          "popup": [
+            490,
+            788,
+            288,
+            128
+          ],
+          "size": [
+            288,
+            128
+          ],
+          "minWidth": 288,
+          "placement": "topLeft",
+          "range": null
+        },
+        "opacity": 0.625,
+        "phase": "author-fade-leave-active",
+        "samePanel": true
+      },
+      "hidden": {
+        "samePanel": true,
+        "hidden": true
+      }
     }
   }
 }

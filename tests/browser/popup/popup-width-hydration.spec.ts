@@ -194,13 +194,19 @@ for (const sample of popupWidthSamples.filter(sample => sample.live)) {
       }
       const last = source.steps.at(-1)!;
       expect(source.cleanup.callbacks).toEqual(last.view.events);
-      const events = popupWidthNativeView(last.view, sample.id, last.action as PopupWidthAction).events;
+      const finalView = popupWidthNativeView(last.view, sample.id, last.action as PopupWidthAction);
+      const events = finalView.events;
+      const focused = finalView.editor?.focused === true;
+      expect(await page.evaluate(() => window.popupWidthHydration!.query())).toBe(finalView.query);
+      expect(await page.evaluate(() => document.activeElement === window.popupWidthHydration!.editor))
+        .toBe(focused);
       expect(await page.evaluate(() => window.popupWidthHydration!.events())).toEqual(events);
       expect(await page.evaluate(() => window.popupWidthHydration!.editor.getAttribute('aria-expanded'))).toBe('true');
-      const focused = await page.evaluate(() => document.activeElement === window.popupWidthHydration!.editor);
-      // Exact 1fb Select/AutoComplete CSR baselines: connected blur closes their open owners.
-      // Source views/events above stay unchanged; this assertion covers the existing Native disposal.
-      const closesOnDispose = focused && (sample.family === 'select' || sample.family === 'auto-complete');
+
+      // Both Select owners retain the controlled query across reopening. Removing the
+      // field cancels their deferred close. AutoComplete still closes on connected blur.
+      if (sample.family === 'select') expect(finalView.query).toBe('Kept query');
+      const closesOnDispose = focused && sample.family === 'auto-complete';
       const disposedEvents = closesOnDispose ? [...events, ['open', false]] : events;
       await page.evaluate(async () => {
         const state = window.popupWidthHydration!;

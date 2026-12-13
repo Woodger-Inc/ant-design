@@ -179,8 +179,9 @@ wrapper checked class, so selected colors are absent on RadioButton.
 Raw UMD measurements are retained separately from the comparison
 with public `checked=true`. Svelte continues to reflect the actual
 checked state. The ineffective upstream Badge selector with
-`button-wrapper` is omitted from the new CSS template. Earlier
-geometry is retained for separate analysis.
+`button-wrapper` is omitted from the new CSS template. In both renderers,
+[horizontal Badge joins](../../../tests/browser/radio/radio-prefix.spec.ts)
+overlap two 1px borders by 1px before and after a selection change.
 
 `onChange` receives
 `{ target, nativeEvent, stopPropagation, preventDefault }`.
@@ -208,7 +209,7 @@ are preserved. These differ from React's arbitrary values, controlled
 state, and child Radio disabled precedence. Upstream Radio tokens
 and separate theme algorithms apply to Radio, RadioButton, and
 RadioGroup. Native-only themes keep their styling. Local and shared
-prefix CSS and Wave are included. React diagnostics and statics remain pending. The additional
+prefix CSS and Wave are included. React diagnostics and internal statics are outside the port. The additional
 fixture is `?fixture=radio-features`. [Browser tests](../../../tests/browser/radio/radio-features.spec.ts) ·
 [Package SSR tests](../../../tests/package/radio/radio-features.ssr.test.ts)
 

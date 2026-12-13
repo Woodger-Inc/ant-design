@@ -180,13 +180,17 @@ function connectPickerFocus(
 
   /** Native handlers on the selector and panel already receive local focus events. */
   function trackOwnedFocus(event: Event) {
-    if (!(event instanceof FocusEvent) || options.interactive === false) return;
+    if (!(event instanceof FocusEvent)) return;
 
     const path = event.composedPath();
     if (path.includes(popup) || path.includes(anchor)) return;
     // A focus move within a shadow root can stay there after relatedTarget retargeting.
     if (shadow && event.currentTarget === document && path.includes(shadow)) return;
     if (!isPopupFocusWithin(popup, path[0] ?? event.target)) return;
+
+    // Removing the editor can fire focusout after Svelte has paused its derived state.
+    // Only a separate owned portal needs the live visibility check.
+    if (options.interactive === false) return;
 
     if (event.type === 'focusin') {
       options.onOwnedFocus();

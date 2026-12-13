@@ -11,17 +11,31 @@
     direction: 'ltr' | 'rtl';
     layout?: FormProps<Record<string, unknown>>['layout'];
     form?: Pick<FormProps<Record<string, unknown>>, 'labelCol' | 'wrapperCol'>;
-    item?: Pick<FormItemProps, 'labelCol' | 'wrapperCol'>;
+    item?: Pick<FormItemProps, 'labelCol' | 'wrapperCol' | 'prefixCls'>;
     child?: Pick<FormItemProps, 'labelCol' | 'wrapperCol'>;
     nested?: boolean;
     nestedForm?: boolean;
   }
 
   let { initialCase = 'form-columns-576-ltr' }: { initialCase?: string } = $props();
+  const offsets: Sample = {
+    id: 'responsive-offset',
+    direction: 'ltr',
+    item: {
+      prefixCls: 'editor',
+      labelCol: { span: 5, offset: 1, order: 2, push: 1, md: { offset: 2 } },
+      wrapperCol: { span: 14, order: 1, pull: 1 }
+    }
+  };
   const model = createForm({ initialValues: { name: 'Alpha', inner: 'Beta' } });
   const inner = createForm({ initialValues: { inner: 'Beta' } });
   let selected = $state(untrack(() => initialCase));
-  let sample = $derived(reference.cases.find(({ sample }) => sample.id === selected)!.sample as Sample);
+  const samples = [...reference.cases.map(entry => entry.sample as Sample), offsets];
+  const sample = $derived.by(() => {
+    const entry = samples.find(candidate => candidate.id === selected);
+    if (!entry) throw new Error(`Unknown Form column sample: ${selected}`);
+    return entry;
+  });
 </script>
 
 {#snippet nestedField(nested = false)}
@@ -37,7 +51,7 @@
 <section id="form-columns-fixture" aria-label="Form columns">
   <label>Form columns sample
     <select bind:value={selected}>
-      {#each reference.cases as entry}<option value={entry.sample.id}>{entry.sample.id}</option>{/each}
+      {#each samples as entry}<option value={entry.id}>{entry.id}</option>{/each}
     </select>
   </label>
   <button type="button" onclick={() => {

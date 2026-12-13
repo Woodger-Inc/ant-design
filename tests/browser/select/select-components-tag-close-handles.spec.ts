@@ -1,4 +1,5 @@
 import { gzipSync } from 'node:zlib';
+import { strict as assert } from 'node:assert';
 import { test, expect } from '../test';
 import { drainSelectSurface } from '../select-surface-driver';
 import { selectTagCloseHandleSamples, selectTagCloseHandleGeometry } from '../select-components-tag-close-handles-cases.mjs';
@@ -63,6 +64,10 @@ for (const sample of [...selectTagCloseHandleSamples, ...cachedOptionSamples]) t
   }
 
   try {
+    // The handles never focus or edit this input. Its initial direction is browser-owned.
+    const direction = await page.evaluate(() => document.createElement('input').selectionDirection);
+    assert(direction === 'none' || direction === 'forward');
+
     await openTagCloseHandles(page, sample);
     if (sample.retentionSetup) {
       const before = await settleTagCloseHandles(page);
@@ -73,7 +78,7 @@ for (const sample of [...selectTagCloseHandleSamples, ...cachedOptionSamples]) t
       const actual = await settleTagCloseHandles(page);
       ledger = await readTagCloseHandleLedger(page);
       trace.push({ label, actual });
-      verifyTagCloseHandlePoint(actual, point, label, 'vite-hmr', identities);
+      verifyTagCloseHandlePoint(actual, point, label, 'vite-hmr', identities, direction);
       verifyTagCloseHandleLedger(ledger, source, point, label);
     };
     await observe(source.initial, 'initial');

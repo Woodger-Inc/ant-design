@@ -193,10 +193,10 @@ tokens. The native Popover uses the Popover API. The group adds no
 animations of its own.
 
 `AvatarGroupProps`, `AvatarGroupItem`, `AvatarGroupKey`,
-`AvatarGroupMax`, and `AvatarGroupLocale` are exported. Arbitrary
-replacements for Avatar and upstream Popover options still missing
-in Svelte Popover remain pending, including motion and full
-`React.memo` freezing of opaque Snippets. `id`, `forceRender`,
+`AvatarGroupMax`, and `AvatarGroupLocale` are exported. The group owns
+the overflow button. All other public Popover options, including
+motion, are available in `max.popover`. A mounted Snippet can
+still react to changes in its own closure while hidden. `id`, `forceRender`,
 `fresh`, and `zIndex` pass through. `forceRender` also prepares a hidden
 Snippet after mount, retaining lazy SSR and the subsequent
 destroy-or-retain lifecycle. The current `max.popover` type is derived

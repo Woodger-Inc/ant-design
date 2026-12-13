@@ -214,9 +214,10 @@ for (const sample of selectVirtualSamples.filter(sample => ['live', 'refs', 'sel
         expect(await page.evaluate(readSelectVirtualAriaIntegrity)).toBe(true);
         expect(await bindings()).toEqual(expectedBindings(actual.view.model, actual.view.query));
       }
-      expect(source.cleanup.callbacks).toEqual(source.steps.at(-1)!.view.events);
-      // Existing Native Select/AC connected blur closes the owner on focused disposal.
-      // The Source sequence above is complete before this independent Native lifecycle check.
+      const finalView = source.steps.at(-1)!.view;
+      expect(source.cleanup.callbacks).toEqual(finalView.events);
+
+      // Reopen after the reference sequence to exercise connected blur during disposal.
       await actSelectVirtual(
         page,
         { type: 'ref', method: 'focus', options: { preventScroll: true } }
@@ -224,7 +225,11 @@ for (const sample of selectVirtualSamples.filter(sample => ['live', 'refs', 'sel
       await actSelectVirtual(page, { type: 'open', value: true });
       const before = await settle(page);
       const events = before.view.events;
-      const disposedEvents = [...events, ['open', false]];
+      // A controlled Select with a draft defers dismissal. Unmount cancels that task.
+      const pendingSearch = sample.family === 'select' && finalView.query !== '';
+      const disposedEvents = pendingSearch ? events : [...events, ['open', false]];
+      expect(before.view.query).toBe(finalView.query);
+      expect(before.view.editor?.expanded).toBe('true');
       expect(await page.evaluate(() => document.activeElement === window.selectVirtualHydration!.editor)).toBe(true);
       await page.evaluate(async () => {
         const state = window.selectVirtualHydration!;

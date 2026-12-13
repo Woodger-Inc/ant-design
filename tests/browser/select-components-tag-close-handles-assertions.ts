@@ -371,7 +371,8 @@ export function verifyTagCloseHandleBodyAliases(
 export function verifyTagCloseHandleSelection(
   actual: TagCloseHandleDOMNode,
   source: TagCloseHandleDOMNode,
-  label: string
+  label: string,
+  initialDirection: 'none' | 'forward'
 ) {
   for (const node of [actual, source]) {
     assert.equal(node.tag, 'INPUT');
@@ -387,7 +388,7 @@ export function verifyTagCloseHandleSelection(
     }
   }
   assert.deepEqual(source.selection, [0, 0, 'forward'], label);
-  assert.deepEqual(actual.selection, [0, 0, 'none'], label);
+  assert.deepEqual(actual.selection, [0, 0, initialDirection], label);
 }
 export interface IdentityProof { pairs: Map<number, number>; reverse: Map<number, number>; previous?: {
   actual: NativePoint;
@@ -404,7 +405,8 @@ export function verifyTagCloseHandlePoint(
   source: TagCloseHandleSourcePoint,
   label: string,
   renderer: Renderer,
-  identities: IdentityProof
+  identities: IdentityProof,
+  initialDirection: 'none' | 'forward'
 ) {
   const privateRootStyles = nativeBoundary.rootStyles;
   assert(renderer === 'vite-hmr' || renderer === 'no-hmr');
@@ -506,7 +508,7 @@ export function verifyTagCloseHandlePoint(
       );
     }
     if (node.tag === 'INPUT') {
-      verifyTagCloseHandleSelection(current, node, label);
+      verifyTagCloseHandleSelection(current, node, label, initialDirection);
       for (const field of [current, node]) {
         assert.deepEqual(
           readSelectComponentsSSRFields(field.html).fields[0].attributes,
@@ -537,13 +539,10 @@ export function verifyTagCloseHandlePoint(
       contour = [comment, ...e.slice(0, -1), comment, comment, e.at(-1)!];
     }
     else if (node.tag === 'SPAN' && node.attributes.length === 0) {
-      contour = [...chars(
-        3 + hmr,
-        comment
-      ), e[0], ...chars(
-        3 + hmr,
-        empty
-      ), comment];
+      // The customTag snippet chooses the snippet or value renderer inside the wrapper.
+      // Its branch adds one marker pair around the rendered tag in both builds.
+      const markers = 4 + hmr;
+      contour = [...chars(markers, comment), e[0], ...chars(markers, empty), comment];
     }
     else if (has('ant-select-content-item-suffix')) {
       contour = [...chars(3, comment), e[0], ...chars(

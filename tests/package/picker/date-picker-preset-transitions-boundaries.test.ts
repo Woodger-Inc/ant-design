@@ -68,6 +68,9 @@ it('limits the measured initial caret direction boundary to the exact fresh unfo
   const original = readDatePickerPresetTransitionsInitial('date-only-hover-precision');
 
   expect(() => verifyDatePickerPresetTransitionCaret(initial, original, 'initial construction')).not.toThrow();
+  expect(() => verifyDatePickerPresetTransitionCaret(
+    initial, original, 'different direction from the blank control', 'forward'
+  )).toThrow();
   const sourceDirection = structuredClone(original);
   sourceDirection.input!.selection![2] = 'none';
 

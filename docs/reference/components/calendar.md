@@ -174,5 +174,5 @@ The native readonly Select shows the year label in the input. Upstream
 places it next to an empty search input. Native input value and selection
 are checked against their existing contract.
 
-React warnings and Select and Radio features yet to be ported are outside
-the verified scope of this stage.
+React development warnings are outside the port. The [Select](select.md)
+and [Radio](radio.md) guides cover the controls used in the calendar header.

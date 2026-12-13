@@ -1,5 +1,6 @@
 // Intersects clips in the dialog's coordinate space without adding wrappers around public content.
 import type { PopupPlanePoint } from '../popup/popup-plane.engine';
+import { paintDialogText, projectDialogSVG, type DialogSVGProjection } from './dialog-svg-projection.dom';
 import type { DialogWindow } from './dialog-clip-plane.dom';
 import { dialogReferenceBox, overflowRadii } from './dialog-overflow.dom';
 import {
@@ -18,6 +19,7 @@ export type DialogAuthoredClip = { url: string; } | { points: PopupPlanePoint[];
 
 export type DialogClipLayer = { points: readonly PopupPlanePoint[]; }
   | DialogClipOutlineGroup
+  | DialogSVGProjection
   | { value: string; extent: DialogClipBox; viewBox?: string; transform?: string; };
 
 export interface DialogClipping {
@@ -125,8 +127,46 @@ function paintDefinition(
   layer: DialogClipLayer,
   previous: string | undefined
 ) {
-  const { svg, root, rect, defs, nested } = definition;
+  const { svg, root, rect, defs, nested, tiles } = definition;
 
+  if ('url' in layer) {
+    svg.removeAttribute('viewBox');
+    setClipReference(root.clip, previous);
+    releaseNested(0);
+
+    let url = layer.url;
+    if (layer.text || layer.reference) {
+      const source = createClipResource(svg.ownerDocument);
+      nested.push(source);
+      defs.append(source.clip);
+      if (layer.text) paintDialogText(source.clip, layer.text);
+      if (layer.reference) {
+        // Resolve objectBoundingBox against the ancestor before sampling portions of it.
+        rect.removeAttribute('transform');
+        setRect(rect, layer.reference);
+        rect.style.clipPath = url;
+        source.clip.append(rect);
+      }
+      url = source.url;
+    }
+
+    // Reuse the sampling surface when the container moves with the dialog open.
+    let count = 0;
+    projectDialogSVG(layer, (box, transform) => {
+      const tile = tiles[count] ?? svg.ownerDocument.createElementNS(svgNamespace, 'rect');
+      tiles[count++] = tile;
+      setRect(tile, box);
+      tile.setAttribute('transform', transform);
+      tile.style.clipPath = url;
+    });
+    tiles.length = count;
+    if (root.clip.childElementCount !== count || tiles[0]?.parentNode !== root.clip) {
+      root.clip.replaceChildren(...tiles);
+    }
+    return;
+  }
+
+  tiles.length = 0;
   if ('value' in layer) {
     setClipReference(root.clip, previous);
     if (layer.viewBox) svg.setAttribute('viewBox', layer.viewBox);
@@ -217,7 +257,8 @@ function createDefinition(document: Document) {
   const rect = document.createElementNS(svgNamespace, 'rect');
   defs.append(root.clip);
   svg.append(defs);
-  return { svg, defs, root, rect, nested };
+  const tiles: SVGRectElement[] = [];
+  return { svg, defs, root, rect, nested, tiles };
 }
 
 /** Creates a separately addressable SVG union used by the dialog or by another clipping path. */

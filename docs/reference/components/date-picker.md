@@ -80,7 +80,9 @@ A popup opened by a control in the picker panel belongs to the picker,
 even when it mounts in a separate portal. Pressing inside that popup or
 moving focus to it keeps the panel open. Leaving it requests closure
 after focus settles. Focus callbacks on the selector and panel report
-native events from their own DOM.
+native events from their own DOM. If a callback removes the focused field,
+its final native blur stays local. The portal listener does not query the
+removed picker's visibility.
 [Outside press and owned focus comparison](../../../tests/reference/ant-design-picker-outside-press-reference.json)
 
 Disabling an open picker settles the draft through the same close rules.
@@ -642,10 +644,12 @@ transformation. These comparisons use the native `HTMLInput` focus and
 blur handlers and the third `onCalendarChange` argument `{source}`. The
 composite focus callbacks are checked in the [focus tests](../../../tests/browser/picker/picker-focus.spec.ts).
 Both pickers keep the visited popup mounted and hidden between openings.
-In 13 transition profiles, the initial unfocused
-caret at the end of the text has direction `none` in Svelte
-and `forward` in React. After interaction, direction is compared
-strictly. [Upstream preset captures](../../../tests/browser/fixtures/ant-design-date-picker-presets-source-manifest.json) ·
+The saved initial Svelte caret has direction `none`. React records `forward`.
+For the 13 transition profiles, the [browser test](../../../tests/browser/picker/date-picker-preset-transitions.spec.ts)
+checks the unfocused caret against a plain text input created before the picker
+loads. Its position must match the end of the original text. After interaction,
+the full selection must match the React capture.
+[Upstream preset captures](../../../tests/browser/fixtures/ant-design-date-picker-presets-source-manifest.json) ·
 [Transition captures](../../../tests/browser/fixtures/ant-design-date-picker-preset-transitions-source-manifest.json)
 
 Datetime column scroll persists between openings when values,
@@ -1017,8 +1021,12 @@ beside controls. SSR also checks `defaultOpen`, and browser
 tests check the shared prefix update.
 [Default styling comparison](../../../tests/browser/config-provider/prefix-default-styling.spec.ts)
 
-The registry tracks remaining events and upstream popup
-lifecycle. [Porting registry](../ant-design-porting/status.md)
+When a generated picker changes from time to date and back, opening
+and dismissing the calendar keeps the accepted time and editor.
+The [adapter comparison](../../../tests/browser/picker/generated-picker.spec.ts)
+uses the strict React adapter through confirmation and the Day.js
+control for the subsequent visit. React passes an undefined format
+to the strict adapter on calendar reopen, which removes the editor.
 
 ### Panel placement
 
@@ -1088,7 +1096,9 @@ An explicit `undefined` or empty string turns off the named transition.
 `ConfigProvider.theme.token.motion` set to `false` skips the active
 animation after preparing the panel.
 
-The range panels use their remeasured offsets throughout these effects.
+A field near the bottom of the viewport can flip from `bottomLeft` to
+`topLeft` before a custom fade starts. It keeps that placement through
+leave. The range panels use their remeasured offsets throughout these effects.
 The Ant Design 6.6.8 motion captures record a position change after appearance
 for the rotated and RTL range panels. The separate portal measurements show
 the range offsets after layout.

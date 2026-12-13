@@ -83,7 +83,14 @@
       defaultActiveKey: scenario?.defaultKey ?? 'gamma',
       animated: scenario ? false : undefined,
       onTabClick: key => { events.push(scenario ? ['click', revision, key] : ['click', key]); },
-      onChange: key => { events.push(['nested-change', key]); }
+      onChange: key => { events.push(['nested-change', key]); },
+      ...profile === 'editable' ? {
+        type: 'editable-card',
+        more: { trigger: 'click' },
+        onEdit(target, action) {
+          events.push([action, typeof target === 'string' ? target : 'button']);
+        }
+      } : {}
     } satisfies NonNullable<CardProps['tabProps']>;
   }
 </script>

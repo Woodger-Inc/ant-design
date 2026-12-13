@@ -50,7 +50,7 @@ export const datePickerPresetTransitionBoundaries = Object.freeze({
   headers: 'Compare actual month/year button leaf text separately; retain complete header text/HTML including whitespace',
   timeRows: 'Read actual Native column aria-label and button aria-label/text; Source data-type/data-value are never injected',
   pureProducers: 'Validate complete actual producer ledgers locally; do not synthesize Source calls or assert equal render multiplicity',
-  initialCaret: 'Only initial closed/alive owners with empty callback/action ledgers, BODY focus and an unfocused input collapsed at value.length have Native none versus Source forward direction; all later caret fields are strict',
+  initialCaret: 'A fresh, closed and unfocused editor must match the browser’s untouched text input. The saved Native capture has none and Source has forward. All later caret fields are strict.',
   providerLocale: 'Source uses its implicit English default; the Native ordinary caller explicitly supplies enUS while preserving the library default',
   producerArity: 'Native validation disabledTime receives exactly (actual Dayjs,start,{own from:undefined}) on its natural object receiver; the measured panel path keeps exactly one Dayjs argument. Both forms are observed in Source; pure call multiplicity remains independent',
   loading: 'ResourceTiming and asset/network loading remain raw renderer observations; browser-owned counters remain unmeasured/null'
@@ -615,11 +615,12 @@ function physicalFocus(point: NativePoint | SourcePoint, prefix: string) {
     value: attr(node, 'data-transition-value')
   };
 }
-// Compare selection endpoints independently of the displayed preset text.
+// The archived Svelte control reported none. A live browser supplies its own control measurement.
 export function verifyDatePickerPresetTransitionCaret(
   native: Pick<NativePoint, 'owner' | 'input' | 'activeElement'>,
   source: Pick<SourcePoint, 'owner' | 'input' | 'activeElement'>,
-  label: string
+  label: string,
+  initialDirection: 'none' | 'forward' = 'none'
 ) {
   const actual = native.input, original = source.input;
   assert(actual && original && actual.selection && original.selection);
@@ -641,7 +642,7 @@ export function verifyDatePickerPresetTransitionCaret(
       && input.selection[1] === (input.value as string).length;
   });
   if (fresh) {
-    assert.equal(actual.selection[2], 'none', label + '/measured Native initial HTML construction');
+    assert.equal(actual.selection[2], initialDirection, label + '/initial text input direction');
     assert.equal(
       original.selection[2],
       'forward',
@@ -658,7 +659,8 @@ export function verifyDatePickerPresetTransitionPoint(
   source: SourcePoint,
   sample: Sample,
   proof: DatePickerPresetTransitionProof,
-  label: string
+  label: string,
+  initialDirection?: 'none' | 'forward'
 ) {
   verifyDatePickerPresetTransitionsSourcePoint(source);
   verifyDatePickerPresetTransitionOwner(native.owner, source.owner, sample, proof, label);
@@ -689,7 +691,7 @@ export function verifyDatePickerPresetTransitionPoint(
   assert(Array.isArray(native.resourceTiming));
   assert.equal(native.input.value, source.input!.value, label + '/displayed input');
   assert.equal(native.input.focused, source.input!.focused, label + '/actual input focus');
-  verifyDatePickerPresetTransitionCaret(native, source, label);
+  verifyDatePickerPresetTransitionCaret(native, source, label, initialDirection);
   assert.equal(attr(native.input, 'id'), 'preset-field');
   assert.equal(attr(native.input, 'name'), 'retained-date');
   const invalid = attr(native.input, 'aria-invalid'), sourceInvalid = attr(

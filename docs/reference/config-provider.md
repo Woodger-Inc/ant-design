@@ -119,6 +119,22 @@ creating DOM containers. [Reference data](../../tests/browser/fixtures/ant-desig
 [Browser tests](../../tests/browser/popup/popup-prefix.spec.ts) ·
 [SSR tests](../../tests/package/popup/popup-prefix.ssr.test.ts)
 
+## Virtual lists
+
+With enough rows and a height limit, `virtual` controls how many rows stay mounted.
+A nested provider inherits the setting. Local booleans override it.
+
+| Component | Default | Local `virtual={undefined}` |
+| --- | --- | --- |
+| Tree, TreeSelect | On | Inherits the provider, even when it disables virtualization |
+| Select, AutoComplete | On | Restores the component default |
+| Listy | Off | Inherits the provider |
+| Table | Off | Uses its local default and ignores the provider |
+
+For Select, AutoComplete and TreeSelect, `popupMatchSelectWidth={false}`
+disables virtualization. Numeric zero leaves the setting in force.
+[Live provider comparison](../../tests/browser/config-provider/config-virtual.spec.ts)
+
 ## Reading size and disabled settings
 
 Call `ConfigProvider.useConfig()` when initializing a child component.
