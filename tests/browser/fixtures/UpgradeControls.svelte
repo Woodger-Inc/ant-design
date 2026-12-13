@@ -2,7 +2,7 @@
   import {
     Alert, BorderBeam, Button, Checkbox, CheckboxGroup, ConfigProvider, Divider, Form, FormItem,
     Input, InputNumber, InputOTP, RadioGroup, Slider, Statistic, Steps, Tag, Timeline, TypographyText,
-    Upload
+    ColorPicker, Dropdown, Tabs, Upload
   } from '@woodger/antd';
 
   const slots = (name: string) => () => ({
@@ -19,6 +19,11 @@
   let edits = $state(0);
   let fieldId = $state('custom-id');
   let focus = $state('');
+  let moreOpen = $state(false);
+  let requests = $state<string[]>([]);
+  const sections = Array.from({ length: 7 }, (_, index) => ({
+    key: String(index), label: 'Section ' + index
+  }));
 </script>
 
 <section id="upgrade-controls">
@@ -72,3 +77,32 @@
   ><button type="button">Select file</button></Upload>
   <output id="upload-focus">{focus}</output>
 </section>
+
+<ConfigProvider theme={{ token: { motion: false } }}>
+  <div style="width: 216px">
+    <Tabs items={sections} animated={false}
+      more={{
+        trigger: 'click',
+        open: moreOpen,
+        visible: true,
+        onOpenChange: next => requests.push(String(next)),
+        onVisibleChange: () => requests.push('legacy')
+      }}
+    />
+  </div>
+  <button type="button" onclick={() => { moreOpen = !moreOpen; }}>Toggle overflow</button>
+  <output id="requests">{requests.join(',')}</output>
+
+  <Dropdown trigger="click" autoFocus menu={{ items: [{ key: 'save', label: 'Save' }] }}
+    classNames={{ menu: 'wrapped-menu' }} styles={{ menu: { paddingTop: 13 } }}
+  >
+    {#snippet popupRender(origin)}<div id="wrapper">{@render origin?.()}</div>{/snippet}
+    <button type="button">Show commands</button>
+  </Dropdown>
+  <ColorPicker aria-label="Pick accent" classNames={{ popup: { container: 'palette-body' } }}
+    styles={() => ({
+      popupOverlayInner: { paddingTop: 12 },
+      popup: { container: { paddingTop: 17 } }
+    })}
+  />
+</ConfigProvider>

@@ -64,3 +64,36 @@ test('per-beam sizing, edit triggers and malformed link metadata stay independen
   await expect(page.locator('#upload-focus')).toHaveText('SPAN');
   await expect(page.getByRole('link', { name: 'doc.txt' })).toBeVisible();
 });
+
+test('current Tabs overflow props take precedence and the owner decides visibility', async ({ page }) => {
+  const more = page.locator('.ant-tabs-nav-more');
+  const popup = page.getByRole('listbox');
+  await expect(more).toBeVisible();
+  await expect(popup).toBeHidden();
+
+  await more.click();
+
+  await expect(page.locator('#requests')).toHaveText('true');
+  await expect(popup).toBeHidden();
+
+  await page.getByRole('button', { name: 'Toggle overflow' }).click();
+  await expect(popup).toBeVisible();
+  await more.click();
+
+  await expect(page.locator('#requests')).toHaveText('true,false');
+  await expect(popup).toBeVisible();
+});
+
+test('nested menu and palette styles reach the intended popup elements', async ({ page }) => {
+  await page.getByRole('button', { name: 'Show commands' }).click();
+
+  const menu = page.locator('#wrapper .wrapped-menu');
+  await expect(menu).toHaveRole('menu');
+  await expect(menu).toHaveCSS('padding-top', '13px');
+  await expect(menu.getByRole('menuitem', { name: 'Save' })).toBeFocused();
+  await page.keyboard.press('Escape');
+
+  await page.getByRole('button', { name: 'Pick accent' }).click();
+
+  await expect(page.locator('.ant-popover-container.palette-body')).toHaveCSS('padding-top', '17px');
+});
