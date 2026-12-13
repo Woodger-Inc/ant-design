@@ -48,6 +48,7 @@
     onPressEnter,
     onCompositionStart,
     onCompositionEnd,
+    rootClassName,
     class: className = '',
     style,
     classNames,
@@ -377,6 +378,7 @@
     resolvedSize && `${componentPrefix}-${resolvedSize}`,
     enterButton && `${componentPrefix}-with-button`,
     className,
+    rootClassName,
     config.inputSearch?.class,
     contextClasses?.root,
     localClasses?.root

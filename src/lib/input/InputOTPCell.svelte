@@ -6,7 +6,7 @@
 
   interface CellProps extends Pick<
     InputProps,
-    'size' | 'variant' | 'disabled' | 'status' | 'autoFocus' | 'autoComplete' | 'class' | 'style'
+    'aria-label' | 'aria-invalid' | 'size' | 'variant' | 'disabled' | 'status' | 'autoFocus' | 'autoComplete' | 'class' | 'style'
   > {
     index: number;
     otpPrefix: string;
@@ -39,6 +39,9 @@
 
   let text = $state(untrack(() => value));
   let alive = true;
+  let composing = false;
+  let composedValue: string | undefined;
+  let cancelComposition: (() => void) | undefined;
   const selections = new Set<() => void>();
 
   $effect(() => {
@@ -52,8 +55,27 @@
 
   onDestroy(() => {
     alive = false;
+    cancelComposition?.();
     selections.forEach(cancel => cancel());
   });
+
+  // Browsers can follow compositionend with an identical input event in the same frame.
+  function commitComposition(next: string) {
+    composing = false;
+    composedValue = next;
+    const view = inputElement?.ownerDocument.defaultView;
+    if (view) {
+      const frame = view.requestAnimationFrame(() => {
+        composedValue = undefined;
+        cancelComposition = undefined;
+      });
+      cancelComposition = () => view.cancelAnimationFrame(frame);
+    }
+    if (next !== value) {
+      const accepted = onCellInput(index, next);
+      if (alive) text = accepted;
+    }
+  }
 
   function syncSelection() {
     if (!alive) return;
@@ -95,15 +117,31 @@
   {/if}
   <Input
     {...attributes}
-    aria-label={`OTP Input ${index + 1}`}
     htmlSize={1}
     type={type ?? (mask ? 'password' : 'text')}
     inputmode={inputMode}
     bind:value={text}
     bind:inputElement
     class={[className, mask && `${otpPrefix}-mask-input`].filter(Boolean).join(' ')}
+    oncompositionstart={() => {
+      cancelComposition?.();
+      composedValue = undefined;
+      composing = true;
+    }}
+    oncompositionend={event => commitComposition(event.currentTarget.value)}
     oninput={event => {
-      const next = onCellInput(index, event.currentTarget.value);
+      if (composing || (event instanceof InputEvent && event.isComposing)) {
+        return;
+      }
+
+      const raw = event.currentTarget.value;
+      const duplicate = composedValue === raw;
+      composedValue = undefined;
+      if (duplicate) {
+        text = value;
+        return;
+      }
+      const next = onCellInput(index, raw);
       if (alive) text = next;
     }}
     onChange={event => {

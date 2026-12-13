@@ -1,5 +1,11 @@
 # InputNumber
 
+Set `allowClear` to show a clear button, or pass `{ clearIcon, tabIndex, label, disabled }`.
+Each missing field inherits `ConfigProvider.inputNumber.allowClear`.
+`disabled: true` removes the button. Clearing a number, including zero, requests
+`null` through `onChange` and `onValueChange`, then calls `onClear`. A function
+binding can reject the request and retain the number.
+
 InputNumber edits a `number | null` through `bind:value` and
 `onValueChange(value)`. Clearing returns `null`, and `0` remains a
 number. `defaultValue` is captured when a standalone control is

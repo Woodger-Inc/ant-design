@@ -13,8 +13,8 @@ test(
     const inputs = root.locator('input');
 
     await expect(inputs).toHaveCount(6);
-    await expect(inputs.first()).toHaveAccessibleName('OTP Input 1');
-    await expect(inputs.last()).toHaveAccessibleName('OTP Input 6');
+    await expect(inputs.first()).toHaveAccessibleName('Character 1 of 6');
+    await expect(inputs.last()).toHaveAccessibleName('Character 6 of 6');
     await expect(inputs.first()).toHaveAttribute('size', '1');
     await expect(inputs.first()).not.toHaveAttribute('maxlength');
     await expect(inputs.first()).not.toHaveAttribute('name');
@@ -171,7 +171,7 @@ test(
 );
 
 test(
-  'InputOTP reports sparse cells and does not delay input until compositionend',
+  'InputOTP commits sparse cells once when composition finishes',
   async ({ page }) => {
     const inputs = page.locator('.otp-field input');
 
@@ -181,10 +181,13 @@ test(
       input.dispatchEvent(new InputEvent('input', { bubbles: true, isComposing: true }));
     });
 
-    await expect(page.getByLabel('OTP events', { exact: true }))
-      .toHaveText('input:["","","","","","A"]');
+    await expect(page.getByLabel('OTP events', { exact: true })).toHaveText('');
+    await expect(inputs.nth(5)).toHaveValue('A');
 
-    await inputs.nth(5).dispatchEvent('compositionend');
+    await inputs.nth(5).evaluate((input: HTMLInputElement) => {
+      input.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true }));
+      input.dispatchEvent(new InputEvent('input', { bubbles: true }));
+    });
 
     await expect(page.getByLabel('OTP events', { exact: true }))
       .toHaveText('input:["","","","","","A"]');

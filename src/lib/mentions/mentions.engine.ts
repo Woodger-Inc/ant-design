@@ -113,7 +113,8 @@ export function getMentions(value = '', {
   split = ' '
 }: MentionsConfig = {}): MentionsEntity[] {
   const prefixes = typeof prefix === 'string' ? [prefix] : prefix;
-  return value.split(split).flatMap(part => {
+  const separator = split === ' ' ? /[ \r\n]+/ : split;
+  return value.split(separator).flatMap(part => {
     const token = prefixes.find(item => part.startsWith(item));
     const text = token === undefined ? '' : part.slice(token.length);
     return token !== undefined && text ? [{ prefix: token, value: text }] : [];

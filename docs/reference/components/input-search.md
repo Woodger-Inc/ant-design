@@ -1,5 +1,8 @@
 # InputSearch
 
+`rootClassName` applies to the outer search group. Use `classNames.input`
+to style the editor itself.
+
 InputSearch combines Input and a search button in SpaceCompact.
 [Public source declarations](../../../src/lib/input/input-search.types.ts)
 

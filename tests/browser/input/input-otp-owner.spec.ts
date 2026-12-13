@@ -30,7 +30,8 @@ async function snapshot(page: Page, includeBlur = false) {
 /** Replays native edits, arrow keys, focus and the public group ref. */
 async function interact(page: Page, action: string) {
   const [kind, index, argument] = action.split(':', 3);
-  const input = page.getByLabel(`OTP Input ${Number(index) + 1}`, { exact: true });
+  const total = await page.locator('#otp-owner-fixture .ant-otp-input-wrapper').count();
+  const input = page.getByLabel(`Character ${Number(index) + 1} of ${total}`, { exact: true });
   if (kind === 'focus') await input.focus();
   else if (kind === 'fill') await input.fill(argument);
   else if (kind === 'type') {

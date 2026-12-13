@@ -301,7 +301,9 @@ leaves change callbacks idle. [React editor measurements](../../../tests/browser
 [React measurements](../../../tests/browser/fixtures/ant-design-mentions-count-reference.json) · [Browser and hydration tests](../../../tests/browser/mentions/mentions-count.spec.ts)
 · [SSR and type tests](../../../tests/package/mentions/mentions.ssr.test.ts)
 
-`allowClear` accepts a boolean or `{ clearIcon, disabled }`. The icon can
+`allowClear` accepts a boolean or `{ clearIcon, disabled, tabIndex, label }`.
+Missing fields inherit provider settings. `disabled: true` removes the button.
+The icon can
 contain text, numbers, snippets, and nested readonly arrays. Clearing
 calls change with `''` and then `onClear`. The built-in clear glyph uses
 `ConfigProvider.iconPrefixCls`. Updating the namespace keeps the focused

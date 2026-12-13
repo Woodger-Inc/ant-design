@@ -48,7 +48,7 @@ test('Input.OTP hydrates the focused code cell and the original separator editor
     node.innerHTML = body;
   }, markup);
 
-  const cell = page.getByRole('textbox', { name: 'OTP Input 2', exact: true });
+  const cell = page.getByRole('textbox', { name: 'Character 2 of 4', exact: true });
   const draft = page.getByRole('textbox', { name: 'Gap draft 1', exact: true });
   await cell.focus();
   await cell.evaluate((input: HTMLInputElement) => input.setSelectionRange(0, 1));

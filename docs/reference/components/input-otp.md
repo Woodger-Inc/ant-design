@@ -1,7 +1,9 @@
 # InputOTP
 
 InputOTP splits a code across individual Input cells. The group uses role=group.
-Cells are named “OTP Input 1”, “OTP Input 2”, and so on by default.
+The first of six cells has the English name “Character 1 of 6”. The
+`locale.Input.otpCell` template accepts `${index}` (one-based) and `${total}`.
+Each cell receives `aria-invalid` when the group reports an error.
 [Props and settings](../../../src/lib/input/input-otp.types.ts)
 
 ```svelte
@@ -23,10 +25,11 @@ the tail. Formatter receives the full string with spaces for empty positions
 before truncation to length. Empty positions in the middle are preserved, and
 the empty tail is removed.
 
-OnInput runs for every native input with the array of cells. OnChange follows only
+`onInput` reports the array of cells after each committed edit. OnChange follows only
 for a full code that changed. Clearing, partial codes, and repeated events with
-the same full code leave onChange untouched. As upstream does, the component
-processes composing input immediately without a separate IME buffer. Prop changes
+the same full code leave onChange untouched. During IME composition the
+active cell holds the draft. The group commits it once on `compositionend` and
+ignores the matching trailing input event. Prop changes
 leave onInput and onChange untouched.
 
 A native edit uses the initiating render's formatter and cell count to patch

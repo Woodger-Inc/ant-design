@@ -67,9 +67,9 @@ describe('TextArea count', () => {
 describe('TextArea clear config', () => {
   it('keeps explicit false and inherits missing icon and disabled fields', () => {
     expect(resolveTextAreaClear(false, true)).toBe(false);
-    expect(resolveTextAreaClear(true, { clearIcon: 'context', disabled: true })).toEqual(
-      { clearIcon: 'context', disabled: true }
-    );
+    expect(resolveTextAreaClear(true, { clearIcon: 'context', disabled: true })).toBe(false);
+    expect(resolveTextAreaClear({ disabled: false }, { clearIcon: 0, disabled: true }))
+      .toEqual({ clearIcon: 0, disabled: false });
     expect(
       resolveTextAreaClear(
         { clearIcon: null, disabled: false },

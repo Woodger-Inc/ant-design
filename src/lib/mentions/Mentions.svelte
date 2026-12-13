@@ -141,7 +141,7 @@
   );
   let resolvedSize = $derived(size ?? compact?.size ?? config.componentSize);
   let resolvedStatus = $derived(
-    status || ('status' in itemStatus ? itemStatus.status : field?.status)
+    status ?? ('status' in itemStatus ? itemStatus.status : field?.status)
   );
   let clearConfig = $derived(resolveInputClear(allowClear, config.mentions?.allowClear));
   let hasAffix = $derived(Boolean(clearConfig || feedback.hasFeedback));
@@ -928,8 +928,8 @@
 {#snippet clearControl()}
   {#if clearConfig && text && !blocked && !readonly}<button data-ant-mentions-clear type="button" class={[
     `${componentPrefix}-clear ${componentPrefix}-clear-icon`, feedback.hasFeedback && `${componentPrefix}-clear-icon-has-suffix`
-  ]} aria-label={config.locale.clearText}
-    disabled={clearConfig.disabled} onpointerdown={event => event.preventDefault()} onclick={handleClear}>
+  ]} aria-label={clearConfig.label ?? config.locale.clearText}
+    tabindex={clearConfig.tabIndex} onpointerdown={event => event.preventDefault()} onclick={handleClear}>
     {#if clearConfig.clearIcon === undefined}
       <FeedbackIcon name="close-circle-filled" />
     {:else}

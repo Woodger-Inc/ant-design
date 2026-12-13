@@ -1,5 +1,6 @@
 import type { HTMLInputAttributes } from 'svelte/elements';
 import type { ComponentSize, RenderEmptyContent } from '../types';
+import type { InputAllowClear } from '../input/input-count.types';
 import type { InputVariant } from '../input/input.types';
 import type { FormValidateStatus } from '../form/form-error-list.types';
 import type { CSSStyle } from '../style/inline-style.types';
@@ -77,6 +78,8 @@ export interface InputNumberProps<Value extends InputNumberValue = number> exten
   status?: FormValidateStatus;
   variant?: InputVariant;
   readOnly?: boolean;
+  allowClear?: boolean | InputAllowClear;
+  onClear?: () => void;
   prefix?: InputNumberContent;
   suffix?: InputNumberContent;
   rootClassName?: string;
@@ -116,6 +119,7 @@ export interface InputNumberProps<Value extends InputNumberValue = number> exten
 
 /** Local semantic styles overlap config; config variant is inherited without local. */
 export interface InputNumberConfig {
+  allowClear?: boolean | InputAllowClear;
   class?: string;
   style?: CSSStyle;
   variant?: InputVariant;

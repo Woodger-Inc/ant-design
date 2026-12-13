@@ -54,6 +54,9 @@ describe('Mentions source text rules', () => {
     expect(getMentions('hello@bad @alice #team @', { prefix: ['@', '#'] })).toEqual(
       [{ prefix: '@', value: 'alice' }, { prefix: '#', value: 'team' }]
     );
+    expect(getMentions('hello\n@alice\r\n@bob')).toEqual([
+      { prefix: '@', value: 'alice' }, { prefix: '@', value: 'bob' }
+    ]);
     expect(getMentions('@one,@two', { split: ',' })).toEqual(
       [{ prefix: '@', value: 'one' }, { prefix: '@', value: 'two' }]
     );

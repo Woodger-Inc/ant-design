@@ -92,8 +92,15 @@ export function resolveInputClear(
   const own = typeof local === 'object' ? local : undefined;
   const inherited = typeof context === 'object' ? context : undefined;
 
+  const disabled = own?.disabled ?? inherited?.disabled;
+  if (disabled) {
+    return false;
+  }
+
   return {
+    label: own?.label ?? inherited?.label,
+    tabIndex: own?.tabIndex ?? inherited?.tabIndex,
     clearIcon: own?.clearIcon !== undefined ? own.clearIcon : inherited?.clearIcon,
-    disabled: own?.disabled ?? inherited?.disabled
+    disabled
   };
 }

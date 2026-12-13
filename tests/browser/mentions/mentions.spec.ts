@@ -134,7 +134,7 @@ test(
     await page.getByLabel('Disable mentions clear', { exact: true }).check();
 
     await expect(page.getByRole('button', { name: 'Очистить', exact: true }))
-      .toBeDisabled();
+      .toHaveCount(0);
 
     await page.getByLabel('Disable mentions clear', { exact: true }).uncheck();
     await page.getByRole('button', { name: 'Очистить', exact: true }).press('Enter');
