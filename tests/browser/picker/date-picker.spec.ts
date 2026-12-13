@@ -438,7 +438,7 @@ test(
   async ({ page }) => {
     await page.getByRole('combobox', { name: 'Calendar datetime', exact: true }).click();
 
-    const column = page.getByRole('list', { name: 'minute', exact: true });
+    const column = page.getByRole('list', { name: 'Select a minute', exact: true });
     const selected = column.getByRole('button', { name: '20 минут', exact: true });
 
     await expect.poll(async () => {
