@@ -61,11 +61,21 @@ for (const sample of datePickerPresetTransitionSamples) {
     }
 
     try {
+      const initial = readDatePickerPresetTransitionsInitial(sample.id);
+      const text = initial.input?.value;
+      assert(typeof text === 'string');
+      // Measure in the blank document before any picker code can run or change focus.
+      const direction = await page.evaluate(value => {
+        const control = document.createElement('input');
+        control.value = value;
+        return control.selectionDirection;
+      }, text);
+      assert(direction === 'none' || direction === 'forward');
+
       await openDatePickerPresetTransitions(page, sample);
       let actual = await settleDatePickerPresetTransitions(page);
       await attach('initial-complete-raw', actual);
-      verifyDatePickerPresetTransitionPoint(actual, readDatePickerPresetTransitionsInitial(sample.id),
-        sample, proof, 'initial');
+      verifyDatePickerPresetTransitionPoint(actual, initial, sample, proof, 'initial', direction);
       let previousOpen = actual.owner.open, closedIndex = 0;
       for (const [index, action] of sample.actions.entries()) {
         const original = readDatePickerPresetTransitionsStep(sample.id, index);

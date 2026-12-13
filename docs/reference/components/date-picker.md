@@ -642,10 +642,12 @@ transformation. These comparisons use the native `HTMLInput` focus and
 blur handlers and the third `onCalendarChange` argument `{source}`. The
 composite focus callbacks are checked in the [focus tests](../../../tests/browser/picker/picker-focus.spec.ts).
 Both pickers keep the visited popup mounted and hidden between openings.
-In 13 transition profiles, the initial unfocused
-caret at the end of the text has direction `none` in Svelte
-and `forward` in React. After interaction, direction is compared
-strictly. [Upstream preset captures](../../../tests/browser/fixtures/ant-design-date-picker-presets-source-manifest.json) ·
+The saved initial Svelte caret has direction `none`. React records `forward`.
+For the 13 transition profiles, the [browser test](../../../tests/browser/picker/date-picker-preset-transitions.spec.ts)
+checks the unfocused caret against a plain text input created before the picker
+loads. Its position must match the end of the original text. After interaction,
+the full selection must match the React capture.
+[Upstream preset captures](../../../tests/browser/fixtures/ant-design-date-picker-presets-source-manifest.json) ·
 [Transition captures](../../../tests/browser/fixtures/ant-design-date-picker-preset-transitions-source-manifest.json)
 
 Datetime column scroll persists between openings when values,
