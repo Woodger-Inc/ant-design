@@ -153,6 +153,41 @@ test('Cascader conducts parent checkboxes, keeps missing values and displays SHO
   await expect(tags(page)).toHaveText(['0', 'Japan', 'Hangzhou', 'Nanjing']);
 });
 
+test('Cascader keeps strict checks separate under both display strategies', async ({ page }) => {
+  await control(page, 'Multiple paths').check();
+  await control(page, 'Independent paths').check();
+  await button(page, 'Set missing path').click();
+  await input(page).click();
+  await row(page, 'Asia').click();
+
+  await expect(row(page, 'Japan')).toHaveAttribute('aria-checked', 'false');
+  await row(page, 'Japan').click();
+
+  await expect(owner(page)).toHaveText('[["missing",0],["asia"],["asia","japan"]]');
+  await expect(tags(page)).toHaveText(['0', 'Asia', 'Japan']);
+  await control(page, 'Show child paths').check();
+  await expect(tags(page)).toHaveText(['0', 'Asia', 'Japan']);
+
+  await input(page).click();
+  await row(page, 'Asia').locator('.ant-cascader-checkbox').click();
+  await expect(owner(page)).toHaveText('[["missing",0],["asia","japan"]]');
+  await expect(row(page, 'Asia')).toHaveAttribute('aria-checked', 'false');
+});
+
+test('CascaderPanel toggles only the requested path with checkStrictly', async ({ page }) => {
+  const panel = page.locator('.fixture-cascader-panel');
+  const asia = panel.getByRole('menuitemcheckbox', { name: 'Asia', exact: true });
+  await control(page, 'Multiple panel paths').check();
+  await control(page, 'Independent paths').check();
+
+  await asia.click();
+  await panel.getByRole('menuitemcheckbox', { name: 'Japan', exact: true }).click();
+  await expect(asia).toHaveAttribute('aria-checked', 'false');
+
+  await asia.locator('.ant-cascader-checkbox').click();
+  await expect(control(page, 'Panel value')).toHaveText('[["asia","japan"],["asia"]]');
+});
+
 test('Cascader expands multiple parent content without checking it and cleans a checked leaf', async ({ page }) => {
   await control(page, 'Multiple paths').check();
   await input(page).click();

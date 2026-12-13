@@ -125,6 +125,7 @@
     value,
     defaultValue,
     multiple,
+    checkStrictly = false,
     onChange,
     fieldNames,
     changeOnSelect = false,
@@ -252,10 +253,12 @@
   let isMultiple = $derived(Boolean(multiple));
   let internalValue = $state.raw<CascaderInternalPath[]>(untrack(() => cascaderRawValues(defaultValue)));
   let paths = $derived(value === undefined ? internalValue : cascaderRawValues(value));
-  let checks = $derived(cascaderChecks(paths, isMultiple, options, fields, index));
+  // Strict checks keep both a branch and its children in the display and change payload.
+  let strategy = $derived(isMultiple && checkStrictly ? undefined : showCheckedStrategy);
+  let checks = $derived(cascaderChecks(paths, isMultiple && !checkStrictly, options, fields, index));
   let displayPaths = $derived([
     ...checks.missing,
-    ...cascaderCheckedPaths(checks.checked, showCheckedStrategy, index)
+    ...cascaderCheckedPaths(checks.checked, strategy, index)
   ]);
   let searchLimitReached = $derived(
     !panel && isMultiple && isSelectCountReached(displayPaths.length, maxCount)
@@ -403,7 +406,7 @@
       fields,
       index,
       checks,
-      strategy: showCheckedStrategy,
+      strategy,
       multiple: isMultiple,
       onChange
     };

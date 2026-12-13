@@ -121,6 +121,19 @@ describe('Cascader paths and checks', () => {
     expect(checks(result).half).toEqual([key(['p'])]);
   });
 
+  it('keeps strict checks independent across branches, missing values and tag removal', () => {
+    const strict = checks([['p', 'a'], ['missing']], false);
+    expect(strict.half).toEqual([]);
+
+    const withParent = toggleCascader(['p'], strict, undefined, index);
+    expect(withParent).toEqual([['missing'], ['p', 'a'], ['p']]);
+
+    const both = checks(withParent, false);
+    expect(both.half).toEqual([]);
+    expect(toggleCascader(['p', 'a'], both, undefined, index)).toEqual([['missing'], ['p']]);
+    expect(toggleCascader(['missing'], both, undefined, index)).toEqual([['p', 'a'], ['p']]);
+  });
+
   it('removes missing values without changing remaining checks or publishing unknown nodes', () => {
     const result = toggleCascader(['missing'], checks([['missing'], ['p']]), 'SHOW_PARENT', index);
 

@@ -46,6 +46,7 @@
   let changeOnSelect = $state(false);
   let hover = $state(false);
   let childStrategy = $state(false);
+  let checkStrictly = $state(false);
   let customFields = $state(false);
   let custom = $state(false);
   let customTag = $state(false);
@@ -246,6 +247,7 @@
     <label><input type="checkbox" bind:checked={changeOnSelect} /> Select intermediate paths</label>
     <label><input type="checkbox" bind:checked={hover} /> Expand paths on hover</label>
     <label><input type="checkbox" bind:checked={childStrategy} /> Show child paths</label>
+    <label><input type="checkbox" bind:checked={checkStrictly} /> Independent paths</label>
     <label><input type="checkbox" bind:checked={customFields} /> Custom path fields</label>
     <label><input type="checkbox" bind:checked={custom} /> Custom path content</label>
     <label><input type="checkbox" bind:checked={customTag} /> Custom path tags</label>
@@ -313,7 +315,7 @@
       <div class="holder">
         {#if mounted}{#key instance}
           <Cascader bind:this={picker} bind:nativeElement bind:inputElement options={source}
-            {multiple} value={controlled ? value : undefined} {defaultValue} {onChange}
+            {multiple} {checkStrictly} value={controlled ? value : undefined} {defaultValue} {onChange}
             showSearch={searchEnabled ? {
               searchValue: controlledSearch ? searchValue : undefined,
               onSearch: searched, autoClearSearchValue: autoClear,
@@ -365,7 +367,7 @@
       onchange={() => { panelValue = []; }} /> Multiple panel paths</label>
     <label><input type="checkbox" bind:checked={panelMounted} /> Mount path panel</label>
     {#if panelMounted}<div class="panel">
-      <CascaderPanel options={initialOptions()} value={panelValue} multiple={panelMultiple}
+      <CascaderPanel options={initialOptions()} value={panelValue} multiple={panelMultiple} {checkStrictly}
         onChange={next => {
           panelValue = next ?? [];
           panelEvents = JSON.stringify(next) ?? 'undefined';

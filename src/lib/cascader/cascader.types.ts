@@ -119,6 +119,7 @@ interface CascaderSemanticState {
 export interface CascaderSemantic {
   props: CascaderSemanticState & {
     multiple?: boolean;
+    checkStrictly?: boolean;
     options?: readonly CascaderOptionData[];
     value?: CascaderValue<boolean, CascaderPathSegment>;
     open?: boolean;
@@ -255,6 +256,8 @@ export interface CascaderPanelProps<
   defaultValue?: CascaderSelection<OptionType, Multiple, ValueField>;
   /** @defaultValue false */
   multiple?: Multiple;
+  /** In multiple mode, keep each checked path independent and ignore showCheckedStrategy. */
+  checkStrictly?: boolean;
   /** Clearing yields undefined in single mode and an empty array in multiple mode. Missing options are preserved. */
   onChange?: (
     value: CascaderSelection<OptionType, Multiple, ValueField>

@@ -66,10 +66,15 @@ the current branch stays open. Changing the mode alone leaves the selection inta
 [Mode change measurements](../../../tests/reference/ant-design-cascader-mode-observation.json) ·
 [Browser tests](../../../tests/browser/cascader/cascader-mode.spec.ts)
 
-In multiple mode, selection propagates through enabled checkboxes only.
+In multiple mode, selection propagates through enabled checkboxes by default.
 `disabled` and `disableCheckbox` stop propagation. Display and
 `onChange` use `SHOW_PARENT` by default or `SHOW_CHILD`. The constants
 are exported as `CASCADER_SHOW_PARENT` and `CASCADER_SHOW_CHILD`.
+Set `checkStrictly` on Cascader or CascaderPanel to toggle each path
+independently. No ancestor becomes half-checked. Parent and child paths
+remain in the selection and in `onChange`, regardless of `showCheckedStrategy`.
+Single selection is unaffected.
+
 Clicking a parent's content opens a column, while its checkbox selects
 the branch. By default, single mode displays the entire path joined
 by ` / `, and multiple mode displays the last label. `maxTagCount`,
