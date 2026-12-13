@@ -2,7 +2,7 @@
 
 This snapshot covers all **202** open feature entries in the 62 affected target families
 of [@woodger/antd 0.2.1](https://github.com/woodger/antd/tree/0.2.1).
-The baseline is [Ant Design React 6.6.8](./upstream.md).
+The baseline is [Ant Design React 6.6.8](https://github.com/ant-design/ant-design/tree/984592267de88fbf9cdaecc96a56629e721c709d).
 The [registry](./registry.json) records 197 partial and five missing entries in scope.
 All are outside the required v1 subset. The excluded Icon and List families are omitted.
 

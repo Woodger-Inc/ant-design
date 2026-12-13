@@ -508,7 +508,9 @@ Pointer and keyboard actions retain their own triggers. A pointer press
 on a closed standard selector can request opening twice, through focus
 and through the press. A replacement root keeps its click toggle, which
 can close a popup just opened by focus. For ordinary native blur, the default
-editor reports the close before `onBlur`. Presses on the
+editor reports the close before `onBlur`. Returning focus immediately after
+`blur()` on an uncontrolled multiple Select does not undo that close.
+React 6.7.3 can leave the popup open in this sequence. Presses on the
 [popup padding](#mouse-boundary) defer the close until focus settles.
 An outside press that moves focus produces one close request. Blur caused by
 removing the field in that request's handler belongs to the same request.

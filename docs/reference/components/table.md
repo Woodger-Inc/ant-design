@@ -631,7 +631,7 @@ order and contents.
 
 On a collapsed tree of 127 matching records, four active filters
 with one selected value each call `onFilter` 508 times during SSR.
-Ant Design 6.6.8 makes 1,198,372 calls in this scenario. One root
+React 6.7.3 also makes 508 calls. React 6.6.8 made 1,198,372. One root
 row is visible in both implementations. [SSR regression](../../../tests/package/table/table-tree.ssr.test.ts)
 
 The header checkbox selects enabled descendants of roots on the

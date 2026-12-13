@@ -2,7 +2,7 @@
 
 This follow-up covers the [202 findings in the released package](review-0.2.1.md).
 These changes are part of [0.2.2](../../../CHANGELOG.md#022). The baseline is
-[Ant Design React 6.6.8](upstream.md). The original review remains a snapshot.
+[Ant Design React 6.6.8](https://github.com/ant-design/ant-design/tree/984592267de88fbf9cdaecc96a56629e721c709d). The original review remains a snapshot.
 
 Of the 202 entries, **30** moved from `partial` to `supported`. They cover one
 missing capability, three defect records and 26 requests for verification.

@@ -34,7 +34,7 @@
       "scope": "target",
       "scopeReason": "Автономный полный перенос: аудит текущего Button API с сохранением native loading v1.",
       "upstreamPath": "components/button",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Button",
@@ -51,12 +51,12 @@
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         },
         {
           "name": "@rc-component/motion",
           "range": "^1.4.0",
-          "referenceVersion": null
+          "referenceVersion": "1.4.0"
         }
       ],
       "priority": "p1",
@@ -107,7 +107,10 @@
         "tests/package/button/button-prefix-whitespace.ssr.test.ts",
         "tests/package/config-provider/prefix-text-boundaries.ssr.test.ts",
         "tests/browser/fixtures/PrefixTextBoundariesFixtures.svelte",
-        "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
+        "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md",
+        "tests/browser/config-provider/upgrade-controls.spec.ts",
+        "tests/reference/ant-design-upgrade-controls-6.7.3.json"
       ],
       "features": [
         {
@@ -120,7 +123,9 @@
             "tests/package/button/button.ssr.test.ts",
             "tests/browser/button/button.spec.ts",
             "tests/browser/button/button-hydration.spec.ts",
-            "tests/browser/fixtures/ant-design-button-hydration-reference.json"
+            "tests/browser/fixtures/ant-design-button-hydration-reference.json",
+            "tests/browser/config-provider/upgrade-controls.spec.ts",
+            "tests/reference/ant-design-upgrade-controls-6.7.3.json"
           ],
           "note": "Сохранён type=link как action без href и native disabled loading v1; href создаёт a с guard и исходными disabled tabIndex/href. Href выводит anchor-тип callback, прежний ButtonProps остаётся native. Нативные теги сохраняют SSR DOM и фокус при гидратации обеих форм, как React 6.6.8. В 18ed1f6f динамический тег вызывал focusout."
         },
@@ -290,7 +295,7 @@
       "scope": "target",
       "scopeReason": "Перенос актуальных FloatButton/Group/FloatButton.BackTop; deprecated самостоятельный BackTop исключён и удалён.",
       "upstreamPath": "components/float-button",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "FloatButton",
@@ -337,12 +342,12 @@
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         },
         {
           "name": "@rc-component/motion",
           "range": "^1.4.0",
-          "referenceVersion": null
+          "referenceVersion": "1.4.0"
         },
         {
           "name": "@ant-design/icons",
@@ -398,7 +403,8 @@
         "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
         "tests/browser/style/float-button-css-object.spec.ts",
         "tests/browser/fixtures/ant-design-float-button-css-object-reference.json",
-        "tests/package/style/float-button-css-object.ssr.test.ts"
+        "tests/package/style/float-button-css-object.ssr.test.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -653,7 +659,7 @@
       "scope": "excluded",
       "scopeReason": "The catalog documents the standalone @ant-design/icons package. Built-in glyphs belong to the antd components that render them and use ConfigProvider's icon namespace.",
       "upstreamPath": "components/icon",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [],
       "dependencies": [],
       "upstreamPackages": [],
@@ -661,7 +667,8 @@
       "effort": "unknown",
       "evidence": [
         "docs/reference/ant-design-porting/readme.md",
-        "docs/reference/config-provider.md"
+        "docs/reference/config-provider.md",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -683,7 +690,7 @@
       "scope": "target",
       "scopeReason": "Автономный перенос Typography 6.6.8: нативные варианты, decorations, копирование, редактирование и CSS/JS ellipsis с сохранением исходных состояний и ограничений.",
       "upstreamPath": "components/typography",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Typography",
@@ -735,7 +742,7 @@
         {
           "name": "@rc-component/input",
           "range": "~1.4.2",
-          "referenceVersion": null
+          "referenceVersion": "1.4.2"
         },
         {
           "name": "@rc-component/resize-observer",
@@ -745,7 +752,7 @@
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         }
       ],
       "priority": "p2",
@@ -818,7 +825,10 @@
         "docs/reference/components/typography.md",
         "tests/package/config-provider/prefix-text-boundaries.ssr.test.ts",
         "tests/browser/fixtures/PrefixTextBoundariesFixtures.svelte",
-        "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
+        "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md",
+        "tests/browser/config-provider/upgrade-controls.spec.ts",
+        "tests/reference/ant-design-upgrade-controls-6.7.3.json"
       ],
       "features": [
         {
@@ -1431,6 +1441,18 @@
             "docs/reference/components/tooltip.md"
           ],
           "note": "After measurement, the ellipsis Tooltip uses the direct actions while text truncation still determines availability."
+        },
+        {
+          "id": "shimmer",
+          "title": "Shimmer motion and wait times",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/typography/TypographyBlock.svelte",
+            "tests/browser/config-provider/upgrade-controls.spec.ts",
+            "tests/reference/ant-design-upgrade-controls-6.7.3.json"
+          ],
+          "note": "The duration accepts a single motion time or a motion and wait pair. An edit icon click only starts one edit when text activation is enabled too."
         }
       ]
     },
@@ -1441,7 +1463,7 @@
       "scope": "target",
       "scopeReason": "Перенос Divider 6.6.8 с сохранением структуры rail/content и существующих Svelte-соглашений.",
       "upstreamPath": "components/divider",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Divider",
@@ -1465,7 +1487,7 @@
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         }
       ],
       "priority": "p2",
@@ -1504,7 +1526,10 @@
         "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
         "tests/browser/style/content-css-object.spec.ts",
         "tests/browser/fixtures/ant-design-content-css-object-reference.json",
-        "tests/package/style/content-css-object.ssr.test.ts"
+        "tests/package/style/content-css-object.ssr.test.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md",
+        "tests/browser/config-provider/upgrade-controls.spec.ts",
+        "tests/reference/ant-design-upgrade-controls-6.7.3.json"
       ],
       "features": [
         {
@@ -1525,7 +1550,9 @@
           "requiredForV1": true,
           "evidence": [
             "tools/ant-design-css-recipes.json",
-            "tests/browser/divider/divider.spec.ts"
+            "tests/browser/divider/divider.spec.ts",
+            "tests/browser/config-provider/upgrade-controls.spec.ts",
+            "tests/reference/ant-design-upgrade-controls-6.7.3.json"
           ],
           "note": "Без явного size/componentSize сохраняются стандартные отступы 24px без подписи и 16px с подписью; явно заданный размер наследуется через вложенные ConfigProvider. ClassNames/styles поддерживают объект и callback; CSS-стили передаются строками по соглашению Svelte-библиотеки."
         },
@@ -1648,7 +1675,7 @@
       "scope": "target",
       "scopeReason": "Flex-компоновка без дополнительных обёрток; нативный или Svelte-корень с сохранением поведения 6.6.8.",
       "upstreamPath": "components/flex",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Flex",
@@ -1664,7 +1691,7 @@
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         }
       ],
       "priority": "p2",
@@ -1696,7 +1723,8 @@
         "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
         "tests/browser/fixtures/ant-design-flex-css-object-reference.json",
         "tests/browser/layout/layout-css-object.spec.ts",
-        "tests/package/layout/layout-css-object.ssr.test.ts"
+        "tests/package/layout/layout-css-object.ssr.test.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -1850,7 +1878,7 @@
       "scope": "target",
       "scopeReason": "24-колоночная Grid как основа адаптивных компонентов; Row/Col и управляемая модель breakpoints.",
       "upstreamPath": "components/grid",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Grid",
@@ -1892,7 +1920,7 @@
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         }
       ],
       "priority": "p1",
@@ -1933,7 +1961,8 @@
         "tests/package/grid/grid-col-prefix.ssr.test.ts",
         "tests/package/config-provider/prefix-text-boundaries.ssr.test.ts",
         "tests/browser/fixtures/PrefixTextBoundariesFixtures.svelte",
-        "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
+        "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -2109,7 +2138,7 @@
       "scope": "target",
       "scopeReason": "Layout и четыре нативных секции с Sider; основа дальнейших навигационных компонентов.",
       "upstreamPath": "components/layout",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Layout",
@@ -2157,7 +2186,7 @@
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         }
       ],
       "priority": "p1",
@@ -2211,7 +2240,8 @@
         "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
         "tests/browser/fixtures/ant-design-layout-css-object-reference.json",
         "tests/browser/layout/layout-css-object.spec.ts",
-        "tests/package/layout/layout-css-object.ssr.test.ts"
+        "tests/package/layout/layout-css-object.ssr.test.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -2343,9 +2373,10 @@
             "tests/browser/fixtures/LayoutSectionPrefixFixtures.svelte",
             "tests/browser/fixtures/layout-section-prefix-cases.ts",
             "tests/browser/fixtures/ant-design-layout-section-prefix-reference.json",
-            "tests/package/layout/layout-section-prefix.ssr.test.ts"
+            "tests/package/layout/layout-section-prefix.ssr.test.ts",
+            "docs/reference/ant-design-porting/upgrade-6.7.3.md"
           ],
-          "note": "Наблюдение для отдельного разбора: Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d, ConfigProvider theme.components.Layout с headerHeight=72 и footerPadding=\"14px 30px\" вокруг Header/Footer без Layout. Scope class есть, но component variables не объявлены: header height=22px, footer padding=0px; raw замеры находятся в standalone эталона. Svelte не повторяет потерю настройки: секции вне ближайшего Layout получают собственные variables. Внутри Layout сохранено исходное CSS-наследование, в том числе parent style; wrapper, native tags и legacy-only темы не меняются. Standalone fallback variables и border-box теперь доступны также в legacy light/dark/compact до hydration; marker не создаёт новых variables внутри Layout и сохраняет parent overrides. Парные default-role baselines и native prefix toggles защищают эту границу."
+          "note": "Наблюдение для отдельного разбора: Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d, ConfigProvider theme.components.Layout с headerHeight=72 и footerPadding=\"14px 30px\" вокруг Header/Footer без Layout. Scope class есть, но component variables не объявлены: header height=22px, footer padding=0px; raw замеры находятся в standalone эталона. Svelte не повторяет потерю настройки: секции вне ближайшего Layout получают собственные variables. Внутри Layout сохранено исходное CSS-наследование, в том числе parent style; wrapper, native tags и legacy-only темы не меняются. Standalone fallback variables и border-box теперь доступны также в legacy light/dark/compact до hydration; marker не создаёт новых variables внутри Layout и сохраняет parent overrides. Парные default-role baselines и native prefix toggles защищают эту границу. The same standalone measurements persist in 6.7.3, although Header and Footer now apply rootClassName."
         },
         {
           "id": "global-config",
@@ -2484,7 +2515,7 @@
       "scope": "target",
       "scopeReason": "Автономный полный перенос: измеряемая раскладка, responsive columns/gutters, fresh, CSS appear/leave и semantic config.",
       "upstreamPath": "components/masonry",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Masonry",
@@ -2509,7 +2540,7 @@
         {
           "name": "@rc-component/motion",
           "range": "^1.4.0",
-          "referenceVersion": null
+          "referenceVersion": "1.4.0"
         },
         {
           "name": "@rc-component/resize-observer",
@@ -2519,7 +2550,7 @@
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         }
       ],
       "priority": "p2",
@@ -2548,7 +2579,8 @@
         "docs/reference/components/masonry.md",
         "tests/browser/fixtures/ant-design-masonry-css-object-reference.json",
         "tests/browser/splitter/splitter-masonry-css-object.spec.ts",
-        "tests/package/splitter/splitter-masonry-css-object.ssr.test.ts"
+        "tests/package/splitter/splitter-masonry-css-object.ssr.test.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -2769,7 +2801,7 @@
       "scope": "target",
       "scopeReason": "Автономный полный перенос: Space core, затем Compact/Addon с контекстом поддержанных controls.",
       "upstreamPath": "components/space",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Space",
@@ -2797,7 +2829,7 @@
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         },
         {
           "name": "react",
@@ -2828,7 +2860,9 @@
         "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
         "tests/browser/fixtures/ant-design-space-css-object-reference.json",
         "tests/browser/layout/layout-css-object.spec.ts",
-        "tests/package/layout/layout-css-object.ssr.test.ts"
+        "tests/package/layout/layout-css-object.ssr.test.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md",
+        "src/lib/space/space.types.ts"
       ],
       "features": [
         {
@@ -3010,6 +3044,17 @@
             "tests/package/space/space-prefix.ssr.test.ts"
           ],
           "note": "Наблюдение для отдельного разбора: unmodified Ant Design 6.6.8 регистрирует local Space class=flow с global prefix=suite; вложенный inner provider с тем же local class оставляет Badge display:inline-block, поскольку CSS selector ищет suite-badge-not-a-wrapper. Fresh document с первой регистрацией flow под inner даёт display:block. Raw composite и fresh-page references сохранены. Native scope учитывает local и global prefixes, не воспроизводя зависимость от первого CSS registration."
+        },
+        {
+          "id": "stretch-alignment",
+          "title": "Cross-axis stretch alignment",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/space/space.types.ts",
+            "tests/browser/space/space.spec.ts"
+          ],
+          "note": "The public align union includes stretch, using the same Space alignment class as the published stylesheet."
         }
       ]
     },
@@ -3020,7 +3065,7 @@
       "scope": "target",
       "scopeReason": "Panel declarations and typed items, size constraints, mouse and touch drag, lazy previews, collapse, and SSR.",
       "upstreamPath": "components/splitter",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Splitter",
@@ -3055,7 +3100,7 @@
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         },
         {
           "name": "@ant-design/icons",
@@ -3097,7 +3142,8 @@
         "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
         "tests/browser/fixtures/ant-design-splitter-css-object-reference.json",
         "tests/browser/splitter/splitter-masonry-css-object.spec.ts",
-        "tests/package/splitter/splitter-masonry-css-object.ssr.test.ts"
+        "tests/package/splitter/splitter-masonry-css-object.ssr.test.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -3286,6 +3332,17 @@
             "tests/browser/splitter/splitter-prefix.spec.ts"
           ],
           "note": "Наблюдение для отдельного разбора: unmodified Ant Design 6.6.8 регистрирует CSS local class=panes под первым global namespace=suite. Вложенный prefix=inner с тем же local class задаёт --inner-splitter-bar-preview-offset:30px, но правило читает suite variable; computed transform:none. Fresh document с первой регистрацией panes под inner даёт matrix(1,0,0,1,30,0). Raw и fresh-page measurements сохранены. Native CSS selectors изолированы по local class и private namespace, поэтому не воспроизводят потерю preview смещения."
+        },
+        {
+          "id": "localized-controls",
+          "title": "Accessible names for collapse controls",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/splitter/Splitter.svelte",
+            "tests/browser/splitter/splitter.spec.ts"
+          ],
+          "note": "Both panel actions have localized names and custom icons can override the name. Touch cancellation ends the current drag."
         }
       ]
     },
@@ -3296,7 +3353,7 @@
       "scope": "target",
       "scopeReason": "Автономный полный перенос: Anchor items/Link, отслеживание scroll и интеграция с Affix.",
       "upstreamPath": "components/anchor",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Anchor",
@@ -3313,12 +3370,12 @@
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         },
         {
           "name": "scroll-into-view-if-needed",
           "range": "^3.2.1",
-          "referenceVersion": null
+          "referenceVersion": "3.2.1"
         }
       ],
       "priority": "p1",
@@ -3358,7 +3415,8 @@
         "docs/reference/components/anchor.md",
         "tests/package/config-provider/prefix-text-boundaries.ssr.test.ts",
         "tests/browser/fixtures/PrefixTextBoundariesFixtures.svelte",
-        "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
+        "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -3531,7 +3589,7 @@
       "scope": "target",
       "scopeReason": "Автономный полный перенос: навигационный путь, items, параметры, Snippet renderer и меню на готовом Dropdown.",
       "upstreamPath": "components/breadcrumb",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Breadcrumb",
@@ -3556,17 +3614,17 @@
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         },
         {
           "name": "@rc-component/menu",
           "range": "~1.6.3",
-          "referenceVersion": null
+          "referenceVersion": "1.6.3"
         },
         {
           "name": "@ant-design/cssinjs-utils",
           "range": "^2.1.3",
-          "referenceVersion": null
+          "referenceVersion": "2.1.3"
         }
       ],
       "priority": "p1",
@@ -3602,7 +3660,8 @@
         "docs/reference/components/breadcrumb.md",
         "tests/package/config-provider/prefix-text-boundaries.ssr.test.ts",
         "tests/browser/fixtures/PrefixTextBoundariesFixtures.svelte",
-        "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
+        "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -3815,7 +3874,7 @@
       "scope": "target",
       "scopeReason": "Ранее реализованный публичный API; проверяется текущее покрытие.",
       "upstreamPath": "components/dropdown",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Dropdown",
@@ -3833,7 +3892,7 @@
         {
           "name": "@rc-component/dropdown",
           "range": "~2.0.2",
-          "referenceVersion": null
+          "referenceVersion": "2.0.2"
         },
         {
           "name": "@rc-component/trigger",
@@ -3843,7 +3902,7 @@
         {
           "name": "@ant-design/cssinjs-utils",
           "range": "^2.1.3",
-          "referenceVersion": null
+          "referenceVersion": "2.1.3"
         }
       ],
       "priority": "unassigned",
@@ -3882,7 +3941,9 @@
         "tests/browser/fixtures/ant-design-dropdown-prefix-reference.json",
         "tests/browser/dropdown-prefix-metrics.ts",
         "tests/browser/dropdown/dropdown-prefix.spec.ts",
-        "tests/package/dropdown/dropdown-prefix.ssr.test.ts"
+        "tests/package/dropdown/dropdown-prefix.ssr.test.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md",
+        "tests/browser/config-provider/upgrade-controls.spec.ts"
       ],
       "features": [
         {
@@ -4421,6 +4482,18 @@
             "docs/reference/components/dropdown.md"
           ],
           "note": "The current animation field from rc-dropdown 1.0.3 selects CSS phases using the resolved Dropdown prefix and takes precedence over transitionName. Two equal 6.6.8 captures cover local and inherited prefixes, motion disabling, a live rename, retained and destroyed content, completion, and a translated portal. The popup applies the authored 12 px transform and settles at the anchor."
+        },
+        {
+          "id": "menu-root-styling",
+          "title": "Dropdown menu classes and styles",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/dropdown/Dropdown.svelte",
+            "tests/browser/dropdown/dropdown.spec.ts",
+            "tests/browser/config-provider/upgrade-controls.spec.ts"
+          ],
+          "note": "The menu slot applies to the menu inside the popup. Custom wrappers retain focus handling."
         }
       ]
     },
@@ -4431,7 +4504,7 @@
       "scope": "target",
       "scopeReason": "Первый этап Menu по Ant Design 6.6.8 и rc-menu 1.5.0: items, выбор, раскрытие, три режима, native links, клавиатура и контексты; overflow/motion и расширения отдельно.",
       "upstreamPath": "components/menu",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Menu",
@@ -4468,12 +4541,12 @@
         {
           "name": "@rc-component/menu",
           "range": "~1.6.3",
-          "referenceVersion": null
+          "referenceVersion": "1.6.3"
         },
         {
           "name": "@rc-component/motion",
           "range": "^1.4.0",
-          "referenceVersion": null
+          "referenceVersion": "1.4.0"
         },
         {
           "name": "@ant-design/fast-color",
@@ -4483,12 +4556,12 @@
         {
           "name": "@ant-design/cssinjs-utils",
           "range": "^2.1.3",
-          "referenceVersion": null
+          "referenceVersion": "2.1.3"
         },
         {
           "name": "@rc-component/trigger",
           "range": "^3.10.1",
-          "referenceVersion": null
+          "referenceVersion": "3.10.1"
         }
       ],
       "priority": "p1",
@@ -4535,7 +4608,8 @@
         "tests/browser/fixtures/ant-design-menu-prefix-reference.json",
         "tests/browser/menu-prefix-metrics.ts",
         "tests/browser/menu/menu-prefix.spec.ts",
-        "tests/package/menu/menu-prefix.ssr.test.ts"
+        "tests/package/menu/menu-prefix.ssr.test.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -4893,7 +4967,7 @@
             "tests/package/menu/menu-icon-render.ssr.test.ts",
             "docs/reference/components/menu.md"
           ],
-          "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d, rc-menu 1.5.0. ItemIcon следует за подписью и extra. Основной icon и expandIcon работают независимо. SubMenu использует nullish наследование, пункт — truthy приоритет. Проверены inline и More, скаляры, пустые значения, выбранный ключ, локальный disabled в metadata. Объект с render сохраняет приоритет при любом результате callback. Два повторяемых UMD-прогона в inline Menu и Dropdown фиксируют вычисляемое содержимое, приоритет локального, унаследованного и корневого значков, смену selection и focus. Глобальная блокировка всех строк сохраняет прежний Native контракт. Props значка не выводятся в HTML."
+          "note": "React 6.7.3 and @rc-component/menu 1.6.3 render zero after the label and extra. An empty string, false or a nullish icon on a leaf inherits the branch setting. A branch can disable inherited icons with false. Direct values, render callbacks, selection, focus, overflow and disabled rows are compared in the browser and on the server."
         },
         {
           "id": "collapsed-tooltip",
@@ -5069,7 +5143,7 @@
       "scope": "target",
       "scopeReason": "Аудит и расширение по полной цели переноса; поддержка общего Pagination перед переносом List. Согласованные native/bind/normalization contracts сохранены.",
       "upstreamPath": "components/pagination",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Pagination",
@@ -5088,12 +5162,12 @@
         {
           "name": "@rc-component/pagination",
           "range": "~1.7.0",
-          "referenceVersion": null
+          "referenceVersion": "1.7.0"
         },
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         },
         {
           "name": "@ant-design/icons",
@@ -5103,7 +5177,7 @@
         {
           "name": "@ant-design/cssinjs-utils",
           "range": "^2.1.3",
-          "referenceVersion": null
+          "referenceVersion": "2.1.3"
         }
       ],
       "priority": "p2",
@@ -5165,7 +5239,10 @@
         "tests/browser/fixtures/ResponsiveControlsFixtures.svelte",
         "tests/browser/fixtures/ant-design-responsive-controls-reference.json",
         "tests/package/config-provider/responsive-controls.ssr.test.ts",
-        "src/lib/pagination/pagination.css"
+        "src/lib/pagination/pagination.css",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md",
+        "tests/browser/pagination/ant-design-pagination-producers-6.7.3.json",
+        "tests/browser/pagination/pagination-producers.spec.ts"
       ],
       "features": [
         {
@@ -5529,6 +5606,17 @@
             "docs/reference/components/pagination.md"
           ],
           "note": "Source useBreakpoint подписывается по refreshOnChange и сохраняет старые queries при token update. Raw live frame и public fresh mount записаны отдельно; Native оставляет существующий reactive breakpoint lifecycle. Geometry обновляется по свежим порогам, DOM/draft/focus/selection и page state сохраняются. Это намеренная граница переноса исходного дефекта."
+        },
+        {
+          "id": "recommended-page",
+          "title": "Page-size recommendation and navigation accessibility",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/browser/pagination/ant-design-pagination-producers-6.7.3.json",
+            "tests/browser/pagination/pagination-producers.spec.ts"
+          ],
+          "note": "The optional third argument exposes recommendPage for size changes. Zero is valid navigation content."
         }
       ]
     },
@@ -5539,7 +5627,7 @@
       "scope": "target",
       "scopeReason": "Автономный полный перенос: расширение существующих Steps с сохранением нативного v1 API и фокуса.",
       "upstreamPath": "components/steps",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Steps",
@@ -5556,27 +5644,27 @@
         {
           "name": "@rc-component/steps",
           "range": "~1.2.5",
-          "referenceVersion": null
+          "referenceVersion": "1.2.5"
         },
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         },
         {
           "name": "@ant-design/icons",
           "range": "^6.3.4",
-          "referenceVersion": null
+          "referenceVersion": "6.3.4"
         },
         {
           "name": "@rc-component/motion",
           "range": "^1.4.0",
-          "referenceVersion": null
+          "referenceVersion": "1.4.0"
         },
         {
           "name": "@ant-design/cssinjs-utils",
           "range": "^2.1.3",
-          "referenceVersion": null
+          "referenceVersion": "2.1.3"
         }
       ],
       "priority": "p1",
@@ -5632,7 +5720,10 @@
         "tests/package/steps/steps-prefix.ssr.test.ts",
         "tests/package/config-provider/prefix-text-boundaries.ssr.test.ts",
         "tests/browser/fixtures/PrefixTextBoundariesFixtures.svelte",
-        "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
+        "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md",
+        "tests/browser/config-provider/upgrade-controls.spec.ts",
+        "tests/reference/ant-design-upgrade-controls-6.7.3.json"
       ],
       "features": [
         {
@@ -5643,7 +5734,9 @@
           "evidence": [
             "src/lib/steps/steps.engine.test.ts",
             "src/lib/steps/steps.ssr.test.ts",
-            "tests/browser/steps/steps.spec.ts"
+            "tests/browser/steps/steps.spec.ts",
+            "tests/browser/config-provider/upgrade-controls.spec.ts",
+            "tests/reference/ant-design-upgrade-controls-6.7.3.json"
           ],
           "note": "Сохранён существующий ol/li/button v1, first-wins string keys, clamp current, responsive 532px и componentDisabled; это согласованные адаптации к Svelte."
         },
@@ -5845,7 +5938,7 @@
       "scope": "target",
       "scopeReason": "Аудит native v1 и перенос source editable-card, layout, More runtime/motion/positioning, indicator, component theme, semantic/config, animated и renderTabBar с сохранением выбора, lifecycle панелей, DOM и фокуса; onTabScroll поверх native scroll.",
       "upstreamPath": "components/tabs",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Tabs",
@@ -5869,7 +5962,7 @@
         {
           "name": "@rc-component/tabs",
           "range": "~2.0.0",
-          "referenceVersion": null
+          "referenceVersion": "2.0.0"
         },
         {
           "name": "@ant-design/icons",
@@ -5884,17 +5977,17 @@
         {
           "name": "@rc-component/dropdown",
           "range": "~2.0.2",
-          "referenceVersion": null
+          "referenceVersion": "2.0.2"
         },
         {
           "name": "@rc-component/menu",
           "range": "~1.6.3",
-          "referenceVersion": null
+          "referenceVersion": "1.6.3"
         },
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         },
         {
           "name": "is-mobile",
@@ -5904,7 +5997,7 @@
         {
           "name": "@rc-component/motion",
           "range": "^1.4.0",
-          "referenceVersion": null
+          "referenceVersion": "1.4.0"
         },
         {
           "name": "@rc-component/trigger",
@@ -6038,7 +6131,9 @@
         "tests/package/popup/popup-container.ssr.test.ts",
         "tests/package/config-provider/prefix-text-boundaries.ssr.test.ts",
         "tests/browser/fixtures/PrefixTextBoundariesFixtures.svelte",
-        "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
+        "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md",
+        "tests/browser/config-provider/upgrade-controls.spec.ts"
       ],
       "features": [
         {
@@ -6147,9 +6242,12 @@
             "docs/reference/components/tabs.md",
             "tests/browser/tabs/tabs-more-selection.spec.ts",
             "tests/browser/tabs/tabs-more-confirmation.spec.ts",
-            "tests/browser/tabs/tabs-more-position.spec.ts"
+            "tests/browser/tabs/tabs-more-position.spec.ts",
+            "tests/browser/tabs/tabs-semantic.spec.ts",
+            "tests/package/tabs/tabs-semantic.ssr.test.ts",
+            "tests/browser/config-provider/upgrade-controls.spec.ts"
           ],
-          "note": "Перенесены source visible range с floor на trailing edge, hidden tabs/operations, More icon precedence, locale listbox, hover/click/focus/contextMenu, delays, placement, visible/onVisibleChange, popupRender(menu,{restTabs,onClose}), overlay style/class/callback, container, autofocus и min-overlay width. Native scroll сохраняется; тот же Add переносится в operations с placeholder и исходным card gutter. More keyboard повторяет source Up/Down, включая первый Up к предпоследнему; popup menu имеет native option/close sibling buttons и Home/End. Mouse option закрывает menu, More hover keyboard сохраняет его, close только запрашивает edit. Официальный UMD задаёт 35 эталонов icon/layout/RTL/locale и 3 сценария выбора/scroll. Native adaptations: MouseEvent/PointerEvent для keyboard activation, encoded panel IDs, доступное имя пустой More, отсутствие stale aria-activedescendant и owned focus из portal. Контролируемая visible перекрывает internal requests/onClose; onVisibleChange заменяет pointer/dismiss callback, keyboard и aria-expanded используют internal open как в rc-tabs. Raw overlay, autoDestroy, openClassName, раздельные actions/touch и motion описаны отдельной feature. Arrow, align/alignPoint, placements/builtinPlacements и onPopupAlign описаны отдельной feature. The raw Dropdown prefix and declared option surface are verified in more-popup-prefix. Source tokens/semantic/config и наследование ConfigProvider.getPopupContainer описаны отдельными features. Четыре состояния render(origin, info) подтверждают restTabs, onClose, сохранение черновика и выбор штатного пункта. Ant Design 6.6.8 выдаёт ошибку React 130 при прямом массиве из More.popupRender. При сравнении действий React получает один элемент с тем же содержимым. Native принимает вложенный массив. The separate placement and renderer cases are paired with keyboard focus, loss of eligibility on resize, disabled items and confirmation from the More list. The valid single-root React control retains the nested contents."
+          "note": "Перенесены source visible range с floor на trailing edge, hidden tabs/operations, More icon precedence, locale listbox, hover/click/focus/contextMenu, delays, placement, open/onOpenChange (visible/onVisibleChange retained for compatibility), popupRender(menu,{restTabs,onClose}), overlay style/class/callback, container, autofocus и min-overlay width. Native scroll сохраняется; тот же Add переносится в operations с placeholder и исходным card gutter. More keyboard повторяет source Up/Down, включая первый Up к предпоследнему; popup menu имеет native option/close sibling buttons и Home/End. Mouse option закрывает menu, More hover keyboard сохраняет его, close только запрашивает edit. Официальный UMD задаёт 35 эталонов icon/layout/RTL/locale и 3 сценария выбора/scroll. Native adaptations: MouseEvent/PointerEvent для keyboard activation, encoded panel IDs, доступное имя пустой More, отсутствие stale aria-activedescendant и owned focus из portal. Контролируемая visible перекрывает internal requests/onClose; onVisibleChange заменяет pointer/dismiss callback, keyboard и aria-expanded используют internal open как в rc-tabs. Raw overlay, autoDestroy, openClassName, раздельные actions/touch и motion описаны отдельной feature. Arrow, align/alignPoint, placements/builtinPlacements и onPopupAlign описаны отдельной feature. The raw Dropdown prefix and declared option surface are verified in more-popup-prefix. Source tokens/semantic/config и наследование ConfigProvider.getPopupContainer описаны отдельными features. Четыре состояния render(origin, info) подтверждают restTabs, onClose, сохранение черновика и выбор штатного пункта. Ant Design 6.6.8 выдаёт ошибку React 130 при прямом массиве из More.popupRender. При сравнении действий React получает один элемент с тем же содержимым. Native принимает вложенный массив. The separate placement and renderer cases are paired with keyboard focus, loss of eligibility on resize, disabled items and confirmation from the More list. The valid single-root React control retains the nested contents."
         },
         {
           "id": "more-runtime",
@@ -6760,7 +6858,7 @@
       "scope": "target",
       "scopeReason": "Первый этап AutoComplete по Ant Design 6.6.8 / rc-select 1.10.1: свободный ввод, options/groups, callbacks, controlled value/open, keyboard/backfill и custom input Snippet.",
       "upstreamPath": "components/auto-complete",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "AutoComplete",
@@ -6779,7 +6877,7 @@
         {
           "name": "@rc-component/select",
           "range": "~1.12.1",
-          "referenceVersion": null
+          "referenceVersion": "1.12.1"
         }
       ],
       "priority": "p1",
@@ -6860,7 +6958,11 @@
         "tests/browser/fixtures/SelectSurfaceOmissionFooter.svelte",
         "tests/browser/select-surface-omission-reference.ts",
         "tests/browser/select/select-surface-omission.spec.ts",
-        "tests/package/select/select-surface-omission.ssr.test.ts"
+        "tests/package/select/select-surface-omission.ssr.test.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md",
+        "docs/reference/components/auto-complete.md",
+        "tests/browser/fixtures/ant-design-select-icons-6.7.3.json.gz",
+        "tests/browser/select/select-controls.spec.ts"
       ],
       "features": [
         {
@@ -7910,6 +8012,18 @@
             "docs/reference/components/auto-complete.md"
           ],
           "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d: заполненный components.input скрывает ::before в content, а абсолютный input или textarea остаётся высотой 0px. В Svelte content сохраняет минимум 1lh. Авторский styles.content.minHeight имеет приоритет. Два одинаковых React-прогона сохраняют сбой отдельно от публичного counterpart с заданным minHeight. Браузерные проверки сверяют высоту, события, фокус, DOM и выделение, включая начальное значение, гидратацию и компактный RTL. Для select-icons-ac-components-input отдельно повторены начальное состояние и все пять действий с публичным styles.content.minHeight. Сверяются измеренные высота и координаты редактора и поля, а остальные ожидания берутся из исходного корпуса. Two additional byte-identical React hydration captures with minHeight=1lh retain the changed root boxes and the caret after fill and root click. All other expectations come from the original hydration archive."
+        },
+        {
+          "id": "suffix-and-clear",
+          "title": "Suffix content and accessible clearing",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "docs/reference/components/auto-complete.md",
+            "tests/browser/fixtures/ant-design-select-icons-6.7.3.json.gz",
+            "tests/browser/select/select-controls.spec.ts"
+          ],
+          "note": "The suffix prop takes priority over the earlier suffixIcon spelling. Clear supports a tab index, localized labels and disabled state. The 6.7.3 captures distinguish the controls from decorative icons."
         }
       ]
     },
@@ -7920,7 +8034,7 @@
       "scope": "target",
       "scopeReason": "Автономный перенос по общей цели: Cascader/Panel, пути, conduction, поиск, loadData, source state/keyboard/presentation и Svelte native semantics; расширенные popup/token API отдельно.",
       "upstreamPath": "components/cascader",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Cascader",
@@ -7979,22 +8093,22 @@
         {
           "name": "@rc-component/cascader",
           "range": "~1.26.0",
-          "referenceVersion": null
+          "referenceVersion": "1.26.0"
         },
         {
           "name": "@rc-component/select",
           "range": "~1.12.1",
-          "referenceVersion": null
+          "referenceVersion": "1.12.1"
         },
         {
           "name": "@rc-component/tree",
           "range": "~1.5.3",
-          "referenceVersion": null
+          "referenceVersion": "1.5.3"
         },
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         }
       ],
       "priority": "p2",
@@ -8069,7 +8183,11 @@
         "tests/browser/fixtures/CascaderPrefixSSRFixtures.svelte",
         "tests/browser/cascader-prefix-metrics.ts",
         "tests/browser/cascader/cascader-prefix.spec.ts",
-        "tests/package/cascader/cascader-prefix.ssr.test.ts"
+        "tests/package/cascader/cascader-prefix.ssr.test.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md",
+        "tests/reference/ant-design-cascader-suffix-icons-6.7.3.json",
+        "tests/browser/select/select-controls.spec.ts",
+        "tests/reference/ant-design-cascader-clear-6.7.3.json"
       ],
       "features": [
         {
@@ -8941,6 +9059,32 @@
             "docs/reference/components/cascader.md"
           ],
           "note": "React uses an absolute popup. Native preserves its fixed top layer, projecting suppressed transform transitions onto a WAAPI Animation on the same node. The raw reference retains the CSS transition constructor and the port checks the clock and visual progress in its native frame. A leave settles when the trigger has no layout and the Native surface is hidden, preserving the closed state when the trigger returns. In the initially open SSR case React records aria-expanded=false and an absent popup, while Native retains its existing configured open state and hidden hydration shell. Unedited defaultValue inputs keep the native initial caret. Dirty drafts and selection are checked directly."
+        },
+        {
+          "id": "suffix-and-clear",
+          "title": "Suffix content and accessible clearing",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "docs/reference/components/cascader.md",
+            "tests/reference/ant-design-cascader-suffix-icons-6.7.3.json",
+            "tests/browser/select/select-controls.spec.ts",
+            "tests/browser/cascader/cascader.spec.ts",
+            "tests/browser/fixtures/CascaderFixtures.svelte",
+            "tests/reference/ant-design-cascader-clear-6.7.3.json"
+          ],
+          "note": "The suffix prop takes priority over the earlier suffixIcon spelling. Clear supports a tab index, localized labels and disabled state. The 6.7.3 captures distinguish the controls from decorative icons. An empty allowClear object inherits the provider icon or the default in 6.7.3. Eight cases cover omitted, false, zero, null and empty-string overrides."
+        },
+        {
+          "id": "independent-checking",
+          "title": "Independent selection in multiple mode",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/cascader/cascader.engine.test.ts",
+            "tests/browser/select/select-controls.spec.ts"
+          ],
+          "note": "checkStrictly retains separate parent and child path values."
         }
       ]
     },
@@ -8951,7 +9095,7 @@
       "scope": "target",
       "scopeReason": "Аудит Checkbox/CheckboxGroup 6.6.8: children context, rich options, semantic config, callbacks/ref и click lock с сохранением прежних native value/form/reset/disabled контрактов.",
       "upstreamPath": "components/checkbox",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Checkbox",
@@ -8987,12 +9131,12 @@
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         },
         {
           "name": "@rc-component/motion",
           "range": "^1.4.0",
-          "referenceVersion": null
+          "referenceVersion": "1.4.0"
         }
       ],
       "priority": "p1",
@@ -9055,7 +9199,10 @@
         "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
         "tests/browser/fixtures/ant-design-control-css-object-reference.json",
         "tests/browser/style/inline-css-object.spec.ts",
-        "tests/package/style/control-css-object.ssr.test.ts"
+        "tests/package/style/control-css-object.ssr.test.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md",
+        "tests/browser/config-provider/upgrade-controls.spec.ts",
+        "tests/reference/ant-design-upgrade-controls-6.7.3.json"
       ],
       "features": [
         {
@@ -9287,6 +9434,18 @@
             "docs/reference/components/checkbox-group.md"
           ],
           "note": "Aliases-row raw result сохраняет stale Source selector: local choice styles первыми используют Suite Row namespace, nested Inner Row имеет flex-grow:0/flex-basis:auto. freshNested — unmodified official UMD fresh Inner provider с теми же props/theme, где Row получает flex-grow:1/flex-basis:0%. expectedNative заменяет только nested scope этим измерением; Native two-axis scope не переносит stale global selectors. Native/Source fieldset layout boundary и текущие default styles сохраняются."
+        },
+        {
+          "id": "group-customization",
+          "title": "CheckboxGroup semantic styling",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/checkbox/CheckboxGroup.svelte",
+            "tests/browser/config-provider/upgrade-controls.spec.ts",
+            "tests/reference/ant-design-upgrade-controls-6.7.3.json"
+          ],
+          "note": "Classes and styles can be supplied by slot or computed from group props for the root, item, icon and label."
         }
       ]
     },
@@ -9297,7 +9456,7 @@
       "scope": "target",
       "scopeReason": "Автономный перенос ColorPicker по общему поручению: исходная Color-модель, single/gradient, palette/sliders/inputs, controlled transitions, presets и semantic config. Aliases/algorithms и темы дочерних controls перенесены; local/shared prefix и независимые child namespaces поддерживаются; полный motion/trigger engine остаётся отдельно.",
       "upstreamPath": "components/color-picker",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "ColorPicker",
@@ -9333,7 +9492,7 @@
         {
           "name": "@rc-component/slider",
           "range": "~1.2.2",
-          "referenceVersion": null
+          "referenceVersion": "1.2.2"
         },
         {
           "name": "@rc-component/trigger",
@@ -9416,7 +9575,9 @@
         "tests/browser/color-picker/color-picker-viewport.spec.ts",
         "tests/browser/color-picker/color-picker-short-page.spec.ts",
         "tests/browser/fixtures/ant-design-color-picker-short-page-source-reference.json",
-        "src/lib/popup/popup-position.engine.test.ts"
+        "src/lib/popup/popup-position.engine.test.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md",
+        "tests/browser/config-provider/upgrade-controls.spec.ts"
       ],
       "features": [
         {
@@ -9463,7 +9624,7 @@
           "evidence": [
             "tests/browser/color-picker/color-picker.spec.ts"
           ],
-          "note": "Mode options сортируются single/gradient; переключение кеширует gradient до изменения single color. Drag сохраняет raw identity и цвета, добавляет interpolated stop, удаляет после 130px. Keyboard Delete сохраняет исходную возможность удалить последние точки и порядок callbacks."
+          "note": "Mode options сортируются single/gradient; переключение кеширует gradient до изменения single color. Drag сохраняет raw identity и цвета, добавляет interpolated stop, удаляет после 130px. Delete and Backspace retain at least two stops without publishing a change at the lower bound. Removing the final active stop moves the active index into range."
         },
         {
           "id": "interaction-callback-owner",
@@ -9684,7 +9845,8 @@
             "tests/browser/color-picker/color-picker-container-update.spec.ts",
             "tests/browser/color-picker/color-picker-motion-hydration.spec.ts",
             "tests/browser/fixtures/ant-design-color-picker-container-update-capture.mjs",
-            "tests/reference/ant-design-color-picker-container-update-observation.json"
+            "tests/reference/ant-design-color-picker-container-update-observation.json",
+            "tests/browser/config-provider/upgrade-controls.spec.ts"
           ],
           "note": "ColorPicker → Popover/Tooltip выбирает локальную функцию getPopupContainer или ConfigProvider fallback через ||; собственный undefined сохраняет provider, в отличие от Tabs. Вложенный provider наследует функцию и при undefined, независимо от theme.inherit. Общий portal принимает HTMLElement или ShadowRoot, переносит theme variables и сохраняет native modal fallback без getter. Смена функции с тем же DOM-контейнером сохраняет popup, inputs, state/focus/selection. ComposedPath отличает pointer внутри shadow popup от внешнего; закрытие возвращает focus в native trigger. Стили document не внедряются в ShadowRoot автоматически. Приоритеты, payload trigger и обновления сверены с официальным UMD; SSR не вызывает getter. Как source lazy popup, ColorPicker не вызывает локальный/provider getter до первого открытия; destroyOnHidden снимает скрытый custom portal. Остальные source consumers общего container context переносятся отдельно. Source visibleFirst учитывает document scroll region: при y=343.64/344 панель высотой 365px остаётся bottomLeft на прокручиваемой странице. Как в React 6.6.8, размещение не гарантирует, что высокая панель целиком помещается в окне. Native popover использует absolute document coordinates и добавляет scroll overflow короткой страницы: 212px при окне 1280×360 и 32px при 1280×720 с раскрытой зелёной и свёрнутой тёплой группой. Прокрутка не скрывает popup при уходе trigger за край окна; мышь выбирает нижний цвет без сворачивания верхней группы. Native buttons сохраняют Tab/Enter и полностью видимый focused rect; Source swatches остаются нетабулируемыми DIV, равенство keyboard API не заявляется. Два совпавших прогона UMD 6.6.8 покрывают 14 сценариев повторного выбора контейнера прежним локальным или унаследованным getter. Обновление цвета, выбор пресета, появление нового host после триггера и замена старого host разрешаются после обновления DOM. Прежний контейнер сохраняет палитру и редактируемое поле. Смена контейнера пересоздаёт палитру и сохраняет порядок onChange и onChangeComplete. Смена контейнера закрытой палитры освобождает её содержимое до повторного открытия. Strict hydration переносит исходную серверную палитру с пользовательским черновиком в первый custom host. Attachments mount in the selected host on first open, including a host added in the same update. The capture compares form ownership and cleanup; strict hydration uses the same server field."
         },
@@ -9794,7 +9956,7 @@
       "scope": "target",
       "scopeReason": "DatePicker и RangePicker по исходной машине rc-picker, Dayjs по умолчанию и собственный GenerateConfig. Оставшийся picker/config API отмечен отдельно.",
       "upstreamPath": "components/date-picker",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "DatePicker",
@@ -9848,7 +10010,7 @@
         {
           "name": "@rc-component/picker",
           "range": "~1.17.0",
-          "referenceVersion": null
+          "referenceVersion": "1.17.0"
         },
         {
           "name": "dayjs",
@@ -9863,7 +10025,7 @@
         {
           "name": "@rc-component/trigger",
           "range": "^3.10.1",
-          "referenceVersion": null
+          "referenceVersion": "3.10.1"
         }
       ],
       "priority": "p1",
@@ -9964,7 +10126,11 @@
         "src/lib/picker/week-picker.component.ts",
         "src/lib/picker/month-picker.component.ts",
         "src/lib/picker/year-picker.component.ts",
-        "src/lib/picker/date-picker-time-picker.component.ts"
+        "src/lib/picker/date-picker-time-picker.component.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md",
+        "src/lib/picker/picker-components.types.ts",
+        "tests/browser/picker/picker-controls.spec.ts",
+        "tests/package/picker/generated-picker.ssr.test.ts"
       ],
       "features": [
         {
@@ -11436,6 +11602,19 @@
             "tests/package/form/form-feedback-picker.ssr.test.ts"
           ],
           "note": "Pinned Antd6.6.8 Date/Range используют has-feedback без in-form-item, public Form status mask и общий Form renderer. Новый текущий suffixIcon prop и ConfigProvider.datePicker.suffixIcon: local !==undefined перекрывает config, true/undefined дают calendar+feedback, null/false/empty string скрывают suffix, 0/text/snippet заменяют generated suffix/feedback. RangePicker наследует prop и datePicker config; rangePicker config не расширялся. С TimePicker66UMD cases/66actions/16DOM-freeSSR, live suffix swaps с сохранением input/focus, scopes/prefixes/async reset/disposal и4 strict hydration. Dayjs/value/form/ARIA/ref/confirmation contracts сохранены."
+        },
+        {
+          "id": "panel-controls",
+          "title": "Suffix, accessible clearing and independent footer actions",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/picker-components.types.ts",
+            "src/lib/picker/PickerTimeColumn.svelte",
+            "tests/browser/picker/picker-controls.spec.ts",
+            "tests/package/picker/generated-picker.ssr.test.ts"
+          ],
+          "note": "Single, range and generated controls expose suffix, allowClear.tabIndex and separate nowButton and okButton. Time columns separate arrow focus from Enter or Space selection."
         }
       ]
     },
@@ -11446,7 +11625,7 @@
       "scope": "target",
       "scopeReason": "Текущий Form с вложенными NamePath, локальными правилами и Form.List; полный аудит API продолжается.",
       "upstreamPath": "components/form",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Form",
@@ -11512,22 +11691,22 @@
         {
           "name": "@rc-component/motion",
           "range": "^1.4.0",
-          "referenceVersion": null
+          "referenceVersion": "1.4.0"
         },
         {
           "name": "scroll-into-view-if-needed",
           "range": "^3.2.1",
-          "referenceVersion": null
+          "referenceVersion": "3.2.1"
         },
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         },
         {
           "name": "@ant-design/icons",
           "range": "^6.3.4",
-          "referenceVersion": null
+          "referenceVersion": "6.3.4"
         },
         {
           "name": "@rc-component/async-validator",
@@ -11909,7 +12088,11 @@
         "tests/package/form/form-prefix.ssr.test.ts",
         "tests/package/config-provider/prefix-text-boundaries.ssr.test.ts",
         "tests/browser/fixtures/PrefixTextBoundariesFixtures.svelte",
-        "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
+        "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md",
+        "tests/browser/config-provider/upgrade-controls.spec.ts",
+        "tests/browser/form/form-control-status.spec.ts",
+        "tests/browser/radio/radio.spec.ts"
       ],
       "features": [
         {
@@ -13083,7 +13266,7 @@
             "tests/package/picker/generated-picker.ssr.test.ts",
             "docs/reference/forms.md"
           ],
-          "note": "All upstream status values are public on the measured input and selection controls. An empty local status inherits FormItem for these controls, including date and time pickers. A nonempty local status controls the field class. Form feedback, model errors, and their accessibility remain independently owned by FormItem. Twelve twice-repeated React profiles compare the status classes of twelve controls, including Transfer and Space.Addon. Native browser regressions include picker focus, caret, and error text. SSR and type assertions cover the public package and adapter-generated pickers. The Input variants retain their documented behavior under input-validation-status."
+          "note": "All upstream status values are public on the measured input and selection controls. An explicit empty local status suppresses the inherited visual class, including on date and time pickers. Omission inherits FormItem. A nonempty local status controls the field class. Form feedback, model errors, and their accessibility remain independently owned by FormItem. Twelve twice-repeated React profiles compare the status classes of twelve controls, including Transfer and Space.Addon. Native browser regressions include picker focus, caret, and error text. SSR and type assertions cover the public package and adapter-generated pickers. The Input variants retain their documented behavior under input-validation-status."
         },
         {
           "id": "field-initial-value",
@@ -13555,6 +13738,19 @@
             "docs/reference/components/tooltip.md"
           ],
           "note": "The label tooltip forwards direct actions. Explicit showAction and hideAction retain precedence over the base action."
+        },
+        {
+          "id": "logical-labels",
+          "title": "Directional labels and explicit control IDs",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/form/FormItem.svelte",
+            "tests/browser/config-provider/upgrade-controls.spec.ts",
+            "tests/browser/form/form-control-status.spec.ts",
+            "tests/browser/radio/radio.spec.ts"
+          ],
+          "note": "Logical start and end alignment follows direction. After mount a label follows the live control ID unless htmlFor overrides it. Supply htmlFor for explicit IDs in opaque snippets on the server."
         }
       ]
     },
@@ -13565,7 +13761,7 @@
       "scope": "target",
       "scopeReason": "Ранее реализованный публичный API; проверяется текущее покрытие.",
       "upstreamPath": "components/input",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Input",
@@ -13614,7 +13810,7 @@
         {
           "name": "@rc-component/input",
           "range": "~1.4.2",
-          "referenceVersion": null
+          "referenceVersion": "1.4.2"
         },
         {
           "name": "@ant-design/icons",
@@ -13629,7 +13825,7 @@
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         }
       ],
       "priority": "p1",
@@ -13742,7 +13938,11 @@
         "tests/package/input/input-otp-prefix.ssr.test.ts",
         "tests/package/config-provider/prefix-text-boundaries.ssr.test.ts",
         "tests/browser/fixtures/PrefixTextBoundariesFixtures.svelte",
-        "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
+        "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md",
+        "tests/browser/form/form-status.spec.ts",
+        "tests/browser/config-provider/upgrade-controls.spec.ts",
+        "tests/reference/ant-design-upgrade-controls-6.7.3.json"
       ],
       "features": [
         {
@@ -13917,9 +14117,10 @@
             "tests/browser/fixtures/ant-design-input-status-reference.json",
             "tests/browser/fixtures/FormStatusControls.svelte",
             "tests/browser/form/form-status.spec.ts",
-            "docs/reference/components/input.md"
+            "docs/reference/components/input.md",
+            "tests/browser/config-provider/upgrade-controls.spec.ts"
           ],
-          "note": "В двух идентичных замерах Ant Design 6.6.8 на пяти полях success и validating дают классы редактора, явный success имеет приоритет над ошибкой FormItem, пропуск status наследует контекст. Теперь общие типы Input принимают success и validating. OTP наследует ошибку FormItem при пустом status и сохраняет её на ячейках. Input, TextArea, Password и Search сохраняют прежнюю семантику Svelte для пустой строки и снимают визуальный класс, сохраняя метаданные ошибки и ARIA. В React пустая строка наследует контекст на всех пяти полях."
+          "note": "Input, TextArea, Password, Search and OTP accept success and validating. An omitted status inherits FormItem. Explicit empty status clears its visual class, retaining independent field errors and ARIA. React 6.6.8 inherited the class for an empty string. The 6.7.3 tests cover direct overrides and OTP cells."
         },
         {
           "id": "input-native-reset",
@@ -14315,6 +14516,18 @@
             "src/lib/feedback.dom.ts"
           ],
           "note": "Input/TextArea и составные InputPassword/InputSearch получают общий Form feedback. Suffix Input следует перед значком; TextArea использует отдельный textarea-suffix между clear и счётчиком. Local status меняет control, значок следует FormItem. NoStyle/nested Form/OTP scopes, custom false/falsy/empty icons, prefixes/theme/RTL/size, live metadata/async/reset и in-place hydration сверены с official UMD6.6.8. Смена status/icon сохраняет DOM/focus; toggle hasFeedback без постоянных affixes/clear/count меняет wrapper и input, как в Source. Native ARIA, event и refs contracts сохранены. Сохранён согласованный focus recovery SpaceCompact: после toggle hasFeedback InputSearch получает новый input с восстановленным focus; raw UMD6.6.8 при тех же переходах меняет input и теряет focus. Browser test явно выделяет только это отличие, исходная запись не меняется."
+        },
+        {
+          "id": "clear-and-otp",
+          "title": "Clear-button tab order and accessible OTP input",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/browser/input/input-otp.spec.ts",
+            "tests/browser/config-provider/upgrade-controls.spec.ts",
+            "tests/reference/ant-design-upgrade-controls-6.7.3.json"
+          ],
+          "note": "Input and TextArea accept allowClear.tabIndex. OTP labels use the cell index and total. Composition does not commit partial IME text."
         }
       ]
     },
@@ -14325,7 +14538,7 @@
       "scope": "target",
       "scopeReason": "Аудит и перенос InputNumber по общему поручению: stringMode, исходная decimal арифметика, formatter/parser, modes/controls, refs и semantic config с сохранением существующих native number/form контрактов.",
       "upstreamPath": "components/input-number",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "InputNumber",
@@ -14343,7 +14556,7 @@
         {
           "name": "@rc-component/input-number",
           "range": "~1.8.1",
-          "referenceVersion": null
+          "referenceVersion": "1.8.1"
         },
         {
           "name": "@rc-component/mini-decimal",
@@ -14412,7 +14625,9 @@
         "tests/package/input-number/input-number-prefix.ssr.test.ts",
         "tests/package/config-provider/prefix-text-boundaries.ssr.test.ts",
         "tests/browser/fixtures/PrefixTextBoundariesFixtures.svelte",
-        "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
+        "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md",
+        "tests/browser/config-provider/upgrade-controls.spec.ts"
       ],
       "features": [
         {
@@ -14704,6 +14919,17 @@
             "docs/reference/components/input-number.md"
           ],
           "note": "Has-feedback/in-form-item и общий Form status context учитывают явную маску nested Form. Значок следует после пользовательского suffix и сохраняет namespace FormItem. NoStyle/OTP boundaries, local status, icons callbacks, themes/prefixes, async validation/reset, focus/input identity и strict hydration проверены по unmodified UMD6.6.8. Numeric engine, native ARIA/value/events и input/root refs сохранены."
+        },
+        {
+          "id": "clear-action",
+          "title": "InputNumber clear button and callback",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/input-number/InputNumber.svelte",
+            "tests/browser/config-provider/upgrade-controls.spec.ts"
+          ],
+          "note": "A clear action proposes null before onClear and returns focus to the editor. Clear accepts an icon, tab index, label and disabled state."
         }
       ]
     },
@@ -14714,7 +14940,7 @@
       "scope": "target",
       "scopeReason": "Первый этап Mentions по Ant Design 6.6.8 / rc-mentions 1.12.0: prefix/split, поиск и вставка у каретки, callbacks/loading, autoSize, native popup и контексты.",
       "upstreamPath": "components/mentions",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Mentions",
@@ -14753,22 +14979,22 @@
         {
           "name": "@rc-component/mentions",
           "range": "~1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         },
         {
           "name": "@rc-component/input",
           "range": "~1.4.2",
-          "referenceVersion": null
+          "referenceVersion": "1.4.2"
         },
         {
           "name": "@rc-component/menu",
           "range": "~1.6.3",
-          "referenceVersion": null
+          "referenceVersion": "1.6.3"
         },
         {
           "name": "@rc-component/trigger",
           "range": "^3.10.1",
-          "referenceVersion": null
+          "referenceVersion": "3.10.1"
         }
       ],
       "priority": "p1",
@@ -14824,7 +15050,8 @@
         "tests/browser/fixtures/ant-design-mentions-prefix-reference.json",
         "tests/browser/mentions-prefix-metrics.ts",
         "tests/browser/mentions/mentions-prefix.spec.ts",
-        "tests/package/mentions/mentions-prefix.ssr.test.ts"
+        "tests/package/mentions/mentions-prefix.ssr.test.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -15261,6 +15488,17 @@
             "tests/package/form/form-feedback-mentions.ssr.test.ts"
           ],
           "note": "Pinned Antd6.6.8/RcMentions использует has-suffix/affix-wrapper, не has-feedback. Общие Form status mask и feedback-only suffix сохраняют native clear glyph/handlers. При feedback transition с изменением effective affix заменяются textarea/mirror, закрывается popup и теряется focus, как в Source; при постоянном clear-wrapper или совместном swap affixes editor сохраняется. Pending choose/tick проверяет исходный editor и не фокусирует замену. Status/icon/prefix updates сохраняют editor; root/nativeElement остаётся DIV. С Transfer49UMD cases/42actions/11DOM-freeSSR, scopes/metadata/selection/clear/async/reset/disposal. Source fixtures явно типизируют array/string rules, без нецелевой default type ошибки."
+        },
+        {
+          "id": "clear-and-lines",
+          "title": "Clear-button configuration and multiline mentions",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/mentions/mentions.engine.test.ts",
+            "tests/browser/mentions/mentions.spec.ts"
+          ],
+          "note": "The default separator recognizes line breaks. A disabled clear action stays hidden."
         }
       ]
     },
@@ -15271,7 +15509,7 @@
       "scope": "target",
       "scopeReason": "Аудит Radio/RadioGroup/RadioButton 6.6.8: rich options, semantic config, callbacks/ref/autoFocus и click lock, с сохранением существующих native value/form/reset/disabled контрактов.",
       "upstreamPath": "components/radio",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Radio",
@@ -15305,12 +15543,12 @@
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         },
         {
           "name": "@rc-component/motion",
           "range": "^1.4.0",
-          "referenceVersion": null
+          "referenceVersion": "1.4.0"
         }
       ],
       "priority": "p1",
@@ -15375,7 +15613,10 @@
         "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
         "tests/browser/fixtures/ant-design-control-css-object-reference.json",
         "tests/browser/style/inline-css-object.spec.ts",
-        "tests/package/style/control-css-object.ssr.test.ts"
+        "tests/package/style/control-css-object.ssr.test.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md",
+        "tests/browser/config-provider/upgrade-controls.spec.ts",
+        "tests/reference/ant-design-upgrade-controls-6.7.3.json"
       ],
       "features": [
         {
@@ -15621,6 +15862,18 @@
             "docs/reference/components/radio.md"
           ],
           "note": "Raw result сохраняет Source standalone defaultChecked=true input без wrapper-checked и выбранных Button цветов. Matched использует public checked=true для этих двух controls; Native продолжает отражать реальный локальный checked state. Source Group selector > global-badge:not(:first-child) > global-button-wrapper не соответствует RadioButton DOM; raw Badge case сохраняет border-inline-start-width=1px и реальные classes. Этот no-op selector исключён из нового prefix recipe (99 из100 family rules), Native horizontal geometry не меняется; отдельные Source vertical width/margin и Group badge count z-index rules восстановлены в существующем radio-button recipe. In both renderers the horizontal labels keep both 1 px borders and overlap the preceding label by 1 px, before and after selecting the middle option."
+        },
+        {
+          "id": "group-customization",
+          "title": "RadioGroup semantic styling",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/radio/RadioGroup.svelte",
+            "tests/browser/config-provider/upgrade-controls.spec.ts",
+            "tests/reference/ant-design-upgrade-controls-6.7.3.json"
+          ],
+          "note": "Classes and styles can be supplied by slot or computed from group props for the root, item, icon and label."
         }
       ]
     },
@@ -15631,7 +15884,7 @@
       "scope": "target",
       "scopeReason": "Автономный перенос Rate 6.6.8 / rc-rate 1.0.1: value/half/clear, keyboard/RTL, character/render/tooltips, контексты и focus ref; расширение namespace/token engine отмечено отдельно.",
       "upstreamPath": "components/rate",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Rate",
@@ -15648,12 +15901,12 @@
         {
           "name": "@rc-component/rate",
           "range": "~1.0.2",
-          "referenceVersion": null
+          "referenceVersion": "1.0.2"
         },
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         },
         {
           "name": "@ant-design/colors",
@@ -15663,7 +15916,7 @@
         {
           "name": "@ant-design/cssinjs",
           "range": "~2.1.2",
-          "referenceVersion": null
+          "referenceVersion": "2.1.2"
         }
       ],
       "priority": "p2",
@@ -15702,7 +15955,8 @@
         "tests/browser/fixtures/ant-design-rate-prefix-reference.json",
         "tests/browser/rate-prefix-metrics.ts",
         "tests/browser/rate/rate-prefix.spec.ts",
-        "tests/package/rate/rate-prefix.ssr.test.ts"
+        "tests/package/rate/rate-prefix.ssr.test.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -15930,7 +16184,7 @@
       "scope": "target",
       "scopeReason": "Ранее реализованный публичный API; проверяется текущее покрытие.",
       "upstreamPath": "components/select",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Select",
@@ -15955,12 +16209,12 @@
         {
           "name": "@rc-component/select",
           "range": "~1.12.1",
-          "referenceVersion": null
+          "referenceVersion": "1.12.1"
         },
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         }
       ],
       "priority": "p1",
@@ -16165,7 +16419,10 @@
         "tests/browser/fixtures/SelectSurfaceOmissionFooter.svelte",
         "tests/browser/select-surface-omission-reference.ts",
         "tests/browser/select/select-surface-omission.spec.ts",
-        "tests/package/select/select-surface-omission.ssr.test.ts"
+        "tests/package/select/select-surface-omission.ssr.test.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md",
+        "tests/browser/fixtures/ant-design-select-icons-6.7.3.json.gz",
+        "tests/browser/select/select-controls.spec.ts"
       ],
       "features": [
         {
@@ -17771,6 +18028,29 @@
             "tests/browser/select/choice-editor-replacement.spec.ts"
           ],
           "note": "Ant Design6.6.8 /984592267de88fbf9cdaecc96a56629e721c709d, rc-select1.10.1 и unmodified official UMD/React18.3.1. Components.root/input принимают native tag, Svelte Snippet с attributes/register, {render,props} или {element,props,ref}. Root полностью заменяет control body и подавляет input slot; prefix/editor/content/suffix/clear DOM не создаются, но suffix и semantic classNames/styles pure producers вычисляются eagerly, включая SSR. Generated root attrs перекрывают own props, callbacks идут internal→own; input own props перекрывают generated attrs и callbacks идут own→internal. Input own props.style принимает SelectStyle object/string/null; context.attributes.style остаётся DOM string, Root own style не расширен. Полные input attrs/order, textarea value/content, CSSOM/boxes, DOM identity и callbacks сохраняются в raw. DOM/composite registration возвращает cleanup; публичные nativeElement/inputElement bindables и методы остаются Native API. Composite без focus/blur не получает DOM fallback. Callback refs при подключении и очистке сохраняются; transient React composeRef detach/attach на прежнем DOM отделён от Svelte registration. Root focus hooks используют native focusin/focusout. Source forwardRef/ReactElement и Native Snippet/element descriptor имеют отдельные полные raw graphs и узкую named definition boundary. Прежний корпус использует single Select и combobox. Дополнительный независимо повторённый Original multiple/tags корпус6owners/72actions+29SSR содержит input/textarea и function/element slots, полные props/style/CSSOM/boxes и event/ref ledgers. Native typed-distinct1/'1' сохраняется. Канонический Source tags после React key collision оставляет в popup дополнительную устаревшую Number one row. Отдельный paired Original с явными option.key:6owners/72actions+29SSR first/repeat byte-equal; он используется только для popup DOM после точного collision gate. Root/editor/layout/model/events/producer ledgers остаются по исходному Source; обе полные raw версии сохранены. Все6 Source CSR diagnostics относятся к disabled и numeric tags. Измерение зависит от входного value/syncWidth; width-only own update применяет CSS без нового измерения, CSSOM сохраняет logical setter history отдельно от очищенной ширины. Отдельно сохранены Source composite CSR TypeError при чтении handle.style и1 успешное SSR-состояние;2 Native safety cases используют typed textarea handles без style/scrollWidth shim и измеряют физический editor. Прежний Native default flat editor/tag path сохранён. Независимо повторённый responsive Original корпус2owners/12actions+2initialSSR first/repeat byte-equal охватывает direct input и Fragment с live adornment. Fitting учитывает полный suffix, Source rest-width cache, suffix offset и render cap; wrapper CSSOM history сохраняется property updates. Initial SSR создаёт0 data tag wrappers, скрытый rest +4 и suffix order0; initial-open input сначала публикует измеренную ширину при aria-expanded=false, затем открывает список. Общий DOM connector использует optional Select selectors; defaults и поведение TreeSelect остаются прежними. Native hidden-remove a11y/inert и resource cleanup сохранены. Позиция единственного style-атрибута generated INPUT в CSR имеет узкую Blink lazy CSSOM materialization boundary: observer/read меняют момент синхронизации, значения и logical frame не подменяются. SSR-only style-attribute hoist known responsive wrappers выделен отдельно. Две точные пустые Text anchors только этих CSR snippet callers проверяются по pinned compiler topology; authored text и SSR/hydration не фильтруются. Порядок всех остальных attrs, style values/declaration order, CSSOM, boxes/paint, context own-key order и полные raw остаются строгими. Canonical8owners/67actions+26SSR и отдельный flow5owners/71actions+25SSR независимо повторены whole-byte-equal и сохранены без потерь в4 gzip; реальные diagnostics сохранены. Отдельный actual DOM-free Original SSR→hydrateRoot корпус6owners/34actions с обеими SSR-сериализациями независимо повторён whole-byte-equal и сохранён в отдельном lossless gzip. Проверяются pre-hydration draft/caret, defaultValue, textarea/composite refs, DOM identity при hydrate и replacement, события и cleanup; исходные value-reset commit phases отделены от settled состояния. Приватный data-ant-native-select-component-ssr появляется только при SSR на intrinsic root input либо стандартном DIV с активным inputSlot, снимается до внешних refs и не входит в context.attributes. Package SSR проверяет прежние51 состояния и6 hydration owners без DOM/resources/refs. При input→root replacement blur исчезающего default root подавляется. При полном удалении сфокусированного AutoComplete сохранён прежний синхронный connected Native blur до DOM removal/onDestroy; Source его не вызывает. Исходный поздний onOpenChange(false) после удаления остаётся raw; Native отменяет pending close и сохраняет late silence. Focusin/out, composeRef/attachment и commit-timing boundaries сохраняются. Полный перенос family не завершён: общая responsive-матрица, disabled/stale custom callbacks и сложные style/hydration сочетания требуют дальнейшей сверки; motion и оставшиеся callback/search возможности остаются в extended-api. Отдельный Original-корпус intrinsic CSS objects: 2 editors, 8 CSR/actual SSR→hydrateRoot путей, 96 действий и 2 initial SSR-состояния с двумя React serializers. Fresh CSR повторяет порядок CSS setters до authored ref; гидратация сохраняет фактический parsed/dirty CSSOM, исходный style-атрибут и отдельно клиентскую logical history. Whole own null/undefined и omitted style различаются; изменённые shorthand не восстанавливают неизменённые longhand. Private hydration pending заканчивается при первом реальном writer change, прежняя CSR/Snippet projection и CSS-string canonicalization сохранены. Intrinsic INPUT/TEXTAREA используют прежний constructor CSR, compiler-owned SSR и публичный Svelte createRawSnippet для гидратации фактического editor текущего target без глобального UID lookup или DOM move. Сохраняются textarea value/defaultValue, фокус и selection, root-ветки, пустой owner SSR marker и public context.style. Отдельный independently repeated whole-byte-equal Original ownership корпус: 12 сценариев, 16 actual hydrated roots, 60 действий и 32 DOM-free SSR-сериализации. Независимые SSR-корни одного документа не требуют разных idPrefix; прямые targets открытого и закрытого ShadowRoot сохраняют исходный editor и первый authored ref. Native сверка содержит 204 raw точки, из них 188 strict commit/settled/disposal и 16 raw asynchronous hydrate-return; проверяются controlled updates, tag replacement, peer isolation и cleanup. Только фактически измеренные SyntheticEvent/native keydown/blur, deprecated free AC option getter, три dirty INPUT commit-value/selection и 18 replacement INPUT type-first attr-order точки имеют точные named boundaries; полные Source/Native raw не меняются. DefaultValue/defaultChecked и начальный LF защищены отдельным SSR regression. Для CSR и гидратации исходный JSON повтора восстанавливается из первого замера и сверяется по SHA-256. Различается только undefined order computed custom properties, все их имена/значения/priorities и standard order проверены. Авторский CSSOM/attrs/boxes остаются строгими. Прежние Native light scheme, private aliases с canonical Source token proof и удалённые deprecated vars выделены отдельно. Connected Native removal blur проверяется у обоих controls; Source raw не изменяется. Проверены отдельные минифицированные сборки клиента и SSR из публичного пакета: 8 путей, 96 действий, 118 строгих сравнений и 2 SSR-состояния без DOM. В 16 проверках после удаления и через 1000 ms не остаётся учитываемых observers, mutations, frames, timers и ports. Режим dev/prod для hash-класса Native popup передаётся явно; классы и порядок Source, CSSOM и геометрия остаются строгими. Последующие controlled setters сохраняют прежний Native/Svelte update contract: 20 public CSR/hydration случаев и 60 обновлений проверяют own undefined/null, value/defaultValue, checked/defaultChecked, ordered attrs, фокус/selection и тело textarea. Сохраняются отдельные старые CSR/hydration правила defaults и synthetic defaultValue:null Web IDL setter; начальная React hydration остаётся неизменной. Source INPUT value-only countercontrol сохраняет owned/defaultowned при снятии own value; это отдельная Native update boundary, без изменения Source raw или заявления checked/nullable textarea Source parity. Отдельный Original responsive custom-tag/leading-prefix корпус: 2 Select owners, 18 действий, 20 CSR-точек и 2 SSR-состояния с двумя serializers. Измеряется весь Fragment tag; prefix остаётся вне Overflow. Оба Source-повтора сохраняют полные raw: все DOM/CSSOM/geometry/state/event точки совпадают, повторные и переставленные эквивалентные pure render calls доказаны отдельно без подмены их хронологии или raw identity graphs. Семь own keys tagRender, включая own undefined rest поля, и MessageChannel false-close order совпадают с Source. Три Native safety cases проверяют нормальное закрытие, отмену через Escape и немедленный unmount с закрытием обоих ports. Два независимых минифицированных public client/SSR bundle проходят 18 действий, 20 strict CSR-сравнений и 2 DOM-free SSR-состояния с обеими Source сериализациями. После удаления и через1000ms все учитываемые observers/mutations/frames/timers/ports освобождены; producer/ref/event ledgers тихие. Точные compiler-owned snippet anchors, восемь пустых unfocused constructor selection-direction точек, известные input style order и Native connected removal blur закреплены named boundaries и отрицательными проверками; authored DOM/CSSOM/boxes, порядок полей и полные Source/Native raw остаются строгими. Runtime graphs содержат только публичный пакет/Svelte и обычного caller без React/src/tests/SvelteKit; helper closure остаётся Node-only. Отдельный независимо повторённый Original key counter проверяет pending custom-tag close при уже открытом меню: ArrowDown инвалидирует задачу, ArrowUp и Ctrl+ArrowDown не инвалидируют. Source which/modifier filter применяется только к текущему pending MessageChannel; прежние disabled/composition/own-key-cancel guards сохранены. Три браузерных регрессии сравнивают измеренную key/open/event-name проекцию и закрытие Native ports; оба полных Source raw сохранены без заявления равенства их render-call chronology. Отдельный Original onClose corpus whole-byte-equal CSR/SSR first-repeat:2owners/12actions+1explicitretention setup/14points/2initialSSR×2serializers. При components.input actual normal callback захватывает display-record identity, удаляет только этот текущий record без повторного disabled guard и всегда отправляет deselect с option на момент вызова. Stale callback после options/readd сохраняет модель; отдельный independently repeated cached-option counter1owner/2actions/3points сохраняет исходный payload при удалении option из текущих options. Прежний Native remove/default tag path сохраняет guards. Exact7infoownkeys/order, callback length/name/descriptors/aliases и одна undefined argument/result закреплены Source raw; deprecated props getter остаётся отдельной прежней границей. При omitted maxTagCount Source создаёт неиспользуемый rest ReactElement:31CSR+4SSR calls не имеют mounted body/DOM. Native unrendered Snippet не имитирует эти вызовы; все Source records сохранены, boundary ограничена unused-rest/no-body/no-DOM. Changing between a built-in or registered input and a composite textarea preserves the active query without a synthetic blur. A public focus request follows the new registration. At 172px the first visible tag can be removed with change before deselect, without submitting a pending tag or clearing the editor."
+        },
+        {
+          "id": "suffix-and-clear",
+          "title": "Suffix content and accessible clearing",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "docs/reference/components/select.md",
+            "tests/browser/fixtures/ant-design-select-icons-6.7.3.json.gz",
+            "tests/browser/select/select-controls.spec.ts"
+          ],
+          "note": "The suffix prop takes priority over the earlier suffixIcon spelling. Clear supports a tab index, localized labels and disabled state. The 6.7.3 captures distinguish the controls from decorative icons."
+        },
+        {
+          "id": "search-completion",
+          "title": "Browser completion and virtual option announcements",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/select/SelectOptionList.svelte",
+            "tests/browser/select/select-controls.spec.ts"
+          ],
+          "note": "The local autoComplete attribute overrides the provider setting. Virtual options expose position, total and group context. A canceled delayed close allows options to update."
         }
       ]
     },
@@ -17781,7 +18061,7 @@
       "scope": "target",
       "scopeReason": "Расширение существующего native single Slider исходными range/marks/dots, push/cross, disabled anchors, editable/draggableTrack и semantic API rc-slider 1.1.1, затем scalar marks/alignment/semantics/ARIA; прежние Svelte forms/bind/events сохраняются.",
       "upstreamPath": "components/slider",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Slider",
@@ -17798,12 +18078,12 @@
         {
           "name": "@rc-component/slider",
           "range": "~1.2.2",
-          "referenceVersion": null
+          "referenceVersion": "1.2.2"
         },
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         }
       ],
       "priority": "p1",
@@ -17921,7 +18201,10 @@
         "tests/browser/fixtures/FormRichLabelControls.svelte",
         "tests/package/config-provider/prefix-text-boundaries.ssr.test.ts",
         "tests/browser/fixtures/PrefixTextBoundariesFixtures.svelte",
-        "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
+        "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md",
+        "tests/browser/config-provider/upgrade-controls.spec.ts",
+        "tests/reference/ant-design-upgrade-controls-6.7.3.json"
       ],
       "features": [
         {
@@ -18736,6 +19019,18 @@
             "docs/reference/components/tooltip.md"
           ],
           "note": "Direct thumb actions control visibility requests. The pinned cases exercise the same requests with accepted displayed states fixed open or closed by the owner."
+        },
+        {
+          "id": "handle-descriptions",
+          "title": "Accessible handle descriptions",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/slider/slider.types.ts",
+            "tests/browser/config-provider/upgrade-controls.spec.ts",
+            "tests/reference/ant-design-upgrade-controls-6.7.3.json"
+          ],
+          "note": "ariaDescribedByForHandle accepts a single description ID or individual IDs for a range."
         }
       ]
     },
@@ -18746,7 +19041,7 @@
       "scope": "target",
       "scopeReason": "Аудит Switch 6.6.8: value/defaultValue, source events и стрелки, semantic config, refs/focus aliases с сохранением прежних native form/reset/onclick контрактов.",
       "upstreamPath": "components/switch",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Switch",
@@ -18763,17 +19058,17 @@
         {
           "name": "@rc-component/switch",
           "range": "~1.0.4",
-          "referenceVersion": null
+          "referenceVersion": "1.0.4"
         },
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         },
         {
           "name": "@rc-component/motion",
           "range": "^1.4.0",
-          "referenceVersion": null
+          "referenceVersion": "1.4.0"
         }
       ],
       "priority": "p1",
@@ -18825,7 +19120,8 @@
         "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
         "tests/browser/fixtures/ant-design-control-css-object-reference.json",
         "tests/browser/style/inline-css-object.spec.ts",
-        "tests/package/style/control-css-object.ssr.test.ts"
+        "tests/package/style/control-css-object.ssr.test.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -19010,7 +19306,7 @@
       "scope": "target",
       "scopeReason": "Автономный перенос Single/Range TimePicker по закреплённому rc-picker: общие SinglePicker/RangePickerCore, time columns, source transitions/config и сохранение действующих календарных Svelte contracts.",
       "upstreamPath": "components/time-picker",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "TimePicker",
@@ -19034,7 +19330,7 @@
         {
           "name": "@rc-component/picker",
           "range": "~1.17.0",
-          "referenceVersion": null
+          "referenceVersion": "1.17.0"
         },
         {
           "name": "dayjs",
@@ -19044,7 +19340,7 @@
         {
           "name": "@rc-component/trigger",
           "range": "^3.10.1",
-          "referenceVersion": null
+          "referenceVersion": "3.10.1"
         }
       ],
       "priority": "p2",
@@ -19132,7 +19428,11 @@
         "tests/package/config-provider/prefix-text-boundaries.ssr.test.ts",
         "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
         "tests/browser/fixtures/PrefixTextBoundariesFixtures.svelte",
-        "tests/browser/picker/time-range-picker-prefix-state.spec.ts"
+        "tests/browser/picker/time-range-picker-prefix-state.spec.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md",
+        "src/lib/picker/picker-components.types.ts",
+        "tests/browser/picker/picker-controls.spec.ts",
+        "tests/package/picker/generated-picker.ssr.test.ts"
       ],
       "features": [
         {
@@ -20064,6 +20364,19 @@
             "tests/package/form/form-feedback-picker.ssr.test.ts"
           ],
           "note": "Pinned Antd6.6.8 Time/TimeRange используют has-feedback без in-form-item, public Form status mask и calendar/clock generated suffix composition. Существующий local suffixIcon перекрывает ConfigProvider.timePicker: true/undefined показывают clock+feedback; null/false/empty string скрывают suffix, custom content заменяет generated feedback. Date/Range используют отдельный datePicker config. С DatePicker66UMD cases/66actions/16DOM-freeSSR,4 strict hydration и pending disposal. Существующие UTC/Dayjs/precision/value/event/ref и readonly contracts сохранены."
+        },
+        {
+          "id": "panel-controls",
+          "title": "Suffix, accessible clearing and independent footer actions",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/picker/picker-components.types.ts",
+            "src/lib/picker/PickerTimeColumn.svelte",
+            "tests/browser/picker/picker-controls.spec.ts",
+            "tests/package/picker/generated-picker.ssr.test.ts"
+          ],
+          "note": "Single, range and generated controls expose suffix, allowClear.tabIndex and separate nowButton and okButton. Time columns separate arrow focus from Enter or Space selection."
         }
       ]
     },
@@ -20074,7 +20387,7 @@
       "scope": "target",
       "scopeReason": "Автономный перенос по общей цели: controlled перенос между списками, selection/search, oneWay, pagination, custom rendering и source component themes.",
       "upstreamPath": "components/transfer",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Transfer",
@@ -20123,12 +20436,12 @@
         {
           "name": "@rc-component/pagination",
           "range": "~1.7.0",
-          "referenceVersion": null
+          "referenceVersion": "1.7.0"
         },
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         },
         {
           "name": "@ant-design/icons",
@@ -20174,7 +20487,8 @@
         "tests/browser/fixtures/TransferPrefixSSRFixtures.svelte",
         "tests/browser/transfer-prefix-metrics.ts",
         "tests/browser/transfer/transfer-prefix.spec.ts",
-        "tests/package/transfer/transfer-prefix.ssr.test.ts"
+        "tests/package/transfer/transfer-prefix.ssr.test.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -20514,7 +20828,7 @@
       "scope": "target",
       "scopeReason": "TreeSelect по Ant Design 6.6.8 и rc-tree-select 1.16.1. Перенесены значения, check/стратегии, поиск, loadData, fieldNames/simple mode, generic data, title expansion, maxCount, tag display, renderer labels, popupRender, control slots, semantic config, переключатели узлов, виртуализация, scrollTo и декларативные TreeNode со свойствами строк, focus actions, trigger events, pointer toggle и tokenSeparators; showScrollBar принят с исходным no-op; components.root/input перенесены через Svelte renderers с composite refs, attrs/event chaining и Form association. Inherited popupAlign/builtinPlacements сохраняют Source alignment cache и CSS-frame geometry в существующем Native top layer. Inherited animation/transitionName и исходные popup motion phases перенесены с сохранением CSS clocks, alignment cache и Native DOM. Ant wrapper исключает treeMotion из public API и передаёт null, отключая list motion внутреннего дерева; Native сохраняет это поведение. TreeCheckable принимает исходный content union через отдельный Svelte-тип, использует только truthiness и сохраняет original semantic props.",
       "upstreamPath": "components/tree-select",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "TreeSelect",
@@ -20540,17 +20854,17 @@
         {
           "name": "@rc-component/tree-select",
           "range": "~1.19.0",
-          "referenceVersion": null
+          "referenceVersion": "1.19.0"
         },
         {
           "name": "@rc-component/tree",
           "range": "~1.5.3",
-          "referenceVersion": null
+          "referenceVersion": "1.5.3"
         },
         {
           "name": "@rc-component/select",
           "range": "~1.12.1",
-          "referenceVersion": null
+          "referenceVersion": "1.12.1"
         },
         {
           "name": "@rc-component/virtual-list",
@@ -20565,7 +20879,7 @@
         {
           "name": "@rc-component/motion",
           "range": "^1.4.0",
-          "referenceVersion": null
+          "referenceVersion": "1.4.0"
         }
       ],
       "priority": "p1",
@@ -20764,7 +21078,10 @@
         "tests/browser/fixtures/tree-select-checkable-hydration.server.ts",
         "tests/browser/fixtures/tree-select-checkable-hydration.html",
         "tests/browser/tree-select/tree-select-checkable-hydration.spec.ts",
-        "tests/browser/fixtures/tree-select-checkable-styles.client.ts"
+        "tests/browser/fixtures/tree-select-checkable-styles.client.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md",
+        "tests/reference/ant-design-tree-select-6.7.3.json",
+        "tests/browser/select/select-controls.spec.ts"
       ],
       "features": [
         {
@@ -22342,6 +22659,18 @@
             "tests/browser/popup/popup-width-near-right.spec.ts"
           ],
           "note": "Ant Design6.6.8/rc-select1.10.1: local ?? ConfigProvider ?? true; omitted/own undefined наследуют, false и numeric0/-0 сохраняются. True растягивает ширину поля; false и число сохраняют её как min-width, число задаёт последнюю width declaration после authored styles с сохранением min/max. Невалидный numeric CSS setter сохраняет последнее принятое значение, включая изменение props закрытого посещённого popup и reopen; скрытый Native measuring shell до первого открытия не создаёт Source history. Generated stretch сохраняет точные px без CSSOM округления и перестаёт следовать resize при последующем invalid значении. 78 independently repeated actual UMD cases/369actions и78 DOM-free SSR проверяют inheritance, local priority, numeric/nonfinite, authored CSS, RTL/scaled ShadowRoot, live query/caret/events, resize и first-visit/closed history. Отдельные9 actual React DEV cases/27actions сохраняют все9 предупреждений и исходные stacks; production case data совпадают. Шесть strict hydration проверяют DOM/method/ref identity, FormData, connected Native blur и ресурсы после disposal. Select сохраняет conditional popup и controlled query без onSearch при закрытии; AC/TreeSelect сохраняют retained popup. Select/AC virtualization этим блоком не заявлена. Три дополнительных independent public-CSS Source cases/18actions у правого края защищают первую numeric width до align и accepted-width history при invalid close/reopen; естественная промежуточная ширина не должна создавать ложный flip cache."
+        },
+        {
+          "id": "suffix-and-clear",
+          "title": "Suffix content and accessible clearing",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "docs/reference/components/tree-select.md",
+            "tests/reference/ant-design-tree-select-6.7.3.json",
+            "tests/browser/select/select-controls.spec.ts"
+          ],
+          "note": "The suffix prop takes priority over the earlier suffixIcon spelling. Clear supports a tab index, localized labels and disabled state. The 6.7.3 captures distinguish the controls from decorative icons."
         }
       ]
     },
@@ -22352,7 +22681,7 @@
       "scope": "target",
       "scopeReason": "Первый этап Upload/Dragger по Ant Design 6.6.8: списки, beforeUpload, ручной сценарий, XHR/customRequest, drop и доступность; расширения и motion перечислены отдельно.",
       "upstreamPath": "components/upload",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Upload",
@@ -22396,7 +22725,7 @@
         {
           "name": "@rc-component/motion",
           "range": "^1.4.0",
-          "referenceVersion": null
+          "referenceVersion": "1.4.0"
         }
       ],
       "priority": "p1",
@@ -22461,7 +22790,9 @@
         "tests/browser/upload/upload-renderer-producers.spec.ts",
         "tests/browser/fixtures/ant-design-upload-renderer-producers-capture.mjs",
         "tests/reference/ant-design-upload-renderer-producers-reference.json",
-        "tests/package/upload/upload-renderer-producers.ssr.test.ts"
+        "tests/package/upload/upload-renderer-producers.ssr.test.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md",
+        "tests/browser/config-provider/upgrade-controls.spec.ts"
       ],
       "features": [
         {
@@ -22771,9 +23102,10 @@
             "tests/browser/fixtures/UploadLinkPropsFixtures.svelte",
             "tests/browser/fixtures/ant-design-upload-link-props-reference.json",
             "tests/package/upload/upload-link-props.ssr.test.ts",
-            "docs/reference/components/upload.md"
+            "docs/reference/components/upload.md",
+            "tests/browser/config-provider/upgrade-controls.spec.ts"
           ],
-          "note": "LinkProps принимает native HTMLAnchorAttributes или JSON с class/onclick/style string. Defaults target/rel/title перекрываются; file.url и внутренний click handler сохраняют приоритет. Consumer onclick вызывается до preview, preventDefault останавливает preview; return false/stopPropagation не отменяют его. Thumbnail/preview action и filename без url не получают props. 19 raw UMD cases и пять live transitions задают атрибуты и callbacks; generated Svelte scope classes исключены reader без изменения Source данных. Updates сохраняют filename/item/input DOM и внешний draft/focus/selection. Невалидный JSON выбрасывает SyntaxError, как исходный renderer. Upload validates the file URL and copies only allowed attributes. Serialized event values are dropped and links enforce opener isolation."
+          "note": "LinkProps принимает native HTMLAnchorAttributes или JSON с class/onclick/style string. Defaults target/rel/title перекрываются; file.url и внутренний click handler сохраняют приоритет. Consumer onclick вызывается до preview, preventDefault останавливает preview; return false/stopPropagation не отменяют его. Thumbnail/preview action и filename без url не получают props. 19 raw UMD cases и пять live transitions задают атрибуты и callbacks; generated Svelte scope classes исключены reader без изменения Source данных. Updates сохраняют filename/item/input DOM и внешний draft/focus/selection. As in React 6.7.2 and later, malformed JSON is ignored and the file link remains usable. Upload validates the file URL and copies only allowed attributes. Serialized event values are dropped and links enforce opener isolation."
         },
         {
           "id": "list-progress-props",
@@ -23089,7 +23421,7 @@
       "scope": "target",
       "scopeReason": "Ранее реализованный публичный API; проверяется текущее покрытие.",
       "upstreamPath": "components/avatar",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Avatar",
@@ -23125,7 +23457,7 @@
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         }
       ],
       "priority": "unassigned",
@@ -23281,7 +23613,8 @@
         "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
         "tests/browser/fixtures/ant-design-avatar-css-object-reference.json",
         "tests/browser/style/inline-css-object.spec.ts",
-        "tests/package/style/inline-css-object.ssr.test.ts"
+        "tests/package/style/inline-css-object.ssr.test.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -23986,7 +24319,7 @@
       "scope": "target",
       "scopeReason": "Badge/BadgeRibbon v1 прошли подробный аудит закреплённого исходника; существующие native contracts и framework boundaries сохраняются отдельно.",
       "upstreamPath": "components/badge",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Badge",
@@ -24016,12 +24349,12 @@
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         },
         {
           "name": "@rc-component/motion",
           "range": "^1.4.0",
-          "referenceVersion": null
+          "referenceVersion": "1.4.0"
         }
       ],
       "priority": "unassigned",
@@ -24121,7 +24454,8 @@
         "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
         "tests/browser/fixtures/ant-design-badge-css-object-reference.json",
         "tests/browser/style/inline-css-object.spec.ts",
-        "tests/package/style/inline-css-object.ssr.test.ts"
+        "tests/package/style/inline-css-object.ssr.test.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -24361,7 +24695,7 @@
             "tests/browser/badge/badge-digit-motion.spec.ts",
             "tests/package/badge/badge-digit-motion.ssr.test.ts"
           ],
-          "note": "Числа, integer strings и boolean true используют source SingleNumber units с reverse-position keys. Сохранены направление по abs(count), переходы 9/0, рост/сокращение, знаки/NaN, текущий индекс и stale previousCount при неизменной цифре. Transitionend обновляет previous value/count; fallback 1000 ms зависит только от numeric value и хранит count своего render. Новый value и unmount очищают прежний timer; завершение event не отменяет source fallback. React keys строкифицируются, включая NaN. SSR выводит settled units без таймеров, hydration сохраняет DOM/фокус. Native reduced motion и мгновенный numeric offset сохранены. 18 UMD-последовательностей/68 кадров фиксируют промежуточные пути, идентичность разрядов и lifecycle; pure engine проверяет все 200 пар направлений/цифр."
+          "note": "React 6.7.3 SingleNumber uses the latest absolute count even when a digit stayed still. Transition completion, a new target or unmount cancels the one-second fallback. Eighteen sequences and 68 frames compare direction, digit identity, signs, wrapping, rapid updates, fallback and focus. SSR starts settled. Svelte honors reduced motion."
         },
         {
           "id": "zoom-motion",
@@ -24473,7 +24807,7 @@
       "scope": "target",
       "scopeReason": "Автономный перенос Calendar 6.6.8 по общей цели: date/month panels, state/events, header/cell snippets, ranges, locale/semantic config и custom date adapter; существующие Svelte contracts Select/Radio сохранены.",
       "upstreamPath": "components/calendar",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Calendar",
@@ -24497,12 +24831,12 @@
         {
           "name": "@rc-component/picker",
           "range": "~1.17.0",
-          "referenceVersion": null
+          "referenceVersion": "1.17.0"
         },
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         },
         {
           "name": "dayjs",
@@ -24541,7 +24875,8 @@
         "tests/browser/fixtures/ant-design-calendar-prefix-reference.json",
         "tests/package/calendar/calendar-prefix.ssr.test.ts",
         "tests/browser/config-provider/prefix-default-styling.spec.ts",
-        "tests/browser/fixtures/PrefixDefaultStylingFixtures.svelte"
+        "tests/browser/fixtures/PrefixDefaultStylingFixtures.svelte",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -24734,7 +25069,7 @@
       "scope": "target",
       "scopeReason": "Автономный полный перенос: Card/Grid/Meta на готовых Skeleton и Tabs; левое/правое tabBarExtraContent добавлено в Tabs.",
       "upstreamPath": "components/card",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Card",
@@ -24778,12 +25113,12 @@
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         },
         {
           "name": "@rc-component/tabs",
           "range": "~2.0.0",
-          "referenceVersion": null
+          "referenceVersion": "2.0.0"
         }
       ],
       "priority": "p1",
@@ -24834,7 +25169,8 @@
         "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
         "tests/browser/fixtures/ant-design-card-css-object-reference.json",
         "tests/browser/card/card-descriptions-css-object.spec.ts",
-        "tests/package/card/card-descriptions-css-object.ssr.test.ts"
+        "tests/package/card/card-descriptions-css-object.ssr.test.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -24938,7 +25274,7 @@
             "tests/package/card/card-tab-owner.ssr.test.ts",
             "docs/reference/components/card.md"
           ],
-          "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d, React 18.3.1 and rc-tabs 1.13.0. The nested capture records seven states with controlled tabProps.activeKey. Two matching top-level captures add 10 profiles and 32 actions. activeTabKey takes precedence, including the empty key, and a rejected request publishes onTabClick followed by onTabChange while preserving selection and semantic callback props. Releasing the final controlled key keeps the last accepted selection. Removing tabList resets the local selection so remount reads current props and defaults. Three repeated profiles verify that the first local activation succeeds when it repeats a rejected request after release or remount, or reselects the former empty key. Native function bindings verify acceptance, rejection and removal during the setter, before the initiating onTabChange. Package SSR covers initial precedence."
+          "note": "Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d, React 18.3.1 and rc-tabs 1.13.0. The nested capture records seven states with controlled tabProps.activeKey. Two matching top-level captures add 10 profiles and 32 actions. activeTabKey takes precedence, including the empty key, and a rejected request publishes onTabClick followed by onTabChange in that release while preserving selection and semantic callback props. Releasing the final controlled key keeps the last accepted selection. Removing tabList resets the local selection so remount reads current props and defaults. Three repeated profiles verify that the first local activation succeeds when it repeats a rejected request after release or remount, or reselects the former empty key. Native function bindings verify acceptance, rejection and removal during the setter, before the initiating onTabChange. Package SSR covers initial precedence. In 6.7.3 tabProps.onChange runs before onTabChange. Both listeners are captured before a binding can replace the owner."
         },
         {
           "id": "component-theme-tokens",
@@ -25086,7 +25422,7 @@
       "scope": "target",
       "scopeReason": "Самостоятельный перенос Carousel 6.6.8 и react-slick 2.0.0: геометрия/клоны, rows, fade, swipe, lazy loading, autoplay, responsive, callbacks и typed refs.",
       "upstreamPath": "components/carousel",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Carousel",
@@ -25112,12 +25448,12 @@
         {
           "name": "throttle-debounce",
           "range": "^5.0.2",
-          "referenceVersion": null
+          "referenceVersion": "5.0.2"
         },
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         }
       ],
       "priority": "p2",
@@ -25166,7 +25502,8 @@
         "docs/reference/components/carousel.md",
         "tests/package/config-provider/prefix-text-boundaries.ssr.test.ts",
         "tests/browser/fixtures/PrefixTextBoundariesFixtures.svelte",
-        "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
+        "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -25368,7 +25705,7 @@
       "scope": "target",
       "scopeReason": "Исходные items/config/theme и semantic slots с сохранением native кнопок, фокуса и SSR lifecycle.",
       "upstreamPath": "components/collapse",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Collapse",
@@ -25384,7 +25721,7 @@
         {
           "name": "@rc-component/collapse",
           "range": "~1.3.0",
-          "referenceVersion": null
+          "referenceVersion": "1.3.0"
         }
       ],
       "priority": "p2",
@@ -25410,7 +25747,8 @@
         "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
         "tests/browser/fixtures/ant-design-collapse-css-object-reference.json",
         "tests/browser/collapse/collapse-css-object.spec.ts",
-        "tests/package/collapse/collapse-css-object.ssr.test.ts"
+        "tests/package/collapse/collapse-css-object.ssr.test.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -25569,7 +25907,7 @@
       "scope": "target",
       "scopeReason": "Автономный полный перенос: таблица описаний поверх готовых Grid breakpoints; React JSX sugar заменён items со Snippet.",
       "upstreamPath": "components/descriptions",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Descriptions",
@@ -25594,7 +25932,7 @@
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         }
       ],
       "priority": "p1",
@@ -25641,7 +25979,8 @@
         "tests/package/descriptions/descriptions-breakpoints.ssr.test.ts",
         "tests/browser/fixtures/ant-design-descriptions-css-object-reference.json",
         "tests/browser/card/card-descriptions-css-object.spec.ts",
-        "tests/package/card/card-descriptions-css-object.ssr.test.ts"
+        "tests/package/card/card-descriptions-css-object.ssr.test.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -25843,7 +26182,7 @@
       "scope": "target",
       "scopeReason": "Автономный перенос исходного Empty API с сохранением native aliases, inert/ARIA, responsive layout, image=false и восстановления фокуса.",
       "upstreamPath": "components/empty",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Empty",
@@ -25864,7 +26203,7 @@
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         }
       ],
       "priority": "p2",
@@ -25882,7 +26221,8 @@
         "tests/browser/fixtures/ant-design-feedback-css-object-reference.json",
         "tests/package/style/feedback-css-object.ssr.test.ts",
         "tests/browser/fixtures/ant-design-empty-reference.json",
-        "tools/ant-design-css-recipes.json"
+        "tools/ant-design-css-recipes.json",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -26013,7 +26353,7 @@
       "scope": "target",
       "scopeReason": "Image/PreviewGroup по Ant Design 6.6.8 / rc-image 1.10.0: загрузка/fallback/placeholder, transforms/focus/pointer/touch, registration/items и controlled current/open. Расширения и motion отмечены отдельно.",
       "upstreamPath": "components/image",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Image",
@@ -26044,7 +26384,7 @@
         {
           "name": "@rc-component/image",
           "range": "~1.10.1",
-          "referenceVersion": null
+          "referenceVersion": "1.10.1"
         }
       ],
       "priority": "p1",
@@ -26080,7 +26420,8 @@
         "tests/package/image/image-container.ssr.test.ts",
         "tests/browser/style/image-css-object.spec.ts",
         "tests/browser/fixtures/ant-design-image-css-object-reference.json",
-        "tests/package/style/image-css-object.ssr.test.ts"
+        "tests/package/style/image-css-object.ssr.test.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -26485,7 +26826,7 @@
       "scope": "excluded",
       "scopeReason": "Deprecated List полностью удалён по решению владельца; актуальная замена — Listy. Запись сохраняет закреплённый каталог, не задаёт будущую работу.",
       "upstreamPath": "components/list",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [],
       "dependencies": [
         "config-provider",
@@ -26498,13 +26839,14 @@
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         }
       ],
       "priority": "p2",
       "effort": "M",
       "evidence": [
-        "docs/reference/ant-design-porting/readme.md"
+        "docs/reference/ant-design-porting/readme.md",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -26524,7 +26866,7 @@
       "scope": "target",
       "scopeReason": "Автономный полный перенос 6.6.8: самостоятельный Listy с исходной группировкой, raw/virtual ветками, scrollTo и sticky headers; deprecated List остаётся отдельным API.",
       "upstreamPath": "components/listy",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Listy",
@@ -26540,7 +26882,7 @@
         {
           "name": "@rc-component/listy",
           "range": "~1.5.0",
-          "referenceVersion": null
+          "referenceVersion": "1.5.0"
         },
         {
           "name": "@rc-component/virtual-list",
@@ -26555,7 +26897,7 @@
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         },
         {
           "name": "@rc-component/portal",
@@ -26596,7 +26938,9 @@
         "tests/package/listy/listy-prefix.ssr.test.ts",
         "src/lib/virtual-list/virtual-list.engine.ts",
         "src/lib/virtual-list/virtual-list.engine.test.ts",
-        "src/lib/virtual-list/virtual-list.dom.ts"
+        "src/lib/virtual-list/virtual-list.dom.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md",
+        "tests/browser/listy/listy-horizontal.spec.ts"
       ],
       "features": [
         {
@@ -26785,6 +27129,17 @@
             "tests/package/listy/listy-prefix.ssr.test.ts"
           ],
           "note": "Ant Design6.6.8 / rc-listy1.2.3: local nonempty wins, empty/undefined наследуют ConfigProvider. Root/items/groups/sticky/fixed headers/holder/scrollbar используют resolved prefix; 16 Source CSS rules сохраняют canonical token markers/variables и rc-virtual-list scrollbar variable. Native focus/reduced motion и shared link reset работают независимо от классов. Raw UMD17 configurations и3 live transitions; model/measurement/cache/scroll APIs не меняются, DOM/ref/draft/focus/selection сохраняются при prefix updates."
+        },
+        {
+          "id": "horizontal-rows",
+          "title": "Indexed keys, hover control and wide virtual rows",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/browser/listy/listy-horizontal.spec.ts",
+            "tests/package/listy/listy.ssr.test.ts"
+          ],
+          "note": "The key callback receives the row index. scrollWidth controls virtual row width and rowHoverable can suppress hover styles. Native attributes reach the root."
         }
       ]
     },
@@ -26795,7 +27150,7 @@
       "scope": "target",
       "scopeReason": "Ранее реализованный публичный API; проверяется текущее покрытие.",
       "upstreamPath": "components/popover",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Popover",
@@ -26812,7 +27167,7 @@
         {
           "name": "@rc-component/tooltip",
           "range": "~1.5.3",
-          "referenceVersion": null
+          "referenceVersion": "1.5.3"
         },
         {
           "name": "@rc-component/trigger",
@@ -26822,7 +27177,7 @@
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         }
       ],
       "priority": "unassigned",
@@ -26950,7 +27305,8 @@
         "tests/browser/fixtures/OverlayMotionFixtures.svelte",
         "tests/browser/fixtures/ant-design-overlay-motion-reference.json",
         "tests/browser/popup/overlay-motion.spec.ts",
-        "tests/package/popup/overlay-motion.ssr.test.ts"
+        "tests/package/popup/overlay-motion.ssr.test.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -27825,7 +28181,7 @@
       "scope": "target",
       "scopeReason": "Автономный перенос QRCode: исходный encoder, canvas/SVG, icons, statuses, semantic config и SSR.",
       "upstreamPath": "components/qr-code",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "QRCode",
@@ -27856,7 +28212,7 @@
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         },
         {
           "name": "@ant-design/icons",
@@ -27876,7 +28232,7 @@
         {
           "name": "@ant-design/cssinjs",
           "range": "~2.1.2",
-          "referenceVersion": null
+          "referenceVersion": "2.1.2"
         }
       ],
       "priority": "p2",
@@ -27918,7 +28274,8 @@
         "tests/package/qr-code/qrcode-prefix.ssr.test.ts",
         "tests/package/config-provider/prefix-text-boundaries.ssr.test.ts",
         "tests/browser/fixtures/PrefixTextBoundariesFixtures.svelte",
-        "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
+        "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -28096,7 +28453,7 @@
       "scope": "target",
       "scopeReason": "Поэтапный перенос Segmented 6.6.8: выбор и семантика, затем геометрия thumb.",
       "upstreamPath": "components/segmented",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Segmented",
@@ -28165,7 +28522,8 @@
         "tests/package/segmented/segmented-prefix.ssr.test.ts",
         "tests/package/config-provider/prefix-text-boundaries.ssr.test.ts",
         "tests/browser/fixtures/PrefixTextBoundariesFixtures.svelte",
-        "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
+        "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -28401,7 +28759,7 @@
       "scope": "target",
       "scopeReason": "Перенос актуальных Statistic и Statistic.Timer 6.6.8 с type=countup/countdown; deprecated Countdown и valueStyle удалены.",
       "upstreamPath": "components/statistic",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Statistic",
@@ -28432,7 +28790,7 @@
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         }
       ],
       "priority": "p2",
@@ -28477,7 +28835,8 @@
         "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
         "tests/browser/style/content-css-object.spec.ts",
         "tests/browser/fixtures/ant-design-content-css-object-reference.json",
-        "tests/package/style/content-css-object.ssr.test.ts"
+        "tests/package/style/content-css-object.ssr.test.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -28685,7 +29044,7 @@
       "scope": "target",
       "scopeReason": "Ранее реализованный публичный API; проверяется текущее покрытие.",
       "upstreamPath": "components/table",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Table",
@@ -28747,12 +29106,12 @@
         {
           "name": "@rc-component/table",
           "range": "~1.12.1",
-          "referenceVersion": null
+          "referenceVersion": "1.12.1"
         },
         {
           "name": "@ant-design/icons",
           "range": "^6.3.4",
-          "referenceVersion": null
+          "referenceVersion": "6.3.4"
         }
       ],
       "priority": "unassigned",
@@ -28816,7 +29175,13 @@
         "tests/package/table/table-prefix.ssr.test.ts",
         "tests/package/config-provider/prefix-text-boundaries.ssr.test.ts",
         "tools/ant-design-css-recipes.json",
-        "src/lib/table/table-column.component.ts"
+        "src/lib/table/table-column.component.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md",
+        "tests/browser/table/table-page-expansion.spec.ts",
+        "tests/package/table/table-page-expansion.ssr.test.ts",
+        "tests/browser/table/ant-design-table-mixed-sort-6.7.3.json",
+        "tests/browser/table/table-filter-content.spec.ts",
+        "src/lib/table/table.ssr.test.ts"
       ],
       "features": [
         {
@@ -29881,6 +30246,29 @@
             "docs/reference/components/table.md"
           ],
           "note": "Column filterDropdownProps forwards animation through Dropdown. The pinned comparison verifies the local popup prefix, precedence over transitionName, completion, and retention of the same draft editor."
+        },
+        {
+          "id": "page-expansion",
+          "title": "Page-scoped expansion and custom expansion controls",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/browser/table/table-page-expansion.spec.ts",
+            "tests/package/table/table-page-expansion.ssr.test.ts"
+          ],
+          "note": "showExpandAll and onExpandAll operate on eligible rows of the current page. A column title renderer can use the supplied action or a component override."
+        },
+        {
+          "id": "live-column-settings",
+          "title": "Sort updates, filter text and zero summaries",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "tests/browser/table/ant-design-table-mixed-sort-6.7.3.json",
+            "tests/browser/table/table-filter-content.spec.ts",
+            "src/lib/table/table.ssr.test.ts"
+          ],
+          "note": "Changing a column updates its active sorter. A filterSearch function receives the original query. The zero summary keeps valid table structure. React 6.7.3 and Svelte both use 508 predicates for four filters on 127 matching tree rows."
         }
       ]
     },
@@ -29891,7 +30279,7 @@
       "scope": "target",
       "scopeReason": "Ранее реализованный публичный API; проверяется текущее покрытие.",
       "upstreamPath": "components/tag",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Tag",
@@ -29927,12 +30315,12 @@
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         },
         {
           "name": "@rc-component/motion",
           "range": "^1.4.0",
-          "referenceVersion": null
+          "referenceVersion": "1.4.0"
         },
         {
           "name": "@ant-design/fast-color",
@@ -30025,7 +30413,10 @@
         "src/lib/tag/tag.ssr.test.ts",
         "tests/package/config-provider/prefix-text-boundaries.ssr.test.ts",
         "tests/browser/fixtures/PrefixTextBoundariesFixtures.svelte",
-        "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
+        "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md",
+        "tests/browser/config-provider/upgrade-controls.spec.ts",
+        "tests/reference/ant-design-upgrade-controls-6.7.3.json"
       ],
       "features": [
         {
@@ -30065,7 +30456,9 @@
             "tests/package/tag/tag-style.ssr.test.ts",
             "tests/package/tag/tag-close.ssr.test.ts",
             "tests/package/tag/tag-group.ssr.test.ts",
-            "tests/package/tag/tag-prefix.ssr.test.ts"
+            "tests/package/tag/tag-prefix.ssr.test.ts",
+            "tests/browser/config-provider/upgrade-controls.spec.ts",
+            "tests/reference/ant-design-upgrade-controls-6.7.3.json"
           ],
           "note": "Аудирован согласованный v1 Tag/CheckableTag: содержимое и декоративные Snippets, preset/status/custom colors и variants, отменяемое закрытие, controlled checked, disabled, keyboard/callback order, native refs/attrs, theme/RTL/locale, SSR/hydration и cleanup. Source config/semantics, href/closable, CheckableTagGroup, prefixes и Wave подробно описаны отдельными features. Native controls, DOM removal, перенос текста и focus recovery сохранены; source DOM/ReactNode отличия перечислены отдельно. V1-ready не означает идентичный React DOM или завершение всего Ant Design."
         },
@@ -30313,7 +30706,7 @@
       "scope": "target",
       "scopeReason": "Автономный полный перенос: Timeline поверх общих Steps, сохраняя порядок и source geometry.",
       "upstreamPath": "components/timeline",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Timeline",
@@ -30338,22 +30731,22 @@
         {
           "name": "@rc-component/steps",
           "range": "~1.2.5",
-          "referenceVersion": null
+          "referenceVersion": "1.2.5"
         },
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         },
         {
           "name": "@ant-design/icons",
           "range": "^6.3.4",
-          "referenceVersion": null
+          "referenceVersion": "6.3.4"
         },
         {
           "name": "@ant-design/cssinjs-utils",
           "range": "^2.1.3",
-          "referenceVersion": null
+          "referenceVersion": "2.1.3"
         }
       ],
       "priority": "p1",
@@ -30392,7 +30785,10 @@
         "tests/package/timeline/timeline-prefix.ssr.test.ts",
         "tests/package/config-provider/prefix-text-boundaries.ssr.test.ts",
         "tests/browser/fixtures/PrefixTextBoundariesFixtures.svelte",
-        "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
+        "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md",
+        "tests/browser/config-provider/upgrade-controls.spec.ts",
+        "tests/reference/ant-design-upgrade-controls-6.7.3.json"
       ],
       "features": [
         {
@@ -30403,7 +30799,9 @@
           "evidence": [
             "src/lib/timeline/timeline.engine.test.ts",
             "src/lib/timeline/timeline.ssr.test.ts",
-            "tests/browser/timeline/timeline.spec.ts"
+            "tests/browser/timeline/timeline.spec.ts",
+            "tests/browser/config-provider/upgrade-controls.spec.ts",
+            "tests/reference/ant-design-upgrade-controls-6.7.3.json"
           ],
           "note": "Текущие title/content/icon/placement, loading items и mode=start/end/alternate. Alternate назначает стороны до reverse; railFollowPrevStatus сохранён. Deprecated item aliases, pending/pendingDot и mode=left/right удалены. React Timeline.Item был JSX sugar без собственного runtime; используется items."
         },
@@ -30534,7 +30932,7 @@
       "scope": "target",
       "scopeReason": "Ранее реализованный публичный API; проверяется текущее покрытие.",
       "upstreamPath": "components/tooltip",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Tooltip",
@@ -30557,7 +30955,7 @@
         {
           "name": "@rc-component/tooltip",
           "range": "~1.5.3",
-          "referenceVersion": null
+          "referenceVersion": "1.5.3"
         },
         {
           "name": "@rc-component/trigger",
@@ -30567,7 +30965,7 @@
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         }
       ],
       "priority": "unassigned",
@@ -30703,7 +31101,8 @@
         "tests/browser/fixtures/TooltipUniqueFixtures.svelte",
         "tests/browser/tooltip/tooltip-unique.spec.ts",
         "tests/browser/tooltip/tooltip-unique-hydration.spec.ts",
-        "tests/package/tooltip/tooltip-unique.ssr.test.ts"
+        "tests/package/tooltip/tooltip-unique.ssr.test.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -31640,7 +32039,7 @@
       "scope": "target",
       "scopeReason": "Автономный перенос Tour 6.6.8 и rc-tour 2.4.0: исходные состояния, target/mask/gap, все placements, panel snippets, semantic config и portal lifecycle.",
       "upstreamPath": "components/tour",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Tour",
@@ -31657,7 +32056,7 @@
         {
           "name": "@rc-component/tour",
           "range": "~2.4.1",
-          "referenceVersion": null
+          "referenceVersion": "2.4.1"
         },
         {
           "name": "@rc-component/trigger",
@@ -31672,7 +32071,7 @@
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         },
         {
           "name": "@rc-component/resize-observer",
@@ -31735,7 +32134,8 @@
         "tests/browser/fixtures/ant-design-tour-prefix-reference.json",
         "tests/browser/tour-prefix-metrics.ts",
         "tests/browser/tour/tour-prefix.spec.ts",
-        "tests/package/tour/tour-prefix.ssr.test.ts"
+        "tests/package/tour/tour-prefix.ssr.test.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -31931,7 +32331,7 @@
       "scope": "target",
       "scopeReason": "Tree и DirectoryTree по Ant Design 6.6.8 / rc-tree 1.4.0: treeData, состояния, conduction, async loading, клавиатура, выбор диапазона, drag/drop, virtual list, scrollTo и collapse/appear motion.",
       "upstreamPath": "components/tree",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Tree",
@@ -31974,7 +32374,7 @@
         {
           "name": "@rc-component/tree",
           "range": "~1.5.3",
-          "referenceVersion": null
+          "referenceVersion": "1.5.3"
         },
         {
           "name": "@ant-design/icons",
@@ -31984,7 +32384,7 @@
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         },
         {
           "name": "@rc-component/virtual-list",
@@ -31994,7 +32394,7 @@
         {
           "name": "@rc-component/motion",
           "range": "^1.4.0",
-          "referenceVersion": null
+          "referenceVersion": "1.4.0"
         }
       ],
       "priority": "p1",
@@ -32115,7 +32515,12 @@
         "tests/package/tree/TreeMotionSsr.svelte",
         "tests/package/tree/tree-motion.ssr.test.ts",
         "tests/browser/fixtures/ant-design-tree-select-expand-action-reference.json",
-        "tests/browser/tree-select/tree-select-expand-action.spec.ts"
+        "tests/browser/tree-select/tree-select-expand-action.spec.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md",
+        "tests/browser/tree/tree-key-release.spec.ts",
+        "tests/reference/ant-design-tree-key-release-6.7.3.json",
+        "src/lib/tree/tree.css",
+        "tests/reference/ant-design-directory-tree-hover-6.7.3.json"
       ],
       "features": [
         {
@@ -32411,9 +32816,10 @@
             "tests/browser/tree/directory-tree.spec.ts",
             "tests/browser/fixtures/ant-design-directory-tree-control-release-observation.json",
             "tests/package/tree/directory-tree.ssr.test.ts",
-            "docs/reference/components/tree.md"
+            "docs/reference/components/tree.md",
+            "docs/reference/ant-design-porting/upgrade-6.7.3.md"
           ],
-          "note": "Явная ошибка Ant Design6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d: useControlledState @rc-component/util1.14.0 зеркалит value=undefined во внутреннее состояние DirectoryTree при снятии selectedKeys/expandedKeys. Следующий Shift-клик вызывает Cannot read properties of undefined (reading includes) в calcRangeKeys. Raw hold/accept observations повторены побайтно и сохранены без исправления expected data. Svelte хранит безопасные массивы и сохраняет последние принятые controlled keys; отклонённый callback не заменяет принятые ключи. Ошибка не копируется; полный Tree API остаётся незавершённым."
+          "note": "Ant Design 6.6.8 (984592267de88fbf9cdaecc96a56629e721c709d) throws on Shift-click after selection and expansion keys are released. In 6.7.3 (bf7ab6fd4f786344d96bc8b818e14bdb09150522), releasing the keys after accepting A clears the selection. Shift-clicking Z reports A and Z, skipping the visible B. Svelte preserves accepted keys, includes B, and ignores rejected requests."
         },
         {
           "id": "computed-tree-node-titles",
@@ -32758,16 +33164,17 @@
         {
           "id": "native-drag-cleanup",
           "title": "Unmount cancels deferred drag expansion",
-          "state": "partial",
+          "state": "supported",
           "requiredForV1": false,
           "evidence": [
             "tests/browser/fixtures/ant-design-tree-drag-reference.json",
             "tests/browser/tree/tree-drag-native.spec.ts",
             "src/lib/tree/tree-drag.model.svelte.ts",
             "src/lib/tree/tree-drag.engine.ts",
-            "docs/reference/components/tree.md"
+            "docs/reference/components/tree.md",
+            "docs/reference/ant-design-porting/upgrade-6.7.3.md"
           ],
-          "note": "Ошибка Source rc-tree1.4.0: componentWillUnmount удаляет window listener, но не delayedDragEnter timer; после unmount приходит onExpand. Raw unmount-timer-observation сохранён. Native очищает timer/listener и игнорирует удержанные DOM handlers; отмена draggable или удаление source также очищают session."
+          "note": "Ant Design 6.6.8 with @rc-component/tree 1.4.0 called onExpand after unmount. The pinned 6.7.3 release with 1.5.3 clears the pending timer. Both implementations report dragstart and dragenter, with onExpand only when the tree remains mounted. The original trace remains available."
         },
         {
           "id": "native-drag-zero-container",
@@ -32824,6 +33231,35 @@
             "docs/reference/components/tree.md"
           ],
           "note": "В rc-tree1.4.0, закреплённом для Ant Design6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d, NodeList передаёт строкам onMouseMove, вызывающий onActiveChange(null). Raw TreeSelect renderer state в эталоне узлов подтверждает сброс. Существующий Native контракт отдельного Tree сохраняет активную строку для клавиатуры после drag/drop и pointer раскрытия. Внутренний TreeSelect включает Source поведение отдельной внутренней настройкой, сохраняя согласованный контракт Tree."
+        },
+        {
+          "id": "key-ownership-and-drag",
+          "title": "Uncontrolled defaults and nested drop targets",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tree/tree-drag.engine.test.ts",
+            "tests/browser/tree/tree-key-release.spec.ts",
+            "tests/reference/ant-design-tree-key-release-6.7.3.json"
+          ],
+          "note": "Explicitly undefined keys release ownership. Nested targets, authored drag text and pending hover work are checked independently."
+        },
+        {
+          "id": "native-directory-hover",
+          "title": "Retain DirectoryTree selection colors on hover",
+          "state": "partial",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/tree/DirectoryTree.svelte",
+            "src/lib/tree/tree.css",
+            "tests/reference/ant-design-directory-tree-hover-6.7.3.json",
+            "tests/browser/fixtures/ant-design-directory-tree-reference.json",
+            "tests/browser/tree/directory-tree.spec.ts",
+            "tests/package/tree/directory-tree.ssr.test.ts",
+            "docs/reference/components/tree.md",
+            "docs/reference/ant-design-porting/upgrade-6.7.3.md"
+          ],
+          "note": "Ant Design 6.7.3 (bf7ab6fd4f786344d96bc8b818e14bdb09150522) overrides directoryNodeSelectedColor on hover. With a custom prefix in RTL, the selected text changes from #f0f0f0 to rgba(0, 0, 0, 0.88) over #123456. Svelte keeps the selected foreground and background together, as in 6.6.8, while adopting the muted 6.7.3 color for unselectable titles."
         }
       ]
     },
@@ -32834,7 +33270,7 @@
       "scope": "target",
       "scopeReason": "Перенос исходных props, config, slots и theme Alert с сохранением native закрытия, ARIA/focus и layout.",
       "upstreamPath": "components/alert",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Alert",
@@ -32864,12 +33300,12 @@
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         },
         {
           "name": "@rc-component/motion",
           "range": "^1.4.0",
-          "referenceVersion": null
+          "referenceVersion": "1.4.0"
         },
         {
           "name": "@ant-design/icons",
@@ -32902,7 +33338,10 @@
         "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
         "tests/browser/style/content-css-object.spec.ts",
         "tests/browser/fixtures/ant-design-content-css-object-reference.json",
-        "tests/package/style/content-css-object.ssr.test.ts"
+        "tests/package/style/content-css-object.ssr.test.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md",
+        "tests/browser/config-provider/upgrade-controls.spec.ts",
+        "tests/reference/ant-design-upgrade-controls-6.7.3.json"
       ],
       "features": [
         {
@@ -32914,7 +33353,9 @@
             "src/lib/alert/alert.ssr.test.ts",
             "tests/browser/alert/alert.spec.ts",
             "tests/browser/notice/feedback-motion-setting.spec.ts",
-            "tests/reference/ant-design-feedback-motion-setting-reference.json"
+            "tests/reference/ant-design-feedback-motion-setting-reference.json",
+            "tests/browser/config-provider/upgrade-controls.spec.ts",
+            "tests/reference/ant-design-upgrade-controls-6.7.3.json"
           ],
           "note": "Четыре filled status icons, title/description/action, banner warning/showIcon defaults и local overrides. Native button, callback snapshot, inert/aria-hidden при уходе, WAAPI/reduced motion, afterClose после удаления, owner focus и ограничение dialog. Закрытый экземпляр не открывается props updates; unmount отменяет motion и afterClose. Two matching captures at Ant Design 6.6.8 / 984592267de88fbf9cdaecc96a56629e721c709d verify the disabled provider skips exit despite a 650ms component duration. React emits only onClose with the provider disabled and calls afterClose with a connected node when enabled. Svelte retains its completion callback after DOM removal in both modes. The calculated-duration trace measures a 550ms exit with calc(350ms + .2s). The CSS time +5.5e-1S also gives a 550ms exit."
         },
@@ -32956,9 +33397,12 @@
             "src/lib/icon/Icon.svelte",
             "tests/browser/fixtures/ant-design-alert-reference.json",
             "tests/browser/fixtures/ant-design-result-reference.json",
-            "tools/ant-design-css-recipes.json"
+            "tools/ant-design-css-recipes.json",
+            "docs/reference/ant-design-porting/upgrade-6.7.3.md",
+            "tests/browser/config-provider/upgrade-controls.spec.ts",
+            "tests/reference/ant-design-upgrade-controls-6.7.3.json"
           ],
-          "note": "BorderRadius/defaultPadding/withDescriptionPadding/withDescriptionIconSize с исходными defaults, 0, aliases, component algorithm, dark/compact и cssVar prefix/key. Сохранено source omission: borderRadius=6 либо явный undefined в изученной конфигурации даёт 0px. Все 37 CSS rules без React motion и local prefix template воспроизводятся из проверенного архива. 94 UMD-сценария сверяют CSS, классы, полные status paths и viewBox; source theme использует fitted 64 64 896 896 из icons-svg 4.6.0, legacy сохраняет 0 0 1024 1024. Обновлён также Result golden."
+          "note": "The 6.7.3 containerBorderRadius defaults to borderRadiusLG, including with a component algorithm. The new key takes precedence over an explicitly configured borderRadius, including zero. The older 6.6.8 measurements reflect a lost radius when the override matched the shared value. Svelte preserves the explicit alias for compatibility. The prefix, padding, icon size, compact and dark themes, and all other slot measurements retain their own assertions."
         },
         {
           "id": "native-boundaries",
@@ -33045,7 +33489,7 @@
       "scope": "target",
       "scopeReason": "Ранее реализованный публичный API; проверяется текущее покрытие.",
       "upstreamPath": "components/drawer",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Drawer",
@@ -33063,7 +33507,7 @@
         {
           "name": "@rc-component/drawer",
           "range": "~1.4.4",
-          "referenceVersion": null
+          "referenceVersion": "1.4.4"
         },
         {
           "name": "@rc-component/portal",
@@ -33073,7 +33517,7 @@
         {
           "name": "@rc-component/motion",
           "range": "^1.4.0",
-          "referenceVersion": null
+          "referenceVersion": "1.4.0"
         }
       ],
       "priority": "unassigned",
@@ -33157,7 +33601,8 @@
         "tests/package/drawer/drawer-motion-api.ssr.test.ts",
         "tests/browser/fixtures/ant-design-drawer-container-timing-reference.json",
         "tests/browser/drawer/drawer-container-timing.spec.ts",
-        "tests/browser/fixtures/ant-design-dialog-container-commit-reference.json"
+        "tests/browser/fixtures/ant-design-dialog-container-commit-reference.json",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -33584,7 +34029,7 @@
       "scope": "target",
       "scopeReason": "Сверены контекстные вызовы, оформление и поверхность Message. Глобальные методы в справочнике 6.6.8 помечены deprecated.",
       "upstreamPath": "components/message",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "message",
@@ -33654,7 +34099,8 @@
         "tests/browser/notice/notice-css-object.spec.ts",
         "tests/package/notice/notice-css-object.ssr.test.ts",
         "tests/browser/message/message-api.spec.ts",
-        "tests/package/message/message-api.ssr.test.ts"
+        "tests/package/message/message-api.ssr.test.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -33741,9 +34187,10 @@
           "evidence": [
             "docs/reference/components/message.md",
             "tests/browser/fixtures/ant-design-message-api-reference.json",
-            "tests/browser/message/message-api.spec.ts"
+            "tests/browser/message/message-api.spec.ts",
+            "docs/reference/ant-design-porting/upgrade-6.7.3.md"
           ],
-          "note": "В обоих прогонах официального UMD 6.6.8 закрытие handle, удаление по ключу, destroy всей очереди и вытеснение по maxCount удаляют DOM без onClose и then. На автоматическом таймере onClose идёт перед then(true). Svelte сохраняет onClose и then(true) при программном закрытии, then(false) при размонтировании holder."
+          "note": "В обоих прогонах официального UMD 6.6.8 закрытие handle, удаление по ключу, destroy всей очереди и вытеснение по maxCount удаляют DOM без onClose и then. На автоматическом таймере onClose идёт перед then(true). Svelte сохраняет onClose и then(true) при программном закрытии, then(false) при размонтировании holder. In 6.7.3 an immediate call to the first static message handle resolves then(true) before mount. Closing an already visible message still omitted onClose and then in both runs."
         },
         {
           "id": "component-theme",
@@ -33829,7 +34276,7 @@
       "scope": "target",
       "scopeReason": "Сверены обычный Modal, контекстные подтверждения и глобальные статические вызовы. Сохраняемые нативные контракты и наблюдения источника записаны отдельно.",
       "upstreamPath": "components/modal",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Modal",
@@ -33869,7 +34316,7 @@
         {
           "name": "@rc-component/motion",
           "range": "^1.4.0",
-          "referenceVersion": null
+          "referenceVersion": "1.4.0"
         },
         {
           "name": "@rc-component/portal",
@@ -33879,7 +34326,7 @@
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         }
       ],
       "priority": "unassigned",
@@ -33981,7 +34428,8 @@
         "tests/browser/fixtures/ant-design-modal-static-reference.json",
         "tests/browser/modal/modal-static.spec.ts",
         "tests/browser/modal/modal-static-theme.spec.ts",
-        "tests/package/modal/modal-static.ssr.test.ts"
+        "tests/package/modal/modal-static.ssr.test.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -34479,9 +34927,10 @@
             "tests/browser/modal/modal-controller.spec.ts",
             "tests/package/modal/modal-controller.ssr.test.ts",
             "tests/browser/fixtures/ant-design-modal-static-reference.json",
-            "tests/browser/modal/modal-static.spec.ts"
+            "tests/browser/modal/modal-static.spec.ts",
+            "docs/reference/ant-design-porting/upgrade-6.7.3.md"
           ],
-          "note": "Официальный UMD 6.6.8 Modal.useModal удаляет dialog и вызывает afterClose после handle.destroy(), но PromiseLike result остаётся pending. Глобальный destroyAll снимает контекстный dialog без afterClose и также оставляет ожидание. Native завершает handle с false в обоих случаях, без onCancel. Удаление holder также завершает ожидания. Late async fulfillment/rejection не меняет уже закрытое состояние."
+          "note": "Официальный UMD 6.6.8 Modal.useModal удаляет dialog и вызывает afterClose после handle.destroy(), но PromiseLike result остаётся pending. Глобальный destroyAll снимает контекстный dialog без afterClose и также оставляет ожидание. Native завершает handle с false в обоих случаях, без onCancel. Удаление holder также завершает ожидания. Late async fulfillment/rejection не меняет уже закрытое состояние. The 6.7.3 recheck reproduced both missing results after DOM removal. See the upgrade notes for the observation window."
         },
         {
           "id": "component-prefix",
@@ -34561,7 +35010,7 @@
       "scope": "target",
       "scopeReason": "Сверены контекстные вызовы и настройки Notification. Глобальные методы в справочнике 6.6.8 помечены deprecated.",
       "upstreamPath": "components/notification",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "notification",
@@ -34633,7 +35082,8 @@
         "tests/browser/notice/notice-css-object.spec.ts",
         "tests/package/notice/notice-css-object.ssr.test.ts",
         "tests/browser/notification/notification-api.spec.ts",
-        "tests/package/notification/notification-api.ssr.test.ts"
+        "tests/package/notification/notification-api.ssr.test.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -34843,7 +35293,7 @@
       "scope": "target",
       "scopeReason": "Ранее реализованный публичный API; проверяется текущее покрытие.",
       "upstreamPath": "components/popconfirm",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Popconfirm",
@@ -34972,7 +35422,8 @@
         "tests/browser/fixtures/OverlayMotionFixtures.svelte",
         "tests/browser/fixtures/ant-design-overlay-motion-reference.json",
         "tests/browser/popup/overlay-motion.spec.ts",
-        "tests/package/popup/overlay-motion.ssr.test.ts"
+        "tests/package/popup/overlay-motion.ssr.test.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -35893,7 +36344,7 @@
       "scope": "target",
       "scopeReason": "Ранее реализованный публичный API; проверяется текущее покрытие.",
       "upstreamPath": "components/progress",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Progress",
@@ -35914,7 +36365,7 @@
         {
           "name": "@rc-component/progress",
           "range": "~1.1.0",
-          "referenceVersion": null
+          "referenceVersion": "1.1.0"
         }
       ],
       "priority": "p2",
@@ -35944,7 +36395,8 @@
         "tests/browser/fixtures/PrefixTextBoundariesFixtures.svelte",
         "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
         "tests/browser/fixtures/ProgressMiniTooltipCases.svelte",
-        "tests/browser/fixtures/ant-design-progress-mini-tooltip-reference.json"
+        "tests/browser/fixtures/ant-design-progress-mini-tooltip-reference.json",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -36120,7 +36572,7 @@
       "scope": "target",
       "scopeReason": "Перенос исходного Result API с сохранением native heading, декоративной семантики, responsive layout и восстановления фокуса.",
       "upstreamPath": "components/result",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Result",
@@ -36154,7 +36606,7 @@
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         },
         {
           "name": "@ant-design/icons",
@@ -36185,7 +36637,8 @@
         "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
         "src/lib/result/ResultImage403.svelte",
         "src/lib/result/ResultImage404.svelte",
-        "src/lib/result/ResultImage500.svelte"
+        "src/lib/result/ResultImage500.svelte",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -36295,7 +36748,7 @@
       "scope": "target",
       "scopeReason": "Ранее реализованный публичный API; проверяется текущее покрытие.",
       "upstreamPath": "components/skeleton",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Skeleton",
@@ -36355,7 +36808,8 @@
         "tests/browser/fixtures/ant-design-skeleton-element-reference.json",
         "tests/browser/fixtures/ant-design-skeleton-css-object-reference.json",
         "tests/browser/style/inline-css-object.spec.ts",
-        "tests/package/style/inline-css-object.ssr.test.ts"
+        "tests/package/style/inline-css-object.ssr.test.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -36454,7 +36908,7 @@
       "scope": "target",
       "scopeReason": "Ранее реализованный публичный API; проверяется текущее покрытие.",
       "upstreamPath": "components/spin",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Spin",
@@ -36492,7 +36946,8 @@
         "tests/browser/fixtures/ant-design-spin-source-reference.json",
         "tests/package/config-provider/prefix-text-boundaries.ssr.test.ts",
         "tests/browser/fixtures/PrefixTextBoundariesFixtures.svelte",
-        "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
+        "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -36649,7 +37104,7 @@
       "scope": "target",
       "scopeReason": "Автономный перенос Watermark 6.6.8: все объявленные props, Canvas clips/text/image, восстановление DOM и наследование в Modal/Drawer; ограничения общего token engine отмечены отдельно.",
       "upstreamPath": "components/watermark",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Watermark",
@@ -36675,12 +37130,12 @@
         {
           "name": "@rc-component/mutate-observer",
           "range": "^2.0.2",
-          "referenceVersion": null
+          "referenceVersion": "2.0.2"
         },
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         }
       ],
       "priority": "p2",
@@ -36697,7 +37152,8 @@
         "integration:watermark",
         "tests/browser/fixtures/ant-design-watermark-css-object-reference.json",
         "tests/browser/app/app-watermark-css-object.spec.ts",
-        "tests/package/app/app-watermark-css-object.ssr.test.ts"
+        "tests/package/app/app-watermark-css-object.ssr.test.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -36763,7 +37219,7 @@
       "scope": "target",
       "scopeReason": "Автономный полный перенос: закрепление контента относительно окна или scroll-контейнера.",
       "upstreamPath": "components/affix",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "Affix",
@@ -36787,7 +37243,7 @@
         {
           "name": "@ant-design/cssinjs",
           "range": "~2.1.2",
-          "referenceVersion": null
+          "referenceVersion": "2.1.2"
         },
         {
           "name": "@rc-component/resize-observer",
@@ -36797,7 +37253,7 @@
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         }
       ],
       "priority": "p1",
@@ -36811,7 +37267,8 @@
         "integration:affix",
         "tests/package/config-provider/prefix-text-boundaries.ssr.test.ts",
         "tests/browser/fixtures/PrefixTextBoundariesFixtures.svelte",
-        "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
+        "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -36941,7 +37398,7 @@
       "scope": "target",
       "scopeReason": "Автономный перенос nondeprecated каталога: общий контекст и holders существующих Native Message/Notification/Modal.",
       "upstreamPath": "components/app",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "App",
@@ -37024,7 +37481,8 @@
         "tests/package/notification/notification-prefix.ssr.test.ts",
         "tests/browser/fixtures/ant-design-app-css-object-reference.json",
         "tests/browser/app/app-watermark-css-object.spec.ts",
-        "tests/package/app/app-watermark-css-object.ssr.test.ts"
+        "tests/package/app/app-watermark-css-object.ssr.test.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
       ],
       "features": [
         {
@@ -37199,7 +37657,7 @@
       "scope": "target",
       "scopeReason": "Автономный полный перенос: CSS-декорация рамки с явным Svelte target вместо React child ref.",
       "upstreamPath": "components/border-beam",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "BorderBeam",
@@ -37215,12 +37673,12 @@
         {
           "name": "@ant-design/cssinjs",
           "range": "~2.1.2",
-          "referenceVersion": null
+          "referenceVersion": "2.1.2"
         },
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         }
       ],
       "priority": "p2",
@@ -37234,7 +37692,9 @@
         "tools/ant-design-css-recipes.json",
         "tests/package/config-provider/prefix-text-boundaries.ssr.test.ts",
         "tests/browser/fixtures/PrefixTextBoundariesFixtures.svelte",
-        "tests/browser/config-provider/prefix-text-boundaries.spec.ts"
+        "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md",
+        "tests/browser/config-provider/upgrade-controls.spec.ts"
       ],
       "features": [
         {
@@ -37363,6 +37823,17 @@
             "tests/package/border-beam/beam-global.ssr.test.ts"
           ],
           "note": "Source observation для отдельного разбора: unmodified UMD 6.6.8 повторно использует CSS declarations родительского namespace при том же local class и новом общем prefix. В raw shared-local/local-default вложенный луч получает padding=1px/inset=0px/width=100px/duration=6s вместо явных 3px/outsets/34px/8s; private-style/prop-priority читают size родителя. На свежей странице nested-only тот же source корректно использует inner namespace. Native сохраняет изоляцию обоих scopes через data marker и соответствует fresh reference; ошибочный cache reuse не воспроизводится. Это намеренное исправление, а не недостающая реализация поведения."
+        },
+        {
+          "id": "individual-beams",
+          "title": "Individual beam configuration",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/border-beam/border-beam.engine.test.ts",
+            "tests/browser/config-provider/upgrade-controls.spec.ts"
+          ],
+          "note": "An items array sets the number of beams, including zero, and supports per-beam size, color, outset and line width."
         }
       ]
     },
@@ -37373,7 +37844,7 @@
       "scope": "target",
       "scopeReason": "Shared inheritance, theme state, portals, and static call context. Individual style consumers and namespace boundaries are tracked separately.",
       "upstreamPath": "components/config-provider",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [
         {
           "upstream": "ConfigProvider",
@@ -37398,7 +37869,7 @@
         {
           "name": "@ant-design/cssinjs",
           "range": "~2.1.2",
-          "referenceVersion": null
+          "referenceVersion": "2.1.2"
         },
         {
           "name": "@ant-design/fast-color",
@@ -37408,7 +37879,7 @@
         {
           "name": "@ant-design/cssinjs-utils",
           "range": "^2.1.3",
-          "referenceVersion": null
+          "referenceVersion": "2.1.3"
         },
         {
           "name": "@emotion/hash",
@@ -37418,12 +37889,12 @@
         {
           "name": "@rc-component/util",
           "range": "^1.14.1",
-          "referenceVersion": null
+          "referenceVersion": "1.14.1"
         },
         {
           "name": "@rc-component/motion",
           "range": "^1.4.0",
-          "referenceVersion": null
+          "referenceVersion": "1.4.0"
         }
       ],
       "priority": "unassigned",
@@ -37727,7 +38198,10 @@
         "tests/browser/tree/tree-virtual.spec.ts",
         "tests/browser/tree/tree-virtual-native.spec.ts",
         "tests/package/tree/tree-virtual.ssr.test.ts",
-        "tests/browser/listy/listy.spec.ts"
+        "tests/browser/listy/listy.spec.ts",
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md",
+        "tests/browser/config-provider/upgrade-controls.spec.ts",
+        "tests/reference/ant-design-upgrade-controls-6.7.3.json"
       ],
       "features": [
         {
@@ -37878,7 +38352,7 @@
             "tests/browser/theme/theme-tokens.spec.ts",
             "docs/reference/design-tokens.md"
           ],
-          "note": "DefaultSeed, default/dark/compact algorithms, ordered custom chains, source palettes/metrics/radii/shadows и AliasToken. Override priority и capture, reduce semantics, motion/focus, отсутствие мутации input, новые выходные объекты и source TypeError для пустого массива. Полные map/alias поля и порядок ключей сверяются с официальным UMD в 25 конфигурациях, включая zero/negative/NaN/undefined и CSS color formats. Статический API не меняет оформление ConfigProvider и не применяет components; полный ThemeConfig принимается, runtime поля игнорируются. Context/useToken описан отдельной feature."
+          "note": "DefaultSeed, default/dark/compact algorithms, ordered custom chains, source palettes/metrics/radii/shadows и AliasToken. Override priority и capture, reduce semantics, motion/focus, отсутствие мутации input, новые выходные объекты и defaultAlgorithm для пустого массива. Полные map/alias поля и порядок ключей сверяются с официальным UMD в 24 конфигурациях, включая zero/negative/NaN/undefined и CSS color formats. Статический API не меняет оформление ConfigProvider и не применяет components; полный ThemeConfig принимается, runtime поля игнорируются. Context/useToken описан отдельной feature."
         },
         {
           "id": "runtime-design-tokens",
@@ -37900,9 +38374,10 @@
             "tests/reference/ant-design-theme-context-reference.json",
             "tests/package/theme/theme-context.ssr.test.ts",
             "tests/browser/theme/theme-context.spec.ts",
-            "docs/reference/theme-context.md"
+            "docs/reference/theme-context.md",
+            "docs/reference/ant-design-porting/upgrade-6.7.3.md"
           ],
-          "note": "token/algorithm/components merge, inherit=false с сохранением hashed/cssVar/zeroRuntime, runtime [] fallback, component algorithm true/false/custom chains, source Theme cache, текущие записи/поля ComponentTokenMap без deprecated API и React, raw/CSS-variable tokens и исходные hashes. Глобальные CSS variables при SSR и реактивных обновлениях, custom CSS prefix bridge, local generated key, явный inline style priority и theme boundaries/portals ColorPicker/Tour. Полные outputs/order/meta сверяются с официальным UMD в 23 сценариях. Компонентные overrides рассчитываются в GlobalToken; полное визуальное применение всех ComponentToken остаётся частичным. В Ant Design React 6.6.8 (984592267de88fbf9cdaecc96a56629e721c709d) ThemeCache затирает цепочку [A, B] при записи [A] и выбрасывает TypeError при вытеснении. Svelte сохраняет обе записи, индексирует вытеснение по снимкам непустых цепочек и сохраняет исходный массив алгоритмов внутри темы."
+          "note": "token/algorithm/components merge, inherit=false с сохранением hashed/cssVar/zeroRuntime, runtime [] fallback, component algorithm true/false/custom chains, source Theme cache, текущие записи/поля ComponentTokenMap без deprecated API и React, raw/CSS-variable tokens и исходные hashes. Глобальные CSS variables при SSR и реактивных обновлениях, custom CSS prefix bridge, local generated key, явный inline style priority и theme boundaries/portals ColorPicker/Tour. Полные outputs/order/meta сверяются с официальным UMD в 23 сценариях. Компонентные overrides рассчитываются в GlobalToken; полное визуальное применение всех ComponentToken остаётся частичным. В Ant Design React 6.6.8 (984592267de88fbf9cdaecc96a56629e721c709d) ThemeCache затирает цепочку [A, B] при записи [A] и выбрасывает TypeError при вытеснении. Svelte сохраняет обе записи, индексирует вытеснение по снимкам непустых цепочек и сохраняет исходный массив алгоритмов внутри темы. All 23 useToken cases were captured again with 6.7.3. The public theme hash changes with the version. The other supported token values, field order and derivative output are unchanged."
         },
         {
           "id": "zero-runtime-styles",
@@ -39726,6 +40201,19 @@
             "tests/browser/tour/tour-csp.spec.ts"
           ],
           "note": "Nonce наследуется, переопределяется локальным CSP record и сбрасывается при csp={}. Префиксные стили Button и CSSOM сверены с UMD 6.6.8 при действующей style-src-elem. Все стили общего ThemeScopeStyle получают nonce, в том числе до гидратации. Native пересоздаёт стили при обновлении nonce, а UMD оставляет значение у закэшированных стилей. Стиль блокировки прокрутки нативного диалога в ShadowRoot также получает nonce и удаляется при закрытии. Два совпадающих замера Ant Design 6.6.8 на закреплённой ревизии показывают обычную блокировку body для стандартного и явного body-порталов Tour. При действующей style-src-elem исходный useScrollLocker создаёт два стиля без nonce, браузер отклоняет их, overflow-y остаётся visible. В Svelte стили используют наследуемый nonce. Смена nonce сохраняет узел панели и фокус, Escape или удаление владельца снимает блокировку."
+        },
+        {
+          "id": "appearance-variants",
+          "title": "Global appearance variants and localized actions",
+          "state": "supported",
+          "requiredForV1": false,
+          "evidence": [
+            "src/lib/config-provider/variant.svelte.ts",
+            "src/lib/config-provider/ConfigProvider.svelte",
+            "tests/browser/config-provider/upgrade-controls.spec.ts",
+            "tests/reference/ant-design-upgrade-controls-6.7.3.json"
+          ],
+          "note": "The shared variant setting applies to Button, Tag, Alert, Steps and Timeline. Divider accepts a component-specific variant. Locale records carry clear, OTP and Splitter text."
         }
       ]
     },
@@ -39736,7 +40224,7 @@
       "scope": "target",
       "scopeReason": "The pinned antd entry point exports GetProp, GetProps, and GetRef. The port adapts those helpers to Svelte 5 component props, context, and references.",
       "upstreamPath": "components/_util",
-      "reviewedRevision": "984592267de88fbf9cdaecc96a56629e721c709d",
+      "reviewedRevision": "bf7ab6fd4f786344d96bc8b818e14bdb09150522",
       "exports": [],
       "typeExports": [
         {
@@ -39762,7 +40250,9 @@
       "upstreamPackages": [],
       "priority": "unassigned",
       "effort": "unknown",
-      "evidence": [],
+      "evidence": [
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
+      ],
       "features": [
         {
           "id": "core-v1",
