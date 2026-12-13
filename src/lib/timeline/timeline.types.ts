@@ -45,4 +45,4 @@ export interface TimelineProps extends Omit<
 }
 
 /** General Timeline classes/styles; local and item-specific settings are more priority. */
-export type TimelineConfig = Pick<TimelineProps, 'class' | 'style' | 'classNames' | 'styles'>;
+export type TimelineConfig = Pick<TimelineProps, 'variant' | 'class' | 'style' | 'classNames' | 'styles'>;

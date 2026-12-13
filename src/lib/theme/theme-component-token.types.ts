@@ -21,6 +21,8 @@ export interface AddonComponentToken {
 }
 
 export interface AlertComponentToken {
+  containerBorderRadius?: ThemeCSSValue;
+  /** Compatibility alias for the original container radius. */
   borderRadius: ThemeCSSValue;
   defaultPadding: ThemeCSSValue;
   withDescriptionPadding: ThemeCSSValue;

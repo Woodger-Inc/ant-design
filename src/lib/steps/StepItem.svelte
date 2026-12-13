@@ -56,7 +56,8 @@
     };
   });
   const iconInfo = $derived({ index, active, item: iconItem });
-  let progress = $derived(!dot && !item.icon && status === 'process' && percent !== undefined);
+  const hasIcon = $derived(item.icon === 0 || Boolean(item.icon));
+  let progress = $derived(!dot && !hasIcon && status === 'process' && percent !== undefined);
   setStepsIcon({
     get prefixCls() {
       return prefixCls;
@@ -122,7 +123,7 @@
 {#snippet originalIcon()}
   <StepIcon>
     {#if ellipsis}{@render ellipsisGlyph()}
-    {:else if dot || item.icon}<RenderContent value={item.icon} />
+    {:else if dot || hasIcon}<RenderContent value={item.icon} />
     {:else if status === 'finish'}<OutlinedIcon name="check" class={`${prefixCls}-item-icon-finish`} />
     {:else if status === 'error'}<CloseOutlined class={`${prefixCls}-item-icon-error`} />
     {:else}
@@ -204,7 +205,7 @@
     `${prefixCls}-item-${status}`,
     active && `${prefixCls}-item-active`,
     blocked && `${prefixCls}-item-disabled`,
-    (item.icon || ellipsis) && `${prefixCls}-item-custom`,
+    (hasIcon || ellipsis) && `${prefixCls}-item-custom`,
     ellipsis && `${prefixCls}-item-ellipsis`,
     onChoose && !blocked && `${prefixCls}-item-clickable`,
     !stepsDataHasContent(item.title)

@@ -82,6 +82,7 @@ describe('Alert public package SSR', () => {
       } } });
 
       expect(body).toContain('--ant-alert-border-radius:19px');
+      expect(body).toContain('--ant-alert-container-border-radius:19px');
       expect(body).toContain('--ant-alert-default-padding:13px 17px');
       expect(body).toContain('--ant-alert-with-description-padding:23px 27px');
       expect(body).toContain('--ant-alert-with-description-icon-size:37px');

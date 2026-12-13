@@ -6,6 +6,7 @@
   // to the event.
   import { onDestroy, untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
+  import { useComponentVariant } from '../config-provider/variant.svelte';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { getTagColor } from './tag-color.engine';
   import { getTagClose } from './tag-close.engine';
@@ -50,6 +51,9 @@
     styles
   } = $derived(props);
   const config = useConfig();
+  const appearanceVariant = useComponentVariant(
+    'tag', () => undefined, ['filled', 'solid', 'outlined'], 'filled'
+  );
   const componentTheme = useComponentTheme('Tag');
   const wave = useWave('Tag', () => blocked);
   const generatedId = $props.id();
@@ -73,7 +77,7 @@
   ]);
   let attributes = $derived(Object.fromEntries(Object.entries(props)
     .filter(([key]) => !owned.has(key))));
-  let color = $derived(getTagColor(props, config.tag?.variant));
+  let color = $derived(getTagColor(props, appearanceVariant.variant));
   let info = $derived({ props: {
     ...props,
     color: color.color,

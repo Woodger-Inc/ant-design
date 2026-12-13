@@ -4,6 +4,7 @@
   import Steps from '../steps/Steps.svelte';
   import { setStepsComposition } from '../steps/steps-composition-context';
   import { useConfig } from '../config-provider/config-context';
+  import { useComponentVariant } from '../config-provider/variant.svelte';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
   import { mergeComponentSemanticLayers } from '../style/semantic-style.engine';
@@ -16,7 +17,7 @@
   let {
     items = [],
     prefixCls,
-    variant = 'outlined',
+    variant: localVariant,
     mode,
     orientation = 'vertical',
     titleSpan,
@@ -39,6 +40,10 @@
     }
   );
   const config = useConfig();
+  const appearanceVariant = useComponentVariant(
+    'timeline', () => localVariant, ['filled', 'outlined'], 'outlined'
+  );
+  const variant = $derived(appearanceVariant.variant);
   let componentPrefix = $derived(config.getPrefixCls('timeline', prefixCls));
   const runtimeStyles = useRuntimeStyles();
   const hasCustomPrefix = $derived(componentPrefix !== 'ant-timeline');

@@ -33,7 +33,7 @@ describe('Button source precedence', () => {
       { color: 'default', variant: 'outlined' }
     );
     expect(buttonAppearance(undefined, false, undefined, 'filled')).toEqual(
-      { color: 'default', variant: 'outlined' }
+      { color: 'default', variant: 'filled' }
     );
     expect(
       buttonAppearance(
@@ -59,6 +59,8 @@ describe('Button source precedence', () => {
     ).toEqual(
       { color: 'green', variant: 'filled' }
     );
+    expect(buttonAppearance(undefined, false, undefined, undefined, false, { variant: 'text' }))
+      .toEqual({ color: 'default', variant: 'text' });
     expect(buttonAppearance(undefined, false, undefined, undefined, false, { variant: 'solid' }))
       .toEqual(
         { color: 'primary', variant: 'solid' }

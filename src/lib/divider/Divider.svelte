@@ -2,6 +2,7 @@
   import '../style/base.css';
   import '../vendor/divider.css';
   import { useConfig } from '../config-provider/config-context';
+  import { useComponentVariant } from '../config-provider/variant.svelte';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
   import { getDividerPrefixCss } from './divider-prefix.engine';
@@ -17,7 +18,7 @@
     vertical,
     titlePlacement,
     dashed = false,
-    variant = 'solid',
+    variant: localVariant,
     size,
     plain = false,
     class: className = '',
@@ -29,6 +30,10 @@
     ...rest
   }: DividerProps = $props();
   const config = useConfig();
+  const appearanceVariant = useComponentVariant(
+    'divider', () => localVariant, ['dashed', 'dotted', 'solid'], 'solid'
+  );
+  const variant = $derived(appearanceVariant.variant);
   const componentTheme = useComponentTheme('Divider');
   let prefix = $derived(config.getPrefixCls('divider', prefixCls));
   const runtimeStyles = useRuntimeStyles();

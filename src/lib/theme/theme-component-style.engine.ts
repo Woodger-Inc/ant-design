@@ -321,6 +321,7 @@ const factories = {
   }),
   // Select metrics for a simple message and an option with a description.
   Alert: (token: GlobalToken) => ({
+    containerBorderRadius: token.borderRadiusLG,
     borderRadius: token.borderRadiusLG,
     withDescriptionIconSize: token.fontSizeHeading3,
     defaultPadding: `${token.paddingContentVerticalSM}px 12px`,
@@ -542,6 +543,10 @@ function resolveComponentVariables(
   explicitKeys: readonly string[] = []
 ) {
   const custom = { ...token[component] } as Record<string, unknown>;
+  // 6.7 names the container explicitly. Preserve a configured zero on either key.
+  if (component === 'Alert' && custom.borderRadius != null) {
+    custom.containerBorderRadius ??= custom.borderRadius;
+  }
   const defaults = factories[component]({ ...token, ...custom });
 
   const merged: Record<string, unknown> = { ...defaults, ...custom };

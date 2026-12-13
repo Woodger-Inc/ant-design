@@ -10,6 +10,7 @@
   import { onMount, untrack } from 'svelte';
   import RenderContent from '../RenderContent.svelte';
   import { useConfig } from '../config-provider/config-context';
+  import { useComponentVariant } from '../config-provider/variant.svelte';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { useWave } from '../wave/wave.svelte';
   import { useCompact } from '../space/space-compact-context';
@@ -66,6 +67,9 @@
     Href
   > = $props();
   const config = useConfig();
+  const appearanceVariant = useComponentVariant(
+    'button', () => variant, ['outlined', 'dashed', 'solid', 'filled', 'text', 'link'], 'outlined'
+  );
   const componentTheme = useComponentTheme('Button');
   const wave = useWave('Button', () => innerLoading);
   const compact = useCompact();
@@ -81,7 +85,10 @@
     + (customIconPrefix ? `:${customIconPrefix}` : ''));
   let resolvedSize = $derived(size ?? compact?.size ?? config.componentSize);
   let compactItemClasses = $derived(compactClasses(prefixCls, config.direction, compact));
-  let appearance = $derived(buttonAppearance(type, danger, color, variant, ghost, config.button));
+  let appearance = $derived(buttonAppearance(type, danger, color, variant, ghost, {
+    color: config.button?.color,
+    variant: appearanceVariant.isConfigured ? appearanceVariant.variant : undefined
+  }));
   let resolvedShape = $derived(shape || config.button?.shape || 'default');
   let blocked = $derived(disabled ?? form?.disabled ?? config.componentDisabled);
   let delay = $derived(buttonLoading(loading).delay);
@@ -318,7 +325,7 @@
   href={blocked ? undefined : href}
   aria-disabled={blocked}
   aria-busy={innerLoading || undefined}
-  tabindex={blocked ? -1 : 0}
+  tabindex={blocked ? -1 : attributes.tabindex ?? 0}
   class={rootClasses}
   style={rootStyle}
   onclick={handleClick}>{@render body()}</a>{/if}
