@@ -85,6 +85,12 @@ export interface RadioOption<Value extends RadioValue = string> {
   onChange?: (event: RadioChangeEvent) => void;
 }
 
+export type RadioGroupSlots<T = string> = Partial<Record<
+  'root' | 'item' | 'itemIcon' | 'itemLabel', T
+>>;
+export type RadioGroupSemantic<Value extends RadioValue, T = string> = RadioGroupSlots<T>
+  | ((info: { props: RadioGroupProps<Value>; }) => RadioGroupSlots<T>);
+
 /** A single choice of typical value through an independent native radio group. */
 export interface RadioGroupProps<Value extends RadioValue = string> extends Omit<
   HTMLFieldsetAttributes,
@@ -123,6 +129,8 @@ export interface RadioGroupProps<Value extends RadioValue = string> extends Omit
   /** Bindable fieldset; preserves native disabled, validation and form association. */
   nativeElement?: HTMLFieldSetElement;
   class?: string;
+  classNames?: RadioGroupSemantic<Value>;
+  styles?: RadioGroupSemantic<Value, CSSStyle>;
   style?: CSSStyle;
   rootClassName?: string;
 }

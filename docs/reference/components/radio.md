@@ -1,5 +1,9 @@
 # Radio and RadioGroup
 
+RadioGroup accepts `classNames` and `styles` objects or callbacks for
+`root`, `item`, `itemIcon`, and `itemLabel`. Callbacks receive the resolved
+group props, including the current selection.
+
 Radio uses native `input[type=radio]` and supports `bind:checked`,
 `defaultChecked`, and `onCheckedChange(checked)`. As with Checkbox, content
 comes from a Snippet. Options with the same nonempty name in the same

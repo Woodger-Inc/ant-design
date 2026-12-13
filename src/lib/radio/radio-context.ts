@@ -1,8 +1,12 @@
+import type { RadioGroupSlots } from './radio.types';
+import type { CSSStyle } from '../style/inline-style.types';
 import { getContext, setContext } from 'svelte';
 import type { RadioChangeEvent, RadioValue } from './radio.types';
 
 interface RadioGroupContext<Value extends RadioValue = RadioValue> {
   readonly value: Value | undefined;
+  readonly classes?: RadioGroupSlots;
+  readonly styles?: RadioGroupSlots<CSSStyle>;
   readonly defaultValue: Value | undefined;
   readonly name: string;
   readonly formFieldId?: string;

@@ -78,6 +78,7 @@
     disabled: resolvedDisabled,
     name: nativeGroup.name
   } });
+  const semanticGroup = $derived(group);
   let contextClasses = $derived(typeof config.radio?.classNames === 'function'
     ? config.radio.classNames(info) : config.radio?.classNames);
   let localClasses = $derived(typeof props.classNames === 'function'
@@ -90,6 +91,7 @@
     componentTheme.style,
     contextStyles?.root,
     config.radio?.style,
+    semanticGroup?.styles?.item,
     localStyles?.root,
     props.style
   ) || undefined);
@@ -279,6 +281,7 @@
     props.class,
     props.rootClassName,
     contextClasses?.root,
+    semanticGroup?.classes?.item,
     localClasses?.root
   ]} style={rootStyle} title={props.title} {@attach wave}
   data-ant-radio-wrapper={!button || undefined}
@@ -294,8 +297,11 @@
       resolvedChecked && `${prefix}-checked`,
       resolvedDisabled && `${prefix}-disabled`,
       contextClasses?.icon,
+      semanticGroup?.classes?.itemIcon,
       localClasses?.icon
-    ]} style={inlineStyleText(contextStyles?.icon, localStyles?.icon) || undefined}>
+    ]} style={inlineStyleText(
+        contextStyles?.icon, semanticGroup?.styles?.itemIcon, localStyles?.icon
+      ) || undefined}>
     <!-- svelte-ignore a11y_autofocus (Preserves public autoFocus and HTML autofocus.) -->
     <input
       {...attributes}
@@ -347,8 +353,12 @@
     />
   </span>
   {#if hasContentSlot(props.children)}
-    <span class={[`${prefix}-label`, contextClasses?.label, localClasses?.label]}
-      style={inlineStyleText(contextStyles?.label, localStyles?.label) || undefined}>
+    <span class={[
+      `${prefix}-label`, contextClasses?.label, semanticGroup?.classes?.itemLabel, localClasses?.label
+    ]}
+      style={inlineStyleText(
+        contextStyles?.label, semanticGroup?.styles?.itemLabel, localStyles?.label
+      ) || undefined}>
       {#if typeof props.children === 'function'}{@render props.children()}
       {:else}<RenderContent value={props.children} />{/if}
     </span>
