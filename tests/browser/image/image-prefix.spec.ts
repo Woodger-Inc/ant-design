@@ -50,8 +50,8 @@ for (const group of [false, true]) {
     const root = page.locator('.fixture-image-prefix');
     await root.click();
     const viewer = page.getByRole('dialog');
-    if (group) await viewer.getByRole('button', { name: 'next', exact: true }).click();
-    const zoom = viewer.getByRole('button', { name: 'zoomIn', exact: true });
+    if (group) await viewer.getByRole('button', { name: 'Следующее изображение', exact: true }).click();
+    const zoom = viewer.getByRole('button', { name: 'Увеличить', exact: true });
     await zoom.click();
     await zoom.focus();
     const picture = viewer.locator('img');

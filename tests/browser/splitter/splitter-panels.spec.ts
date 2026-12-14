@@ -43,7 +43,8 @@ async function drag(page: Page, root: Locator) {
 
 /** Takes the collapse action without moving focus to the button. */
 async function collapse(root: Locator, side: 'start' | 'end') {
-  const button = root.getByRole('button', { name: `Toggle ${side} panel`, exact: true });
+  const name = side === 'start' ? 'Переключить начальную панель' : 'Переключить конечную панель';
+  const button = root.getByRole('button', { name, exact: true });
   await button.dispatchEvent('click');
 }
 
@@ -71,7 +72,7 @@ test('Splitter.Panel applies local resize and each panel destroyOnHidden setting
   await collapse(root, 'start');
 
   await comparePanels(root, state.startCollapsed);
-  await expect(root.getByRole('button', { name: 'Toggle end panel' })).toBeFocused();
+  await expect(root.getByRole('button', { name: 'Переключить конечную панель' })).toBeFocused();
   await collapse(root, 'end');
 
   await comparePanels(root, state.startRestored);
@@ -84,7 +85,7 @@ test('Splitter.Panel applies local resize and each panel destroyOnHidden setting
 
   await comparePanels(root, state.endCollapsed);
   await expect(beta).toHaveCount(0);
-  await expect(root.getByRole('button', { name: 'Toggle start panel' })).toBeFocused();
+  await expect(root.getByRole('button', { name: 'Переключить начальную панель' })).toBeFocused();
   await collapse(root, 'start');
 
   await comparePanels(root, state.endRestored);

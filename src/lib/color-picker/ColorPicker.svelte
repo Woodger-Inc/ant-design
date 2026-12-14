@@ -652,7 +652,7 @@
     <button {...attributes} type="button" disabled={disabled} id={props.id ?? field?.id}
       data-ant-color-picker-prefix={prefixCls} data-ant-color-picker-root-prefix={rootPrefix}
       data-ant-color-theme={config.theme.mode} data-ant-color-primary={config.theme.primary}
-      aria-label={props['aria-label'] ?? field?.label ?? 'Color picker'}
+      aria-label={props['aria-label'] ?? field?.label ?? locale.picker}
       aria-labelledby={props['aria-labelledby']
         ?? (props['aria-label'] != null ? undefined : field?.labelledBy)}
       aria-haspopup="dialog" aria-expanded={open} aria-controls={`ant-color-picker-${id}`}
@@ -718,7 +718,7 @@
   {...portalAttributes}>
   {#if recognizeServerPalette}{@render serverPaletteMarker()}{/if}
   <!-- svelte-ignore a11y_click_events_have_key_events (The panel observes clicks from its controls, which own activation and keyboard handling.) -->
-  <div bind:this={popup} id={`ant-color-picker-${id}`} role="dialog" aria-label="Color picker"
+  <div bind:this={popup} id={`ant-color-picker-${id}`} role="dialog" aria-label={locale.picker}
     popover="manual" hidden tabindex="-1" dir={config.direction} onclick={handlePopupClick}
     inert={motion.leaving || undefined} data-ant-overlay-motion={motion.zoom}
     data-ant-color-picker-prefix={prefixCls} data-ant-color-picker-root-prefix={rootPrefix}

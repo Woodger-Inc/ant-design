@@ -7,6 +7,7 @@
     ImageSemantic, ImageTransform, ImageTransformAction
   } from '@woodger/antd';
   import reference from './ant-design-image-action-icons-reference.json';
+  import { referenceImageLabels } from './image-data';
 
   let { initialCase = '' }: { initialCase?: string; } = $props();
   const photo = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%2280%22%3E%3C/svg%3E';
@@ -79,7 +80,8 @@
     </select>
   </label>
   {#if sample}{#key sample.name}
-    <ConfigProvider direction={sample.rtl ? 'rtl' : 'ltr'} theme={{ token: { motion: false } }}>
+    <ConfigProvider locale={{ image: referenceImageLabels }}
+      direction={sample.rtl ? 'rtl' : 'ltr'} theme={{ token: { motion: false } }}>
       {#if sample.group}
         <ImagePreviewGroup items={images.slice(0, sample.count ?? 2)} preview={groupPreview} {...groupIcons}>
           {#if sample.config}<Image src={images[0].src} alt={images[0].alt} />{/if}

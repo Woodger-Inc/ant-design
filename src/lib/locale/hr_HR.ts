@@ -11,7 +11,7 @@ const locale: AntDesignLocale = {
   DatePicker: datePicker,
   TimePicker: {"placeholder":"Odaberite vrijeme","rangePlaceholder":["Vrijeme početka","Vrijeme završetka"]},
   Calendar: datePicker,
-  global: {"placeholder":"Molimo označite","close":"Zatvori","show":"Prikaži","hide":"Sakrij","sortable":"sortibilan"},
+  global: {"placeholder":"Molimo označite","close":"Zatvori","show":"Prikaži","hide":"Sakrij","sortable":"sortibilan","clear":"Očisti"},
   Table: {"filterTitle":"Filter meni","filterConfirm":"OK","filterReset":"Reset","filterEmptyText":"Nema filtera","emptyText":"Nema podataka","selectAll":"Označi trenutnu stranicu","selectInvert":"Invertiraj trenutnu stranicu","selectionAll":"Odaberite sve podatke","selectRow":"Odaberi redak","selectedRow":"Redak je odabran","selectionMenu":"Izbornik odabira","sortTitle":"Sortiraj","expand":"Proširi redak","collapse":"Sažmi redak","expandAll":"Proširi sve retke","collapseAll":"Sažmi sve retke","triggerDesc":"Kliknite za sortiranje silazno","triggerAsc":"Kliknite za sortiranje uzlazno","cancelSort":"Kliknite da biste otkazali sortiranje","filterCheckAll":"Odaberite sve stavke","filterSearchPlaceholder":"Traži u filterima","selectNone":"Izbriši sve podatke"},
   Tour: {"Next":"Slijedeći","Previous":"Prethodni","Finish":"Završi"},
   Modal: {"okText":"OK","cancelText":"Odustani","justOkText":"OK"},
@@ -25,7 +25,10 @@ const locale: AntDesignLocale = {
   Carousel: {"prevSlide":"Prethodni slajd","nextSlide":"Sljedeći slajd"},
   Form: {"optional":"(neobavezno)","defaultValidateMessages":{"default":"Pogreška provjere valjanosti polja za ${label}","required":"Molimo unesite ${label}","enum":"${label} mora biti jedan od [${enum}]","whitespace":"${label} ne može biti prazan znak","date":{"format":"${label} format datuma je nevažeći","parse":"${label} ne može se pretvoriti u datum","invalid":"${label} je nevažeći datum"},"types":{"string":"${label} nije valjan ${type}","method":"${label} nije valjan ${type}","array":"${label} nije valjan ${type}","object":"${label} nije valjan ${type}","number":"${label} nije valjan ${type}","date":"${label} nije valjan ${type}","boolean":"${label} nije valjan ${type}","integer":"${label} nije valjan ${type}","float":"${label} nije valjan ${type}","regexp":"${label} nije valjan ${type}","email":"${label} nije valjan ${type}","url":"${label} nije valjan ${type}","hex":"${label} nije valjan ${type}"},"string":{"len":"${label} mora biti ${len} slova","min":"${label} mora biti najmanje ${min} slova","max":"${label} mora biti do ${max} slova","range":"${label} mora biti između ${min}-${max} slova"},"number":{"len":"${label} mora biti jednak ${len}","min":"${label} mora biti minimalano ${min}","max":"${label} mora biti maksimalano ${max}","range":"${label} mora biti između ${min}-${max}"},"array":{"len":"Mora biti ${len} ${label}","min":"Najmanje ${min} ${label}","max":"Najviše ${max} ${label}","range":"Količina ${label} mora biti između ${min}-${max}"},"pattern":{"mismatch":"${label} ne odgovara obrascu ${pattern}"}}},
   QRCode: {"expired":"QR kod je istekao","refresh":"Osvježi","scanned":"Skenirano"},
-  ColorPicker: {"presetEmpty":"Prazna","transparent":"Prozirno","singleColor":"Jedna boja","gradientColor":"Gradijent boje"}
+  ColorPicker: {"presetEmpty":"Prazna","transparent":"Prozirno","singleColor":"Jedna boja","gradientColor":"Gradijent boje","picker":"Odabir boje","clearColor":"Ukloni boju","colorFormat":"Format boje","hexColor":"Heksadekadska boja","saturationAndBrightness":"Zasićenost i svjetlina","hue":"Nijansa","alpha":"Neprozirnost","gradientStop":"Točka gradijenta","red":"Crvena","green":"Zelena","blue":"Plava","saturation":"Zasićenost","brightness":"Svjetlina"},
+  Input: {"otpCell":"Znak ${index} od ${total}"},
+  Image: {"preview":"Pretpregled slike","prev":"Prethodna slika","next":"Sljedeća slika","flipX":"Zrcali vodoravno","flipY":"Zrcali okomito","rotateLeft":"Zakreni ulijevo","rotateRight":"Zakreni udesno","zoomIn":"Povećaj","zoomOut":"Smanji"},
+  InputNumber: {"increase":"Povećaj vrijednost","decrease":"Smanji vrijednost"}
 };
 
 export default locale;

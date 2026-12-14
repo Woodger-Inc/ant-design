@@ -137,7 +137,7 @@ for (const name of ['pointer', 'group-keyboard', 'custom']) {
       await control(page, 'Close motion preview');
     }
     else {
-      await dialog.getByRole('button', { name: 'zoomIn' }).click();
+      await dialog.getByRole('button', { name: 'Увеличить' }).click();
       await expect(page.getByLabel('Preview transforms')).toHaveText('["zoomIn"]');
       await page.keyboard.press('Escape');
       await expect(page.getByLabel('Preview transforms')).toHaveText('["zoomIn","close"]');

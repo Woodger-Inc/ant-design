@@ -11,7 +11,7 @@ const locale: AntDesignLocale = {
   DatePicker: datePicker,
   TimePicker: {"placeholder":"Roghnaigh am","rangePlaceholder":["Am tosaigh","Am deiridh"]},
   Calendar: datePicker,
-  global: {"placeholder":"Roghnaigh le do thoil","close":"Dún","show":"Taispeáin","hide":"Folaigh","sortable":"insocraithe"},
+  global: {"placeholder":"Roghnaigh le do thoil","close":"Dún","show":"Taispeáin","hide":"Folaigh","sortable":"insocraithe","clear":"soiléir"},
   Table: {"filterTitle":"Filter menu","filterConfirm":"OK","filterReset":"Reset","selectAll":"Select current page","selectInvert":"Invert current page","selectionAll":"Select all data","selectRow":"Roghnaigh ró","selectedRow":"Ró roghnaithe","selectionMenu":"Roghchlár roghnúcháin","sortTitle":"Sort","expand":"Expand row","collapse":"Collapse row","expandAll":"Leathnaigh gach ró","collapseAll":"Laghdaigh gach ró","triggerDesc":"Click to sort descending","triggerAsc":"Click to sort ascending","cancelSort":"Click to cancel sorting","filterEmptyText":"Gan scagairí","filterCheckAll":"Roghnaigh gach mír","filterSearchPlaceholder":"Cuardaigh i scagairí","emptyText":"Gan sonraí","selectNone":"Glan na sonraí go léir"},
   Tour: {"Next":"Aghaidh","Previous":"Roimh","Finish":"Dhéanamh"},
   Modal: {"okText":"OK","cancelText":"Cancel","justOkText":"OK"},
@@ -25,7 +25,10 @@ const locale: AntDesignLocale = {
   Carousel: {"prevSlide":"An sleamhnán roimhe seo","nextSlide":"An chéad sleamhnán eile"},
   Form: {"optional":"(roghnach)","defaultValidateMessages":{"default":"Field validation error for ${label}","required":"Please enter ${label}","enum":"${label} must be one of [${enum}]","whitespace":"${label} cannot be a blank character","date":{"format":"${label} date format is invalid","parse":"${label} cannot be converted to a date","invalid":"${label} is an invalid date"},"types":{"string":"${label} is not a valid ${type}","method":"${label} is not a valid ${type}","array":"${label} is not a valid ${type}","object":"${label} is not a valid ${type}","number":"${label} is not a valid ${type}","date":"${label} is not a valid ${type}","boolean":"${label} is not a valid ${type}","integer":"${label} is not a valid ${type}","float":"${label} is not a valid ${type}","regexp":"${label} is not a valid ${type}","email":"${label} is not a valid ${type}","url":"${label} is not a valid ${type}","hex":"${label} is not a valid ${type}"},"string":{"len":"${label} must be ${len} characters","min":"${label} must be at least ${min} characters","max":"${label} must be up to ${max} characters","range":"${label} must be between ${min}-${max} characters"},"number":{"len":"${label} must be equal to ${len}","min":"${label} must be minimum ${min}","max":"${label} must be maximum ${max}","range":"${label} must be between ${min}-${max}"},"array":{"len":"Must be ${len} ${label}","min":"At least ${min} ${label}","max":"At most ${max} ${label}","range":"The amount of ${label} must be between ${min}-${max}"},"pattern":{"mismatch":"${label} does not match the pattern ${pattern}"}}},
   QRCode: {"expired":"Chuaigh an cód QR in éag","refresh":"Athnuaigh","scanned":"Scanta"},
-  ColorPicker: {"presetEmpty":"Folamh","transparent":"Trédhearcach","singleColor":"Dath aonair","gradientColor":"Dath grádán"}
+  ColorPicker: {"presetEmpty":"Folamh","transparent":"Trédhearcach","singleColor":"Dath aonair","gradientColor":"Dath grádán","picker":"Roghnóir dathanna","clearColor":"Glan an dath","colorFormat":"Formáid an datha","hexColor":"Dath heicsidheachúlach","saturationAndBrightness":"Sáithiú agus gile","hue":"Lí","alpha":"Teimhneacht","gradientStop":"Pointe grádáin","red":"Dearg","green":"Glas","blue":"Gorm","saturation":"Sáithiú","brightness":"Gile"},
+  Input: {"otpCell":"Carachtar ${index} as ${total}"},
+  Image: {"preview":"Réamhamharc ar an íomhá","prev":"An íomhá roimhe seo","next":"An chéad íomhá eile","flipX":"Smeach go cothrománach","flipY":"Smeach go hingearach","rotateLeft":"Rothlaigh ar chlé","rotateRight":"Rothlaigh ar dheis","zoomIn":"Zúmáil isteach","zoomOut":"Zúmáil amach"},
+  InputNumber: {"increase":"Méadaigh an luach","decrease":"Laghdaigh an luach"}
 };
 
 export default locale;

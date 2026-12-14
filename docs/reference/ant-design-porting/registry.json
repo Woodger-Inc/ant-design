@@ -38210,7 +38210,7 @@
       "features": [
         {
           "id": "locale-catalog",
-          "title": "Полный каталог словарей Ant Design 6.6.8",
+          "title": "Полный каталог словарей Ant Design 6.7.3",
           "state": "supported",
           "requiredForV1": false,
           "evidence": [
@@ -38220,8 +38220,14 @@
             "src/lib/locale/en_US.ts",
             "src/lib/config-provider/ConfigProvider.svelte",
             "tools/ant-design-locales.mjs",
+            "tools/locale-labels.json",
+            "src/lib/locale-controls.ts",
+            "tools/ant-design-locales.test.mjs",
+            "tests/locale-coverage.ts",
             "tests/package/fixtures/ant-design-locales-reference.json",
             "tests/package/locale/locale-catalog.ssr.test.ts",
+            "tests/browser/fixtures/LocaleControls.svelte",
+            "tests/browser/locale/locale-controls.spec.ts",
             "tests/browser/fixtures/ant-design-locales-browser-reference.json",
             "tests/browser/locale/locale-catalog.spec.ts",
             "tests/browser/locale/locale-catalog-hydration.spec.ts",

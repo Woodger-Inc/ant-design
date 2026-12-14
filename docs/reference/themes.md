@@ -68,10 +68,13 @@ become “Previous page” and “Next page”.
 </ConfigProvider>
 ```
 
-All 73 Ant Design 6.6.8 dictionaries are available as separate imports from
+All 73 Ant Design 6.7.3 dictionaries are available as separate imports from
 `@woodger/antd/locale/<code>`. The dictionaries follow the `AntDesignLocale` shape,
-with sections such as `DatePicker`, `Calendar`, and `Pagination`. Sections omitted
-from a custom dictionary of that shape use the English Ant Design labels.
+with sections such as `DatePicker`, `Calendar`, and `Pagination`. They also include
+accessible names for OTP cells, color controls, image preview actions, number
+steppers, and splitter buttons. A custom dictionary with a `locale` code can
+omit sections to use English defaults. A nested provider without a language
+code can override individual labels and inherit the rest.
 
 ```svelte
 <script lang="ts">

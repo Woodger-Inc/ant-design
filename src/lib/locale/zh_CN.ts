@@ -25,8 +25,10 @@ const locale: AntDesignLocale = {
   Carousel: {"prevSlide":"上一张幻灯片","nextSlide":"下一张幻灯片"},
   Form: {"optional":"（可选）","defaultValidateMessages":{"default":"字段验证错误${label}","required":"请输入${label}","enum":"${label}必须是其中一个[${enum}]","whitespace":"${label}不能为空字符","date":{"format":"${label}日期格式无效","parse":"${label}不能转换为日期","invalid":"${label}是一个无效日期"},"types":{"string":"${label}不是一个有效的${type}","method":"${label}不是一个有效的${type}","array":"${label}不是一个有效的${type}","object":"${label}不是一个有效的${type}","number":"${label}不是一个有效的${type}","date":"${label}不是一个有效的${type}","boolean":"${label}不是一个有效的${type}","integer":"${label}不是一个有效的${type}","float":"${label}不是一个有效的${type}","regexp":"${label}不是一个有效的${type}","email":"${label}不是一个有效的${type}","url":"${label}不是一个有效的${type}","hex":"${label}不是一个有效的${type}"},"string":{"len":"${label}须为${len}个字符","min":"${label}最少${min}个字符","max":"${label}最多${max}个字符","range":"${label}须在${min}-${max}字符之间"},"number":{"len":"${label}必须等于${len}","min":"${label}最小值为${min}","max":"${label}最大值为${max}","range":"${label}须在${min}-${max}之间"},"array":{"len":"须为${len}个${label}","min":"最少${min}个${label}","max":"最多${max}个${label}","range":"${label}数量须在${min}-${max}之间"},"pattern":{"mismatch":"${label}与模式不匹配${pattern}"}}},
   QRCode: {"expired":"二维码过期","refresh":"点击刷新","scanned":"已扫描"},
-  ColorPicker: {"presetEmpty":"暂无","transparent":"无色","singleColor":"单色","gradientColor":"渐变色"},
-  Input: {"otpCell":"第 ${index} 位，共 ${total} 位"}
+  ColorPicker: {"presetEmpty":"暂无","transparent":"无色","singleColor":"单色","gradientColor":"渐变色","picker":"颜色选择器","clearColor":"清除颜色","colorFormat":"颜色格式","hexColor":"十六进制颜色","saturationAndBrightness":"饱和度和亮度","hue":"色相","alpha":"不透明度","gradientStop":"渐变色标","red":"红色","green":"绿色","blue":"蓝色","saturation":"饱和度","brightness":"亮度"},
+  Input: {"otpCell":"第 ${index} 位，共 ${total} 位"},
+  Image: {"preview":"图片预览","prev":"上一张图片","next":"下一张图片","flipX":"水平翻转","flipY":"垂直翻转","rotateLeft":"向左旋转","rotateRight":"向右旋转","zoomIn":"放大","zoomOut":"缩小"},
+  InputNumber: {"increase":"增大数值","decrease":"减小数值"}
 };
 
 export default locale;

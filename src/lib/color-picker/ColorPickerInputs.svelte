@@ -5,9 +5,13 @@
   import Select from '../select/Select.svelte';
   import { toHexFormat, type AggregationColor } from '../color/color';
   import { generateColor, getColorAlpha, type ColorFormat } from './color-picker.engine';
+  import type { ColorPickerLocale } from './color-picker.types';
 
-  let { prefixCls, value, format, disabledAlpha, disabledFormat, onFormatChange, onChange }: {
+  let {
+    prefixCls, locale, value, format, disabledAlpha, disabledFormat, onFormatChange, onChange
+  }: {
     prefixCls: string;
+    locale: Required<ColorPickerLocale>;
     value: AggregationColor;
     format?: ColorFormat;
     disabledAlpha?: boolean;
@@ -17,6 +21,10 @@
   } = $props();
   let hex = $state(untrack(() => toHexFormat(value.toHexString())));
   let colorFormat = $derived(format ?? 'hex');
+  // The last channel is blue in RGB and brightness in HSB.
+  const channels = $derived(colorFormat === 'rgb'
+    ? [['r', 'red'], ['g', 'green'], ['b', 'blue']] as const
+    : [['h', 'hue'], ['s', 'saturation'], ['b', 'brightness']] as const);
 
   $effect.pre(() => {
     hex = toHexFormat(value.toHexString());
@@ -76,7 +84,7 @@
 <div class={[`${prefixCls}-input-container`, 'color-fields']}>
   {#if !disabledFormat}
     <Select bind:value={() => colorFormat, () => {}} variant="borderless"
-      size="small" aria-label="Color format" placement="bottomRight"
+      size="small" aria-label={locale.colorFormat} placement="bottomRight"
       popupMatchSelectWidth={68} getPopupContainer={current => current}
       class={`${prefixCls}-format-select color-picker-format`}
       style={'min-width:0;'
@@ -88,16 +96,16 @@
   {/if}
   <div class={`${prefixCls}-input`}>
     {#if colorFormat === 'hex'}
-      <Input value={hex} onValueChange={handleHex} prefix="#" aria-label="Hex color"
+      <Input value={hex} onValueChange={handleHex} prefix="#" aria-label={locale.hexColor}
         class={`${prefixCls}-hex-input`} size="small" />
     {:else}
       <div class={`${prefixCls}-${colorFormat}-input`} data-color-picker-channels>
-        {#each colorFormat === 'rgb' ? ['r', 'g', 'b'] as const : ['h', 's', 'b'] as const as channel}
+        {#each channels as [channel, label]}
           {@const number = colorFormat === 'rgb' ? value.toRgb()[channel as 'r' | 'g' | 'b']
             : value.toHsb()[channel as 'h' | 's' | 'b'] * (channel === 'h' ? 1 : 100)}
           <InputNumber bind:value={() => number, () => {}} min={0}
             max={colorFormat === 'rgb' ? 255 : channel === 'h' ? 360 : 100}
-            size="small" aria-label={`Color ${channel}`}
+            size="small" aria-label={locale[label]}
             class={`${prefixCls}-steppers ${prefixCls}-${colorFormat}-input`}
             formatter={colorFormat === 'hsb' ? point => `${Math.round(Number(point || 0))}${channel === 'h' ? '' : '%'}` : undefined}
             onValueChange={next => handleChannel(channel, next)} />
@@ -107,7 +115,7 @@
   </div>
   {#if !disabledAlpha}
     <InputNumber bind:value={() => getColorAlpha(value), () => {}} size="small" min={0} max={100}
-      class={`${prefixCls}-steppers ${prefixCls}-alpha-input`} aria-label="Color alpha"
+      class={`${prefixCls}-steppers ${prefixCls}-alpha-input`} aria-label={locale.alpha}
       formatter={point => `${point}%`}
       onValueChange={point => onChange(generateColor({ ...value.toHsb(), a: (point || 0) / 100 }))} />
   {/if}

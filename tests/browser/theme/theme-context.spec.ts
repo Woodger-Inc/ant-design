@@ -155,7 +155,7 @@ test('source variables survive a ColorPicker popup portal', async ({ page }) => 
   await page.getByLabel('Context algorithm', { exact: true }).selectOption('dark');
   await page.getByRole('button', { name: 'Context color picker', exact: true }).click();
 
-  const popup = page.getByRole('dialog', { name: 'Color picker', exact: true });
+  const popup = page.getByRole('dialog', { name: 'Выбор цвета', exact: true });
 
   await expect(popup).toBeVisible();
   await expect(popup.locator('.ant-popover-container')).toHaveCSS(

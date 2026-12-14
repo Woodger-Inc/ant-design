@@ -1,13 +1,14 @@
 <script lang="ts">
   import { createRawSnippet, untrack } from 'svelte';
   import {
-    Image, ImagePreviewGroup, type ImagePreviewActionsRenderer, type ImagePreviewConfig,
+    ConfigProvider, Image, ImagePreviewGroup, type ImagePreviewActionsRenderer, type ImagePreviewConfig,
     type ImagePreviewCountRenderer, type ImagePreviewGroupConfig, type ImagePreviewImageRenderer
   } from '@woodger/antd';
   import {
     previewRendererCopy, previewRendererFallback, previewRendererFirst, previewRendererInvalid,
     previewRendererOriginal, previewRendererSecond, previewRendererStyles
   } from '../image/image-preview-render-driver';
+  import { referenceImageLabels } from './image-data';
 
   let { group }: { group: boolean; } = $props();
   const modes = ['empty', 'copy', 'fallback', 'hidden'] as const;
@@ -124,11 +125,13 @@
   </select>
   <button type="button" data-read-viewer-trace onclick={publishTrace}>Read viewer trace</button>
   <output bind:this={trace} data-viewer-trace hidden></output>
-  {#if group}
-    <ImagePreviewGroup {items} preview={groupPreview} styles={previewRendererStyles}>
+  <ConfigProvider locale={{ image: referenceImageLabels }}>
+    {#if group}
+      <ImagePreviewGroup {items} preview={groupPreview} styles={previewRendererStyles}>
+        {@render thumbnail()}
+      </ImagePreviewGroup>
+    {:else}
       {@render thumbnail()}
-    </ImagePreviewGroup>
-  {:else}
-    {@render thumbnail()}
-  {/if}
+    {/if}
+  </ConfigProvider>
 </section>

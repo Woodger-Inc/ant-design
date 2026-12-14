@@ -644,6 +644,7 @@
         ...current,
         clearText: current?.clearText ?? current?.global?.clear ?? inherited.clearText,
         Input: { ...inherited.Input, ...current?.Input },
+        image: { ...inherited.image, ...current?.image },
         Splitter: { ...inherited.Splitter, ...current?.Splitter },
         closeText: current?.closeText ?? current?.global?.close ?? inherited.closeText,
         justOkText: current?.justOkText ?? current?.okText ?? inherited.justOkText,

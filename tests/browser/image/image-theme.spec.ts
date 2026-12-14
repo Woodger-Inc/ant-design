@@ -38,7 +38,7 @@ test('Image token updates preserve the open viewer, transform, focus and refs wi
     const trigger = page.getByRole('button', { name: 'Theme single', exact: true });
     await trigger.click();
     const viewer = page.getByRole('dialog', { name: 'Theme single', exact: true });
-    const zoom = viewer.getByRole('button', { name: 'zoomIn', exact: true });
+    const zoom = viewer.getByRole('button', { name: 'Увеличить', exact: true });
     const picture = viewer.locator('img');
     await zoom.press('Enter');
 
@@ -98,7 +98,7 @@ test('Image group theme updates preserve index, counter, keyboard navigation and
     const viewer = page.locator('.image-theme-preview-group.ant-image-preview');
 
     await expect(viewer.locator('.ant-image-preview-progress')).toHaveText('2 / 2');
-    await viewer.getByRole('button', { name: 'zoomIn', exact: true }).click();
+    await viewer.getByRole('button', { name: 'Увеличить', exact: true }).click();
 
     await expect(viewer.locator('img'))
       .toHaveAttribute('style', /scale3d\(1\.5,\s*1\.5,\s*1\)/);
@@ -114,7 +114,7 @@ test('Image group theme updates preserve index, counter, keyboard navigation and
     await page.keyboard.press('ArrowLeft');
 
     await expect(viewer.locator('.ant-image-preview-progress')).toHaveText('1 / 2');
-    await expect(viewer.getByRole('button', { name: 'zoomOut', exact: true })).toBeDisabled();
+    await expect(viewer.getByRole('button', { name: 'Уменьшить', exact: true })).toBeDisabled();
     await page.keyboard.press('Escape');
 
     await expect(trigger).toBeFocused();
@@ -165,7 +165,7 @@ test('Image themes reach single and group viewers above Modal while preserving t
       // Under Modal the original viewer receives the level of the owner plus 1.
       await expect(viewer).toHaveCSS('z-index', '1101');
       await expect(viewer).toHaveCSS('--ant-image-z-index-popup', '2100');
-      await expect(viewer.getByRole('button', { name: 'zoomIn', exact: true }))
+      await expect(viewer.getByRole('button', { name: 'Увеличить', exact: true }))
         .toHaveCSS('font-size', '30px');
       expect(await viewer.evaluate(node => node.matches(':modal'))).toBe(true);
       await page.keyboard.press('Escape');

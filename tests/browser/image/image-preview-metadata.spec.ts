@@ -89,7 +89,7 @@ test('Group metadata changes preserve controlled selection, the transform, and t
 }) => {
   await choose(page, 'group-default');
   const viewer = dialog(page);
-  const zoom = viewer.getByRole('button', { name: 'zoomIn', exact: true });
+  const zoom = viewer.getByRole('button', { name: 'Увеличить', exact: true });
   const originalViewer = await viewer.elementHandle();
   const picture = viewer.locator('[data-ant-image-preview-img]');
   let overriddenImage: Awaited<ReturnType<typeof picture.elementHandle>> | undefined;
@@ -110,7 +110,7 @@ test('Group metadata changes preserve controlled selection, the transform, and t
     }
     else {
       expect(action).toBe('navigate');
-      await viewer.getByRole('button', { name: 'prev', exact: true }).click();
+      await viewer.getByRole('button', { name: 'Предыдущее изображение', exact: true }).click();
     }
 
     const selectedAlt = step.observed.imageRender.current === 0 ? 'First item' : 'Second item';

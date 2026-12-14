@@ -83,8 +83,9 @@ and `''`. Omit the prop to inherit FormItem. Pass `''` to clear the visual
 status class.
 Light and dark themes, primary colors, compact
 mode, RTL, and `prefers-reduced-motion` are supported. Button labels
-and the native validation message use `locale.inputNumber`. A nested
-provider merges individual labels.
+and the native validation message use `locale.inputNumber`. Imported dictionaries
+supply the step button labels through `InputNumber.increase` and
+`InputNumber.decrease`. A nested provider merges individual labels.
 
 The input has `role=spinbutton`, `aria-valuenow`, `aria-valuemin`, and
 `aria-valuemax`. Its accessible name comes from a label, FormItem,

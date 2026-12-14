@@ -11,7 +11,7 @@ const locale: AntDesignLocale = {
   DatePicker: datePicker,
   TimePicker: {"placeholder":"وقت منتخب کریں","rangePlaceholder":["وقت منتخب کریں","آخر وقت"]},
   Calendar: datePicker,
-  global: {"placeholder":"منتخب کریں","close":"بند کریں","show":"دکھائیں","hide":"چھپائیں","sortable":"قابل ترتیب"},
+  global: {"placeholder":"منتخب کریں","close":"بند کریں","show":"دکھائیں","hide":"چھپائیں","sortable":"قابل ترتیب","clear":"صاف"},
   Table: {"filterTitle":"فلٹر مینو","filterConfirm":"ٹھیک ہے","filterReset":"ری سیٹ کریں","filterEmptyText":"فلٹرز نہیں","emptyText":"کوئی ڈیٹا نہیں","selectAll":"موجودہ صفحہ منتخب کریں","selectInvert":"موجودہ صفحے کو الٹ دیں","selectNone":"تمام ڈیٹا صاف کریں","selectionAll":"تمام ڈیٹا کو منتخب کریں","selectRow":"قطار منتخب کریں","selectedRow":"قطار منتخب ہو گئی","selectionMenu":"انتخابی مینو","sortTitle":"ترتیب دیں","expand":"پھیلائیں","collapse":"سمیٹیں","expandAll":"تمام قطاریں پھیلائیں","collapseAll":"تمام قطاریں سمیٹیں","triggerDesc":"نزولی کو ترتیب دینے کیلئے کلک کریں","triggerAsc":"چڑھنے کو ترتیب دینے کیلئے کلک کریں","cancelSort":"ترتیب کو منسوخ کرنے کیلئے دبائیں","filterCheckAll":"تمام اشیاء کو منتخب کریں۔","filterSearchPlaceholder":"فلٹرز میں تلاش کریں۔"},
   Tour: {"Next":"اگلا","Previous":"پچھلا","Finish":"ختم کریں"},
   Modal: {"okText":"ٹھیک ہے","cancelText":"منسوخ کریں","justOkText":"ٹھیک ہے"},
@@ -25,7 +25,10 @@ const locale: AntDesignLocale = {
   Carousel: {"prevSlide":"پچھلی سلائیڈ","nextSlide":"اگلی سلائیڈ"},
   Form: {"optional":"(اختیاری)","defaultValidateMessages":{"default":" ${label} کیلئے فیلڈ کی توثیق میں نقص","required":"درج کریں ${label}","enum":"${label} ایک ہونا ضروری ہے [${enum}]","whitespace":"${label} خالی نہیں ہوسکتا","date":{"format":"${label} تاریخ کی شکل غلط ہے","parse":"${label} تاریخ میں تبدیل نہیں کیا جاسکتا","invalid":"${label} غلط تاریخ ہے"},"types":{"string":"${label} درست نہیں ہے ${type}","method":"${label} درست نہیں ہے ${type}","array":"${label} درست نہیں ہے ${type}","object":"${label} درست نہیں ہے ${type}","number":"${label} درست نہیں ہے ${type}","date":"${label} درست نہیں ہے ${type}","boolean":"${label} درست نہیں ہے ${type}","integer":"${label} درست نہیں ہے ${type}","float":"${label} درست نہیں ہے ${type}","regexp":"${label} درست نہیں ہے ${type}","email":"${label} درست نہیں ہے ${type}","url":"${label} درست نہیں ہے ${type}","hex":"${label} درست نہیں ہے ${type}"},"string":{"len":"${label} ضروری ہے ${len} حروف","min":"${label} کم از کم ہونا چاہئے ${min} حروف","max":"${label} تک ہونا چاہئے ${max} حروف","range":"${label} کے درمیان ہونا چاہئے ${min}-${max} حروف"},"number":{"len":"${label} کے برابر ہونا چاہئے ${len}","min":"${label} کم از کم ہونا چاہئے ${min}","max":"${label} زیادہ سے زیادہ ہونا چاہئے ${max}","range":"${label} کے درمیان ہونا چاہئے ${min}-${max}"},"array":{"len":"ضروری ہے ${len} ${label}","min":"کم از کم ${min} ${label}","max":"زیادہ سے زیادہ ${max} ${label}","range":"کی رقم ${label} کے درمیان ہونا چاہئے ${min}-${max}"},"pattern":{"mismatch":"${label} پیٹرن سے ملتا نہیں ہے ${pattern}"}}},
   QRCode: {"expired":"QR کوڈ کی میعاد ختم ہو گئی۔","refresh":"ریفریش کریں۔","scanned":"سکین کیا گیا۔"},
-  ColorPicker: {"presetEmpty":"خالی","transparent":"شفاف","singleColor":"سنگل رنگ","gradientColor":"تدریجی رنگ"}
+  ColorPicker: {"presetEmpty":"خالی","transparent":"شفاف","singleColor":"سنگل رنگ","gradientColor":"تدریجی رنگ","picker":"رنگ کا انتخاب","clearColor":"رنگ صاف کریں","colorFormat":"رنگ کی شکل","hexColor":"ہیکسا ڈیسیمل رنگ","saturationAndBrightness":"سیرابی اور چمک","hue":"رنگت","alpha":"غیر شفافیت","gradientStop":"تدریجی رنگ کا نقطہ","red":"سرخ","green":"سبز","blue":"نیلا","saturation":"سیرابی","brightness":"چمک"},
+  Input: {"otpCell":"${total} میں سے حرف ${index}"},
+  Image: {"preview":"تصویر کا پیش منظر","prev":"پچھلی تصویر","next":"اگلی تصویر","flipX":"افقی طور پر پلٹیں","flipY":"عمودی طور پر پلٹیں","rotateLeft":"بائیں گھمائیں","rotateRight":"دائیں گھمائیں","zoomIn":"بڑا کریں","zoomOut":"چھوٹا کریں"},
+  InputNumber: {"increase":"قدر بڑھائیں","decrease":"قدر گھٹائیں"}
 };
 
 export default locale;

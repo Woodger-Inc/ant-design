@@ -60,6 +60,21 @@ Run `node tools/ant-design-locales.mjs` to regenerate the locale catalog.
 It reads the pinned archive and React UMD from `.upstream/artifacts`. Use
 `--artifacts` for a different directory. The script verifies the archive
 SHA-256 and repeats extraction before writing the submodules and test summary.
+Keep supplementary translations in `tools/locale-labels.json`. The generator
+rejects collisions with upstream labels and uses the same control labels for
+the built-in English and Russian providers. It reuses the local date picker's
+clear and week labels when the source omits `global.clear` or `weekSelect`.
+
+`npm test` checks every dictionary against `en_US` before provider fallback.
+Missing fields, wrong types, empty translations, and missing or unexpected
+parameters fail the test. The [checker](../../../tests/locale-coverage.ts)
+records the few optional fields, empty suffixes, and source message variants.
+Run `npm test -- --reporter=verbose tools/ant-design-locales.test.mjs` for the
+list of phrases that match English. Review these by hand since shared terms
+can be correct. Keep the [browser fixture](../../../tests/browser/fixtures/LocaleControls.svelte)
+and [accessible name checks](../../../tests/browser/locale/locale-controls.spec.ts)
+in sync when adding controls. They use distinct labels to catch hardcoded
+defaults and incorrect dictionary keys.
 
 The owner authorized autonomous porting of the current Ant Design 6.7.3 API.
 Dependencies and reference readiness determine the component order. The goal

@@ -11,7 +11,7 @@ const locale: AntDesignLocale = {
   DatePicker: datePicker,
   TimePicker: {"placeholder":"Select time","rangePlaceholder":["Start time","End time"]},
   Calendar: datePicker,
-  global: {"placeholder":"कृपया छान्नुहोस्","close":"बन्द","show":"देखाउनुहोस्","hide":"लुकाउनुहोस्","sortable":"क्रमबद्ध"},
+  global: {"placeholder":"कृपया छान्नुहोस्","close":"बन्द","show":"देखाउनुहोस्","hide":"लुकाउनुहोस्","sortable":"क्रमबद्ध","clear":"Clear"},
   Table: {"filterTitle":"फिल्टर मेनु","filterConfirm":"हो","filterReset":"रीसेट","filterEmptyText":"कुनै फिल्टर छैन","filterCheckAll":"सबै छान्नु","filterSearchPlaceholder":"फिल्टर भित्र खोज्नुहोस्","emptyText":"डाटा छैन","selectAll":"सबै छान्नुुहोस्","selectInvert":"छनौट उल्टाउनुहोस","selectNone":"सबै खाली गर्नुहोस्","selectionAll":"सबै छान्नु","selectRow":"पङ्क्ति चयन गर्नुहोस्","selectedRow":"पङ्क्ति चयन गरियो","selectionMenu":"चयन मेनु","sortTitle":"क्रमबद्ध","expand":"पङ्क्ति विस्तार गर्नुहोस्","collapse":"पङ्क्ति बन्द गर्नुहोस्","expandAll":"सबै पङ्क्तिहरू विस्तार गर्नुहोस्","collapseAll":"सबै पङ्क्तिहरू बन्द गर्नुहोस्","triggerDesc":"तल क्रमबद्ध गर्न क्लिक गर्नुहोस्","triggerAsc":"बढ्दो अर्डर गर्न क्लिक गर्नुहोस्","cancelSort":"क्रमबद्ध नगर्नुहोस्"},
   Modal: {"okText":"हो","cancelText":"होईन","justOkText":"हो"},
   Popconfirm: {"okText":"हो","cancelText":"होईन"},
@@ -25,7 +25,10 @@ const locale: AntDesignLocale = {
   Carousel: {"prevSlide":"अघिल्लो स्लाइड","nextSlide":"अर्को स्लाइड"},
   Form: {"optional":"（ऐच्छिक）","defaultValidateMessages":{"default":"क्षेत्र प्रमाणीकरण त्रुटि${label}","required":"कृपया प्रविष्ट गर्नुहोस्${label}","enum":"${label}ती मध्ये एक हुनुपर्छ[${enum}]","whitespace":"${label}शून्य वर्ण हुन सक्दैन","date":{"format":"${label}अमान्य मिति ढाँचा","parse":"${label}मितिमा रूपान्तरण गर्न सकिँदैन","invalid":"${label}अवैध मिति हो"},"types":{"string":"${label} यो एक मान्य ${type} होइन","method":"${label} यो एक मान्य ${type} होइन","array":"${label} यो एक मान्य ${type} होइन","object":"${label} यो एक मान्य ${type} होइन","number":"${label} यो एक मान्य ${type} होइन","date":"${label} यो एक मान्य ${type} होइन","boolean":"${label} यो एक मान्य ${type} होइन","integer":"${label} यो एक मान्य ${type} होइन","float":"${label} यो एक मान्य ${type} होइन","regexp":"${label} यो एक मान्य ${type} होइन","email":"${label} यो एक मान्य ${type} होइन","url":"${label} यो एक मान्य ${type} होइन","hex":"${label} यो एक मान्य ${type} होइन"},"string":{"len":"${label}${len}वर्ण हुनुपर्छ","min":"${label}कम्तिमा${min}पात्रहरू","max":"${label}धेरैजसो${max}पात्रहरू","range":"${label}मा हुनुपर्छ${min}-${max}वर्णहरू बीच"},"number":{"len":"${label}बराबर हुनुपर्छ${len}","min":"${label}न्यूनतम मूल्य छ${min}","max":"${label}अधिकतम मान हो${max}","range":"${label}मा हुनुपर्छ${min}-${max}बीचमा"},"array":{"len":"हुनै पर्छ${len}व्यक्तिगत${label}","min":"कम्तिमा${min}व्यक्तिगत${label}","max":"धेरैजसो${max}व्यक्तिगत${label}","range":"${label}मात्रा भित्र हुनुपर्छ${min}-${max}बीचमा"},"pattern":{"mismatch":"${label}ढाँचासँग मेल खाँदैन${pattern}"}}},
   QRCode: {"expired":"QR कोडको म्याद सकियो","refresh":"रिफ्रेस गर्न क्लिक गर्नुहोस्","scanned":"स्क्यान गरियो"},
-  ColorPicker: {"presetEmpty":"अहिलेसम्म कुनै पनि छैन","transparent":"पारदर्शी","singleColor":"एक रंग","gradientColor":"ग्रेडिएण्ट"}
+  ColorPicker: {"presetEmpty":"अहिलेसम्म कुनै पनि छैन","transparent":"पारदर्शी","singleColor":"एक रंग","gradientColor":"ग्रेडिएण्ट","picker":"रङ चयनकर्ता","clearColor":"रङ हटाउनुहोस्","colorFormat":"रङको ढाँचा","hexColor":"हेक्स रङ","saturationAndBrightness":"सन्तृप्ति र चमक","hue":"रङको छाया","alpha":"अपारदर्शिता","gradientStop":"ग्रेडियन्ट बिन्दु","red":"रातो","green":"हरियो","blue":"नीलो","saturation":"सन्तृप्ति","brightness":"चमक"},
+  Input: {"otpCell":"${total} मध्ये ${index} औँ अक्षर"},
+  Image: {"preview":"तस्बिरको पूर्वावलोकन","prev":"अघिल्लो तस्बिर","next":"अर्को तस्बिर","flipX":"तेर्सो रूपमा पल्टाउनुहोस्","flipY":"ठाडो रूपमा पल्टाउनुहोस्","rotateLeft":"बायाँ घुमाउनुहोस्","rotateRight":"दायाँ घुमाउनुहोस्","zoomIn":"ठूलो पार्नुहोस्","zoomOut":"सानो पार्नुहोस्"},
+  InputNumber: {"increase":"मान बढाउनुहोस्","decrease":"मान घटाउनुहोस्"}
 };
 
 export default locale;

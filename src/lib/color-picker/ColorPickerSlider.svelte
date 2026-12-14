@@ -4,10 +4,11 @@
   import { getGradientPercentColor } from './color-picker.engine';
 
   let {
-    prefixCls, colors, value, max, gradient = false, pointColor, activeIndex,
+    prefixCls, label, colors, value, max, gradient = false, pointColor, activeIndex,
     onChange, onChangeComplete, onActive, onDragStart, onDragChange, onKeyDelete
   }: {
     prefixCls: string;
+    label: string;
     colors: readonly { color: string; percent: number; }[];
     value: number[];
     max: number;
@@ -41,5 +42,5 @@
   class={`${prefixCls}-slider${gradient ? ` ${prefixCls}-gradient-slider` : ''}`}
   classNames={{ rail: `${prefixCls}-slider-rail`, handle: `${prefixCls}-slider-handle` }}
   styles={{ rail: `background:${background}`, handle: pointColor ? `background:${pointColor}` : '' }}
-  ariaLabelForHandle={gradient ? 'Gradient stop' : max === 359 ? 'Hue' : 'Alpha'}
+  ariaLabelForHandle={label}
   {onChange} {onChangeComplete} />

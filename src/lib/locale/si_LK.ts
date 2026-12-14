@@ -11,7 +11,7 @@ const locale: AntDesignLocale = {
   DatePicker: datePicker,
   TimePicker: {"placeholder":"වේලාව තෝරන්න","rangePlaceholder":["ආරම්භක වේලාව","නිමවන වේලාව"]},
   Calendar: datePicker,
-  global: {"placeholder":"කරුණාකර තෝරන්න","close":"වසන්න","show":"පෙන්වන්න","hide":"සඟවන්න","sortable":"වර්ග කළ හැකි"},
+  global: {"placeholder":"කරුණාකර තෝරන්න","close":"වසන්න","show":"පෙන්වන්න","hide":"සඟවන්න","sortable":"වර්ග කළ හැකි","clear":"හිස් කරන්න"},
   Table: {"filterTitle":"පෙරහන්","filterConfirm":"හරි","filterReset":"යළි සකසන්න","filterEmptyText":"පෙරහන් නැත","filterCheckAll":"සියළු අථක තෝරන්න","filterSearchPlaceholder":"පෙරහන් තුළ සොයන්න","emptyText":"දත්ත නැත","selectAll":"වත්මන් පිටුව තෝරන්න","selectInvert":"වත්මන් පිටුව යටියනය","selectNone":"සියළු දත්ත ඉවතලන්න","selectionAll":"සියළු දත්ත තෝරන්න","selectRow":"පේළිය තෝරන්න","selectedRow":"පේළිය තෝරා ඇත","selectionMenu":"තේරීම් මෙනුව","sortTitle":"පෙළගැසීම","expand":"පේළිය දිගහරින්න","collapse":"පේළිය හකුළන්න","expandAll":"සියලු පේළි දිගහරින්න","collapseAll":"සියලු පේළි හකුළන්න","triggerDesc":"අවරෝහණව පෙළගැසීමට ඔබන්න","triggerAsc":"ආරෝහණව පෙළගැසීමට ඔබන්න","cancelSort":"පෙළගැසීම අවලංගු කිරීමට ඔබන්න"},
   Tour: {"Next":"ඊළඟ","Previous":"පෙර","Finish":"අවසන් කරන්න"},
   Modal: {"okText":"හරි","cancelText":"අවලංගු කරන්න","justOkText":"හරි"},
@@ -25,7 +25,10 @@ const locale: AntDesignLocale = {
   Carousel: {"prevSlide":"කලින් ස්ලයිඩ්","nextSlide":"ඊළඟ ස්ලයිඩ්"},
   Form: {"optional":"(විකල්පයකි)","defaultValidateMessages":{"default":"${label} සඳහා ක්‍ෂේත්‍රය වලංගුකරණයේ දෝෂයකි","required":"${label} ඇතුල් කරන්න","enum":"[${enum}] වලින් එකක් ${label} විය යුතුය","whitespace":"${label} හිස් අකුරක් නොවිය යුතුය","date":{"format":"${label} දිනයේ ආකෘතිය වැරදිය","parse":"${label} දිනයකට පරිවර්තනය කළ නොහැකිය","invalid":"${label} වලංගු නොවන දිනයකි"},"types":{"string":"${label} වලංගු ${type} ක් නොවේ","method":"${label} වලංගු ${type} ක් නොවේ","array":"${label} වලංගු ${type} ක් නොවේ","object":"${label} වලංගු ${type} ක් නොවේ","number":"${label} වලංගු ${type} ක් නොවේ","date":"${label} වලංගු ${type} ක් නොවේ","boolean":"${label} වලංගු ${type} ක් නොවේ","integer":"${label} වලංගු ${type} ක් නොවේ","float":"${label} වලංගු ${type} ක් නොවේ","regexp":"${label} වලංගු ${type} ක් නොවේ","email":"${label} වලංගු ${type} ක් නොවේ","url":"${label} වලංගු ${type} ක් නොවේ","hex":"${label} වලංගු ${type} ක් නොවේ"},"string":{"len":"${label} අකුරු ${len}ක් විය යුතුය","min":"${label} අවමය අකුරු ${min}ක් විය යුතුය","max":"${label} අකුරු ${max}ක් දක්වා විය යුතුය","range":"${label} අකුරු ${min}-${max}ක් අතර විය යුතුය"},"number":{"len":"${label} නිසැකව ${len} සමාන විය යුතුය","min":"${label} අවමය ${min} විය යුතුය","max":"${label} උපරිමය ${max} විය යුතුය","range":"${label} නිසැකව ${min}-${max} අතර විය යුතුය"},"array":{"len":"${len} ${label} විය යුතුය","min":"අවම වශයෙන් ${min} ${label}","max":"උපරිම වශයෙන් ${max} ${label}","range":"${label} ගණන ${min}-${max} අතර විය යුතුය"},"pattern":{"mismatch":"${pattern} රටාවට ${label} නොගැළපේ"}}},
   QRCode: {"expired":"QR කේතය කල් ඉකුත් විය","refresh":"නැවුම් කරන්න","scanned":"ස්කෑන් කළා"},
-  ColorPicker: {"presetEmpty":"හිස්","transparent":"විනිවිද පෙනෙන","singleColor":"තනි වර්ණය","gradientColor":"Gradient වර්ණය"}
+  ColorPicker: {"presetEmpty":"හිස්","transparent":"විනිවිද පෙනෙන","singleColor":"තනි වර්ණය","gradientColor":"Gradient වර්ණය","picker":"වර්ණ තේරීම","clearColor":"වර්ණය ඉවත් කරන්න","colorFormat":"වර්ණ ආකෘතිය","hexColor":"හෙක්ස් වර්ණය","saturationAndBrightness":"සන්තෘප්තිය සහ දීප්තිය","hue":"වර්ණ ප්‍රභේදය","alpha":"පාරාන්ධතාව","gradientStop":"අනුක්‍රමණ ලක්ෂ්‍යය","red":"රතු","green":"කොළ","blue":"නිල්","saturation":"සන්තෘප්තිය","brightness":"දීප්තිය"},
+  Input: {"otpCell":"${total} න් ${index} වන අක්ෂරය"},
+  Image: {"preview":"රූපයේ පෙරදසුන","prev":"පෙර රූපය","next":"ඊළඟ රූපය","flipX":"තිරස්ව පෙරළන්න","flipY":"සිරස්ව පෙරළන්න","rotateLeft":"වමට හරවන්න","rotateRight":"දකුණට හරවන්න","zoomIn":"විශාල කරන්න","zoomOut":"කුඩා කරන්න"},
+  InputNumber: {"increase":"අගය වැඩි කරන්න","decrease":"අගය අඩු කරන්න"}
 };
 
 export default locale;

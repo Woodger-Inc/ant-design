@@ -7,11 +7,11 @@ const datePicker: AntDesignLocale['DatePicker'] = {"lang":{"placeholder":"Velg d
 
 const locale: AntDesignLocale = {
   locale: "nb",
-  Pagination: {"items_per_page":"/ side","jump_to":"Gå til side","page":"Side","prev_page":"Forrige side","next_page":"Neste side","prev_5":"5 forrige","next_5":"5 neste","prev_3":"3 forrige","next_3":"3 neste","page_size":"sidestørrelse"},
+  Pagination: {"items_per_page":"/ side","jump_to":"Gå til side","page":"Side","prev_page":"Forrige side","next_page":"Neste side","prev_5":"5 forrige","next_5":"5 neste","prev_3":"3 forrige","next_3":"3 neste","page_size":"sidestørrelse","jump_to_confirm":"Bekreft"},
   DatePicker: datePicker,
   TimePicker: {"placeholder":"Velg tid","rangePlaceholder":["Starttid","Sluttid"]},
   Calendar: datePicker,
-  global: {"placeholder":"Vennligst velg","close":"Lukk","sortable":"sorterbar","show":"Vis","hide":"Skjul"},
+  global: {"placeholder":"Vennligst velg","close":"Lukk","sortable":"sorterbar","show":"Vis","hide":"Skjul","clear":"Annuller"},
   Table: {"filterTitle":"Filtermeny","filterConfirm":"OK","filterReset":"Nullstill","filterEmptyText":"Ingen filtre","filterCheckAll":"Velg alle elementer","filterSearchPlaceholder":"Søk i filtre","emptyText":"Ingen data","selectAll":"Velg alle","selectInvert":"Inverter gjeldende side","selectNone":"Fjern all data","selectionAll":"Velg all data","selectRow":"Velg rad","selectedRow":"Rad valgt","selectionMenu":"Valgmeny","sortTitle":"Sorter","expand":"Utvid rad","collapse":"Skjul rad","expandAll":"Utvid alle rader","collapseAll":"Skjul alle rader","triggerDesc":"Sorter data i synkende rekkefølge","triggerAsc":"Sorterer data i stigende rekkefølge","cancelSort":"Klikk for å avbryte sorteringen"},
   Tour: {"Next":"Neste","Previous":"Forrige","Finish":"Avslutt"},
   Modal: {"okText":"OK","cancelText":"Avbryt","justOkText":"OK"},
@@ -25,7 +25,10 @@ const locale: AntDesignLocale = {
   Carousel: {"prevSlide":"Forrige lysbilde","nextSlide":"Neste lysbilde"},
   Form: {"optional":"(valgfritt)","defaultValidateMessages":{"default":"Feltvalideringsfeil ${label}","required":"Vennligst skriv inn ${label}","enum":"${label} må være en av [${enum}]","whitespace":"${label} kan ikke være et blankt tegn","date":{"format":"${label} datoformatet er ugyldig","parse":"${label} kan ikke konverteres til en dato","invalid":"${label} er en ugyldig dato"},"types":{"string":"${label} er ikke et gyldig ${type}","method":"${label} er ikke et gyldig ${type}","array":"${label} er ikke et gyldig ${type}","object":"${label} er ikke et gyldig ${type}","number":"${label} er ikke et gyldig ${type}","date":"${label} er ikke et gyldig ${type}","boolean":"${label} er ikke et gyldig ${type}","integer":"${label} er ikke et gyldig ${type}","float":"${label} er ikke et gyldig ${type}","regexp":"${label} er ikke et gyldig ${type}","email":"${label} er ikke et gyldig ${type}","url":"${label} er ikke et gyldig ${type}","hex":"${label} er ikke et gyldig ${type}"},"string":{"len":"${label} må være ${len} tegn","min":"${label} må minst ha ${min} tegn","max":"${label} opp til ${max} tegn","range":"${label} må være mellom ${min}-${max} tegn"},"number":{"len":"${label} må være lik ${len}","min":"${label} minimumsverdien er ${min}","max":"${label} maksimumsverdien er ${max}","range":"${label} må være mellom ${min}-${max}"},"array":{"len":"Må være ${len} ${label}","min":"Må være minst ${min} ${label}","max":"På det meste ${max} ${label}","range":"Totalt av ${label} må være mellom ${min}-${max}"},"pattern":{"mismatch":"${label} stemmer ikke overens med mønsteret ${pattern}"}}},
   QRCode: {"expired":"QR-koden er utløpt","refresh":"Oppdater","scanned":"Skannet"},
-  ColorPicker: {"presetEmpty":"Tom","transparent":"Gjennomsiktig","singleColor":"Ensfarget","gradientColor":"Gradient"}
+  ColorPicker: {"presetEmpty":"Tom","transparent":"Gjennomsiktig","singleColor":"Ensfarget","gradientColor":"Gradient","picker":"Fargevelger","clearColor":"Fjern farge","colorFormat":"Fargeformat","hexColor":"Heksadesimal farge","saturationAndBrightness":"Metning og lysstyrke","hue":"Fargetone","alpha":"Ugjennomsiktighet","gradientStop":"Fargestopp i overgang","red":"Rød","green":"Grønn","blue":"Blå","saturation":"Metning","brightness":"Lysstyrke"},
+  Input: {"otpCell":"Tegn ${index} av ${total}"},
+  Image: {"preview":"Forhåndsvisning av bilde","prev":"Forrige bilde","next":"Neste bilde","flipX":"Speilvend vannrett","flipY":"Speilvend loddrett","rotateLeft":"Roter mot venstre","rotateRight":"Roter mot høyre","zoomIn":"Zoom inn","zoomOut":"Zoom ut"},
+  InputNumber: {"increase":"Øk verdien","decrease":"Reduser verdien"}
 };
 
 export default locale;

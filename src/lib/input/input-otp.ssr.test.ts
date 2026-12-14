@@ -10,8 +10,8 @@ describe('InputOTP SSR', () => {
     expect(body).toContain('role="group"');
     expect(body).toContain('ant-otp-css-var');
     expect(inputs).toHaveLength(6);
-    expect(inputs[0]).toContain('aria-label="Character 1 of 6"');
-    expect(inputs[5]).toContain('aria-label="Character 6 of 6"');
+    expect(inputs[0]).toContain('aria-label="Символ 1 из 6"');
+    expect(inputs[5]).toContain('aria-label="Символ 6 из 6"');
     expect(inputs[0]).toContain('type="text"');
     expect(inputs[0]).toContain('size="1"');
     expect(body).not.toMatch(/\s(?:name|maxlength)=/);

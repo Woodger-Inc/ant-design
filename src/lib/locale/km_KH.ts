@@ -11,7 +11,7 @@ const locale: AntDesignLocale = {
   DatePicker: datePicker,
   TimePicker: {"placeholder":"រើសម៉ោង","rangePlaceholder":["ម៉ោងចប់ផ្ដើម","ម៉ោងបញ្ចប់"]},
   Calendar: datePicker,
-  global: {"close":"បិទ","show":"បង្ហាញ","hide":"លាក់","placeholder":"សូមជ្រើសរើស","sortable":"អាចតម្រៀបបាន។"},
+  global: {"close":"បិទ","show":"បង្ហាញ","hide":"លាក់","placeholder":"សូមជ្រើសរើស","sortable":"អាចតម្រៀបបាន។","clear":"ច្បាស់"},
   Table: {"filterTitle":"បញ្ចីតម្រៀប","filterConfirm":"យល់ព្រម","filterReset":"ត្រឡប់ដើម","filterEmptyText":"គ្មានបញ្ចីតម្រៀប","emptyText":"គ្មានទិន្នន័យ","selectAll":"រើសក្នុងទំព័រនេះ","selectInvert":"បញ្ច្រាសក្នុងទំព័រនេះ","selectNone":"លុបចេញទាំងអស់","selectionAll":"រើសយកទាំងអស់","selectRow":"ជ្រើសរើសជួរដេក","selectedRow":"បានជ្រើសរើសជួរដេក","selectionMenu":"ម៉ឺនុយជម្រើស","sortTitle":"តម្រៀប","expand":"ពន្លាត","collapse":"បិតបាំង","expandAll":"ពន្លាតជួរដេកទាំងអស់","collapseAll":"បិតបាំងជួរដេកទាំងអស់","triggerDesc":"ចុចដើម្បីរៀបតាមលំដាប់ធំ","triggerAsc":"ចុចដើម្បីរៀបតាមលំដាប់តូច​","cancelSort":"ចុចដើម្បីបោះបង់","filterCheckAll":"ជ្រើសរើសធាតុទាំងអស់។","filterSearchPlaceholder":"ស្វែងរកក្នុងតម្រង"},
   Tour: {"Next":"បន្ទាប់","Previous":"មុន","Finish":"បញ្ចប់"},
   Modal: {"okText":"យល់ព្រម","cancelText":"បោះបង់","justOkText":"យល់ព្រម"},
@@ -25,7 +25,10 @@ const locale: AntDesignLocale = {
   Carousel: {"prevSlide":"ស្លាយមុន","nextSlide":"ស្លាយបន្ទាប់"},
   Form: {"optional":"(ស្រេចចិត្ត)","defaultValidateMessages":{"default":"Field validation error for ${label}","required":"Please enter ${label}","enum":"${label} must be one of [${enum}]","whitespace":"${label} cannot be a blank character","date":{"format":"${label} date format is invalid","parse":"${label} cannot be converted to a date","invalid":"${label} is an invalid date"},"types":{"string":"${label} is not a valid ${type}","method":"${label} is not a valid ${type}","array":"${label} is not a valid ${type}","object":"${label} is not a valid ${type}","number":"${label} is not a valid ${type}","date":"${label} is not a valid ${type}","boolean":"${label} is not a valid ${type}","integer":"${label} is not a valid ${type}","float":"${label} is not a valid ${type}","regexp":"${label} is not a valid ${type}","email":"${label} is not a valid ${type}","url":"${label} is not a valid ${type}","hex":"${label} is not a valid ${type}"},"string":{"len":"${label} must be ${len} characters","min":"${label} must be at least ${min} characters","max":"${label} must be up to ${max} characters","range":"${label} must be between ${min}-${max} characters"},"number":{"len":"${label} must be equal to ${len}","min":"${label} must be minimum ${min}","max":"${label} must be maximum ${max}","range":"${label} must be between ${min}-${max}"},"array":{"len":"Must be ${len} ${label}","min":"At least ${min} ${label}","max":"At most ${max} ${label}","range":"The amount of ${label} must be between ${min}-${max}"},"pattern":{"mismatch":"${label} does not match the pattern ${pattern}"}}},
   QRCode: {"expired":"កូដ QR ផុតកំណត់","refresh":"ធ្វើឱ្យស្រស់","scanned":"ស្កេន"},
-  ColorPicker: {"presetEmpty":"ទទេ","transparent":"តម្លាភាព","singleColor":"ពណ៌តែមួយ","gradientColor":"ពណ៌ជម្រាល"}
+  ColorPicker: {"presetEmpty":"ទទេ","transparent":"តម្លាភាព","singleColor":"ពណ៌តែមួយ","gradientColor":"ពណ៌ជម្រាល","picker":"ឧបករណ៍ជ្រើសពណ៌","clearColor":"លុបពណ៌","colorFormat":"ទម្រង់ពណ៌","hexColor":"ពណ៌គោលដប់ប្រាំមួយ","saturationAndBrightness":"កម្រិតឆ្អែត និងពន្លឺ","hue":"សម្បុរពណ៌","alpha":"ភាពស្រអាប់","gradientStop":"ចំណុចជម្រាលពណ៌","red":"ក្រហម","green":"បៃតង","blue":"ខៀវ","saturation":"កម្រិតឆ្អែត","brightness":"ពន្លឺ"},
+  Input: {"otpCell":"តួអក្សរទី ${index} ក្នុងចំណោម ${total}"},
+  Image: {"preview":"មើលរូបភាពជាមុន","prev":"រូបភាពមុន","next":"រូបភាពបន្ទាប់","flipX":"ត្រឡប់ផ្ដេក","flipY":"ត្រឡប់បញ្ឈរ","rotateLeft":"បង្វិលទៅឆ្វេង","rotateRight":"បង្វិលទៅស្ដាំ","zoomIn":"ពង្រីក","zoomOut":"បង្រួម"},
+  InputNumber: {"increase":"បង្កើនតម្លៃ","decrease":"បន្ថយតម្លៃ"}
 };
 
 export default locale;

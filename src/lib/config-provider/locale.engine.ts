@@ -91,6 +91,8 @@ export function resolveProviderLocale(
     ...locale,
     global,
     Input: { ...english.Input, ...locale.Input },
+    image: { ...enUS.image, ...locale.Image },
+    inputNumber: { ...enUS.inputNumber, ...locale.InputNumber },
     Splitter: { ...english.Splitter, ...locale.Splitter },
     Form: { ...english.Form, ...locale.Form },
     Text: { ...english.Text, ...locale.Text },

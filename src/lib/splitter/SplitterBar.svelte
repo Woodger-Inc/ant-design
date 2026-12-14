@@ -1,6 +1,7 @@
 <script lang="ts">
   import { untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
+  import { englishControls } from '../locale-controls';
   import RenderContent from '../RenderContent.svelte';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { connectSplitterDrag, type SplitterDragCallbacks } from './splitter.dom';
@@ -168,7 +169,8 @@
     {@const shown = isStart ? resizable.startCollapsible : resizable.endCollapsible}
     {@const mode = isStart ? resizable.showStartCollapsibleIcon : resizable.showEndCollapsibleIcon}
     {@const icon = isStart ? icons?.start : icons?.end}
-    {@const label = (isStart ? labels?.toggleStartPanel : labels?.toggleEndPanel) ?? `Toggle ${side} panel`}
+    {@const key = isStart ? 'toggleStartPanel' : 'toggleEndPanel'}
+    {@const label = labels?.[key] ?? englishControls.Splitter[key]}
     {#if shown}<button
       type="button"
       class={[

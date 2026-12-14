@@ -13,8 +13,8 @@ test(
     const inputs = root.locator('input');
 
     await expect(inputs).toHaveCount(6);
-    await expect(inputs.first()).toHaveAccessibleName('Character 1 of 6');
-    await expect(inputs.last()).toHaveAccessibleName('Character 6 of 6');
+    await expect(inputs.first()).toHaveAccessibleName('Символ 1 из 6');
+    await expect(inputs.last()).toHaveAccessibleName('Символ 6 из 6');
     await expect(inputs.first()).toHaveAttribute('size', '1');
     await expect(inputs.first()).not.toHaveAttribute('maxlength');
     await expect(inputs.first()).not.toHaveAttribute('name');

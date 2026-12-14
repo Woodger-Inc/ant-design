@@ -44,5 +44,5 @@ it.each(reference.ssr)('matches server separator content for $id', ({ id, length
 
   expect(content).toEqual(separators);
   expect(received).toEqual(calls);
-  expect(body.match(/aria-label="Character \d+ of \d+/g) ?? []).toHaveLength(length);
+  expect(body.match(/aria-label="Символ \d+ из \d+/g) ?? []).toHaveLength(length);
 });

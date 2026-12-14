@@ -8,6 +8,7 @@ for (const source of ['panels', 'items']) {
   test(`Splitter renders composed ${source} and icons through collapse and restore`, async ({ page }) => {
     await page.goto(`/?fixture=splitter-panels&composed&source=${source}`);
 
-    expect(await observeSplitterContent(page)).toEqual(expected);
+    const labels = { start: 'Переключить начальную панель', end: 'Переключить конечную панель' };
+    expect(await observeSplitterContent(page, labels)).toEqual(expected);
   });
 }

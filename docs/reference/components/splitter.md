@@ -77,8 +77,8 @@ Focus elsewhere stays in place.
 
 The separator keeps role=separator, orientation, and numeric ARIA limits.
 It stays out of focus and has no keyboard resize, as in upstream. Collapse
-uses native buttons with type=button, Enter and Space, and the English
-Toggle start/end panel labels. Content controls retain native semantics.
+uses native buttons with type=button, Enter and Space, and localized
+start and end panel labels. Content controls retain native semantics.
 ComponentDisabled alone leaves Splitter enabled. Bind:nativeElement supplies
 the Svelte ref. Unmount clears ResizeObserver and node and window listeners
 and prevents late callbacks.

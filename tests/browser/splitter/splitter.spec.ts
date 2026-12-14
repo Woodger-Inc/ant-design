@@ -256,7 +256,7 @@ test(
     await select(page, 'Splitter preset').selectOption('uneven');
     const draft = control(page, 'Splitter first draft');
     await draft.fill('Retained draft');
-    const start = root(page).getByRole('button', { name: 'Toggle start panel', exact: true });
+    const start = root(page).getByRole('button', { name: 'Переключить начальную панель', exact: true });
 
     await expect(start).toHaveAttribute('type', 'button');
     await start.focus();
@@ -271,7 +271,7 @@ test(
       { event: 'end', sizes: [0, 600] },
       { event: 'collapse', sizes: [0, 600], collapsed: [true, false] }
     ]);
-    const end = root(page).getByRole('button', { name: 'Toggle end panel', exact: true });
+    const end = root(page).getByRole('button', { name: 'Переключить конечную панель', exact: true });
     await expect(end).toBeFocused();
     await page.keyboard.press('Space');
 
@@ -288,10 +288,10 @@ test('Splitter keeps focus on the same divider when collapsing the middle panel'
 }) => {
   await select(page, 'Splitter preset').selectOption('three');
   const firstBar = root(page).locator('[data-ant-splitter-bar]').first();
-  await firstBar.getByRole('button', { name: 'Toggle end panel' }).press('Space');
+  await firstBar.getByRole('button', { name: 'Переключить конечную панель' }).press('Space');
 
   await expectSizes(page, [300, 0, 300]);
-  await expect(firstBar.getByRole('button', { name: 'Toggle start panel' })).toBeFocused();
+  await expect(firstBar.getByRole('button', { name: 'Переключить начальную панель' })).toBeFocused();
   await page.keyboard.press('Enter');
 
   await expectSizes(page, [100, 200, 300]);
@@ -301,7 +301,7 @@ test('Splitter moves focus only when the owner hides the focused panel', async (
   const state = select(page, 'Splitter state');
   const draft = control(page, 'Splitter first draft');
   const other = control(page, 'Splitter second draft');
-  const expand = root(page).getByRole('button', { name: 'Toggle end panel' });
+  const expand = root(page).getByRole('button', { name: 'Переключить конечную панель' });
   await select(page, 'Splitter preset').selectOption('hidden');
   await expect(panels(page).first()).toHaveAttribute('inert');
 
@@ -323,9 +323,9 @@ test('Splitter moves focus only when the owner hides the focused panel', async (
 });
 
 test('Splitter rechecks limits before expanding a collapsed panel', async ({ page }) => {
-  await root(page).getByRole('button', { name: 'Toggle start panel', exact: true }).click();
+  await root(page).getByRole('button', { name: 'Переключить начальную панель', exact: true }).click();
   await select(page, 'Splitter limits').selectOption('changed');
-  await root(page).getByRole('button', { name: 'Toggle end panel', exact: true }).click();
+  await root(page).getByRole('button', { name: 'Переключить конечную панель', exact: true }).click();
 
   await expectSizes(page, [200, 400]);
 
@@ -339,13 +339,13 @@ test(
     await control(page, 'Retain Splitter first content').check();
     const first = control(page, 'Splitter first draft');
     await first.fill('Keep');
-    await root(page).getByRole('button', { name: 'Toggle start panel', exact: true }).click();
+    await root(page).getByRole('button', { name: 'Переключить начальную панель', exact: true }).click();
 
     await expect(first).toHaveCount(1);
     await control(page, 'Retain Splitter first content').uncheck();
 
     await expect(first).toHaveCount(0);
-    await root(page).getByRole('button', { name: 'Toggle end panel', exact: true }).click();
+    await root(page).getByRole('button', { name: 'Переключить конечную панель', exact: true }).click();
 
     await expect(first).toHaveValue('');
   }
@@ -358,7 +358,7 @@ for (const sample of focusReference.cases) {
     await control(page, 'Destroy Splitter hidden content').setChecked(sample.destroyOnHidden);
     const draft = root(page).getByRole('textbox', { name: 'Splitter first draft', exact: true });
     await draft.fill('Retained draft');
-    await root(page).getByRole('button', { name: 'Toggle start panel', exact: true }).click();
+    await root(page).getByRole('button', { name: 'Переключить начальную панель', exact: true }).click();
     const panel = panels(page).nth(0);
     const dimension = sample.orientation === 'vertical' ? 'height' : 'width';
 
@@ -378,7 +378,7 @@ for (const sample of focusReference.cases) {
       };
     });
     expect(await accessibleDrafts(page)).toEqual(['Splitter second draft']);
-    const expand = root(page).getByRole('button', { name: 'Toggle end panel', exact: true });
+    const expand = root(page).getByRole('button', { name: 'Переключить конечную панель', exact: true });
     await expect(expand).toBeFocused();
 
     await panel.evaluate(node => node.querySelector('input')?.focus());
@@ -411,7 +411,7 @@ for (const sample of focusReference.cases) {
 }
 
 test(
-  'Splitter uses physical collapse directions in RTL and does not translate source button labels',
+  'Splitter uses physical collapse directions in RTL and updates labels with the locale',
   async ({ page }) => {
     await control(page, 'Right to left').check();
     await control(page, 'English locale').check();
@@ -422,7 +422,7 @@ test(
     await expect(root(page).getByRole('button', { name: 'Toggle end panel' })).toBeFocused();
     await control(page, 'English locale').uncheck();
 
-    await expect(root(page).getByRole('button', { name: 'Toggle end panel', exact: true }))
+    await expect(root(page).getByRole('button', { name: 'Переключить конечную панель', exact: true }))
       .toBeVisible();
   }
 );
@@ -430,9 +430,9 @@ test(
 test('Splitter preserves source directional and hover collapse visibility', async ({ page }) => {
   await select(page, 'Splitter collapse visibility').selectOption('directional');
 
-  await expect(root(page).getByRole('button', { name: 'Toggle start panel', exact: true }))
+  await expect(root(page).getByRole('button', { name: 'Переключить начальную панель', exact: true }))
     .toHaveCount(0);
-  await expect(root(page).getByRole('button', { name: 'Toggle end panel', exact: true }))
+  await expect(root(page).getByRole('button', { name: 'Переключить конечную панель', exact: true }))
     .toHaveClass(/hover-only/);
   await select(page, 'Splitter collapse visibility').selectOption('hidden');
 
@@ -460,7 +460,7 @@ test(
     await separator(page).dispatchEvent('dblclick');
 
     expect(await events(page)).toEqual([{ event: 'double', index: 0 }]);
-    await root(page).getByRole('button', { name: 'Toggle start panel', exact: true }).click();
+    await root(page).getByRole('button', { name: 'Переключить начальную панель', exact: true }).click();
 
     await expectSizes(page, [0, 600]);
   }
@@ -515,14 +515,14 @@ test(
 test(
   'Splitter keeps explicit empty icons and uses defaults for an empty icon object',
   async ({ page }) => {
-    const start = root(page).getByRole('button', { name: 'Toggle start panel', exact: true });
+    const start = root(page).getByRole('button', { name: 'Переключить начальную панель', exact: true });
 
     await expect(start.locator('svg')).toHaveAttribute('viewBox', '64 64 896 896');
     await select(page, 'Splitter icons').selectOption('custom');
 
     await expect(separator(page).locator('[data-icon="dragger"]')).toHaveText('Drag');
     await expect(start.locator('[data-icon="collapse"]')).toHaveText('Collapse');
-    await expect(root(page).getByRole('button', { name: 'Toggle end panel', exact: true }))
+    await expect(root(page).getByRole('button', { name: 'Переключить конечную панель', exact: true }))
       .toHaveText('');
     await select(page, 'Splitter icons').selectOption('empty');
 

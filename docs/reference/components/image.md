@@ -239,8 +239,11 @@ The built-in close, navigation, zoom, rotation, and flip icons use
 left and right glyphs. Updating the namespace keeps the open viewer and the
 focused control. [Icon measurements](../../../tests/reference/ant-design-image-viewer-icons.json)
 
-The preview supports themes, RTL, Russian and English accessible labels, and
-reduced motion. The image recipe extracts 58 rules and four progress keyframes.
+The preview supports themes, RTL, and reduced motion. The `Image` dictionary
+section supplies the preview, navigation, zoom, rotation, and flip labels.
+Override individual names with `locale.image`. Transform callbacks still receive
+action identifiers such as `zoomIn`.
+The image recipe extracts 58 rules and four progress keyframes.
 Icons come from Ant Design Icons SVG 4.6.0 with the existing MIT license.
 The fixtures are `?fixture=image` and `?fixture=image-motion`.
 

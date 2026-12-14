@@ -5,6 +5,7 @@ import type { FormLocale } from './form/form.types';
 import type { TypographyLocale } from './typography/typography.types';
 import type { ColorPickerLocale } from './color-picker/color-picker.types';
 import { colorPickerEnUS, colorPickerRuRU } from './color-picker/color-picker.locale';
+import { englishControls, russianControls } from './locale-controls';
 import { typographyEnUS, typographyRuRU } from './typography/typography.locale';
 import type { TourLocale } from './tour/tour.types';
 import type { CarouselLocale } from './carousel/carousel.types';
@@ -98,7 +99,17 @@ export interface Locale {
   carousel?: Partial<CarouselLocale>;
   /** Initial alias Ant Design; the local Carousel overrides the carousel. */
   Carousel?: Partial<CarouselLocale>;
-  image?: { preview?: string; };
+  image?: {
+    preview?: string;
+    prev?: string;
+    next?: string;
+    flipX?: string;
+    flipY?: string;
+    rotateLeft?: string;
+    rotateRight?: string;
+    zoomIn?: string;
+    zoomOut?: string;
+  };
   tree?: { expand?: string; collapse?: string; };
   upload?: UploadLocale;
   datePicker?: DatePickerLocale;
@@ -248,6 +259,8 @@ export interface SelectOption<Value extends string | number = string> {
 }
 
 export const ruRU = {
+  Input: russianControls.Input,
+  Splitter: russianControls.Splitter,
   Form: { optional: '(необязательно)' },
   colorPicker: colorPickerRuRU,
   typography: typographyRuRU,
@@ -291,8 +304,7 @@ export const ruRU = {
   qrcode: qrCodeRuRU,
   progress: { label: 'Ход выполнения', successText: 'Завершено', exceptionText: 'Ошибка' },
   inputNumber: {
-    increase: 'Увеличить значение',
-    decrease: 'Уменьшить значение',
+    ...russianControls.InputNumber,
     invalidNumber: 'Введите число в допустимом диапазоне.'
   },
   removeText: 'Удалить',
@@ -307,7 +319,7 @@ export const ruRU = {
     backToTop: 'Наверх',
     sortable: 'сортируемый'
   },
-  image: { preview: 'Просмотр изображения' },
+  image: russianControls.Image,
   clearText: 'Очистить',
   emptyText: 'Ничего не найдено',
   searchText: 'Поиск',
@@ -356,6 +368,8 @@ export const ruRU = {
 } satisfies Locale;
 
 export const enUS = {
+  Input: englishControls.Input,
+  Splitter: englishControls.Splitter,
   Form: { optional: '(optional)' },
   colorPicker: colorPickerEnUS,
   typography: typographyEnUS,
@@ -395,8 +409,7 @@ export const enUS = {
   qrcode: qrCodeEnUS,
   progress: { label: 'Progress', successText: 'Completed', exceptionText: 'Failed' },
   inputNumber: {
-    increase: 'Increase value',
-    decrease: 'Decrease value',
+    ...englishControls.InputNumber,
     invalidNumber: 'Enter a number within the allowed range.'
   },
   removeText: 'Remove',
@@ -411,7 +424,7 @@ export const enUS = {
     backToTop: 'Back to top',
     sortable: 'sortable'
   },
-  image: { preview: 'Image preview' },
+  image: englishControls.Image,
   clearText: 'Clear',
   emptyText: 'No options',
   searchText: 'Search',

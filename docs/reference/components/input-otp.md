@@ -1,8 +1,9 @@
 # InputOTP
 
 InputOTP splits a code across individual Input cells. The group uses role=group.
-The first of six cells has the English name “Character 1 of 6”. The
-`locale.Input.otpCell` template accepts `${index}` (one-based) and `${total}`.
+The first of six cells is named “Символ 1 из 6” by default and “Character 1 of 6”
+with `enUS`. Each dictionary supplies an `Input.otpCell` template with
+`${index}` (one-based) and `${total}` in the order used by that language.
 Each cell receives `aria-invalid` when the group reports an error.
 [Props and settings](../../../src/lib/input/input-otp.types.ts)
 

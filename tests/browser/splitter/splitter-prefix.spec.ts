@@ -100,7 +100,7 @@ test('Splitter prefixed collapse retains hidden content and keyboard restore', a
   const editor = scope.getByRole('textbox', { name: 'normal panel editor', exact: true });
   await editor.fill('kept hidden draft');
   const oldEditor = await editor.elementHandle();
-  await scope.getByRole('button', { name: 'Toggle start panel', exact: true }).click();
+  await scope.getByRole('button', { name: 'Переключить начальную панель', exact: true }).click();
   const hidden = scope.locator('.suite-splitter-panel-hidden');
 
   await expect(hidden).toHaveCSS('flex-basis', '0px');
@@ -110,7 +110,7 @@ test('Splitter prefixed collapse retains hidden content and keyboard restore', a
   await setPrefix(page, 'next');
 
   await expect(scope.locator('.next-splitter-panel-hidden')).toHaveCount(1);
-  const restore = scope.getByRole('button', { name: 'Toggle end panel', exact: true });
+  const restore = scope.getByRole('button', { name: 'Переключить конечную панель', exact: true });
   await expect(restore).toBeFocused();
   await page.keyboard.press('Enter');
 
