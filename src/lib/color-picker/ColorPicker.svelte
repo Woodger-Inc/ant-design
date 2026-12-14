@@ -656,7 +656,7 @@
       aria-labelledby={props['aria-labelledby']
         ?? (props['aria-label'] != null ? undefined : field?.labelledBy)}
       aria-haspopup="dialog" aria-expanded={open} aria-controls={`ant-color-picker-${id}`}
-      aria-describedby={props['aria-describedby'] ?? field?.describedBy}
+      aria-describedby={[props['aria-describedby'], field?.describedBy].filter(Boolean).join(' ') || undefined}
       onblur={event => {
         field?.onBlur();
         props.onblur?.(event);

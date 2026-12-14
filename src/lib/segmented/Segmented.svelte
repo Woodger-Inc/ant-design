@@ -4,6 +4,7 @@
   import { onDestroy, tick, untrack } from 'svelte';
   import RenderContent from '../RenderContent.svelte';
   import { useConfig } from '../config-provider/config-context';
+  import { useFormField } from '../form/form-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
   import type { CSSStyle } from '../style/inline-style.types';
@@ -41,6 +42,7 @@
     ...rest
   }: SegmentedProps<Value> = $props();
   const config = useConfig();
+  const field = useFormField();
   const designTheme = useDesignTokenContext();
   const componentTheme = useComponentTheme('Segmented');
   const generatedId = $props.id();
@@ -344,6 +346,7 @@
 {/snippet}
 
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`segmented-prefix:${prefix}`} />{/if}<div {...rest} bind:this={() => root, setRoot} data-ant-segmented
+  aria-describedby={[rest['aria-describedby'], field?.describedBy].filter(Boolean).join(' ') || undefined}
   data-ant-segmented-prefix={hasCustomPrefix ? prefix : undefined} role="radiogroup" aria-label={rest['aria-label']
     ?? (rest['aria-labelledby']
       ? undefined

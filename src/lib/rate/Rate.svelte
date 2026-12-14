@@ -342,6 +342,7 @@
 {/snippet}
 
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`rate-prefix:${componentPrefix}`} />{/if}<ul role="radiogroup" {...attributes} data-ant-rate data-ant-rate-prefix={componentPrefix} bind:this={() => root, setRoot} tabindex={blocked ? -1 : tabIndex ?? attributes.tabindex ?? 0}
+  aria-describedby={[attributes['aria-describedby'], field?.describedBy].filter(Boolean).join(' ') || undefined}
   class={[
       `${componentPrefix} ant-rate-css-var`,
       componentTheme.className,
