@@ -43,6 +43,22 @@ async function pseudoColor(element: Locator) {
   return element.evaluate(node => getComputedStyle(node, '::before').backgroundColor);
 }
 
+// Role locators can still match inert descendants. Check the browser's accessibility tree.
+async function accessibleDrafts(page: Page) {
+  const session = await page.context().newCDPSession(page);
+  try {
+    const tree = await session.send('Accessibility.getFullAXTree');
+    return tree.nodes
+      .filter(node => !node.ignored && node.role?.value === 'textbox')
+      .map(node => node.name?.value)
+      .filter(name => name === 'Splitter first draft' || name === 'Splitter second draft')
+      .sort();
+  }
+  finally {
+    await session.detach();
+  }
+}
+
 test.beforeEach(async ({ page }) => {
   const fixedTime = new Date('2026-01-01T12:00:00Z');
   await page.clock.setFixedTime(fixedTime);
@@ -256,7 +272,7 @@ test(
       { event: 'collapse', sizes: [0, 600], collapsed: [true, false] }
     ]);
     const end = root(page).getByRole('button', { name: 'Toggle end panel', exact: true });
-    await end.focus();
+    await expect(end).toBeFocused();
     await page.keyboard.press('Space');
 
     await expectSizes(page, [200, 400]);
@@ -266,6 +282,45 @@ test(
       .toEqual(['resize', 'end', 'collapse', 'resize', 'end', 'collapse']);
   }
 );
+
+test('Splitter keeps focus on the same divider when collapsing the middle panel', async ({
+  page
+}) => {
+  await select(page, 'Splitter preset').selectOption('three');
+  const firstBar = root(page).locator('[data-ant-splitter-bar]').first();
+  await firstBar.getByRole('button', { name: 'Toggle end panel' }).press('Space');
+
+  await expectSizes(page, [300, 0, 300]);
+  await expect(firstBar.getByRole('button', { name: 'Toggle start panel' })).toBeFocused();
+  await page.keyboard.press('Enter');
+
+  await expectSizes(page, [100, 200, 300]);
+});
+
+test('Splitter moves focus only when the owner hides the focused panel', async ({ page }) => {
+  const state = select(page, 'Splitter state');
+  const draft = control(page, 'Splitter first draft');
+  const other = control(page, 'Splitter second draft');
+  const expand = root(page).getByRole('button', { name: 'Toggle end panel' });
+  await select(page, 'Splitter preset').selectOption('hidden');
+  await expect(panels(page).first()).toHaveAttribute('inert');
+
+  // Local expansion leaves the owner's sizes at [0, 600].
+  await expand.press('Enter');
+  await draft.fill('Kept draft');
+  await state.selectOption('controlled');
+
+  await expectSizes(page, [0, 600]);
+  await expect(expand).toBeFocused();
+
+  await state.selectOption('local');
+  await expect(draft).toHaveValue('Kept draft');
+  await other.focus();
+  await state.selectOption('controlled');
+
+  await expectSizes(page, [0, 600]);
+  await expect(other).toBeFocused();
+});
 
 test('Splitter rechecks limits before expanding a collapsed panel', async ({ page }) => {
   await root(page).getByRole('button', { name: 'Toggle start panel', exact: true }).click();
@@ -297,7 +352,7 @@ test(
 );
 
 for (const sample of focusReference.cases) {
-  test(`Splitter matches pinned collapsed-panel focus: ${sample.name}`, async ({ page }) => {
+  test(`Splitter excludes collapsed controls from focus: ${sample.name}`, async ({ page }) => {
     await select(page, 'Splitter orientation').selectOption(sample.orientation);
     await control(page, 'Animated Splitter collapse').setChecked(sample.motion);
     await control(page, 'Destroy Splitter hidden content').setChecked(sample.destroyOnHidden);
@@ -322,39 +377,34 @@ for (const sample of focusReference.cases) {
         } : null
       };
     });
-    const accessibleTextboxes = await draft.count();
+    expect(await accessibleDrafts(page)).toEqual(['Splitter second draft']);
     const expand = root(page).getByRole('button', { name: 'Toggle end panel', exact: true });
-    await expand.focus();
+    await expect(expand).toBeFocused();
+
+    await panel.evaluate(node => node.querySelector('input')?.focus());
+    await expect(expand).toBeFocused();
     await page.keyboard.press('Shift+Tab');
+    await expect(page.getByRole('button', { name: 'Clear Splitter events', exact: true }))
+      .toBeFocused();
 
-    if (sample.destroyOnHidden) {
-      await expect(page.getByRole('button', { name: 'Clear Splitter events', exact: true }))
-        .toBeFocused();
-    }
-    else {
-      // Save restriction pinned upstream: clipping does not exclude controls from Tab order.
-      await expect(root(page).getByRole('button', { name: 'Splitter content action', exact: true }))
-        .toBeFocused();
-      await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    await expect(expand).toBeFocused();
 
-      await expect(draft).toBeFocused();
-    }
-
-    await expand.click();
+    await page.keyboard.press('Enter');
 
     await expect(panel).toHaveCSS(dimension, '300px');
+    await expect(panel).not.toHaveAttribute('inert');
+    expect(await accessibleDrafts(page)).toEqual(['Splitter first draft', 'Splitter second draft']);
 
     expect({
       ...snapshot,
-      accessibleTextboxes,
       restoredValue: await draft.inputValue()
     }).toEqual({
       size: sample.snapshot.size,
       overflow: sample.snapshot.overflow,
-      inert: sample.snapshot.inert,
+      inert: !sample.destroyOnHidden,
       ariaHidden: sample.snapshot.ariaHidden,
       field: sample.snapshot.field,
-      accessibleTextboxes: sample.snapshot.accessibleTextboxes,
       restoredValue: sample.snapshot.restoredValue
     });
   });
@@ -368,6 +418,8 @@ test(
     await root(page).getByRole('button', { name: 'Toggle start panel', exact: true }).click();
 
     await expectSizes(page, [600, 0]);
+    await expect(panels(page).last()).toHaveAttribute('inert');
+    await expect(root(page).getByRole('button', { name: 'Toggle end panel' })).toBeFocused();
     await control(page, 'English locale').uncheck();
 
     await expect(root(page).getByRole('button', { name: 'Toggle end panel', exact: true }))

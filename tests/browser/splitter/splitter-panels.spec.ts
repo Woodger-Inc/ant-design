@@ -71,8 +71,7 @@ test('Splitter.Panel applies local resize and each panel destroyOnHidden setting
   await collapse(root, 'start');
 
   await comparePanels(root, state.startCollapsed);
-  expect(await alpha.evaluate(node => node === document.activeElement))
-    .toBe(state.startRetainedFocus);
+  await expect(root.getByRole('button', { name: 'Toggle end panel' })).toBeFocused();
   await collapse(root, 'end');
 
   await comparePanels(root, state.startRestored);
@@ -85,6 +84,7 @@ test('Splitter.Panel applies local resize and each panel destroyOnHidden setting
 
   await comparePanels(root, state.endCollapsed);
   await expect(beta).toHaveCount(0);
+  await expect(root.getByRole('button', { name: 'Toggle start panel' })).toBeFocused();
   await collapse(root, 'start');
 
   await comparePanels(root, state.endRestored);

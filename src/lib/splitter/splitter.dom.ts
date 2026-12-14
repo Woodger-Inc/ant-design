@@ -2,6 +2,47 @@
 // remains a preview.
 import { getSplitterPreviewOffset } from './splitter.engine';
 
+// Capture focus before the panel becomes inert or its toggle leaves the DOM.
+export function captureSplitterFocus(root: HTMLElement, index: number) {
+  // Each panel except the last is followed by its bar. The optional drag mask comes last.
+  const panel = root.children[index * 2];
+  const focused = root.querySelector(':focus');
+  if (!panel || !focused) {
+    return;
+  }
+
+  const inside = panel.contains(focused);
+  const bars = [panel.nextElementSibling, panel.previousElementSibling];
+  if (!inside) {
+    const bar = focused.parentElement;
+    if (!focused.hasAttribute('data-ant-splitter-collapse') || !bar || !bars.includes(bar)) {
+      return;
+    }
+    if (bar === panel.previousElementSibling) {
+      bars.reverse();
+    }
+  }
+
+  // Keep keyboard actions on the same divider and respect focus chosen by the owner.
+  return function focusExpandButton() {
+    if (!panel.isConnected || (!inside && focused.isConnected)) {
+      return;
+    }
+    const document = panel.ownerDocument;
+    if (document.activeElement !== document.body && !focused.matches(':focus')) {
+      return;
+    }
+
+    for (const bar of bars) {
+      const button = bar?.querySelector<HTMLButtonElement>(':scope > [data-ant-splitter-collapse]');
+      if (button?.getClientRects().length) {
+        button.focus({ preventScroll: true });
+        return;
+      }
+    }
+  };
+}
+
 /** Repeat rounding and microtask delivery @rc-component/resize-observer 1.1.2. */
 // Deduplicates the dimensions and publishes the size of the current axis after the microtask.
 export function observeSplitterSize(

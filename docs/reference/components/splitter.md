@@ -65,11 +65,15 @@ click available. Hidden contents stay mounted unless destroyOnHidden is set.
 The panel option overrides the root option. Collapsible.motion turns on a
 CSS transition, disabled during drag and for prefers-reduced-motion.
 
-As in 6.6.8, destroyOnHidden=false collapses the panel by clipping its content.
-Controls still participate in Tab and the accessibility tree. The panel has
-no inert or aria-hidden state, and focus remains in place. With
-destroyOnHidden=true, descendants are removed and remounted on expansion, so
-uncontrolled values reset. Store values outside the panel to keep them.
+With `destroyOnHidden={false}`, controls keep their values. The `inert`
+attribute prevents focus and excludes the controls from the accessibility
+tree until the panel expands. With `destroyOnHidden={true}`, expansion
+remounts the controls and resets uncontrolled values. Store values outside
+the panel to keep them.
+
+If the focused control is inside the collapsing panel or its collapse button
+disappears while focused, Splitter moves focus to an available expand button.
+Focus elsewhere stays in place.
 
 The separator keeps role=separator, orientation, and numeric ARIA limits.
 It stays out of focus and has no keyboard resize, as in upstream. Collapse

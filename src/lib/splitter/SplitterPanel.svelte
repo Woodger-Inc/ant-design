@@ -38,6 +38,7 @@
 </script>
 
 <div
+  inert={hidden && !destroyOnHidden}
   class={[
     `${prefixCls}-panel`,
     hidden && `${prefixCls}-panel-hidden`,
