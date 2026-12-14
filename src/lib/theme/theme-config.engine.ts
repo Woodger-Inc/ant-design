@@ -149,7 +149,7 @@ export function createDesignTokenState(
   const actualToken = { ...merged };
   const prefix = config.cssVar?.prefix ?? prefixCls;
   const key = config.cssVar?.key ?? 'css-var-root';
-  const salt = `6.7.3-${config.hashed || ''}`;
+  const salt = `6.7.4-${config.hashed || ''}`;
   const mergedSalt = `${salt}_${prefix}`;
   const hash = hashTokenString(mergedSalt);
   // _tokenKey does not participate in its own hash.

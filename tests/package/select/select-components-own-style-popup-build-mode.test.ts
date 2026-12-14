@@ -3,8 +3,8 @@ import { verifyOwnStylePopupClassNames } from '../../browser/select-components-o
 
 // Compare the frozen 6.6.8 source against the current useToken hash without accepting arbitrary classes.
 const sourceDev = 'css-dev-only-do-not-override-1y106cm';
-const dev = 'css-dev-only-do-not-override-1rwa7y7';
-const prod = 'css-1rwa7y7';
+const dev = 'css-dev-only-do-not-override-13xtzji';
+const prod = 'css-13xtzji';
 const source = [
   'ant-select-dropdown', 'select-icons', 'ant-select-css-var', sourceDev,
   'ant-select-dropdown-placement-bottomLeft'
@@ -45,7 +45,7 @@ for (const control of ['select', 'autocomplete'] as const) {
     [swapped[0], swapped[1]] = [swapped[1], swapped[0]];
     const invalid = [production.map(name => name === prod ? 'css-otherhash' : name),
       production.map(name => name === prod ? 'css-dev-only-do-not-override-otherhash' : name),
-      production.map(name => name === prod ? 'unknown-1rwa7y7' : name),
+      production.map(name => name === prod ? 'unknown-13xtzji' : name),
       production.filter(name => name !== prod), [...production, prod], [...production, dev], swapped];
     for (const classes of invalid) {
       expect(() => verifyOwnStylePopupClassNames(

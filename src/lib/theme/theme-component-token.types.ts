@@ -855,7 +855,7 @@ export interface AppComponentToken {
 export interface WaveComponentToken {
 }
 
-/** Component overrides for Ant Design 6.7.3. Each component computes its own style defaults. */
+/** Component overrides for Ant Design 6.7.4. Each component computes its own style defaults. */
 export interface ComponentTokenMap {
   Affix?: AffixComponentToken;
   Addon?: AddonComponentToken;
