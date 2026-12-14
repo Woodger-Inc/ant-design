@@ -1,7 +1,7 @@
 {
   "reference": {
-    "version": "6.6.8",
-    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "version": "6.7.4",
+    "revision": "f7d669e065e0d1a4cc0f36c9afbb37a98a699812",
     "react": "18.3.1",
     "archives": [
       {
@@ -17,19 +17,19 @@
         "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
       },
       {
-        "name": "antd-6.6.8.tgz",
+        "name": "antd-6.7.4.tgz",
         "member": "package/dist/antd.js",
-        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
-        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+        "sha256": "faabef25e55c24ebce25a0c220cf4f79e0f8a60f562f51c3b7d0e6fa97b2d7fb",
+        "scriptSha256": "1686b5c514590d9c702abdce0d37daba7efe73b65db99c3f6dab15f69b2e6b56"
       }
     ],
     "viewport": {
       "width": 1280,
       "height": 880
     },
-    "browser": "158.0.8127.36",
+    "browser": "159.0.8154.58",
     "captures": 2,
-    "captureSha256": "66a66d0dc9c79c4b6ff3f1c164e8f5f52a0e90d3414ac76934345465ea172d73"
+    "captureSha256": "8693f5d4dae99978d9b8bae48ee5541770c1d5578e268a00e2d5468ea566d629"
   },
   "settings": {
     "data": [
@@ -672,8 +672,8 @@
           "Gamma"
         ],
         "sides": [
-          "right",
-          "left"
+          "left",
+          "right"
         ],
         "events": [
           "select:a:",
@@ -958,8 +958,8 @@
           "Gamma"
         ],
         "sides": [
-          "right",
-          "left"
+          "left",
+          "right"
         ],
         "events": [
           "select:a:",
@@ -1244,8 +1244,8 @@
           "Gamma"
         ],
         "sides": [
-          "right",
-          "left"
+          "left",
+          "right"
         ],
         "events": [
           "select:a:",

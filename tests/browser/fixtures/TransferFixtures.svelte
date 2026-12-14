@@ -133,7 +133,7 @@
     <label>Search placeholder<input bind:value={placeholder} /></label>
     <label>Transfer filter<select aria-label="Transfer filter" bind:value={filter}>
       <option value="default">Default</option><option value="group">Group</option>
-      <option value="physical">Physical left</option>
+      <option value="source-only">Source only</option>
     </select></label>
     <label>Transfer pagination<select aria-label="Transfer pagination" bind:value={pagination}>
       <option value="off">Off</option><option value="simple">Simple</option>
@@ -205,13 +205,13 @@
           rowKey={rowKey ? record => record.id : undefined}
           showSearch={showSearch ? { defaultValue: defaultSearch, placeholder } : false}
           filterOption={filter === 'default' ? undefined : (value, record, direction) =>
-            filter === 'physical' ? direction === 'left' : record.group.includes(value)}
+            filter === 'source-only' ? direction === 'left' : record.group.includes(value)}
           pagination={pagination === 'off' ? false : { simple: pagination === 'simple',
             pageSize: fixedSize ? Number(pageSize) : undefined,
             showSizeChanger: sizeChanger, showLessItems: lessItems }}
           {oneWay} {showSelectAll} titles={['Source', 'Target']}
           children={customBody ? body : undefined} footer={customFooter ? footer : undefined}
-          locale={emptyText ? { notFoundContent: ['Empty physical left', 'Empty physical right'] }
+          locale={emptyText ? { notFoundContent: ['Empty source', 'Empty target'] }
             : undefined}
           selectionsIcon={iconMode === 'custom' ? '⋮' : iconMode === 'none' ? false : undefined}
           selectAllLabels={labelMode === 'custom' ? [info => `${info.selectedCount} of ${info.totalCount}`]

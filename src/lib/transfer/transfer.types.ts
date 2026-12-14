@@ -157,7 +157,7 @@ export type TransferFooterRenderer<RecordType extends object = TransferItem> =
     ) => RenderEmptyContent;
   };
 
-/** Props passed to the custom body. direction is physical and flips in RTL. */
+/** Props passed to the custom body. The source is always left and the target is always right. */
 export interface TransferListBodyProps<RecordType extends object = TransferItem>
   extends TransferLocale {
   prefixCls: string;

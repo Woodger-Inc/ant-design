@@ -1,7 +1,7 @@
 {
   "reference": {
-    "version": "6.6.8",
-    "revision": "984592267de88fbf9cdaecc96a56629e721c709d",
+    "version": "6.7.4",
+    "revision": "f7d669e065e0d1a4cc0f36c9afbb37a98a699812",
     "archives": [
       {
         "name": "react-18.3.1.tgz",
@@ -16,10 +16,10 @@
         "scriptSha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
       },
       {
-        "name": "antd-6.6.8.tgz",
+        "name": "antd-6.7.4.tgz",
         "member": "package/dist/antd.js",
-        "sha256": "8eb361740b62dc79762f21d036dea685d5e7c1d714315ea3247b9aa5d2269dfa",
-        "scriptSha256": "e13aa9008d4d9edbb4cad022197f568227cc224b0ba016e5356ba29ed7a7e3f4"
+        "sha256": "faabef25e55c24ebce25a0c220cf4f79e0f8a60f562f51c3b7d0e6fa97b2d7fb",
+        "scriptSha256": "1686b5c514590d9c702abdce0d37daba7efe73b65db99c3f6dab15f69b2e6b56"
       }
     ],
     "dayjs": {
@@ -32,23 +32,23 @@
       "width": 1000,
       "height": 740
     },
-    "browser": "158.0.8127.107",
+    "browser": "159.0.8154.58",
     "repeat": 2
   },
-  "serverDiagnostics": [["error","Warning: [antd: Transfer] `pagination` not support customize render list."]],
+  "serverDiagnostics": [],
   "search": {"enabled":[["queue-list-body","queue-list-body-with-search","available"],["queue-list-body","queue-list-body-with-search","chosen"]],"hidden":[["queue-list-body","available"],["queue-list-body","chosen"]],"placeholder":""},
   "ssr": [
-    {"profile":"rtl","mode":"undefined","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","right","right",[0,"b","locked","t"],[0],false,"function","function"],["label",1,1],["body","right",[0],[[true,"queue","Alpha"]],[0],false,false,false],["footer","left","left",[],[],false,"function","function"],["label",0,0],["body","left",[],[],[],false,false,false]],"markup":{"customRoot":true,"body":[],"footer":[],"footerClasses":0,"defaultLists":1,"emptyLists":1,"pagers":0}},
-    {"profile":"rtl","mode":"null","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","right","right",[0,"b","locked","t"],[0],false,"function","function"],["label",1,1],["body","right",[0],[[true,"queue","Alpha"]],[0],false,false,false],["footer","left","left",[],[],false,"function","function"],["label",0,0],["body","left",[],[],[],false,false,false]],"markup":{"customRoot":true,"body":[],"footer":[],"footerClasses":0,"defaultLists":1,"emptyLists":1,"pagers":0}},
-    {"profile":"rtl","mode":"false","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","right","right",[0,"b","locked","t"],[0],false,"function","function"],["label",1,1],["body","right",[0],[[true,"queue","Alpha"]],[0],false,false,false],["footer","left","left",[],[],false,"function","function"],["label",0,0],["body","left",[],[],[],false,false,false]],"markup":{"customRoot":true,"body":[],"footer":[],"footerClasses":0,"defaultLists":1,"emptyLists":1,"pagers":0}},
-    {"profile":"rtl","mode":"zero","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","right","right",[0,"b","locked","t"],[0],false,"function","function"],["label",1,1],["body","right",[0],[[true,"queue","Alpha"]],[0],false,false,false],["footer","left","left",[],[],false,"function","function"],["label",0,0],["body","left",[],[],[],false,false,false]],"markup":{"customRoot":true,"body":[],"footer":[],"footerClasses":0,"defaultLists":1,"emptyLists":1,"pagers":0}},
-    {"profile":"rtl","mode":"empty-string","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","right","right",[0,"b","locked","t"],[0],false,"function","function"],["label",1,1],["body","right",[0],[[true,"queue","Alpha"]],[0],false,false,false],["footer","left","left",[],[],false,"function","function"],["label",0,0],["body","left",[],[],[],false,false,false]],"markup":{"customRoot":true,"body":[],"footer":[],"footerClasses":0,"defaultLists":1,"emptyLists":1,"pagers":0}},
-    {"profile":"rtl","mode":"true","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","right","right",[0,"b","locked","t"],[0],false,"function","function"],["label",1,1],["body","right",[0],[[true,"queue","Alpha"]],[0],false,false,false],["footer","left","left",[],[],false,"function","function"],["label",0,0],["body","left",[],[],[],false,false,false]],"markup":{"customRoot":true,"body":["",""],"footer":["",""],"footerClasses":2,"defaultLists":0,"emptyLists":0,"pagers":0}},
-    {"profile":"rtl","mode":"empty-array","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","right","right",[0,"b","locked","t"],[0],false,"function","function"],["label",1,1],["body","right",[0],[[true,"queue","Alpha"]],[0],false,false,false],["footer","left","left",[],[],false,"function","function"],["label",0,0],["body","left",[],[],[],false,false,false]],"markup":{"customRoot":true,"body":["",""],"footer":["",""],"footerClasses":2,"defaultLists":0,"emptyLists":0,"pagers":0}},
-    {"profile":"rtl","mode":"zero-array","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","right","right",[0,"b","locked","t"],[0],false,"function","function"],["label",1,1],["body","right",[0],[[true,"queue","Alpha"]],[0],false,false,false],["footer","left","left",[],[],false,"function","function"],["label",0,0],["body","left",[],[],[],false,false,false]],"markup":{"customRoot":true,"body":["0","0"],"footer":["0","0"],"footerClasses":2,"defaultLists":0,"emptyLists":0,"pagers":0}},
-    {"profile":"rtl","mode":"text","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","right","right",[0,"b","locked","t"],[0],false,"function","function"],["label",1,1],["body","right",[0],[[true,"queue","Alpha"]],[0],false,false,false],["footer","left","left",[],[],false,"function","function"],["label",0,0],["body","left",[],[],[],false,false,false]],"markup":{"customRoot":true,"body":["Authored content","Authored content"],"footer":["Authored content","Authored content"],"footerClasses":2,"defaultLists":0,"emptyLists":0,"pagers":0}},
-    {"profile":"rtl","mode":"body-only","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","right","right",[0,"b","locked","t"],[0],false,"function","function"],["label",1,1],["body","right",[0],[[true,"queue","Alpha"]],[0],false,false,false],["footer","left","left",[],[],false,"function","function"],["label",0,0],["body","left",[],[],[],false,false,false]],"markup":{"customRoot":true,"body":["0","0"],"footer":[],"footerClasses":0,"defaultLists":0,"emptyLists":0,"pagers":0}},
-    {"profile":"rtl","mode":"footer-only","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","right","right",[0,"b","locked","t"],[0],false,"function","function"],["label",1,1],["body","right",[0],[[true,"queue","Alpha"]],[0],false,false,false],["footer","left","left",[],[],false,"function","function"],["label",0,0],["body","left",[],[],[],false,false,false]],"markup":{"customRoot":true,"body":[],"footer":["Authored content","Authored content"],"footerClasses":2,"defaultLists":1,"emptyLists":1,"pagers":0}},
+    {"profile":"rtl","mode":"undefined","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","left","left",[0,"b","locked","t"],[0],false,"function","function"],["label",1,1],["body","left",[0],[[true,"queue","Alpha"]],[0],false,false,false],["footer","right","right",[],[],false,"function","function"],["label",0,0],["body","right",[],[],[],false,false,false]],"markup":{"customRoot":true,"body":[],"footer":[],"footerClasses":0,"defaultLists":1,"emptyLists":1,"pagers":0}},
+    {"profile":"rtl","mode":"null","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","left","left",[0,"b","locked","t"],[0],false,"function","function"],["label",1,1],["body","left",[0],[[true,"queue","Alpha"]],[0],false,false,false],["footer","right","right",[],[],false,"function","function"],["label",0,0],["body","right",[],[],[],false,false,false]],"markup":{"customRoot":true,"body":[],"footer":[],"footerClasses":0,"defaultLists":1,"emptyLists":1,"pagers":0}},
+    {"profile":"rtl","mode":"false","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","left","left",[0,"b","locked","t"],[0],false,"function","function"],["label",1,1],["body","left",[0],[[true,"queue","Alpha"]],[0],false,false,false],["footer","right","right",[],[],false,"function","function"],["label",0,0],["body","right",[],[],[],false,false,false]],"markup":{"customRoot":true,"body":[],"footer":[],"footerClasses":0,"defaultLists":1,"emptyLists":1,"pagers":0}},
+    {"profile":"rtl","mode":"zero","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","left","left",[0,"b","locked","t"],[0],false,"function","function"],["label",1,1],["body","left",[0],[[true,"queue","Alpha"]],[0],false,false,false],["footer","right","right",[],[],false,"function","function"],["label",0,0],["body","right",[],[],[],false,false,false]],"markup":{"customRoot":true,"body":[],"footer":[],"footerClasses":0,"defaultLists":1,"emptyLists":1,"pagers":0}},
+    {"profile":"rtl","mode":"empty-string","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","left","left",[0,"b","locked","t"],[0],false,"function","function"],["label",1,1],["body","left",[0],[[true,"queue","Alpha"]],[0],false,false,false],["footer","right","right",[],[],false,"function","function"],["label",0,0],["body","right",[],[],[],false,false,false]],"markup":{"customRoot":true,"body":[],"footer":[],"footerClasses":0,"defaultLists":1,"emptyLists":1,"pagers":0}},
+    {"profile":"rtl","mode":"true","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","left","left",[0,"b","locked","t"],[0],false,"function","function"],["label",1,1],["body","left",[0],[[true,"queue","Alpha"]],[0],false,false,false],["footer","right","right",[],[],false,"function","function"],["label",0,0],["body","right",[],[],[],false,false,false]],"markup":{"customRoot":true,"body":["",""],"footer":["",""],"footerClasses":2,"defaultLists":0,"emptyLists":0,"pagers":0}},
+    {"profile":"rtl","mode":"empty-array","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","left","left",[0,"b","locked","t"],[0],false,"function","function"],["label",1,1],["body","left",[0],[[true,"queue","Alpha"]],[0],false,false,false],["footer","right","right",[],[],false,"function","function"],["label",0,0],["body","right",[],[],[],false,false,false]],"markup":{"customRoot":true,"body":["",""],"footer":["",""],"footerClasses":2,"defaultLists":0,"emptyLists":0,"pagers":0}},
+    {"profile":"rtl","mode":"zero-array","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","left","left",[0,"b","locked","t"],[0],false,"function","function"],["label",1,1],["body","left",[0],[[true,"queue","Alpha"]],[0],false,false,false],["footer","right","right",[],[],false,"function","function"],["label",0,0],["body","right",[],[],[],false,false,false]],"markup":{"customRoot":true,"body":["0","0"],"footer":["0","0"],"footerClasses":2,"defaultLists":0,"emptyLists":0,"pagers":0}},
+    {"profile":"rtl","mode":"text","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","left","left",[0,"b","locked","t"],[0],false,"function","function"],["label",1,1],["body","left",[0],[[true,"queue","Alpha"]],[0],false,false,false],["footer","right","right",[],[],false,"function","function"],["label",0,0],["body","right",[],[],[],false,false,false]],"markup":{"customRoot":true,"body":["Authored content","Authored content"],"footer":["Authored content","Authored content"],"footerClasses":2,"defaultLists":0,"emptyLists":0,"pagers":0}},
+    {"profile":"rtl","mode":"body-only","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","left","left",[0,"b","locked","t"],[0],false,"function","function"],["label",1,1],["body","left",[0],[[true,"queue","Alpha"]],[0],false,false,false],["footer","right","right",[],[],false,"function","function"],["label",0,0],["body","right",[],[],[],false,false,false]],"markup":{"customRoot":true,"body":["0","0"],"footer":[],"footerClasses":0,"defaultLists":0,"emptyLists":0,"pagers":0}},
+    {"profile":"rtl","mode":"footer-only","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","left","left",[0,"b","locked","t"],[0],false,"function","function"],["label",1,1],["body","left",[0],[[true,"queue","Alpha"]],[0],false,false,false],["footer","right","right",[],[],false,"function","function"],["label",0,0],["body","right",[],[],[],false,false,false]],"markup":{"customRoot":true,"body":[],"footer":["Authored content","Authored content"],"footerClasses":2,"defaultLists":1,"emptyLists":1,"pagers":0}},
     {"profile":"standalone","mode":"undefined","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","left","left",[0,"b","locked","t"],[0],true,"function","function"],["label",1,1],["body","left",[0],[[true,"queue","Alpha"]],[0],false,false,false]],"markup":{"customRoot":false,"body":[],"footer":[],"footerClasses":0,"defaultLists":1,"emptyLists":0,"pagers":1}},
     {"profile":"standalone","mode":"null","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","left","left",[0,"b","locked","t"],[0],true,"function","function"],["label",1,1],["body","left",[0],[[true,"queue","Alpha"]],[0],false,false,false]],"markup":{"customRoot":false,"body":[],"footer":[],"footerClasses":0,"defaultLists":1,"emptyLists":0,"pagers":1}},
     {"profile":"standalone","mode":"false","calls":[["row",0],["row","b"],["row","locked"],["row","t"],["footer","left","left",[0,"b","locked","t"],[0],true,"function","function"],["label",1,1],["body","left",[0],[[true,"queue","Alpha"]],[0],false,false,false]],"markup":{"customRoot":false,"body":[],"footer":[],"footerClasses":0,"defaultLists":1,"emptyLists":0,"pagers":1}},
@@ -79,8 +79,8 @@
           "customList": true,
           "sections": [
             {
-              "body": "Body right:queue:Alpha,queue:Beta,queue:Locked:0|Choose visible0",
-              "footer": "Footer right:3:0|0",
+              "body": "Body left:queue:Alpha,queue:Beta,queue:Locked:0|Choose visible0",
+              "footer": "Footer left:3:0|0",
               "footerClass": true,
               "count": "1/3 records",
               "defaultRows": [],
@@ -93,8 +93,8 @@
               }
             },
             {
-              "body": "Body left:archive:Target:|Choose visible0",
-              "footer": "Footer left:1:|0",
+              "body": "Body right:archive:Target:|Choose visible0",
+              "footer": "Footer right:1:|0",
               "footerClass": true,
               "count": "1 record",
               "defaultRows": [],
@@ -114,8 +114,8 @@
           "customList": true,
           "sections": [
             {
-              "body": "Body right:queue:Beta:0|Choose visible0",
-              "footer": "Footer right:3:0|0",
+              "body": "Body left:queue:Beta:0|Choose visible0",
+              "footer": "Footer left:3:0|0",
               "footerClass": true,
               "count": "1 record",
               "defaultRows": [],
@@ -128,8 +128,8 @@
               }
             },
             {
-              "body": "Body left:archive:Target:|Choose visible0",
-              "footer": "Footer left:1:|0",
+              "body": "Body right:archive:Target:|Choose visible0",
+              "footer": "Footer right:1:|0",
               "footerClass": true,
               "count": "1 record",
               "defaultRows": [],
@@ -155,8 +155,8 @@
           "customList": true,
           "sections": [
             {
-              "body": "Body right:queue:Beta:0,b|Choose visible0",
-              "footer": "Footer right:3:0,b|0",
+              "body": "Body left:queue:Beta:0,b|Choose visible0",
+              "footer": "Footer left:3:0,b|0",
               "footerClass": true,
               "count": "1/1 record",
               "defaultRows": [],
@@ -169,8 +169,8 @@
               }
             },
             {
-              "body": "Body left:archive:Target:|Choose visible0",
-              "footer": "Footer left:1:|0",
+              "body": "Body right:archive:Target:|Choose visible0",
+              "footer": "Footer right:1:|0",
               "footerClass": true,
               "count": "1 record",
               "defaultRows": [],
@@ -204,8 +204,8 @@
           "customList": true,
           "sections": [
             {
-              "body": "Body right::0,b|Choose visible0",
-              "footer": "Footer right:3:0,b|0",
+              "body": "Body left::0,b|Choose visible0",
+              "footer": "Footer left:3:0,b|0",
               "footerClass": true,
               "count": "0 record",
               "defaultRows": [],
@@ -218,8 +218,8 @@
               }
             },
             {
-              "body": "Body left:archive:Target:|Choose visible0",
-              "footer": "Footer left:1:|0",
+              "body": "Body right:archive:Target:|Choose visible0",
+              "footer": "Footer right:1:|0",
               "footerClass": true,
               "count": "1 record",
               "defaultRows": [],
@@ -548,8 +548,8 @@
           "customList": true,
           "sections": [
             {
-              "body": "Body right:queue:Alpha,queue:Beta,queue:Locked:0,b|Choose visible0",
-              "footer": "Footer right:3:0,b|0",
+              "body": "Body left:queue:Alpha,queue:Beta,queue:Locked:0,b|Choose visible0",
+              "footer": "Footer left:3:0,b|0",
               "footerClass": true,
               "count": "2/3 records",
               "defaultRows": [],
@@ -562,8 +562,8 @@
               }
             },
             {
-              "body": "Body left:archive:Target:|Choose visible0",
-              "footer": "Footer left:1:|0",
+              "body": "Body right:archive:Target:|Choose visible0",
+              "footer": "Footer right:1:|0",
               "footerClass": true,
               "count": "1 record",
               "defaultRows": [],

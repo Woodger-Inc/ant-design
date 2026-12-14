@@ -268,15 +268,15 @@ test('Transfer hides both search fields without clearing their filters', async (
 });
 
 test(
-  'Transfer custom filters receive physical sides while onSearch keeps logical sides in RTL',
+  'Transfer custom filters and onSearch use the same logical sides in RTL',
   async ({ page }) => {
-    await control(page, 'Transfer filter').selectOption('physical');
+    await control(page, 'Transfer filter').selectOption('source-only');
     await control(page, 'Right to left').check();
     await search(page).fill('x');
     await search(page, true).fill('x');
 
-    await expect(rows(page)).toHaveCount(0);
-    await expect(rows(page, true)).toHaveCount(2);
+    await expect(rows(page)).toHaveCount(31);
+    await expect(rows(page, true)).toHaveCount(0);
     await expect(events(page)).toHaveText('search:left:x|search:right:x');
   }
 );
@@ -549,7 +549,7 @@ test(
   }
 );
 
-test('Transfer footer receives physical direction and full per-section props', async ({ page }) => {
+test('Transfer footer receives logical direction and full per-section props', async ({ page }) => {
   await control(page, 'Transfer footer').check();
   await button(page, 'Preselect transfer').click();
 
@@ -557,8 +557,8 @@ test('Transfer footer receives physical direction and full per-section props', a
   await expect(page.getByTestId('footer-right')).toHaveText('right:2/1');
   await control(page, 'Right to left').check();
 
-  await expect(source(page).getByTestId('footer-right')).toHaveText('right:31/2');
-  await expect(target(page).getByTestId('footer-left')).toHaveText('left:2/1');
+  await expect(source(page).getByTestId('footer-left')).toHaveText('left:31/2');
+  await expect(target(page).getByTestId('footer-right')).toHaveText('right:2/1');
 });
 
 test(
@@ -673,18 +673,18 @@ test(
 );
 
 test(
-  'Transfer empty content arrays follow physical sides in RTL and disable selection',
+  'Transfer empty content arrays follow logical sides in RTL and disable selection',
   async ({ page }) => {
     await control(page, 'Empty transfer').check();
     await control(page, 'Custom empty content').check();
 
-    await expect(source(page)).toContainText('Empty physical left');
-    await expect(target(page)).toContainText('Empty physical right');
+    await expect(source(page)).toContainText('Empty source');
+    await expect(target(page)).toContainText('Empty target');
     await expect(header(page)).toBeDisabled();
     await control(page, 'Right to left').check();
 
-    await expect(source(page)).toContainText('Empty physical right');
-    await expect(target(page)).toContainText('Empty physical left');
+    await expect(source(page)).toContainText('Empty source');
+    await expect(target(page)).toContainText('Empty target');
   }
 );
 

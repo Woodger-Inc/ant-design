@@ -64,9 +64,10 @@ already fully selected. Search resets the range anchor, and selected
 rows outside the results stay selected. The default filter uses
 case-sensitive `includes`. `showSearch` accepts `placeholder` and
 `defaultValue`. `defaultValue` is read once for each list. `onSearch`,
-`onScroll`, and `onChange` use the logical `left`/source and
-`right`/target. `filterOption`, `footer`, and `children` receive the
-physical side, which swaps in RTL.
+`onScroll`, `onChange`, `filterOption`, `footer`, and `children` use
+`left` for the source and `right` for the target. The same order applies to
+`locale.notFoundContent` arrays. RTL mirrors the layout and arrows while
+preserving these assignments.
 
 With search enabled, both list bodies carry `ant-transfer-list-body-with-search`.
 A custom `prefixCls` replaces `ant-transfer`. Hiding search removes this

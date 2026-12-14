@@ -66,7 +66,7 @@ describe('Transfer source data and rendering', () => {
   });
 
   it(
-    'passes the original row and physical direction to custom filters, skipping empty search',
+    'passes the original row and logical direction to custom filters, skipping empty search',
     () => {
       const filter = vi.fn((_value, item, direction) => item.key === 0 && direction === 'right');
       const result = transferRender(records, undefined, ' ', filter, 'right');

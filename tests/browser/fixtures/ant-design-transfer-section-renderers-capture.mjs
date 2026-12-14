@@ -1,4 +1,4 @@
-// Снимает ветвление и взаимодействие списка с помощью проверенных React и Ant Design 6.6.8.
+// Compare SSR and browser section renderers against the pinned React release.
 import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { runInContext } from 'node:vm';
@@ -10,12 +10,14 @@ import {
   transferSectionViewport
 } from '../transfer/transfer-section-renderers-driver.ts';
 import {
-  antDesignReactReference, createAntDesignReactServerContext, loadAntDesignReactScripts
+  currentAntDesignReactReference as antDesignReactReference,
+  createAntDesignReactServerContext,
+  loadAntDesignReactScripts
 } from './ant-design-react-source.mjs';
 
 /** Сверяет контекст и порядок вызовов для каждого значения, которое может заменить список. */
 function captureServer() {
-  const context = createAntDesignReactServerContext();
+  const context = createAntDesignReactServerContext(antDesignReactReference);
   const diagnostics = [];
   context.console = {
     ...console,
@@ -245,12 +247,14 @@ async function captureBrowser(browser, scripts, profile) {
 const output = process.argv[2];
 assert.ok(output, 'Pass the output path');
 const ssr = captureServer();
-assert.deepEqual(ssr.diagnostics, [
-  ['error', 'Warning: [antd: Transfer] `pagination` not support customize render list.']
-]);
+// The production UMD bundle omits the development warning about custom pagination.
+assert.deepEqual(ssr.diagnostics, []);
 assert.deepEqual(captureServer(), ssr);
-const scripts = loadAntDesignReactScripts();
-const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH });
+const scripts = loadAntDesignReactScripts(antDesignReactReference);
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM_EXECUTABLE_PATH,
+  args: process.argv.slice(3)
+});
 try {
   const runs = [];
   for (let repeat = 0; repeat < 2; repeat++) {
