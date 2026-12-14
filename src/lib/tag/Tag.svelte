@@ -8,7 +8,7 @@
   import { useConfig } from '../config-provider/config-context';
   import { useComponentVariant } from '../config-provider/variant.svelte';
   import { useComponentTheme } from '../theme/theme-component.svelte';
-  import { getTagColor } from './tag-color.engine';
+  import { getTagColor, usesDarkStatusColors } from './tag-color.engine';
   import { getTagClose } from './tag-close.engine';
   import { getTagPrefixCss } from './tag-prefix.engine';
   import { connectTagStyle } from './tag-style.dom';
@@ -78,6 +78,8 @@
   let attributes = $derived(Object.fromEntries(Object.entries(props)
     .filter(([key]) => !owned.has(key))));
   let color = $derived(getTagColor(props, appearanceVariant.variant));
+  const nativeDark = $derived(config.theme.mode === 'dark' && !componentTheme.className);
+  const darkStatus = $derived(usesDarkStatusColors(color.color, color.variant, config.theme));
   let info = $derived({ props: {
     ...props,
     color: color.color,
@@ -124,6 +126,8 @@
     target,
     'data-ant-tag-color': color.internal ? color.color
       : props.color === undefined ? 'default' : undefined,
+    'data-ant-tag-preset': nativeDark && color.preset ? '' : undefined,
+    'data-ant-tag-dark-status': darkStatus ? color.color : undefined,
     'data-ant-tag-variant': color.variant,
     'data-ant-tag-disabled': blocked ? '' : undefined
   });
@@ -138,7 +142,7 @@
     props.color === undefined && !color.internal && `${prefix}-default`,
     `${prefix}-${color.variant}`,
     blocked && `${prefix}-disabled`,
-    config.theme.mode === 'dark' && !componentTheme.className && 'ant-tag-dark',
+    nativeDark && 'ant-tag-dark',
     config.direction === 'rtl' && `${prefix}-rtl`,
     className,
     rootClassName
@@ -292,27 +296,25 @@
     --ant-tag-accent: var(--ant-gold-6);
     --ant-tag-dark-color: var(--ant-gold-4);
   }
-  .ant-tag-dark[data-ant-tag-color="success"] {
-    --ant-tag-accent: var(--ant-color-success);
-    --ant-tag-dark-color: var(--ant-color-success);
-  }
-  .ant-tag-dark[data-ant-tag-color="processing"] {
-    --ant-tag-accent: var(--ant-color-info);
-    --ant-tag-dark-color: var(--ant-color-info);
-  }
-  .ant-tag-dark[data-ant-tag-color="error"] {
-    --ant-tag-accent: var(--ant-color-error);
-    --ant-tag-dark-color: var(--ant-color-error);
-  }
-  .ant-tag-dark[data-ant-tag-color="warning"] {
-    --ant-tag-accent: var(--ant-color-warning);
-    --ant-tag-dark-color: var(--ant-color-warning);
-  }
-  .ant-tag-dark:not([data-ant-tag-color="default"]):not([data-ant-tag-variant="solid"]):not([data-ant-tag-disabled]) {
+  /* Only named presets need mixing. Keep these rules above late prefix styles in specificity. */
+  .ant-tag-dark[data-ant-tag-preset]:not([data-ant-tag-variant="solid"]):not([data-ant-tag-disabled]) {
     color: var(--ant-tag-dark-color);
     background-color: color-mix(in srgb, var(--ant-tag-accent) 15%, var(--ant-color-bg-container));
   }
-  .ant-tag-dark[data-ant-tag-variant="outlined"]:not([data-ant-tag-color="default"]):not([data-ant-tag-disabled]) { border-color: color-mix(in srgb, var(--ant-tag-accent) 40%, var(--ant-color-bg-container)); }
+  .ant-tag-dark[data-ant-tag-preset][data-ant-tag-variant="outlined"]:not([data-ant-tag-disabled]) {
+    border-color: color-mix(in srgb, var(--ant-tag-accent) 40%, var(--ant-color-bg-container));
+  }
+  /* The base status colors are too dark for normal text on their tinted surfaces. */
+  .ant-tag-css-var[data-ant-tag-dark-status="processing"]:not([data-ant-tag-variant="solid"]):not([data-ant-tag-disabled]) {
+    color: var(--ant-color-info-text-hover);
+  }
+  .ant-tag-css-var[data-ant-tag-dark-status="error"]:not([data-ant-tag-variant="solid"]):not([data-ant-tag-disabled]) {
+    color: var(--ant-color-error-text-hover);
+  }
+  /* Only the blue processing surface is dark enough for white text. */
+  [data-ant-tag-dark-status][data-ant-tag-variant="solid"]:not([data-ant-tag-color="processing"]):not([data-ant-tag-disabled]) {
+    color: var(--ant-color-bg-base);
+  }
   .ant-tag-content {
     box-sizing: border-box;
     min-width: 0;

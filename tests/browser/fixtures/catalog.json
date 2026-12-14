@@ -1140,6 +1140,11 @@
     "root": "theme-fixture"
   },
   {
+    "id": "status-theme",
+    "module": "./StatusThemeFixtures.svelte",
+    "root": "status-theme-fixture"
+  },
+  {
     "id": "space-theme",
     "module": "./SpaceThemeFixtures.svelte",
     "root": "space-theme-fixture"

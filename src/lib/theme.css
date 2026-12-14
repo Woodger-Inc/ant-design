@@ -66,13 +66,53 @@
   --ant-color-fill-secondary: rgba(255, 255, 255, 0.12);
   --ant-color-fill-tertiary: rgba(255, 255, 255, 0.08);
   --ant-color-fill-quaternary: rgba(255, 255, 255, 0.04);
+  /* Providers with only mode, primary or compact use these defaults without inline tokens. */
+  --ant-color-info: #1668dc;
+  --ant-color-info-bg: #111a2c;
+  --ant-color-info-bg-hover: #112545;
+  --ant-color-info-border: #15325b;
+  --ant-color-info-border-hover: #15417e;
+  --ant-color-info-hover: var(--ant-color-info-border-hover);
+  --ant-color-info-active: #1554ad;
+  --ant-color-info-text: var(--ant-color-info);
+  --ant-color-info-text-hover: #3c89e8;
+  --ant-color-info-text-active: var(--ant-color-info-active);
+  --ant-color-success: #49aa19;
+  --ant-color-success-bg: #162312;
+  --ant-color-success-bg-hover: #1d3712;
+  --ant-color-success-border: #274916;
+  --ant-color-success-border-hover: #306317;
+  --ant-color-success-hover: var(--ant-color-success-border-hover);
+  --ant-color-success-active: #3c8618;
+  --ant-color-success-text: var(--ant-color-success);
+  --ant-color-success-text-hover: #6abe39;
+  --ant-color-success-text-active: var(--ant-color-success-active);
+  --ant-color-warning: #d89614;
+  --ant-color-warning-bg: #2b2111;
+  --ant-color-warning-bg-hover: #443111;
+  --ant-color-warning-border: #594214;
+  --ant-color-warning-border-hover: #7c5914;
+  --ant-color-warning-hover: var(--ant-color-warning-border-hover);
+  --ant-color-warning-active: #aa7714;
+  --ant-color-warning-text: var(--ant-color-warning);
+  --ant-color-warning-text-hover: #e8b339;
+  --ant-color-warning-text-active: var(--ant-color-warning-active);
+  --ant-color-warning-outline: rgba(173,107,0,0.15);
+  --ant-color-warning-affix: var(--ant-color-warning);
+  --ant-color-error: #dc4446;
   --ant-color-error-bg: #2c1618;
   --ant-color-error-bg-hover: #451d1f;
+  --ant-color-error-bg-filled-hover: #441e1f;
+  --ant-color-error-bg-active: var(--ant-color-error-border);
   --ant-color-error-border: #5b2526;
+  --ant-color-error-border-hover: #7e2e2f;
   --ant-color-error-hover: #e86e6b;
   --ant-color-error-active: #ad393a;
-  --ant-color-warning-bg: #2b2111;
-  --ant-color-warning-border: #594214;
+  --ant-color-error-text: var(--ant-color-error);
+  --ant-color-error-text-hover: var(--ant-color-error-hover);
+  --ant-color-error-text-active: var(--ant-color-error-active);
+  --ant-color-error-outline: rgba(238,38,56,0.11);
+  --ant-color-error-affix: var(--ant-color-error);
 }
 
 .ant-svelte-theme[data-ant-primary='blue'] {

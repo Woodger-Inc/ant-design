@@ -30529,6 +30529,7 @@
             "src/lib/theme/theme-component-style.engine.ts",
             "src/lib/config-provider/ConfigProvider.svelte",
             "tests/browser/tag/tag-style.spec.ts",
+            "tests/browser/theme/status-theme.spec.ts",
             "tests/browser/tag-style-metrics.ts",
             "tests/browser/fixtures/TagStyleCase.svelte",
             "tests/browser/fixtures/TagStyleFixtures.svelte",
@@ -30536,7 +30537,7 @@
             "tests/browser/fixtures/ant-design-tag-style-reference.json",
             "tests/package/tag/tag-style.ssr.test.ts"
           ],
-          "note": "Перенесены useColor (HSL/alpha и CSS variables), приоритет variant и root/icon/content/close semantic objects/functions. ConfigProvider.tag поддерживает class/style/variant/classNames/styles, наследование и замену record; CheckableTag читает только class/style. Source theme использует исходные Tag tokens, алгоритм и component overrides; native dark adaptation сохраняется отдельно. Reactive CSS diff сохраняет shorthand/longhand и нативный !important. 50 UMD-эталонов и текущие обратимые обновления описывают проверяемый scope, без утверждения о полном API Tag."
+          "note": "Перенесены useColor (HSL/alpha и CSS variables), приоритет variant и root/icon/content/close semantic objects/functions. ConfigProvider.tag поддерживает class/style/variant/classNames/styles, наследование и замену record; CheckableTag читает только class/style. Source theme использует исходные Tag tokens, алгоритм и component overrides; native dark adaptation сохраняется отдельно. Reactive CSS diff сохраняет shorthand/longhand и нативный !important. 50 UMD-эталонов и текущие обратимые обновления описывают проверяемый scope, без утверждения о полном API Tag. Ant Design React 6.7.3 (bf7ab6fd4f786344d96bc8b818e14bdb09150522) with darkAlgorithm renders filled and outlined processing/error Tag labels at 3.35:1 and 4.01:1. Solid success/warning/error labels measure 2.98:1, 2.53:1 and 4.24:1. Svelte retains the status backgrounds and uses lighter labels on the tinted surfaces and dark labels on those three solid surfaces to meet WCAG 2.2 AA."
         },
         {
           "id": "remaining-api",
@@ -33395,6 +33396,8 @@
           "evidence": [
             "src/lib/theme/theme-component-style.engine.ts",
             "src/lib/icon/Icon.svelte",
+            "src/lib/theme.css",
+            "tests/browser/theme/status-theme.spec.ts",
             "tests/browser/fixtures/ant-design-alert-reference.json",
             "tests/browser/fixtures/ant-design-result-reference.json",
             "tools/ant-design-css-recipes.json",

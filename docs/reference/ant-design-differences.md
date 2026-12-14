@@ -96,6 +96,13 @@ observations are versioned. In 6.7.3 the React implementation also takes
 [DirectoryTree selection colors](components/tree.md#directorytree) together
 on hover despite a regression in 6.7.3. See the [new comparisons](ant-design-porting/upgrade-6.7.3.md#rechecking-previous-differences).
 
+In the default dark theme, React 6.7.3 renders `processing` and `error` Tag
+labels at 3.35:1 and 4.01:1 on tinted backgrounds. White labels on solid
+`success`, `warning` and `error` backgrounds also fall below 4.5:1. Svelte
+[adjusts the label colors](components/tag.md) for these pairs.
+The [browser tests](../../tests/browser/theme/status-theme.spec.ts) check
+the rendered colors with both the dark preset and the dark algorithm.
+
 | Case | Observed in React 6.6.8 or its dependencies | Svelte behavior |
 | --- | --- | --- |
 | [Anchor after a padding change](anchor-indicator-observation.md) | The active link grows from 30 to 62 px while the indicator stays at 30 px. | Recalculate the indicator after semantic style or class changes. |

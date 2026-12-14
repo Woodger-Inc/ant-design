@@ -363,6 +363,7 @@ test(
 
     const title = host(page).getByRole('heading', { name: 'Operation complete', exact: true });
     const light = await title.evaluate(node => getComputedStyle(node).color);
+    await expect(icon(page)).toHaveCSS('color', 'rgb(82, 196, 26)');
 
     await check(page, 'Dark Result theme');
     await check(page, 'Compact Result theme');
@@ -372,7 +373,7 @@ test(
     await expect(host(page)).toHaveClass(/ant-result-rtl/);
     await expect(host(page)).toHaveCSS('direction', 'rtl');
     expect(await title.evaluate(node => getComputedStyle(node).color)).not.toBe(light);
-    await expect(icon(page)).toHaveCSS('color', 'rgb(82, 196, 26)');
+    await expect(icon(page)).toHaveCSS('color', 'rgb(73, 170, 25)');
 
     await page.emulateMedia({ reducedMotion: 'reduce' });
 

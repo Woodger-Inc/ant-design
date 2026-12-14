@@ -56,6 +56,12 @@ tokens. A status color adds no `role=status`, animation, or
 announcement. `TagColor`, `TagPresetColor`, `TagStatusColor`, and
 `TagVariant` are exported through `index.ts`.
 
+In the built-in dark theme, `filled` and `outlined` tags use lighter text
+for `processing` and `error`. Solid `success`, `warning` and `error` tags
+use dark text. These combinations keep the original status backgrounds
+and meet the [4.5:1 contrast threshold](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html).
+If you customize the colors, check the resulting text and background together.
+
 `color` also accepts CSS strings. `solid` sets `background-color`.
 `filled` and `outlined` calculate a light background using upstream
 FastColor and HSL lightness 0.95, preserving alpha. `outlined`
