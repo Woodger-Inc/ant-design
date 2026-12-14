@@ -73,6 +73,27 @@ describe('Upload imperative lifecycle', () => {
     expect(h.events[0].file).not.toBe(raw);
   });
 
+  it('preserves the path and epoch timestamp on the manual change file', async () => {
+    const h = setup([], { beforeUpload: () => false });
+    const original = new File(['data'], 'sample.txt', { type: 'text/plain', lastModified: 0 });
+    Object.defineProperty(original, 'webkitRelativePath', { value: 'folder/nested/sample.txt' });
+
+    await h.controller.upload([original]);
+
+    expect(h.requests).toEqual([]);
+    expect(h.events).toHaveLength(1);
+    const { file: changed, fileList } = h.events[0];
+    expect(changed).toBeInstanceOf(File);
+    expect(changed).not.toBe(original);
+    expect(changed).toMatchObject({
+      uid: fileList[0].uid,
+      type: original.type,
+      lastModified: 0,
+      webkitRelativePath: original.webkitRelativePath
+    });
+    expect(fileList[0].originFileObj).toBe(original);
+  });
+
   it('filters the source ignore marker before publishing the complete batch', () => {
     const h = setup();
     const ignored = Object.assign(file('ignored.txt'), { uid: 'ignored' });

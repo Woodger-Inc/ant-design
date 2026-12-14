@@ -467,8 +467,9 @@ Traversal is breadth-first, and the directory reader is
 read in batches until exhausted. `accept` also applies to
 folder selection. The path is available in
 `File.webkitRelativePath` to `beforeUpload` and in
-`fileList[*].originFileObj`. An existing nonempty path is
-preserved. Directory prop changes preserve input and trigger
+`fileList[*].originFileObj`. When `beforeUpload` returns `false`, the separate
+`info.file` in `onChange` keeps the original `webkitRelativePath` and
+`lastModified`. Directory prop changes preserve input and trigger
 refs and focus. SSR serializes `webkitdirectory` as a boolean
 attribute. The browser preserves the upstream values.
 

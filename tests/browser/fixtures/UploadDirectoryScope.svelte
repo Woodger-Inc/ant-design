@@ -21,6 +21,7 @@
   type FileInfo = { name: string; path: string };
   let before = $state<{ file: FileInfo; batch: FileInfo[] }[]>([]);
   let changes = $state<{ name: string; files: FileInfo[] }[]>([]);
+  let manual = $state<FileInfo & { lastModified: number }>();
   let input = $state<HTMLInputElement>();
   let root = $state<HTMLSpanElement>();
   const info = (file: File) => ({ name: file.name, path: file.webkitRelativePath || '' });
@@ -32,8 +33,13 @@
       onBefore?.(file.name);
       return false;
     },
-    onChange: event => changes.push({ name: event.file.name,
-      files: event.fileList.map(file => info(file.originFileObj!)) })
+    onChange: event => {
+      if (event.file instanceof File) {
+        manual = { ...info(event.file), lastModified: event.file.lastModified };
+      }
+      changes.push({ name: event.file.name,
+        files: event.fileList.map(file => info(file.originFileObj!)) });
+    }
   });
 </script>
 
@@ -49,7 +55,9 @@
 <button type="button" onclick={() => {
   before = [];
   changes = [];
+  manual = undefined;
 }}>Clear directory events</button>
 <output aria-label="Directory before">{JSON.stringify(before)}</output>
 <output aria-label="Directory changes">{JSON.stringify(changes)}</output>
+<output aria-label="Manual file">{JSON.stringify(manual)}</output>
 <output aria-label="Directory refs">{Boolean(root && input)}</output>

@@ -15,7 +15,17 @@ import {
   updateUploadList,
   limitUploadList
 } from './upload.engine';
-// Life cycle Upload 6.6.8 and AjaxUploader 1.1.1; MIT, vendor/LICENSE.ant-design and LICENSE.rc-upload.
+
+// The manual change event owns a separate File. The browser's File constructor omits the path.
+function manualUploadFile(file: UploadRcFile): UploadRcFile {
+  const clone = new File([file], file.name, { type: file.type, lastModified: file.lastModified });
+  if (file.webkitRelativePath) {
+    Object.defineProperty(clone, 'webkitRelativePath', { value: file.webkitRelativePath });
+  }
+  return Object.assign(clone, { uid: file.uid });
+}
+
+// Upload and AjaxUploader lifecycle. MIT, vendor/LICENSE.ant-design and LICENSE.rc-upload.
 export function createUploadController<T = unknown>(
   options: {
     props: () => UploadProps<T>;
@@ -89,9 +99,7 @@ export function createUploadController<T = unknown>(
         publish(owner, items[index], list);
       }
       else {
-        const clone = new File([item.file], item.file.name, { type: item.file.type });
-        const uploadFile = Object.assign(clone, { uid: item.file.uid });
-        publish(owner, uploadFile, list);
+        publish(owner, manualUploadFile(item.file), list);
       }
     });
   };
