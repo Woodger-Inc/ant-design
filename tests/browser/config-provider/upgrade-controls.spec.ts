@@ -1,5 +1,5 @@
 import reference from '../../reference/ant-design-upgrade-controls-6.7.3.json' with { type: 'json' };
-import { current } from '../../porting-registry';
+import { react673 } from '../../porting-registry';
 import { expect, test } from '../test';
 import { readUpgradeControls } from './upgrade-controls-metrics';
 
@@ -10,9 +10,9 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('provider variants, affixes, semantic slots and accessible names match React', async ({ page }) => {
-  expect(reference.reference.version).toBe(current.upstream.version);
-  expect(reference.reference.revision).toBe(current.upstream.revision);
-  expect(reference.reference.archives[2].sha256).toBe(current.upstream.archiveSha256);
+  expect(reference.reference.version).toBe(react673.version);
+  expect(reference.reference.revision).toBe(react673.revision);
+  expect(reference.reference.archives[2].sha256).toBe(react673.archiveSha256);
 
   expect(await page.evaluate(readUpgradeControls)).toEqual(reference.metrics);
   await expect(page.locator('.choices-label')).toHaveCSS('color', 'rgb(0, 0, 255)');

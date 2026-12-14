@@ -2,7 +2,7 @@ import { treeSelectStyleSlots } from '../../browser/tree-select/tree-select-6.7-
 import { render } from 'svelte/server';
 import { describe, expect, expectTypeOf, it, vi } from 'vitest';
 import type { TreeSelectClassNames, TreeSelectProps, TreeSelectSemanticInfo, TreeSelectStyles } from '@woodger/antd';
-import registry, { current } from '../../porting-registry';
+import registry, { react673 } from '../../porting-registry';
 import changes from '../../reference/ant-design-tree-select-6.7.3.json';
 import browser from '../../browser/fixtures/ant-design-tree-select-semantic-reference.json';
 import reference from '../../browser/fixtures/ant-design-tree-select-semantic-ssr-reference.json';
@@ -45,9 +45,9 @@ describe('TreeSelect semantics on the server', () => {
       expect(capture.cases.map(entry => entry.id)).toEqual(treeSelectSemanticSamples.map(entry => entry.id));
     }
     expect(changes.reference).toMatchObject({
-      version: current.upstream.version,
-      revision: current.upstream.revision,
-      archiveSha256: current.upstream.archiveSha256,
+      version: react673.version,
+      revision: react673.revision,
+      archiveSha256: react673.archiveSha256,
       errors: []
     });
     expect(reference.reference.domAvailableDuringRender).toBe(false);

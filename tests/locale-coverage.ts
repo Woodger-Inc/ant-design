@@ -21,12 +21,6 @@ function parameters(text: string) {
   return new Set(matches);
 }
 
-// The original Malay min/max messages can omit the field name but still require the bound.
-function optionalParameter(code: string, path: string, name: string) {
-  return code === 'ms_MY' && name === '${label}'
-    && /^Form\.defaultValidateMessages\.(string|number)\.(min|max)$/.test(path);
-}
-
 // Check explicit strings, including placeholders in array entries such as range captions.
 function checkText(result: Coverage, code: string, path: string, english: string, value: unknown) {
   const field = `${code} ${path}`;
@@ -43,7 +37,7 @@ function checkText(result: Coverage, code: string, path: string, english: string
   const required = parameters(english);
   const actual = parameters(value);
   for (const name of required) {
-    if (!actual.has(name) && !optionalParameter(code, path, name)) {
+    if (!actual.has(name)) {
       result.errors.push(`${field}: missing placeholder ${name}`);
     }
   }

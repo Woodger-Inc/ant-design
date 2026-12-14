@@ -1,9 +1,9 @@
-/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.
+/* Ant Design 6.7.4 — MIT; см. LICENSE.ant-design.
  * Collapse из официального dist/antd.css; motion-классы React исключены.
  * css-var-_R_0_.ant-collapse заменён на .ant-collapse-css-var;
  * корень .ant-collapse ограничен :where(.ant-collapse-css-var).
- * Источник: https://registry.npmjs.org/antd/-/antd-6.7.3.tgz
- * SHA-256 архива: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488
+ * Источник: https://registry.npmjs.org/antd/-/antd-6.7.4.tgz
+ * SHA-256 архива: faabef25e55c24ebce25a0c220cf4f79e0f8a60f562f51c3b7d0e6fa97b2d7fb
  */
 .ant-collapse:where(.ant-collapse-css-var){font-family:var(--ant-font-family);font-size:var(--ant-font-size);box-sizing:border-box;}
 .ant-collapse:where(.ant-collapse-css-var)::before,.ant-collapse:where(.ant-collapse-css-var)::after{box-sizing:border-box;}

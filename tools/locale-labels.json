@@ -1,8 +1,5 @@
 {
   "ar_EG": {
-    "Input": {
-      "otpCell": "الحرف ${index} من ${total}"
-    },
     "ColorPicker": {
       "picker": "منتقي الألوان",
       "clearColor": "مسح اللون",
@@ -70,9 +67,6 @@
     }
   },
   "bg_BG": {
-    "Input": {
-      "otpCell": "Знак ${index} от ${total}"
-    },
     "ColorPicker": {
       "picker": "Избор на цвят",
       "clearColor": "Изчистване на цвета",
@@ -105,9 +99,6 @@
     }
   },
   "bn_BD": {
-    "Input": {
-      "otpCell": "${total}টির মধ্যে ${index} নম্বর অক্ষর"
-    },
     "ColorPicker": {
       "picker": "রং নির্বাচন",
       "clearColor": "রং মুছুন",
@@ -140,9 +131,6 @@
     }
   },
   "by_BY": {
-    "Input": {
-      "otpCell": "Сімвал ${index} з ${total}"
-    },
     "ColorPicker": {
       "picker": "Выбар колеру",
       "clearColor": "Ачысціць колер",
@@ -175,9 +163,6 @@
     }
   },
   "ca_ES": {
-    "Input": {
-      "otpCell": "Caràcter ${index} de ${total}"
-    },
     "ColorPicker": {
       "picker": "Selector de color",
       "clearColor": "Esborra el color",
@@ -242,9 +227,6 @@
     }
   },
   "da_DK": {
-    "Input": {
-      "otpCell": "Tegn ${index} af ${total}"
-    },
     "ColorPicker": {
       "picker": "Farvevælger",
       "clearColor": "Ryd farve",
@@ -309,9 +291,6 @@
     }
   },
   "el_GR": {
-    "Input": {
-      "otpCell": "Χαρακτήρας ${index} από ${total}"
-    },
     "ColorPicker": {
       "picker": "Επιλογή χρώματος",
       "clearColor": "Απαλοιφή χρώματος",
@@ -344,9 +323,6 @@
     }
   },
   "en_GB": {
-    "Input": {
-      "otpCell": "Character ${index} of ${total}"
-    },
     "ColorPicker": {
       "picker": "Color picker",
       "clearColor": "Clear color",
@@ -411,9 +387,6 @@
     }
   },
   "es_ES": {
-    "Input": {
-      "otpCell": "Carácter ${index} de ${total}"
-    },
     "ColorPicker": {
       "picker": "Selector de color",
       "clearColor": "Borrar color",
@@ -446,9 +419,6 @@
     }
   },
   "es_US": {
-    "Input": {
-      "otpCell": "Carácter ${index} de ${total}"
-    },
     "ColorPicker": {
       "picker": "Selector de color",
       "clearColor": "Borrar color",
@@ -551,9 +521,6 @@
     }
   },
   "fa_IR": {
-    "Input": {
-      "otpCell": "نویسهٔ ${index} از ${total}"
-    },
     "ColorPicker": {
       "picker": "انتخابگر رنگ",
       "clearColor": "پاک کردن رنگ",
@@ -621,9 +588,6 @@
     }
   },
   "fr_BE": {
-    "Input": {
-      "otpCell": "Caractère ${index} sur ${total}"
-    },
     "ColorPicker": {
       "picker": "Sélecteur de couleur",
       "clearColor": "Effacer la couleur",
@@ -656,9 +620,6 @@
     }
   },
   "fr_CA": {
-    "Input": {
-      "otpCell": "Caractère ${index} sur ${total}"
-    },
     "ColorPicker": {
       "picker": "Sélecteur de couleur",
       "clearColor": "Effacer la couleur",
@@ -758,9 +719,6 @@
     }
   },
   "gl_ES": {
-    "Input": {
-      "otpCell": "Carácter ${index} de ${total}"
-    },
     "ColorPicker": {
       "picker": "Selector de cor",
       "clearColor": "Borrar a cor",
@@ -793,9 +751,6 @@
     }
   },
   "he_IL": {
-    "Input": {
-      "otpCell": "תו ${index} מתוך ${total}"
-    },
     "ColorPicker": {
       "picker": "בחירת צבע",
       "clearColor": "ניקוי הצבע",
@@ -863,9 +818,6 @@
     }
   },
   "hr_HR": {
-    "Input": {
-      "otpCell": "Znak ${index} od ${total}"
-    },
     "ColorPicker": {
       "picker": "Odabir boje",
       "clearColor": "Ukloni boju",
@@ -898,9 +850,6 @@
     }
   },
   "hu_HU": {
-    "Input": {
-      "otpCell": "${index}. karakter, összesen ${total}"
-    },
     "ColorPicker": {
       "picker": "Színválasztó",
       "clearColor": "Szín törlése",
@@ -1076,9 +1025,6 @@
     }
   },
   "ja_JP": {
-    "Input": {
-      "otpCell": "全${total}文字中${index}文字目"
-    },
     "ColorPicker": {
       "picker": "カラーピッカー",
       "clearColor": "色をクリア",
@@ -1353,9 +1299,6 @@
     }
   },
   "lt_LT": {
-    "Input": {
-      "otpCell": "Simbolis ${index} iš ${total}"
-    },
     "ColorPicker": {
       "picker": "Spalvos parinkiklis",
       "clearColor": "Išvalyti spalvą",
@@ -1388,9 +1331,6 @@
     }
   },
   "lv_LV": {
-    "Input": {
-      "otpCell": "Rakstzīme ${index} no ${total}"
-    },
     "ColorPicker": {
       "picker": "Krāsu atlasītājs",
       "clearColor": "Notīrīt krāsu",
@@ -1423,9 +1363,6 @@
     }
   },
   "mk_MK": {
-    "Input": {
-      "otpCell": "Знак ${index} од ${total}"
-    },
     "ColorPicker": {
       "picker": "Избирач на боја",
       "clearColor": "Избриши ја бојата",
@@ -1563,9 +1500,6 @@
     }
   },
   "ms_MY": {
-    "Input": {
-      "otpCell": "Aksara ${index} daripada ${total}"
-    },
     "ColorPicker": {
       "picker": "Pemilih warna",
       "clearColor": "Kosongkan warna",
@@ -1633,9 +1567,6 @@
     }
   },
   "nb_NO": {
-    "Input": {
-      "otpCell": "Tegn ${index} av ${total}"
-    },
     "ColorPicker": {
       "picker": "Fargevelger",
       "clearColor": "Fjern farge",
@@ -1706,9 +1637,6 @@
     }
   },
   "nl_BE": {
-    "Input": {
-      "otpCell": "Teken ${index} van ${total}"
-    },
     "ColorPicker": {
       "picker": "Kleurkiezer",
       "clearColor": "Kleur wissen",
@@ -1741,9 +1669,6 @@
     }
   },
   "nl_NL": {
-    "Input": {
-      "otpCell": "Teken ${index} van ${total}"
-    },
     "ColorPicker": {
       "picker": "Kleurkiezer",
       "clearColor": "Kleur wissen",
@@ -1776,9 +1701,6 @@
     }
   },
   "pl_PL": {
-    "Input": {
-      "otpCell": "Znak ${index} z ${total}"
-    },
     "ColorPicker": {
       "picker": "Wybór koloru",
       "clearColor": "Wyczyść kolor",
@@ -1843,9 +1765,6 @@
     }
   },
   "pt_PT": {
-    "Input": {
-      "otpCell": "Caráter ${index} de ${total}"
-    },
     "ColorPicker": {
       "picker": "Seletor de cores",
       "clearColor": "Limpar cor",
@@ -1878,9 +1797,6 @@
     }
   },
   "ro_RO": {
-    "Input": {
-      "otpCell": "Caracterul ${index} din ${total}"
-    },
     "ColorPicker": {
       "picker": "Selector de culoare",
       "clearColor": "Șterge culoarea",
@@ -1913,9 +1829,6 @@
     }
   },
   "ru_RU": {
-    "Input": {
-      "otpCell": "Символ ${index} из ${total}"
-    },
     "ColorPicker": {
       "picker": "Выбор цвета",
       "clearColor": "Очистить цвет",
@@ -1983,9 +1896,6 @@
     }
   },
   "sk_SK": {
-    "Input": {
-      "otpCell": "Znak ${index} z ${total}"
-    },
     "ColorPicker": {
       "picker": "Výber farby",
       "clearColor": "Vymazať farbu",
@@ -2018,9 +1928,6 @@
     }
   },
   "sl_SI": {
-    "Input": {
-      "otpCell": "Znak ${index} od ${total}"
-    },
     "ColorPicker": {
       "picker": "Izbirnik barv",
       "clearColor": "Počisti barvo",
@@ -2062,9 +1969,6 @@
     }
   },
   "sq_AL": {
-    "Input": {
-      "otpCell": "Shenja ${index} nga ${total}"
-    },
     "ColorPicker": {
       "picker": "Zgjedhësi i ngjyrës",
       "clearColor": "Pastro ngjyrën",
@@ -2106,9 +2010,6 @@
     }
   },
   "sr_RS": {
-    "Input": {
-      "otpCell": "Znak ${index} od ${total}"
-    },
     "ColorPicker": {
       "picker": "Izbor boje",
       "clearColor": "Obriši boju",
@@ -2144,9 +2045,6 @@
     }
   },
   "sv_SE": {
-    "Input": {
-      "otpCell": "Tecken ${index} av ${total}"
-    },
     "ColorPicker": {
       "picker": "Färgväljare",
       "clearColor": "Rensa färg",
@@ -2214,9 +2112,6 @@
     }
   },
   "th_TH": {
-    "Input": {
-      "otpCell": "อักขระที่ ${index} จาก ${total}"
-    },
     "ColorPicker": {
       "picker": "ตัวเลือกสี",
       "clearColor": "ล้างสี",
@@ -2319,9 +2214,6 @@
     }
   },
   "uk_UA": {
-    "Input": {
-      "otpCell": "Символ ${index} із ${total}"
-    },
     "ColorPicker": {
       "picker": "Вибір кольору",
       "clearColor": "Очистити колір",
@@ -2424,9 +2316,6 @@
     }
   },
   "vi_VN": {
-    "Input": {
-      "otpCell": "Ký tự thứ ${index} trên ${total}"
-    },
     "ColorPicker": {
       "picker": "Bộ chọn màu",
       "clearColor": "Xóa màu",
@@ -2491,9 +2380,6 @@
     }
   },
   "zh_HK": {
-    "Input": {
-      "otpCell": "第 ${index} 位，共 ${total} 位"
-    },
     "ColorPicker": {
       "picker": "顏色選擇器",
       "clearColor": "清除顏色",
@@ -2526,9 +2412,6 @@
     }
   },
   "zh_TW": {
-    "Input": {
-      "otpCell": "第 ${index} 位，共 ${total} 位"
-    },
     "ColorPicker": {
       "picker": "色彩選擇器",
       "clearColor": "清除色彩",
