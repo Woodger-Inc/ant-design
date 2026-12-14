@@ -2,7 +2,7 @@
 
 import type { GridBreakpoint } from '../grid/grid.types';
 
-// We save dimensionMaxMap from Sider.tsx, including the difference xxxl from Grid/docs.
+// Match Sider's fractional max-width queries at the lower edge of each Grid breakpoint.
 export const siderMaxWidths: Record<GridBreakpoint, string> = {
   xs: '479.98px',
   sm: '575.98px',
@@ -10,7 +10,7 @@ export const siderMaxWidths: Record<GridBreakpoint, string> = {
   lg: '991.98px',
   xl: '1199.98px',
   xxl: '1599.98px',
-  xxxl: '1839.98px'
+  xxxl: '1919.98px'
 };
 // Append px to numeric widths and pass CSS dimensions through unchanged.
 export function layoutSiderWidth(value: number | string): string {
