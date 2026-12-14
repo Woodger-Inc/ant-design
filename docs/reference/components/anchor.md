@@ -58,7 +58,12 @@ receives current props with resolved direction and the existing native defaults.
 Class, rootClassName, and bind:nativeElement apply to the wrapper.
 ShowInkInFixed preserves the upstream ant-anchor-fixed class for false or
 affix=false. Theme and RTL inherit. The horizontal indicator uses offsetLeft
-and clientWidth and reveals the active link in scrollable ancestors as upstream does.
+and clientWidth.
+
+When a horizontal Anchor mounts or the active link changes, only the
+navigation bar scrolls to reveal the link. The page and surrounding scroll
+containers keep their positions. This works in LTR and RTL and respects
+horizontal scroll margins. Activating a link still scrolls to its section.
 
 Semantic style and class updates keep links, focus, and callbacks and update
 indicator geometry. Runtime owns top, height, left, and width. Changing
@@ -78,16 +83,6 @@ and a custom CSS prefix are supported. Variables are available in SSR.
 Semantic and plain styles retain precedence. Upstream links use
 linkDecoration, linkHoverDecoration, and linkFocusDecoration, with no underline
 by default. Theme changes preserve links, focus, scroll, and callbacks.
-
-The link reveal uses framework-independent compute-scroll-into-view 3.0.2
-(git 0c45c0afce9650b8cc96dd23ea8efdc90cbd32fe), matching the ^3.0.2 range of
-scroll-into-view-if-needed 3.1.0 (git 8ac397fc9119014eae13069615b16ef4e45b3d9f).
-Source lives in vendor with both MIT licenses. The algorithm file differs
-only by removal of an unused catch binding. The wrapper covers Anchor's
-if-needed and nearest options and scroll margins. The package uses vendored
-code without additional npm dependencies. Delegate 3.0.2 cannot auto-reveal
-through negative scrollLeft in RTL. Native manual scrolling, selection,
-and indicator geometry remain available.
 
 PrefixCls sets wrapper, content, link, and indicator classes. Empty or undefined
 inherits ConfigProvider.prefixCls and defaults to ant-anchor. The local prefix

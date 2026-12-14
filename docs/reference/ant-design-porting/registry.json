@@ -3454,12 +3454,13 @@
           "state": "supported",
           "requiredForV1": true,
           "evidence": [
+            "src/lib/anchor/anchor-scroll.dom.ts",
             "src/lib/anchor/anchor.ssr.test.ts",
             "tests/browser/anchor/anchor.spec.ts",
             "tools/ant-design-css-recipes.json",
             "tests/browser/anchor/anchor-spacing.spec.ts"
           ],
-          "note": "Affix включён по умолчанию; стили root уступают style. Indicator использует offset/client geometry и делегированный compute-scroll-into-view 3.0.2 под MIT. Базовые link padding 4px/16px объявлены на действующем CSS root; проверяются горизонтальные/вертикальные и вложенные отступы, нулевой первый horizontal padding, native темы, RTL, экран 320px, focus/scroll/callbacks и indicator geometry."
+          "note": "Affix включён по умолчанию; стили root уступают style. Indicator использует offset/client geometry. В Ant Design React 6.7.3 (bf7ab6fd4f786344d96bc8b818e14bdb09150522) при монтировании горизонтального Anchor с активной ссылкой ниже видимой области прокручивается вся страница. В Svelte показ ссылки меняет только scrollLeft панели, в том числе в RTL. Базовые link padding 4px/16px объявлены на действующем CSS root; проверяются горизонтальные/вертикальные и вложенные отступы, нулевой первый horizontal padding, native темы, RTL, экран 320px, focus/scroll/callbacks и indicator geometry."
         },
         {
           "id": "global-config",

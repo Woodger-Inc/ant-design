@@ -45,6 +45,7 @@
   const componentTheme = useComponentTheme('Anchor');
   // Spread props can reset the exposed ref. The runtime keeps its own DOM host.
   let host = $state<HTMLDivElement>();
+  let navigation = $state<HTMLDivElement>();
   let activeLink = $state<string | null>(null);
   let ink = $state<HTMLSpanElement>();
   let runtime = $state.raw<ReturnType<typeof createAnchorRuntime>>();
@@ -148,9 +149,9 @@
       activeLink, direction, registrations, getCurrentAnchor, classes, slots, componentPrefix,
       className, rootClassName, config.anchor?.class
     ];
-    const root = host;
+    const viewport = navigation;
     const indicator = ink;
-    if (!root || !indicator) {
+    if (!viewport || !indicator) {
       return;
     }
     let active = true;
@@ -159,7 +160,7 @@
       if (!active) {
         return;
       }
-      const link = root.querySelector<HTMLElement>('[data-ant-anchor-title-active]');
+      const link = viewport.querySelector<HTMLElement>('[data-ant-anchor-title-active]');
       if (!link) {
         return;
       }
@@ -169,8 +170,9 @@
       indicator.style.height = direction === 'horizontal' ? '' : `${link.clientHeight}px`;
       indicator.style.left = direction === 'horizontal' ? `${link.offsetLeft}px` : '';
       indicator.style.width = direction === 'horizontal' ? `${link.clientWidth}px` : '';
-      if (direction === 'horizontal')
-        untrack(() => revealAnchorLink(link));
+      if (direction === 'horizontal') {
+        revealAnchorLink(viewport, link);
+      }
     });
 
     return () => {
@@ -214,7 +216,8 @@
       ).join(
         ';'
       )}>
-    <div class={[componentPrefix, !affix && !showInkInFixed && `${componentPrefix}-fixed`]}>
+    <div bind:this={navigation}
+      class={[componentPrefix, !affix && !showInkInFixed && `${componentPrefix}-fixed`]}>
       <span bind:this={ink} class={[
           `${componentPrefix}-ink`,
           classes.indicator,
