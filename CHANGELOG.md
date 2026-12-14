@@ -7,16 +7,32 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+## [0.2.4]
+
+### Added
+
+- Custom dictionaries can override accessible names for ColorPicker controls,
+  Image preview actions and InputNumber steppers through the optional
+  `ColorPicker`, `Image` and `InputNumber` fields of `AntDesignLocale`.
+
 ### Changed
 
 - Align with [Ant Design React 6.7.4](docs/reference/ant-design-porting/upgrade-6.7.4.md).
-  Refresh localized clear actions, InputOTP cell labels, Hindi, Indonesian
-  and Malay translations, and the versioned theme scope.
+  The generated theme class hash changes with the upstream version.
+- All 73 dictionaries include accessible names for InputOTP cells, ColorPicker
+  controls, Image preview actions, InputNumber steppers and Splitter buttons.
+  Clear labels and Hindi, Indonesian and Malay translations have also been updated.
+- Point the package metadata and README links to Woodger-Inc/antd.
 
 ### Fixed
 
+- Restore text contrast for Alert and status Tags in the default dark theme.
+- Horizontal Anchor reveals the active link without scrolling the page or
+  surrounding containers. Activating a link still scrolls to its section.
+- Collapsed Splitter panels keep their contents out of the tab order and
+  preserve input values when `destroyOnHidden={false}`.
 - LayoutSider collapses below 1920px at the `xxxl` breakpoint.
-- Manual Upload changes retain the original file path and modification time.
+- Manual Upload preserves `webkitRelativePath` and `lastModified` on `info.file`.
 - FormItem preserves descriptions on ColorPicker, Rate and Segmented when
   linking help, validation messages and extra content.
 - Transfer keeps the source on logical `left` and the target on logical `right`

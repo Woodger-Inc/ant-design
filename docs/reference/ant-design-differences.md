@@ -1,6 +1,6 @@
 # Intentional differences from Ant Design React
 
-This guide compares `@woodger/antd` with [Ant Design React 6.7.4](ant-design-porting/upstream.md).
+This guide compares `@woodger/antd` 0.2.4 with [Ant Design React 6.7.4](ant-design-porting/upstream.md).
 It explains the choices that affect application code, rendering and interaction.
 The [component catalog](components/readme.md) covers individual props and edge cases.
 The [coverage report](ant-design-porting/status.md) tracks missing features and partial matches

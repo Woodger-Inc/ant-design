@@ -4,9 +4,10 @@
 [Source comparison](https://github.com/ant-design/ant-design/compare/6.7.3...6.7.4) ·
 [Registry](registry.json) · [Previous update](upgrade-6.7.3.md)
 
-Applications keep the same named Svelte imports, props and dependencies.
+`@woodger/antd` 0.2.4 keeps the same named Svelte imports, props and dependencies.
 The upgrade changes four observable behaviors and refreshes the locale and
-theme data.
+theme data. Deploy server and client builds together so both use the same
+generated theme classes.
 
 ## Behavior
 
