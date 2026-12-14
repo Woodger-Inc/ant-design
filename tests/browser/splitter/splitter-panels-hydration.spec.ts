@@ -56,8 +56,8 @@ async function checkPanelHydration(page: Page, composed: boolean) {
     if (composed) {
       await expect(panel).toContainText('Panel 0: Alpha');
       await expect(target.locator('.ant-splitter-bar-dragger-icon')).toHaveText('0 Drag');
-      await expect(target.getByRole('button', { name: 'Toggle start panel' })).toHaveText('0 Fold');
-      await expect(target.getByRole('button', { name: 'Toggle end panel' })).toHaveText('0 Expand');
+      await expect(target.getByRole('button', { name: 'Переключить начальную панель' })).toHaveText('0 Fold');
+      await expect(target.getByRole('button', { name: 'Переключить конечную панель' })).toHaveText('0 Expand');
     }
   }
   finally {

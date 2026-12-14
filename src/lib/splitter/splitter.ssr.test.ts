@@ -31,7 +31,7 @@ describe('Splitter SSR', () => {
       destroyOnHidden: true,
       items: [
         { defaultSize: 0, children: 'Destroy me' },
-        { defaultSize: 0, destroyOnHidden: false, children: 'Retained' },
+        { defaultSize: '0%', destroyOnHidden: false, children: 'Retained' },
         { children: 'Expanded' }
       ],
       onResizeStart: value => events.push(value),
@@ -44,6 +44,8 @@ describe('Splitter SSR', () => {
     expect(body).toContain('Retained');
     expect(body).toContain('Expanded');
     expect(body).toContain('ant-splitter-panel-hidden');
+    expect(body.match(/<div\b[^>]*\binert\b[^>]*>/g)).toHaveLength(1);
+    expect(body).toMatch(/<div\b[^>]*\binert\b[^>]*>(?:<!--.*?-->)*Retained/);
     expect(events).toEqual([]);
   });
 

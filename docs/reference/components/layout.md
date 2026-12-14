@@ -82,9 +82,8 @@ Sider keeps that subscription while the owner updates other props.
 The listener is cleaned up when the breakpoint changes or the component
 unmounts, and late events are ignored. The thresholds come from
 `Sider.tsx`: `xs=479.98`, `sm=575.98`, `md=767.98`, `lg=991.98`,
-`xl=1199.98`, `xxl=1599.98`, and `xxxl=1839.98px`. The last value uses
-the source code, where it differs from the upstream documentation table
-(1920). SSR and the initial hydration render leave media queries unevaluated.
+`xl=1199.98`, `xxl=1599.98`, and `xxxl=1919.98px`.
+SSR and the initial hydration render leave media queries unevaluated.
 Manually expanding below the threshold persists until the next media change.
 `componentDisabled` leaves the navigation trigger enabled.
 

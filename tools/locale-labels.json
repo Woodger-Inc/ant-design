@@ -1,0 +1,2446 @@
+{
+  "ar_EG": {
+    "ColorPicker": {
+      "picker": "منتقي الألوان",
+      "clearColor": "مسح اللون",
+      "colorFormat": "تنسيق اللون",
+      "hexColor": "اللون بالنظام الست عشري",
+      "saturationAndBrightness": "التشبع والسطوع",
+      "hue": "تدرج اللون",
+      "alpha": "العتامة",
+      "gradientStop": "نقطة التدرج",
+      "red": "الأحمر",
+      "green": "الأخضر",
+      "blue": "الأزرق",
+      "saturation": "التشبع",
+      "brightness": "السطوع"
+    },
+    "Image": {
+      "preview": "معاينة الصورة",
+      "prev": "الصورة السابقة",
+      "next": "الصورة التالية",
+      "flipX": "انعكاس أفقي",
+      "flipY": "انعكاس عمودي",
+      "rotateLeft": "تدوير إلى اليسار",
+      "rotateRight": "تدوير إلى اليمين",
+      "zoomIn": "تكبير",
+      "zoomOut": "تصغير"
+    },
+    "InputNumber": {
+      "increase": "زيادة القيمة",
+      "decrease": "تقليل القيمة"
+    }
+  },
+  "az_AZ": {
+    "Input": {
+      "otpCell": "Simvol ${index} / ${total}"
+    },
+    "ColorPicker": {
+      "picker": "Rəng seçimi",
+      "clearColor": "Rəngi sil",
+      "colorFormat": "Rəng formatı",
+      "hexColor": "HEX rəngi",
+      "saturationAndBrightness": "Doyma və parlaqlıq",
+      "hue": "Rəng çaları",
+      "alpha": "Qeyri-şəffaflıq",
+      "gradientStop": "Qradiyent nöqtəsi",
+      "red": "Qırmızı",
+      "green": "Yaşıl",
+      "blue": "Mavi",
+      "saturation": "Doyma",
+      "brightness": "Parlaqlıq"
+    },
+    "Image": {
+      "preview": "Şəklə ön baxış",
+      "prev": "Əvvəlki şəkil",
+      "next": "Növbəti şəkil",
+      "flipX": "Üfüqi çevir",
+      "flipY": "Şaquli çevir",
+      "rotateLeft": "Sola döndər",
+      "rotateRight": "Sağa döndər",
+      "zoomIn": "Yaxınlaşdır",
+      "zoomOut": "Uzaqlaşdır"
+    },
+    "InputNumber": {
+      "increase": "Dəyəri artır",
+      "decrease": "Dəyəri azalt"
+    }
+  },
+  "bg_BG": {
+    "ColorPicker": {
+      "picker": "Избор на цвят",
+      "clearColor": "Изчистване на цвета",
+      "colorFormat": "Формат на цвета",
+      "hexColor": "Цвят в HEX",
+      "saturationAndBrightness": "Наситеност и яркост",
+      "hue": "Оттенък",
+      "alpha": "Непрозрачност",
+      "gradientStop": "Точка на градиента",
+      "red": "Червено",
+      "green": "Зелено",
+      "blue": "Синьо",
+      "saturation": "Наситеност",
+      "brightness": "Яркост"
+    },
+    "Image": {
+      "preview": "Преглед на изображението",
+      "prev": "Предишно изображение",
+      "next": "Следващо изображение",
+      "flipX": "Хоризонтално обръщане",
+      "flipY": "Вертикално обръщане",
+      "rotateLeft": "Завъртане наляво",
+      "rotateRight": "Завъртане надясно",
+      "zoomIn": "Увеличаване",
+      "zoomOut": "Намаляване"
+    },
+    "InputNumber": {
+      "increase": "Увеличаване на стойността",
+      "decrease": "Намаляване на стойността"
+    }
+  },
+  "bn_BD": {
+    "ColorPicker": {
+      "picker": "রং নির্বাচন",
+      "clearColor": "রং মুছুন",
+      "colorFormat": "রঙের বিন্যাস",
+      "hexColor": "হেক্স রং",
+      "saturationAndBrightness": "সম্পৃক্তি ও উজ্জ্বলতা",
+      "hue": "রঙের আভা",
+      "alpha": "অস্বচ্ছতা",
+      "gradientStop": "গ্রেডিয়েন্ট বিন্দু",
+      "red": "লাল",
+      "green": "সবুজ",
+      "blue": "নীল",
+      "saturation": "সম্পৃক্তি",
+      "brightness": "উজ্জ্বলতা"
+    },
+    "Image": {
+      "preview": "ছবির পূর্বরূপ",
+      "prev": "আগের ছবি",
+      "next": "পরের ছবি",
+      "flipX": "অনুভূমিকভাবে উল্টান",
+      "flipY": "উল্লম্বভাবে উল্টান",
+      "rotateLeft": "বাঁ দিকে ঘোরান",
+      "rotateRight": "ডান দিকে ঘোরান",
+      "zoomIn": "বড় করুন",
+      "zoomOut": "ছোট করুন"
+    },
+    "InputNumber": {
+      "increase": "মান বাড়ান",
+      "decrease": "মান কমান"
+    }
+  },
+  "by_BY": {
+    "ColorPicker": {
+      "picker": "Выбар колеру",
+      "clearColor": "Ачысціць колер",
+      "colorFormat": "Фармат колеру",
+      "hexColor": "Колер у фармаце HEX",
+      "saturationAndBrightness": "Насычанасць і яркасць",
+      "hue": "Адценне",
+      "alpha": "Непразрыстасць",
+      "gradientStop": "Кропка градыенту",
+      "red": "Чырвоны",
+      "green": "Зялёны",
+      "blue": "Сіні",
+      "saturation": "Насычанасць",
+      "brightness": "Яркасць"
+    },
+    "Image": {
+      "preview": "Папярэдні прагляд выявы",
+      "prev": "Папярэдняя выява",
+      "next": "Наступная выява",
+      "flipX": "Адлюстраваць па гарызанталі",
+      "flipY": "Адлюстраваць па вертыкалі",
+      "rotateLeft": "Павярнуць улева",
+      "rotateRight": "Павярнуць управа",
+      "zoomIn": "Павялічыць",
+      "zoomOut": "Паменшыць"
+    },
+    "InputNumber": {
+      "increase": "Павялічыць значэнне",
+      "decrease": "Паменшыць значэнне"
+    }
+  },
+  "ca_ES": {
+    "ColorPicker": {
+      "picker": "Selector de color",
+      "clearColor": "Esborra el color",
+      "colorFormat": "Format del color",
+      "hexColor": "Color hexadecimal",
+      "saturationAndBrightness": "Saturació i brillantor",
+      "hue": "To",
+      "alpha": "Opacitat",
+      "gradientStop": "Punt del degradat",
+      "red": "Vermell",
+      "green": "Verd",
+      "blue": "Blau",
+      "saturation": "Saturació",
+      "brightness": "Brillantor"
+    },
+    "Image": {
+      "preview": "Previsualització de la imatge",
+      "prev": "Imatge anterior",
+      "next": "Imatge següent",
+      "flipX": "Capgira horitzontalment",
+      "flipY": "Capgira verticalment",
+      "rotateLeft": "Gira a l’esquerra",
+      "rotateRight": "Gira a la dreta",
+      "zoomIn": "Amplia",
+      "zoomOut": "Redueix"
+    },
+    "InputNumber": {
+      "increase": "Augmenta el valor",
+      "decrease": "Disminueix el valor"
+    }
+  },
+  "cs_CZ": {
+    "ColorPicker": {
+      "picker": "Výběr barvy",
+      "clearColor": "Vymazat barvu",
+      "colorFormat": "Formát barvy",
+      "hexColor": "Hexadecimální barva",
+      "saturationAndBrightness": "Sytost a jas",
+      "hue": "Odstín",
+      "alpha": "Krytí",
+      "gradientStop": "Bod přechodu",
+      "red": "Červená",
+      "green": "Zelená",
+      "blue": "Modrá",
+      "saturation": "Sytost",
+      "brightness": "Jas"
+    },
+    "Image": {
+      "preview": "Náhled obrázku",
+      "prev": "Předchozí obrázek",
+      "next": "Další obrázek",
+      "flipX": "Převrátit vodorovně",
+      "flipY": "Převrátit svisle",
+      "rotateLeft": "Otočit doleva",
+      "rotateRight": "Otočit doprava",
+      "zoomIn": "Přiblížit",
+      "zoomOut": "Oddálit"
+    },
+    "InputNumber": {
+      "increase": "Zvýšit hodnotu",
+      "decrease": "Snížit hodnotu"
+    }
+  },
+  "da_DK": {
+    "ColorPicker": {
+      "picker": "Farvevælger",
+      "clearColor": "Ryd farve",
+      "colorFormat": "Farveformat",
+      "hexColor": "Hex-farve",
+      "saturationAndBrightness": "Mætning og lysstyrke",
+      "hue": "Farvetone",
+      "alpha": "Opacitet",
+      "gradientStop": "Farvestop i graduering",
+      "red": "Rød",
+      "green": "Grøn",
+      "blue": "Blå",
+      "saturation": "Mætning",
+      "brightness": "Lysstyrke"
+    },
+    "Image": {
+      "preview": "Forhåndsvisning af billede",
+      "prev": "Forrige billede",
+      "next": "Næste billede",
+      "flipX": "Spejlvend vandret",
+      "flipY": "Spejlvend lodret",
+      "rotateLeft": "Drej til venstre",
+      "rotateRight": "Drej til højre",
+      "zoomIn": "Zoom ind",
+      "zoomOut": "Zoom ud"
+    },
+    "InputNumber": {
+      "increase": "Forøg værdi",
+      "decrease": "Formindsk værdi"
+    }
+  },
+  "de_DE": {
+    "ColorPicker": {
+      "picker": "Farbauswahl",
+      "clearColor": "Farbe löschen",
+      "colorFormat": "Farbformat",
+      "hexColor": "Hexadezimale Farbe",
+      "saturationAndBrightness": "Sättigung und Helligkeit",
+      "hue": "Farbton",
+      "alpha": "Deckkraft",
+      "gradientStop": "Verlaufspunkt",
+      "red": "Rot",
+      "green": "Grün",
+      "blue": "Blau",
+      "saturation": "Sättigung",
+      "brightness": "Helligkeit"
+    },
+    "Image": {
+      "preview": "Bildvorschau",
+      "prev": "Vorheriges Bild",
+      "next": "Nächstes Bild",
+      "flipX": "Horizontal spiegeln",
+      "flipY": "Vertikal spiegeln",
+      "rotateLeft": "Nach links drehen",
+      "rotateRight": "Nach rechts drehen",
+      "zoomIn": "Vergrößern",
+      "zoomOut": "Verkleinern"
+    },
+    "InputNumber": {
+      "increase": "Wert erhöhen",
+      "decrease": "Wert verringern"
+    }
+  },
+  "el_GR": {
+    "ColorPicker": {
+      "picker": "Επιλογή χρώματος",
+      "clearColor": "Απαλοιφή χρώματος",
+      "colorFormat": "Μορφή χρώματος",
+      "hexColor": "Δεκαεξαδικό χρώμα",
+      "saturationAndBrightness": "Κορεσμός και φωτεινότητα",
+      "hue": "Απόχρωση",
+      "alpha": "Αδιαφάνεια",
+      "gradientStop": "Σημείο διαβάθμισης",
+      "red": "Κόκκινο",
+      "green": "Πράσινο",
+      "blue": "Μπλε",
+      "saturation": "Κορεσμός",
+      "brightness": "Φωτεινότητα"
+    },
+    "Image": {
+      "preview": "Προεπισκόπηση εικόνας",
+      "prev": "Προηγούμενη εικόνα",
+      "next": "Επόμενη εικόνα",
+      "flipX": "Οριζόντια αναστροφή",
+      "flipY": "Κατακόρυφη αναστροφή",
+      "rotateLeft": "Περιστροφή αριστερά",
+      "rotateRight": "Περιστροφή δεξιά",
+      "zoomIn": "Μεγέθυνση",
+      "zoomOut": "Σμίκρυνση"
+    },
+    "InputNumber": {
+      "increase": "Αύξηση τιμής",
+      "decrease": "Μείωση τιμής"
+    }
+  },
+  "en_GB": {
+    "ColorPicker": {
+      "picker": "Color picker",
+      "clearColor": "Clear color",
+      "colorFormat": "Color format",
+      "hexColor": "Hex color",
+      "saturationAndBrightness": "Saturation and brightness",
+      "hue": "Hue",
+      "alpha": "Alpha",
+      "gradientStop": "Gradient stop",
+      "red": "Red",
+      "green": "Green",
+      "blue": "Blue",
+      "saturation": "Saturation",
+      "brightness": "Brightness"
+    },
+    "Image": {
+      "preview": "Image preview",
+      "prev": "Previous image",
+      "next": "Next image",
+      "flipX": "Flip horizontally",
+      "flipY": "Flip vertically",
+      "rotateLeft": "Rotate left",
+      "rotateRight": "Rotate right",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out"
+    },
+    "InputNumber": {
+      "increase": "Increase value",
+      "decrease": "Decrease value"
+    }
+  },
+  "en_US": {
+    "ColorPicker": {
+      "picker": "Color picker",
+      "clearColor": "Clear color",
+      "colorFormat": "Color format",
+      "hexColor": "Hex color",
+      "saturationAndBrightness": "Saturation and brightness",
+      "hue": "Hue",
+      "alpha": "Alpha",
+      "gradientStop": "Gradient stop",
+      "red": "Red",
+      "green": "Green",
+      "blue": "Blue",
+      "saturation": "Saturation",
+      "brightness": "Brightness"
+    },
+    "Image": {
+      "preview": "Image preview",
+      "prev": "Previous image",
+      "next": "Next image",
+      "flipX": "Flip horizontally",
+      "flipY": "Flip vertically",
+      "rotateLeft": "Rotate left",
+      "rotateRight": "Rotate right",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out"
+    },
+    "InputNumber": {
+      "increase": "Increase value",
+      "decrease": "Decrease value"
+    }
+  },
+  "es_ES": {
+    "ColorPicker": {
+      "picker": "Selector de color",
+      "clearColor": "Borrar color",
+      "colorFormat": "Formato de color",
+      "hexColor": "Color hexadecimal",
+      "saturationAndBrightness": "Saturación y brillo",
+      "hue": "Tono",
+      "alpha": "Opacidad",
+      "gradientStop": "Punto del degradado",
+      "red": "Rojo",
+      "green": "Verde",
+      "blue": "Azul",
+      "saturation": "Saturación",
+      "brightness": "Brillo"
+    },
+    "Image": {
+      "preview": "Vista previa de la imagen",
+      "prev": "Imagen anterior",
+      "next": "Imagen siguiente",
+      "flipX": "Voltear horizontalmente",
+      "flipY": "Voltear verticalmente",
+      "rotateLeft": "Girar a la izquierda",
+      "rotateRight": "Girar a la derecha",
+      "zoomIn": "Ampliar",
+      "zoomOut": "Reducir"
+    },
+    "InputNumber": {
+      "increase": "Aumentar valor",
+      "decrease": "Disminuir valor"
+    }
+  },
+  "es_US": {
+    "ColorPicker": {
+      "picker": "Selector de color",
+      "clearColor": "Borrar color",
+      "colorFormat": "Formato de color",
+      "hexColor": "Color hexadecimal",
+      "saturationAndBrightness": "Saturación y brillo",
+      "hue": "Tono",
+      "alpha": "Opacidad",
+      "gradientStop": "Punto del degradado",
+      "red": "Rojo",
+      "green": "Verde",
+      "blue": "Azul",
+      "saturation": "Saturación",
+      "brightness": "Brillo"
+    },
+    "Image": {
+      "preview": "Vista previa de la imagen",
+      "prev": "Imagen anterior",
+      "next": "Imagen siguiente",
+      "flipX": "Voltear horizontalmente",
+      "flipY": "Voltear verticalmente",
+      "rotateLeft": "Girar a la izquierda",
+      "rotateRight": "Girar a la derecha",
+      "zoomIn": "Ampliar",
+      "zoomOut": "Reducir"
+    },
+    "InputNumber": {
+      "increase": "Aumentar valor",
+      "decrease": "Disminuir valor"
+    }
+  },
+  "et_EE": {
+    "Input": {
+      "otpCell": "Märk ${index}, kokku ${total}"
+    },
+    "ColorPicker": {
+      "picker": "Värvivalija",
+      "clearColor": "Eemalda värv",
+      "colorFormat": "Värvivorming",
+      "hexColor": "Kuueteistkümnendvärv",
+      "saturationAndBrightness": "Küllastus ja heledus",
+      "hue": "Värvitoon",
+      "alpha": "Läbipaistmatus",
+      "gradientStop": "Ülemineku värvipunkt",
+      "red": "Punane",
+      "green": "Roheline",
+      "blue": "Sinine",
+      "saturation": "Küllastus",
+      "brightness": "Heledus"
+    },
+    "Image": {
+      "preview": "Pildi eelvaade",
+      "prev": "Eelmine pilt",
+      "next": "Järgmine pilt",
+      "flipX": "Peegelda horisontaalselt",
+      "flipY": "Peegelda vertikaalselt",
+      "rotateLeft": "Pööra vasakule",
+      "rotateRight": "Pööra paremale",
+      "zoomIn": "Suurenda",
+      "zoomOut": "Vähenda"
+    },
+    "InputNumber": {
+      "increase": "Suurenda väärtust",
+      "decrease": "Vähenda väärtust"
+    }
+  },
+  "eu_ES": {
+    "Input": {
+      "otpCell": "${total} karakteretik ${index}.a"
+    },
+    "ColorPicker": {
+      "picker": "Kolore-hautatzailea",
+      "clearColor": "Garbitu kolorea",
+      "colorFormat": "Kolore-formatua",
+      "hexColor": "Kolore hamaseitarra",
+      "saturationAndBrightness": "Saturazioa eta distira",
+      "hue": "Tonua",
+      "alpha": "Opakutasuna",
+      "gradientStop": "Gradientearen puntua",
+      "red": "Gorria",
+      "green": "Berdea",
+      "blue": "Urdina",
+      "saturation": "Saturazioa",
+      "brightness": "Distira"
+    },
+    "Image": {
+      "preview": "Irudiaren aurrebista",
+      "prev": "Aurreko irudia",
+      "next": "Hurrengo irudia",
+      "flipX": "Irauli horizontalki",
+      "flipY": "Irauli bertikalki",
+      "rotateLeft": "Biratu ezkerrera",
+      "rotateRight": "Biratu eskuinera",
+      "zoomIn": "Handiagotu",
+      "zoomOut": "Txikiagotu"
+    },
+    "InputNumber": {
+      "increase": "Handitu balioa",
+      "decrease": "Txikitu balioa"
+    }
+  },
+  "fa_IR": {
+    "ColorPicker": {
+      "picker": "انتخابگر رنگ",
+      "clearColor": "پاک کردن رنگ",
+      "colorFormat": "قالب رنگ",
+      "hexColor": "رنگ هگزادسیمال",
+      "saturationAndBrightness": "اشباع و روشنایی",
+      "hue": "فام",
+      "alpha": "کدری",
+      "gradientStop": "نقطهٔ گرادیان",
+      "red": "قرمز",
+      "green": "سبز",
+      "blue": "آبی",
+      "saturation": "اشباع",
+      "brightness": "روشنایی"
+    },
+    "Image": {
+      "preview": "پیش‌نمایش تصویر",
+      "prev": "تصویر قبلی",
+      "next": "تصویر بعدی",
+      "flipX": "وارونه‌سازی افقی",
+      "flipY": "وارونه‌سازی عمودی",
+      "rotateLeft": "چرخش به چپ",
+      "rotateRight": "چرخش به راست",
+      "zoomIn": "بزرگ‌نمایی",
+      "zoomOut": "کوچک‌نمایی"
+    },
+    "InputNumber": {
+      "increase": "افزایش مقدار",
+      "decrease": "کاهش مقدار"
+    }
+  },
+  "fi_FI": {
+    "Input": {
+      "otpCell": "Merkki ${index} / ${total}"
+    },
+    "ColorPicker": {
+      "picker": "Värinvalitsin",
+      "clearColor": "Tyhjennä väri",
+      "colorFormat": "Värimuoto",
+      "hexColor": "Heksadesimaaliväri",
+      "saturationAndBrightness": "Kylläisyys ja kirkkaus",
+      "hue": "Sävy",
+      "alpha": "Peittävyys",
+      "gradientStop": "Liukuvärin piste",
+      "red": "Punainen",
+      "green": "Vihreä",
+      "blue": "Sininen",
+      "saturation": "Kylläisyys",
+      "brightness": "Kirkkaus"
+    },
+    "Image": {
+      "preview": "Kuvan esikatselu",
+      "prev": "Edellinen kuva",
+      "next": "Seuraava kuva",
+      "flipX": "Peilaa vaakasuunnassa",
+      "flipY": "Peilaa pystysuunnassa",
+      "rotateLeft": "Kierrä vasemmalle",
+      "rotateRight": "Kierrä oikealle",
+      "zoomIn": "Lähennä",
+      "zoomOut": "Loitonna"
+    },
+    "InputNumber": {
+      "increase": "Suurenna arvoa",
+      "decrease": "Pienennä arvoa"
+    }
+  },
+  "fr_BE": {
+    "ColorPicker": {
+      "picker": "Sélecteur de couleur",
+      "clearColor": "Effacer la couleur",
+      "colorFormat": "Format de couleur",
+      "hexColor": "Couleur hexadécimale",
+      "saturationAndBrightness": "Saturation et luminosité",
+      "hue": "Teinte",
+      "alpha": "Opacité",
+      "gradientStop": "Point de dégradé",
+      "red": "Rouge",
+      "green": "Vert",
+      "blue": "Bleu",
+      "saturation": "Saturation",
+      "brightness": "Luminosité"
+    },
+    "Image": {
+      "preview": "Aperçu de l’image",
+      "prev": "Image précédente",
+      "next": "Image suivante",
+      "flipX": "Retourner horizontalement",
+      "flipY": "Retourner verticalement",
+      "rotateLeft": "Pivoter à gauche",
+      "rotateRight": "Pivoter à droite",
+      "zoomIn": "Zoom avant",
+      "zoomOut": "Zoom arrière"
+    },
+    "InputNumber": {
+      "increase": "Augmenter la valeur",
+      "decrease": "Diminuer la valeur"
+    }
+  },
+  "fr_CA": {
+    "ColorPicker": {
+      "picker": "Sélecteur de couleur",
+      "clearColor": "Effacer la couleur",
+      "colorFormat": "Format de couleur",
+      "hexColor": "Couleur hexadécimale",
+      "saturationAndBrightness": "Saturation et luminosité",
+      "hue": "Teinte",
+      "alpha": "Opacité",
+      "gradientStop": "Point de dégradé",
+      "red": "Rouge",
+      "green": "Vert",
+      "blue": "Bleu",
+      "saturation": "Saturation",
+      "brightness": "Luminosité"
+    },
+    "Image": {
+      "preview": "Aperçu de l’image",
+      "prev": "Image précédente",
+      "next": "Image suivante",
+      "flipX": "Retourner horizontalement",
+      "flipY": "Retourner verticalement",
+      "rotateLeft": "Pivoter à gauche",
+      "rotateRight": "Pivoter à droite",
+      "zoomIn": "Zoom avant",
+      "zoomOut": "Zoom arrière"
+    },
+    "InputNumber": {
+      "increase": "Augmenter la valeur",
+      "decrease": "Diminuer la valeur"
+    }
+  },
+  "fr_FR": {
+    "ColorPicker": {
+      "picker": "Sélecteur de couleur",
+      "clearColor": "Effacer la couleur",
+      "colorFormat": "Format de couleur",
+      "hexColor": "Couleur hexadécimale",
+      "saturationAndBrightness": "Saturation et luminosité",
+      "hue": "Teinte",
+      "alpha": "Opacité",
+      "gradientStop": "Point de dégradé",
+      "red": "Rouge",
+      "green": "Vert",
+      "blue": "Bleu",
+      "saturation": "Saturation",
+      "brightness": "Luminosité"
+    },
+    "Image": {
+      "preview": "Aperçu de l’image",
+      "prev": "Image précédente",
+      "next": "Image suivante",
+      "flipX": "Retourner horizontalement",
+      "flipY": "Retourner verticalement",
+      "rotateLeft": "Pivoter à gauche",
+      "rotateRight": "Pivoter à droite",
+      "zoomIn": "Zoom avant",
+      "zoomOut": "Zoom arrière"
+    },
+    "InputNumber": {
+      "increase": "Augmenter la valeur",
+      "decrease": "Diminuer la valeur"
+    }
+  },
+  "ga_IE": {
+    "Input": {
+      "otpCell": "Carachtar ${index} as ${total}"
+    },
+    "ColorPicker": {
+      "picker": "Roghnóir dathanna",
+      "clearColor": "Glan an dath",
+      "colorFormat": "Formáid an datha",
+      "hexColor": "Dath heicsidheachúlach",
+      "saturationAndBrightness": "Sáithiú agus gile",
+      "hue": "Lí",
+      "alpha": "Teimhneacht",
+      "gradientStop": "Pointe grádáin",
+      "red": "Dearg",
+      "green": "Glas",
+      "blue": "Gorm",
+      "saturation": "Sáithiú",
+      "brightness": "Gile"
+    },
+    "Image": {
+      "preview": "Réamhamharc ar an íomhá",
+      "prev": "An íomhá roimhe seo",
+      "next": "An chéad íomhá eile",
+      "flipX": "Smeach go cothrománach",
+      "flipY": "Smeach go hingearach",
+      "rotateLeft": "Rothlaigh ar chlé",
+      "rotateRight": "Rothlaigh ar dheis",
+      "zoomIn": "Zúmáil isteach",
+      "zoomOut": "Zúmáil amach"
+    },
+    "InputNumber": {
+      "increase": "Méadaigh an luach",
+      "decrease": "Laghdaigh an luach"
+    }
+  },
+  "gl_ES": {
+    "ColorPicker": {
+      "picker": "Selector de cor",
+      "clearColor": "Borrar a cor",
+      "colorFormat": "Formato da cor",
+      "hexColor": "Cor hexadecimal",
+      "saturationAndBrightness": "Saturación e brillo",
+      "hue": "Ton",
+      "alpha": "Opacidade",
+      "gradientStop": "Punto do degradado",
+      "red": "Vermello",
+      "green": "Verde",
+      "blue": "Azul",
+      "saturation": "Saturación",
+      "brightness": "Brillo"
+    },
+    "Image": {
+      "preview": "Vista previa da imaxe",
+      "prev": "Imaxe anterior",
+      "next": "Imaxe seguinte",
+      "flipX": "Voltear horizontalmente",
+      "flipY": "Voltear verticalmente",
+      "rotateLeft": "Xirar á esquerda",
+      "rotateRight": "Xirar á dereita",
+      "zoomIn": "Ampliar",
+      "zoomOut": "Reducir"
+    },
+    "InputNumber": {
+      "increase": "Aumentar o valor",
+      "decrease": "Diminuír o valor"
+    }
+  },
+  "he_IL": {
+    "ColorPicker": {
+      "picker": "בחירת צבע",
+      "clearColor": "ניקוי הצבע",
+      "colorFormat": "תבנית צבע",
+      "hexColor": "צבע הקסדצימלי",
+      "saturationAndBrightness": "רוויה ובהירות",
+      "hue": "גוון",
+      "alpha": "אטימות",
+      "gradientStop": "נקודה במעבר הצבע",
+      "red": "אדום",
+      "green": "ירוק",
+      "blue": "כחול",
+      "saturation": "רוויה",
+      "brightness": "בהירות"
+    },
+    "Image": {
+      "preview": "תצוגה מקדימה של תמונה",
+      "prev": "התמונה הקודמת",
+      "next": "התמונה הבאה",
+      "flipX": "היפוך אופקי",
+      "flipY": "היפוך אנכי",
+      "rotateLeft": "סיבוב שמאלה",
+      "rotateRight": "סיבוב ימינה",
+      "zoomIn": "הגדלה",
+      "zoomOut": "הקטנה"
+    },
+    "InputNumber": {
+      "increase": "הגדלת הערך",
+      "decrease": "הקטנת הערך"
+    }
+  },
+  "hi_IN": {
+    "Input": {
+      "otpCell": "${total} में से अक्षर ${index}"
+    },
+    "ColorPicker": {
+      "picker": "रंग चयनकर्ता",
+      "clearColor": "रंग हटाएँ",
+      "colorFormat": "रंग का प्रारूप",
+      "hexColor": "हेक्स रंग",
+      "saturationAndBrightness": "संतृप्ति और चमक",
+      "hue": "रंगत",
+      "alpha": "अपारदर्शिता",
+      "gradientStop": "ग्रेडिएंट बिंदु",
+      "red": "लाल",
+      "green": "हरा",
+      "blue": "नीला",
+      "saturation": "संतृप्ति",
+      "brightness": "चमक"
+    },
+    "Image": {
+      "preview": "चित्र का पूर्वावलोकन",
+      "prev": "पिछला चित्र",
+      "next": "अगला चित्र",
+      "flipX": "क्षैतिज रूप से पलटें",
+      "flipY": "लंबवत पलटें",
+      "rotateLeft": "बाएँ घुमाएँ",
+      "rotateRight": "दाएँ घुमाएँ",
+      "zoomIn": "ज़ूम इन करें",
+      "zoomOut": "ज़ूम आउट करें"
+    },
+    "InputNumber": {
+      "increase": "मान बढ़ाएँ",
+      "decrease": "मान घटाएँ"
+    }
+  },
+  "hr_HR": {
+    "ColorPicker": {
+      "picker": "Odabir boje",
+      "clearColor": "Ukloni boju",
+      "colorFormat": "Format boje",
+      "hexColor": "Heksadekadska boja",
+      "saturationAndBrightness": "Zasićenost i svjetlina",
+      "hue": "Nijansa",
+      "alpha": "Neprozirnost",
+      "gradientStop": "Točka gradijenta",
+      "red": "Crvena",
+      "green": "Zelena",
+      "blue": "Plava",
+      "saturation": "Zasićenost",
+      "brightness": "Svjetlina"
+    },
+    "Image": {
+      "preview": "Pretpregled slike",
+      "prev": "Prethodna slika",
+      "next": "Sljedeća slika",
+      "flipX": "Zrcali vodoravno",
+      "flipY": "Zrcali okomito",
+      "rotateLeft": "Zakreni ulijevo",
+      "rotateRight": "Zakreni udesno",
+      "zoomIn": "Povećaj",
+      "zoomOut": "Smanji"
+    },
+    "InputNumber": {
+      "increase": "Povećaj vrijednost",
+      "decrease": "Smanji vrijednost"
+    }
+  },
+  "hu_HU": {
+    "ColorPicker": {
+      "picker": "Színválasztó",
+      "clearColor": "Szín törlése",
+      "colorFormat": "Színformátum",
+      "hexColor": "Hexadecimális szín",
+      "saturationAndBrightness": "Telítettség és fényerő",
+      "hue": "Árnyalat",
+      "alpha": "Fedettség",
+      "gradientStop": "Színátmenet vezérlőpontja",
+      "red": "Piros",
+      "green": "Zöld",
+      "blue": "Kék",
+      "saturation": "Telítettség",
+      "brightness": "Fényerő"
+    },
+    "Image": {
+      "preview": "Kép előnézete",
+      "prev": "Előző kép",
+      "next": "Következő kép",
+      "flipX": "Vízszintes tükrözés",
+      "flipY": "Függőleges tükrözés",
+      "rotateLeft": "Forgatás balra",
+      "rotateRight": "Forgatás jobbra",
+      "zoomIn": "Nagyítás",
+      "zoomOut": "Kicsinyítés"
+    },
+    "InputNumber": {
+      "increase": "Érték növelése",
+      "decrease": "Érték csökkentése"
+    }
+  },
+  "hy_AM": {
+    "Input": {
+      "otpCell": "Նիշ ${index}՝ ${total}-ից"
+    },
+    "ColorPicker": {
+      "picker": "Գույնի ընտրություն",
+      "clearColor": "Մաքրել գույնը",
+      "colorFormat": "Գույնի ձևաչափ",
+      "hexColor": "Տասնվեցական գույն",
+      "saturationAndBrightness": "Հագեցվածություն և պայծառություն",
+      "hue": "Երանգ",
+      "alpha": "Անթափանցիկություն",
+      "gradientStop": "Գունանցման կետ",
+      "red": "Կարմիր",
+      "green": "Կանաչ",
+      "blue": "Կապույտ",
+      "saturation": "Հագեցվածություն",
+      "brightness": "Պայծառություն"
+    },
+    "Image": {
+      "preview": "Պատկերի նախադիտում",
+      "prev": "Նախորդ պատկեր",
+      "next": "Հաջորդ պատկեր",
+      "flipX": "Շրջել հորիզոնական",
+      "flipY": "Շրջել ուղղահայաց",
+      "rotateLeft": "Պտտել ձախ",
+      "rotateRight": "Պտտել աջ",
+      "zoomIn": "Խոշորացնել",
+      "zoomOut": "Փոքրացնել"
+    },
+    "InputNumber": {
+      "increase": "Մեծացնել արժեքը",
+      "decrease": "Փոքրացնել արժեքը"
+    },
+    "DatePicker": {
+      "lang": {
+        "hourSelect": "Ընտրեք ժամը",
+        "minuteSelect": "Ընտրեք րոպեն",
+        "secondSelect": "Ընտրեք վայրկյանը",
+        "millisecondSelect": "Ընտրեք միլիվայրկյանը",
+        "meridiemSelect": "Ընտրեք օրվա կեսը"
+      }
+    }
+  },
+  "id_ID": {
+    "ColorPicker": {
+      "picker": "Pemilih warna",
+      "clearColor": "Hapus warna",
+      "colorFormat": "Format warna",
+      "hexColor": "Warna heksadesimal",
+      "saturationAndBrightness": "Saturasi dan kecerahan",
+      "hue": "Rona",
+      "alpha": "Opasitas",
+      "gradientStop": "Titik gradasi",
+      "red": "Merah",
+      "green": "Hijau",
+      "blue": "Biru",
+      "saturation": "Saturasi",
+      "brightness": "Kecerahan"
+    },
+    "Image": {
+      "preview": "Pratinjau gambar",
+      "prev": "Gambar sebelumnya",
+      "next": "Gambar berikutnya",
+      "flipX": "Balik horizontal",
+      "flipY": "Balik vertikal",
+      "rotateLeft": "Putar ke kiri",
+      "rotateRight": "Putar ke kanan",
+      "zoomIn": "Perbesar",
+      "zoomOut": "Perkecil"
+    },
+    "InputNumber": {
+      "increase": "Tambah nilai",
+      "decrease": "Kurangi nilai"
+    }
+  },
+  "is_IS": {
+    "Input": {
+      "otpCell": "Stafur ${index} af ${total}"
+    },
+    "ColorPicker": {
+      "picker": "Litaval",
+      "clearColor": "Hreinsa lit",
+      "colorFormat": "Litasnið",
+      "hexColor": "Litur í sextándakerfi",
+      "saturationAndBrightness": "Mettun og birta",
+      "hue": "Litblær",
+      "alpha": "Ógegnsæi",
+      "gradientStop": "Punktur í litstigli",
+      "red": "Rauður",
+      "green": "Grænn",
+      "blue": "Blár",
+      "saturation": "Mettun",
+      "brightness": "Birta"
+    },
+    "Image": {
+      "preview": "Forskoðun myndar",
+      "prev": "Fyrri mynd",
+      "next": "Næsta mynd",
+      "flipX": "Spegla lárétt",
+      "flipY": "Spegla lóðrétt",
+      "rotateLeft": "Snúa til vinstri",
+      "rotateRight": "Snúa til hægri",
+      "zoomIn": "Stækka",
+      "zoomOut": "Minnka"
+    },
+    "InputNumber": {
+      "increase": "Hækka gildi",
+      "decrease": "Lækka gildi"
+    }
+  },
+  "it_IT": {
+    "ColorPicker": {
+      "picker": "Selettore colore",
+      "clearColor": "Cancella colore",
+      "colorFormat": "Formato colore",
+      "hexColor": "Colore esadecimale",
+      "saturationAndBrightness": "Saturazione e luminosità",
+      "hue": "Tonalità",
+      "alpha": "Opacità",
+      "gradientStop": "Punto della sfumatura",
+      "red": "Rosso",
+      "green": "Verde",
+      "blue": "Blu",
+      "saturation": "Saturazione",
+      "brightness": "Luminosità"
+    },
+    "Image": {
+      "preview": "Anteprima immagine",
+      "prev": "Immagine precedente",
+      "next": "Immagine successiva",
+      "flipX": "Capovolgi orizzontalmente",
+      "flipY": "Capovolgi verticalmente",
+      "rotateLeft": "Ruota a sinistra",
+      "rotateRight": "Ruota a destra",
+      "zoomIn": "Ingrandisci",
+      "zoomOut": "Riduci"
+    },
+    "InputNumber": {
+      "increase": "Aumenta valore",
+      "decrease": "Diminuisci valore"
+    }
+  },
+  "ja_JP": {
+    "ColorPicker": {
+      "picker": "カラーピッカー",
+      "clearColor": "色をクリア",
+      "colorFormat": "色の形式",
+      "hexColor": "16進数のカラーコード",
+      "saturationAndBrightness": "彩度と明度",
+      "hue": "色相",
+      "alpha": "不透明度",
+      "gradientStop": "グラデーションの分岐点",
+      "red": "赤",
+      "green": "緑",
+      "blue": "青",
+      "saturation": "彩度",
+      "brightness": "明度"
+    },
+    "Image": {
+      "preview": "画像のプレビュー",
+      "prev": "前の画像",
+      "next": "次の画像",
+      "flipX": "左右反転",
+      "flipY": "上下反転",
+      "rotateLeft": "左に回転",
+      "rotateRight": "右に回転",
+      "zoomIn": "拡大",
+      "zoomOut": "縮小"
+    },
+    "InputNumber": {
+      "increase": "値を増やす",
+      "decrease": "値を減らす"
+    }
+  },
+  "ka_GE": {
+    "Input": {
+      "otpCell": "სიმბოლო ${index}, სულ ${total}"
+    },
+    "ColorPicker": {
+      "picker": "ფერის არჩევა",
+      "clearColor": "ფერის გასუფთავება",
+      "colorFormat": "ფერის ფორმატი",
+      "hexColor": "თექვსმეტობითი ფერი",
+      "saturationAndBrightness": "გაჯერება და სიკაშკაშე",
+      "hue": "შეფერილობა",
+      "alpha": "გაუმჭვირვალობა",
+      "gradientStop": "გრადიენტის წერტილი",
+      "red": "წითელი",
+      "green": "მწვანე",
+      "blue": "ლურჯი",
+      "saturation": "გაჯერება",
+      "brightness": "სიკაშკაშე"
+    },
+    "Image": {
+      "preview": "სურათის წინასწარი ნახვა",
+      "prev": "წინა სურათი",
+      "next": "შემდეგი სურათი",
+      "flipX": "ჰორიზონტალურად არეკვლა",
+      "flipY": "ვერტიკალურად არეკვლა",
+      "rotateLeft": "მარცხნივ მობრუნება",
+      "rotateRight": "მარჯვნივ მობრუნება",
+      "zoomIn": "გადიდება",
+      "zoomOut": "დაპატარავება"
+    },
+    "InputNumber": {
+      "increase": "მნიშვნელობის გაზრდა",
+      "decrease": "მნიშვნელობის შემცირება"
+    }
+  },
+  "kk_KZ": {
+    "Input": {
+      "otpCell": "${total} таңбаның ${index}-таңбасы"
+    },
+    "ColorPicker": {
+      "picker": "Түс таңдау",
+      "clearColor": "Түсті тазарту",
+      "colorFormat": "Түс пішімі",
+      "hexColor": "Он алтылық түс коды",
+      "saturationAndBrightness": "Қанықтық пен жарықтық",
+      "hue": "Реңк",
+      "alpha": "Мөлдір еместік",
+      "gradientStop": "Градиент нүктесі",
+      "red": "Қызыл",
+      "green": "Жасыл",
+      "blue": "Көк",
+      "saturation": "Қанықтық",
+      "brightness": "Жарықтық"
+    },
+    "Image": {
+      "preview": "Кескінді алдын ала қарау",
+      "prev": "Алдыңғы кескін",
+      "next": "Келесі кескін",
+      "flipX": "Көлденең шағылыстыру",
+      "flipY": "Тігінен шағылыстыру",
+      "rotateLeft": "Солға бұру",
+      "rotateRight": "Оңға бұру",
+      "zoomIn": "Үлкейту",
+      "zoomOut": "Кішірейту"
+    },
+    "InputNumber": {
+      "increase": "Мәнді арттыру",
+      "decrease": "Мәнді азайту"
+    }
+  },
+  "km_KH": {
+    "Input": {
+      "otpCell": "តួអក្សរទី ${index} ក្នុងចំណោម ${total}"
+    },
+    "ColorPicker": {
+      "picker": "ឧបករណ៍ជ្រើសពណ៌",
+      "clearColor": "លុបពណ៌",
+      "colorFormat": "ទម្រង់ពណ៌",
+      "hexColor": "ពណ៌គោលដប់ប្រាំមួយ",
+      "saturationAndBrightness": "កម្រិតឆ្អែត និងពន្លឺ",
+      "hue": "សម្បុរពណ៌",
+      "alpha": "ភាពស្រអាប់",
+      "gradientStop": "ចំណុចជម្រាលពណ៌",
+      "red": "ក្រហម",
+      "green": "បៃតង",
+      "blue": "ខៀវ",
+      "saturation": "កម្រិតឆ្អែត",
+      "brightness": "ពន្លឺ"
+    },
+    "Image": {
+      "preview": "មើលរូបភាពជាមុន",
+      "prev": "រូបភាពមុន",
+      "next": "រូបភាពបន្ទាប់",
+      "flipX": "ត្រឡប់ផ្ដេក",
+      "flipY": "ត្រឡប់បញ្ឈរ",
+      "rotateLeft": "បង្វិលទៅឆ្វេង",
+      "rotateRight": "បង្វិលទៅស្ដាំ",
+      "zoomIn": "ពង្រីក",
+      "zoomOut": "បង្រួម"
+    },
+    "InputNumber": {
+      "increase": "បង្កើនតម្លៃ",
+      "decrease": "បន្ថយតម្លៃ"
+    }
+  },
+  "kmr_IQ": {
+    "Input": {
+      "otpCell": "Tîpa ${index} ji ${total}"
+    },
+    "ColorPicker": {
+      "picker": "Hilbijêrê rengê",
+      "clearColor": "Reng paqij bike",
+      "colorFormat": "Formata rengê",
+      "hexColor": "Rengê heksadesîmal",
+      "saturationAndBrightness": "Têrbûn û ronahî",
+      "hue": "Awaza rengê",
+      "alpha": "Netarîbûn",
+      "gradientStop": "Xala derbasbûna rengê",
+      "red": "Sor",
+      "green": "Kesk",
+      "blue": "Şîn",
+      "saturation": "Têrbûn",
+      "brightness": "Ronahî"
+    },
+    "Image": {
+      "preview": "Pêşdîtina wêneyê",
+      "prev": "Wêneya berê",
+      "next": "Wêneya din",
+      "flipX": "Bi asoyî bizivirîne",
+      "flipY": "Bi stûnî bizivirîne",
+      "rotateLeft": "Ber bi çepê ve bizivirîne",
+      "rotateRight": "Ber bi rastê ve bizivirîne",
+      "zoomIn": "Mezin bike",
+      "zoomOut": "Biçûk bike"
+    },
+    "InputNumber": {
+      "increase": "Nirx zêde bike",
+      "decrease": "Nirx kêm bike"
+    }
+  },
+  "kn_IN": {
+    "Input": {
+      "otpCell": "${total} ರಲ್ಲಿ ${index} ನೇ ಅಕ್ಷರ"
+    },
+    "ColorPicker": {
+      "picker": "ಬಣ್ಣದ ಆಯ್ಕೆ",
+      "clearColor": "ಬಣ್ಣವನ್ನು ತೆರವುಗೊಳಿಸಿ",
+      "colorFormat": "ಬಣ್ಣದ ಸ್ವರೂಪ",
+      "hexColor": "ಹೆಕ್ಸ್ ಬಣ್ಣ",
+      "saturationAndBrightness": "ಪರಿಪೂರ್ಣತೆ ಮತ್ತು ಹೊಳಪು",
+      "hue": "ಬಣ್ಣದ ಛಾಯೆ",
+      "alpha": "ಅಪಾರದರ್ಶಕತೆ",
+      "gradientStop": "ಗ್ರೇಡಿಯಂಟ್ ಬಿಂದು",
+      "red": "ಕೆಂಪು",
+      "green": "ಹಸಿರು",
+      "blue": "ನೀಲಿ",
+      "saturation": "ಪರಿಪೂರ್ಣತೆ",
+      "brightness": "ಹೊಳಪು"
+    },
+    "Image": {
+      "preview": "ಚಿತ್ರದ ಪೂರ್ವವೀಕ್ಷಣೆ",
+      "prev": "ಹಿಂದಿನ ಚಿತ್ರ",
+      "next": "ಮುಂದಿನ ಚಿತ್ರ",
+      "flipX": "ಅಡ್ಡಲಾಗಿ ತಿರುಗಿಸಿ",
+      "flipY": "ಲಂಬವಾಗಿ ತಿರುಗಿಸಿ",
+      "rotateLeft": "ಎಡಕ್ಕೆ ತಿರುಗಿಸಿ",
+      "rotateRight": "ಬಲಕ್ಕೆ ತಿರುಗಿಸಿ",
+      "zoomIn": "ಹಿಗ್ಗಿಸಿ",
+      "zoomOut": "ಕುಗ್ಗಿಸಿ"
+    },
+    "InputNumber": {
+      "increase": "ಮೌಲ್ಯವನ್ನು ಹೆಚ್ಚಿಸಿ",
+      "decrease": "ಮೌಲ್ಯವನ್ನು ಕಡಿಮೆ ಮಾಡಿ"
+    }
+  },
+  "ko_KR": {
+    "ColorPicker": {
+      "picker": "색상 선택기",
+      "clearColor": "색상 지우기",
+      "colorFormat": "색상 형식",
+      "hexColor": "16진수 색상",
+      "saturationAndBrightness": "채도 및 명도",
+      "hue": "색조",
+      "alpha": "불투명도",
+      "gradientStop": "그라데이션 색상 정지점",
+      "red": "빨강",
+      "green": "초록",
+      "blue": "파랑",
+      "saturation": "채도",
+      "brightness": "명도"
+    },
+    "Image": {
+      "preview": "이미지 미리보기",
+      "prev": "이전 이미지",
+      "next": "다음 이미지",
+      "flipX": "좌우 반전",
+      "flipY": "상하 반전",
+      "rotateLeft": "왼쪽으로 회전",
+      "rotateRight": "오른쪽으로 회전",
+      "zoomIn": "확대",
+      "zoomOut": "축소"
+    },
+    "InputNumber": {
+      "increase": "값 늘리기",
+      "decrease": "값 줄이기"
+    }
+  },
+  "ku_IQ": {
+    "Input": {
+      "otpCell": "پیتی ${index} لە ${total}"
+    },
+    "ColorPicker": {
+      "picker": "هەڵبژێری ڕەنگ",
+      "clearColor": "ڕەنگ بسڕەوە",
+      "colorFormat": "شێوازی ڕەنگ",
+      "hexColor": "ڕەنگی هێکس",
+      "saturationAndBrightness": "تێری و ڕووناکی",
+      "hue": "تۆنی ڕەنگ",
+      "alpha": "ناڕوونی",
+      "gradientStop": "خاڵی گواستنەوەی ڕەنگ",
+      "red": "سوور",
+      "green": "سەوز",
+      "blue": "شین",
+      "saturation": "تێری",
+      "brightness": "ڕووناکی"
+    },
+    "Image": {
+      "preview": "پێشبینینی وێنە",
+      "prev": "وێنەی پێشوو",
+      "next": "وێنەی دواتر",
+      "flipX": "ئاوێنەکردنی ئاسۆیی",
+      "flipY": "ئاوێنەکردنی ستوونی",
+      "rotateLeft": "سوڕاندن بۆ چەپ",
+      "rotateRight": "سوڕاندن بۆ ڕاست",
+      "zoomIn": "گەورەکردن",
+      "zoomOut": "بچووککردن"
+    },
+    "InputNumber": {
+      "increase": "بەها زیاد بکە",
+      "decrease": "بەها کەم بکە"
+    }
+  },
+  "lt_LT": {
+    "ColorPicker": {
+      "picker": "Spalvos parinkiklis",
+      "clearColor": "Išvalyti spalvą",
+      "colorFormat": "Spalvos formatas",
+      "hexColor": "Šešioliktainė spalva",
+      "saturationAndBrightness": "Sodrumas ir šviesis",
+      "hue": "Atspalvis",
+      "alpha": "Nepermatomumas",
+      "gradientStop": "Gradiento taškas",
+      "red": "Raudona",
+      "green": "Žalia",
+      "blue": "Mėlyna",
+      "saturation": "Sodrumas",
+      "brightness": "Šviesis"
+    },
+    "Image": {
+      "preview": "Vaizdo peržiūra",
+      "prev": "Ankstesnis vaizdas",
+      "next": "Kitas vaizdas",
+      "flipX": "Apversti horizontaliai",
+      "flipY": "Apversti vertikaliai",
+      "rotateLeft": "Pasukti kairėn",
+      "rotateRight": "Pasukti dešinėn",
+      "zoomIn": "Didinti",
+      "zoomOut": "Mažinti"
+    },
+    "InputNumber": {
+      "increase": "Padidinti reikšmę",
+      "decrease": "Sumažinti reikšmę"
+    }
+  },
+  "lv_LV": {
+    "ColorPicker": {
+      "picker": "Krāsu atlasītājs",
+      "clearColor": "Notīrīt krāsu",
+      "colorFormat": "Krāsas formāts",
+      "hexColor": "Heksadecimālā krāsa",
+      "saturationAndBrightness": "Piesātinājums un spilgtums",
+      "hue": "Tonis",
+      "alpha": "Necaurspīdīgums",
+      "gradientStop": "Krāsu pārejas punkts",
+      "red": "Sarkans",
+      "green": "Zaļš",
+      "blue": "Zils",
+      "saturation": "Piesātinājums",
+      "brightness": "Spilgtums"
+    },
+    "Image": {
+      "preview": "Attēla priekšskatījums",
+      "prev": "Iepriekšējais attēls",
+      "next": "Nākamais attēls",
+      "flipX": "Apvērst horizontāli",
+      "flipY": "Apvērst vertikāli",
+      "rotateLeft": "Pagriezt pa kreisi",
+      "rotateRight": "Pagriezt pa labi",
+      "zoomIn": "Tuvināt",
+      "zoomOut": "Tālināt"
+    },
+    "InputNumber": {
+      "increase": "Palielināt vērtību",
+      "decrease": "Samazināt vērtību"
+    }
+  },
+  "mk_MK": {
+    "ColorPicker": {
+      "picker": "Избирач на боја",
+      "clearColor": "Избриши ја бојата",
+      "colorFormat": "Формат на боја",
+      "hexColor": "Хексадецимална боја",
+      "saturationAndBrightness": "Заситеност и осветленост",
+      "hue": "Нијанса",
+      "alpha": "Непроѕирност",
+      "gradientStop": "Точка на градиентот",
+      "red": "Црвена",
+      "green": "Зелена",
+      "blue": "Сина",
+      "saturation": "Заситеност",
+      "brightness": "Осветленост"
+    },
+    "Image": {
+      "preview": "Преглед на слика",
+      "prev": "Претходна слика",
+      "next": "Следна слика",
+      "flipX": "Преврти хоризонтално",
+      "flipY": "Преврти вертикално",
+      "rotateLeft": "Ротирај налево",
+      "rotateRight": "Ротирај надесно",
+      "zoomIn": "Зголеми",
+      "zoomOut": "Намали"
+    },
+    "InputNumber": {
+      "increase": "Зголеми ја вредноста",
+      "decrease": "Намали ја вредноста"
+    }
+  },
+  "ml_IN": {
+    "Input": {
+      "otpCell": "${total} അക്ഷരങ്ങളിൽ ${index}-ാമത്തേത്"
+    },
+    "ColorPicker": {
+      "picker": "നിറം തിരഞ്ഞെടുക്കുക",
+      "clearColor": "നിറം മായ്ക്കുക",
+      "colorFormat": "നിറത്തിന്റെ ഫോർമാറ്റ്",
+      "hexColor": "ഹെക്സ് നിറം",
+      "saturationAndBrightness": "പൂരിതത്വവും തെളിച്ചവും",
+      "hue": "വർണ്ണഭേദം",
+      "alpha": "അതാര്യത",
+      "gradientStop": "ഗ്രേഡിയന്റ് പോയിന്റ്",
+      "red": "ചുവപ്പ്",
+      "green": "പച്ച",
+      "blue": "നീല",
+      "saturation": "പൂരിതത്വം",
+      "brightness": "തെളിച്ചം"
+    },
+    "Image": {
+      "preview": "ചിത്രത്തിന്റെ പ്രിവ്യൂ",
+      "prev": "മുമ്പത്തെ ചിത്രം",
+      "next": "അടുത്ത ചിത്രം",
+      "flipX": "തിരശ്ചീനമായി മറിക്കുക",
+      "flipY": "ലംബമായി മറിക്കുക",
+      "rotateLeft": "ഇടത്തേക്ക് തിരിക്കുക",
+      "rotateRight": "വലത്തേക്ക് തിരിക്കുക",
+      "zoomIn": "വലുതാക്കുക",
+      "zoomOut": "ചെറുതാക്കുക"
+    },
+    "InputNumber": {
+      "increase": "മൂല്യം കൂട്ടുക",
+      "decrease": "മൂല്യം കുറയ്ക്കുക"
+    }
+  },
+  "mn_MN": {
+    "Input": {
+      "otpCell": "${total} тэмдэгтийн ${index} дэх нь"
+    },
+    "ColorPicker": {
+      "picker": "Өнгө сонгогч",
+      "clearColor": "Өнгийг арилгах",
+      "colorFormat": "Өнгөний формат",
+      "hexColor": "Өнгөний арван зургаатын код",
+      "saturationAndBrightness": "Ханалт ба тодрол",
+      "hue": "Өнгөний туяа",
+      "alpha": "Үл нэвтрүүлэх чанар",
+      "gradientStop": "Өнгөний шилжилтийн цэг",
+      "red": "Улаан",
+      "green": "Ногоон",
+      "blue": "Цэнхэр",
+      "saturation": "Ханалт",
+      "brightness": "Тодрол"
+    },
+    "Image": {
+      "preview": "Зургийг урьдчилан харах",
+      "prev": "Өмнөх зураг",
+      "next": "Дараагийн зураг",
+      "flipX": "Хэвтээ чиглэлд толин тусгал үүсгэх",
+      "flipY": "Босоо чиглэлд толин тусгал үүсгэх",
+      "rotateLeft": "Зүүн тийш эргүүлэх",
+      "rotateRight": "Баруун тийш эргүүлэх",
+      "zoomIn": "Томруулах",
+      "zoomOut": "Жижигрүүлэх"
+    },
+    "InputNumber": {
+      "increase": "Утгыг нэмэх",
+      "decrease": "Утгыг хасах"
+    }
+  },
+  "mr_IN": {
+    "Input": {
+      "otpCell": "${total} पैकी ${index} वे अक्षर"
+    },
+    "ColorPicker": {
+      "picker": "रंग निवडकर्ता",
+      "clearColor": "रंग काढा",
+      "colorFormat": "रंगाचे स्वरूप",
+      "hexColor": "हेक्स रंग",
+      "saturationAndBrightness": "संपृक्तता आणि चमक",
+      "hue": "रंगछटा",
+      "alpha": "अपारदर्शकता",
+      "gradientStop": "ग्रेडियंट बिंदू",
+      "red": "लाल",
+      "green": "हिरवा",
+      "blue": "निळा",
+      "saturation": "संपृक्तता",
+      "brightness": "चमक"
+    },
+    "Image": {
+      "preview": "प्रतिमेचे पूर्वावलोकन",
+      "prev": "मागील प्रतिमा",
+      "next": "पुढील प्रतिमा",
+      "flipX": "आडवे उलटा",
+      "flipY": "उभे उलटा",
+      "rotateLeft": "डावीकडे फिरवा",
+      "rotateRight": "उजवीकडे फिरवा",
+      "zoomIn": "मोठे करा",
+      "zoomOut": "लहान करा"
+    },
+    "InputNumber": {
+      "increase": "मूल्य वाढवा",
+      "decrease": "मूल्य कमी करा"
+    }
+  },
+  "ms_MY": {
+    "ColorPicker": {
+      "picker": "Pemilih warna",
+      "clearColor": "Kosongkan warna",
+      "colorFormat": "Format warna",
+      "hexColor": "Warna perenambelasan",
+      "saturationAndBrightness": "Ketepuan dan kecerahan",
+      "hue": "Rona",
+      "alpha": "Kelegapan",
+      "gradientStop": "Titik kecerunan",
+      "red": "Merah",
+      "green": "Hijau",
+      "blue": "Biru",
+      "saturation": "Ketepuan",
+      "brightness": "Kecerahan"
+    },
+    "Image": {
+      "preview": "Pratonton imej",
+      "prev": "Imej sebelumnya",
+      "next": "Imej seterusnya",
+      "flipX": "Balikkan secara mendatar",
+      "flipY": "Balikkan secara menegak",
+      "rotateLeft": "Putar ke kiri",
+      "rotateRight": "Putar ke kanan",
+      "zoomIn": "Zum masuk",
+      "zoomOut": "Zum keluar"
+    },
+    "InputNumber": {
+      "increase": "Tambah nilai",
+      "decrease": "Kurangkan nilai"
+    }
+  },
+  "my_MM": {
+    "Input": {
+      "otpCell": "အက္ခရာ ${total} လုံးအနက် အမှတ် ${index}"
+    },
+    "ColorPicker": {
+      "picker": "အရောင်ရွေးချယ်ရန်",
+      "clearColor": "အရောင်ရှင်းရန်",
+      "colorFormat": "အရောင်ပုံစံ",
+      "hexColor": "ဆယ့်ခြောက်လီစနစ် အရောင်ကုဒ်",
+      "saturationAndBrightness": "အရောင်ပြည့်ဝမှုနှင့် တောက်ပမှု",
+      "hue": "အရောင်အသွေး",
+      "alpha": "အလင်းပိတ်မှု",
+      "gradientStop": "အရောင်ပြောင်းမှတ်",
+      "red": "အနီ",
+      "green": "အစိမ်း",
+      "blue": "အပြာ",
+      "saturation": "အရောင်ပြည့်ဝမှု",
+      "brightness": "တောက်ပမှု"
+    },
+    "Image": {
+      "preview": "ပုံကို အစမ်းကြည့်ရန်",
+      "prev": "ရှေ့ပုံ",
+      "next": "နောက်ပုံ",
+      "flipX": "အလျားလိုက် လှန်ရန်",
+      "flipY": "ဒေါင်လိုက် လှန်ရန်",
+      "rotateLeft": "ဘယ်ဘက်သို့ လှည့်ရန်",
+      "rotateRight": "ညာဘက်သို့ လှည့်ရန်",
+      "zoomIn": "ချဲ့ရန်",
+      "zoomOut": "ချုံ့ရန်"
+    },
+    "InputNumber": {
+      "increase": "တန်ဖိုးတိုးရန်",
+      "decrease": "တန်ဖိုးလျှော့ရန်"
+    }
+  },
+  "nb_NO": {
+    "ColorPicker": {
+      "picker": "Fargevelger",
+      "clearColor": "Fjern farge",
+      "colorFormat": "Fargeformat",
+      "hexColor": "Heksadesimal farge",
+      "saturationAndBrightness": "Metning og lysstyrke",
+      "hue": "Fargetone",
+      "alpha": "Ugjennomsiktighet",
+      "gradientStop": "Fargestopp i overgang",
+      "red": "Rød",
+      "green": "Grønn",
+      "blue": "Blå",
+      "saturation": "Metning",
+      "brightness": "Lysstyrke"
+    },
+    "Image": {
+      "preview": "Forhåndsvisning av bilde",
+      "prev": "Forrige bilde",
+      "next": "Neste bilde",
+      "flipX": "Speilvend vannrett",
+      "flipY": "Speilvend loddrett",
+      "rotateLeft": "Roter mot venstre",
+      "rotateRight": "Roter mot høyre",
+      "zoomIn": "Zoom inn",
+      "zoomOut": "Zoom ut"
+    },
+    "InputNumber": {
+      "increase": "Øk verdien",
+      "decrease": "Reduser verdien"
+    },
+    "Pagination": {
+      "jump_to_confirm": "Bekreft"
+    }
+  },
+  "ne_NP": {
+    "Input": {
+      "otpCell": "${total} मध्ये ${index} औँ अक्षर"
+    },
+    "ColorPicker": {
+      "picker": "रङ चयनकर्ता",
+      "clearColor": "रङ हटाउनुहोस्",
+      "colorFormat": "रङको ढाँचा",
+      "hexColor": "हेक्स रङ",
+      "saturationAndBrightness": "सन्तृप्ति र चमक",
+      "hue": "रङको छाया",
+      "alpha": "अपारदर्शिता",
+      "gradientStop": "ग्रेडियन्ट बिन्दु",
+      "red": "रातो",
+      "green": "हरियो",
+      "blue": "नीलो",
+      "saturation": "सन्तृप्ति",
+      "brightness": "चमक"
+    },
+    "Image": {
+      "preview": "तस्बिरको पूर्वावलोकन",
+      "prev": "अघिल्लो तस्बिर",
+      "next": "अर्को तस्बिर",
+      "flipX": "तेर्सो रूपमा पल्टाउनुहोस्",
+      "flipY": "ठाडो रूपमा पल्टाउनुहोस्",
+      "rotateLeft": "बायाँ घुमाउनुहोस्",
+      "rotateRight": "दायाँ घुमाउनुहोस्",
+      "zoomIn": "ठूलो पार्नुहोस्",
+      "zoomOut": "सानो पार्नुहोस्"
+    },
+    "InputNumber": {
+      "increase": "मान बढाउनुहोस्",
+      "decrease": "मान घटाउनुहोस्"
+    }
+  },
+  "nl_BE": {
+    "ColorPicker": {
+      "picker": "Kleurkiezer",
+      "clearColor": "Kleur wissen",
+      "colorFormat": "Kleurformaat",
+      "hexColor": "Hexadecimale kleur",
+      "saturationAndBrightness": "Verzadiging en helderheid",
+      "hue": "Tint",
+      "alpha": "Dekking",
+      "gradientStop": "Kleurstop in verloop",
+      "red": "Rood",
+      "green": "Groen",
+      "blue": "Blauw",
+      "saturation": "Verzadiging",
+      "brightness": "Helderheid"
+    },
+    "Image": {
+      "preview": "Afbeeldingsvoorbeeld",
+      "prev": "Vorige afbeelding",
+      "next": "Volgende afbeelding",
+      "flipX": "Horizontaal spiegelen",
+      "flipY": "Verticaal spiegelen",
+      "rotateLeft": "Linksom draaien",
+      "rotateRight": "Rechtsom draaien",
+      "zoomIn": "Inzoomen",
+      "zoomOut": "Uitzoomen"
+    },
+    "InputNumber": {
+      "increase": "Waarde verhogen",
+      "decrease": "Waarde verlagen"
+    }
+  },
+  "nl_NL": {
+    "ColorPicker": {
+      "picker": "Kleurkiezer",
+      "clearColor": "Kleur wissen",
+      "colorFormat": "Kleurformaat",
+      "hexColor": "Hexadecimale kleur",
+      "saturationAndBrightness": "Verzadiging en helderheid",
+      "hue": "Tint",
+      "alpha": "Dekking",
+      "gradientStop": "Kleurstop in verloop",
+      "red": "Rood",
+      "green": "Groen",
+      "blue": "Blauw",
+      "saturation": "Verzadiging",
+      "brightness": "Helderheid"
+    },
+    "Image": {
+      "preview": "Afbeeldingsvoorbeeld",
+      "prev": "Vorige afbeelding",
+      "next": "Volgende afbeelding",
+      "flipX": "Horizontaal spiegelen",
+      "flipY": "Verticaal spiegelen",
+      "rotateLeft": "Linksom draaien",
+      "rotateRight": "Rechtsom draaien",
+      "zoomIn": "Inzoomen",
+      "zoomOut": "Uitzoomen"
+    },
+    "InputNumber": {
+      "increase": "Waarde verhogen",
+      "decrease": "Waarde verlagen"
+    }
+  },
+  "pl_PL": {
+    "ColorPicker": {
+      "picker": "Wybór koloru",
+      "clearColor": "Wyczyść kolor",
+      "colorFormat": "Format koloru",
+      "hexColor": "Kolor szesnastkowy",
+      "saturationAndBrightness": "Nasycenie i jasność",
+      "hue": "Odcień",
+      "alpha": "Krycie",
+      "gradientStop": "Punkt gradientu",
+      "red": "Czerwony",
+      "green": "Zielony",
+      "blue": "Niebieski",
+      "saturation": "Nasycenie",
+      "brightness": "Jasność"
+    },
+    "Image": {
+      "preview": "Podgląd obrazu",
+      "prev": "Poprzedni obraz",
+      "next": "Następny obraz",
+      "flipX": "Odbij w poziomie",
+      "flipY": "Odbij w pionie",
+      "rotateLeft": "Obróć w lewo",
+      "rotateRight": "Obróć w prawo",
+      "zoomIn": "Powiększ",
+      "zoomOut": "Pomniejsz"
+    },
+    "InputNumber": {
+      "increase": "Zwiększ wartość",
+      "decrease": "Zmniejsz wartość"
+    }
+  },
+  "pt_BR": {
+    "ColorPicker": {
+      "picker": "Seletor de cores",
+      "clearColor": "Limpar cor",
+      "colorFormat": "Formato de cor",
+      "hexColor": "Cor hexadecimal",
+      "saturationAndBrightness": "Saturação e brilho",
+      "hue": "Matiz",
+      "alpha": "Opacidade",
+      "gradientStop": "Ponto do gradiente",
+      "red": "Vermelho",
+      "green": "Verde",
+      "blue": "Azul",
+      "saturation": "Saturação",
+      "brightness": "Brilho"
+    },
+    "Image": {
+      "preview": "Pré-visualização da imagem",
+      "prev": "Imagem anterior",
+      "next": "Próxima imagem",
+      "flipX": "Inverter horizontalmente",
+      "flipY": "Inverter verticalmente",
+      "rotateLeft": "Girar à esquerda",
+      "rotateRight": "Girar à direita",
+      "zoomIn": "Ampliar",
+      "zoomOut": "Reduzir"
+    },
+    "InputNumber": {
+      "increase": "Aumentar valor",
+      "decrease": "Diminuir valor"
+    }
+  },
+  "pt_PT": {
+    "ColorPicker": {
+      "picker": "Seletor de cores",
+      "clearColor": "Limpar cor",
+      "colorFormat": "Formato da cor",
+      "hexColor": "Cor hexadecimal",
+      "saturationAndBrightness": "Saturação e brilho",
+      "hue": "Matiz",
+      "alpha": "Opacidade",
+      "gradientStop": "Ponto do gradiente",
+      "red": "Vermelho",
+      "green": "Verde",
+      "blue": "Azul",
+      "saturation": "Saturação",
+      "brightness": "Brilho"
+    },
+    "Image": {
+      "preview": "Pré-visualização da imagem",
+      "prev": "Imagem anterior",
+      "next": "Imagem seguinte",
+      "flipX": "Inverter horizontalmente",
+      "flipY": "Inverter verticalmente",
+      "rotateLeft": "Rodar para a esquerda",
+      "rotateRight": "Rodar para a direita",
+      "zoomIn": "Ampliar",
+      "zoomOut": "Reduzir"
+    },
+    "InputNumber": {
+      "increase": "Aumentar valor",
+      "decrease": "Diminuir valor"
+    }
+  },
+  "ro_RO": {
+    "ColorPicker": {
+      "picker": "Selector de culoare",
+      "clearColor": "Șterge culoarea",
+      "colorFormat": "Format de culoare",
+      "hexColor": "Culoare hexazecimală",
+      "saturationAndBrightness": "Saturație și luminozitate",
+      "hue": "Nuanță",
+      "alpha": "Opacitate",
+      "gradientStop": "Punct de gradient",
+      "red": "Roșu",
+      "green": "Verde",
+      "blue": "Albastru",
+      "saturation": "Saturație",
+      "brightness": "Luminozitate"
+    },
+    "Image": {
+      "preview": "Previzualizarea imaginii",
+      "prev": "Imaginea anterioară",
+      "next": "Imaginea următoare",
+      "flipX": "Oglindește orizontal",
+      "flipY": "Oglindește vertical",
+      "rotateLeft": "Rotește la stânga",
+      "rotateRight": "Rotește la dreapta",
+      "zoomIn": "Mărește",
+      "zoomOut": "Micșorează"
+    },
+    "InputNumber": {
+      "increase": "Mărește valoarea",
+      "decrease": "Micșorează valoarea"
+    }
+  },
+  "ru_RU": {
+    "ColorPicker": {
+      "picker": "Выбор цвета",
+      "clearColor": "Очистить цвет",
+      "colorFormat": "Формат цвета",
+      "hexColor": "Цвет в формате HEX",
+      "saturationAndBrightness": "Насыщенность и яркость",
+      "hue": "Цветовой тон",
+      "alpha": "Непрозрачность",
+      "gradientStop": "Точка градиента",
+      "red": "Красный",
+      "green": "Зелёный",
+      "blue": "Синий",
+      "saturation": "Насыщенность",
+      "brightness": "Яркость"
+    },
+    "Image": {
+      "preview": "Просмотр изображения",
+      "prev": "Предыдущее изображение",
+      "next": "Следующее изображение",
+      "flipX": "Отразить по горизонтали",
+      "flipY": "Отразить по вертикали",
+      "rotateLeft": "Повернуть влево",
+      "rotateRight": "Повернуть вправо",
+      "zoomIn": "Увеличить",
+      "zoomOut": "Уменьшить"
+    },
+    "InputNumber": {
+      "increase": "Увеличить значение",
+      "decrease": "Уменьшить значение"
+    }
+  },
+  "si_LK": {
+    "Input": {
+      "otpCell": "${total} න් ${index} වන අක්ෂරය"
+    },
+    "ColorPicker": {
+      "picker": "වර්ණ තේරීම",
+      "clearColor": "වර්ණය ඉවත් කරන්න",
+      "colorFormat": "වර්ණ ආකෘතිය",
+      "hexColor": "හෙක්ස් වර්ණය",
+      "saturationAndBrightness": "සන්තෘප්තිය සහ දීප්තිය",
+      "hue": "වර්ණ ප්‍රභේදය",
+      "alpha": "පාරාන්ධතාව",
+      "gradientStop": "අනුක්‍රමණ ලක්ෂ්‍යය",
+      "red": "රතු",
+      "green": "කොළ",
+      "blue": "නිල්",
+      "saturation": "සන්තෘප්තිය",
+      "brightness": "දීප්තිය"
+    },
+    "Image": {
+      "preview": "රූපයේ පෙරදසුන",
+      "prev": "පෙර රූපය",
+      "next": "ඊළඟ රූපය",
+      "flipX": "තිරස්ව පෙරළන්න",
+      "flipY": "සිරස්ව පෙරළන්න",
+      "rotateLeft": "වමට හරවන්න",
+      "rotateRight": "දකුණට හරවන්න",
+      "zoomIn": "විශාල කරන්න",
+      "zoomOut": "කුඩා කරන්න"
+    },
+    "InputNumber": {
+      "increase": "අගය වැඩි කරන්න",
+      "decrease": "අගය අඩු කරන්න"
+    }
+  },
+  "sk_SK": {
+    "ColorPicker": {
+      "picker": "Výber farby",
+      "clearColor": "Vymazať farbu",
+      "colorFormat": "Formát farby",
+      "hexColor": "Šestnástková farba",
+      "saturationAndBrightness": "Sýtosť a jas",
+      "hue": "Odtieň",
+      "alpha": "Krytie",
+      "gradientStop": "Bod prechodu",
+      "red": "Červená",
+      "green": "Zelená",
+      "blue": "Modrá",
+      "saturation": "Sýtosť",
+      "brightness": "Jas"
+    },
+    "Image": {
+      "preview": "Náhľad obrázka",
+      "prev": "Predchádzajúci obrázok",
+      "next": "Nasledujúci obrázok",
+      "flipX": "Prevrátiť vodorovne",
+      "flipY": "Prevrátiť zvislo",
+      "rotateLeft": "Otočiť doľava",
+      "rotateRight": "Otočiť doprava",
+      "zoomIn": "Priblížiť",
+      "zoomOut": "Oddialiť"
+    },
+    "InputNumber": {
+      "increase": "Zvýšiť hodnotu",
+      "decrease": "Znížiť hodnotu"
+    }
+  },
+  "sl_SI": {
+    "ColorPicker": {
+      "picker": "Izbirnik barv",
+      "clearColor": "Počisti barvo",
+      "colorFormat": "Oblika zapisa barve",
+      "hexColor": "Šestnajstiška barva",
+      "saturationAndBrightness": "Nasičenost in svetlost",
+      "hue": "Barvni odtenek",
+      "alpha": "Neprosojnost",
+      "gradientStop": "Točka preliva",
+      "red": "Rdeča",
+      "green": "Zelena",
+      "blue": "Modra",
+      "saturation": "Nasičenost",
+      "brightness": "Svetlost"
+    },
+    "Image": {
+      "preview": "Predogled slike",
+      "prev": "Prejšnja slika",
+      "next": "Naslednja slika",
+      "flipX": "Prezrcali vodoravno",
+      "flipY": "Prezrcali navpično",
+      "rotateLeft": "Zavrti levo",
+      "rotateRight": "Zavrti desno",
+      "zoomIn": "Povečaj",
+      "zoomOut": "Pomanjšaj"
+    },
+    "InputNumber": {
+      "increase": "Povečaj vrednost",
+      "decrease": "Zmanjšaj vrednost"
+    },
+    "DatePicker": {
+      "lang": {
+        "hourSelect": "Izberite uro",
+        "minuteSelect": "Izberite minuto",
+        "secondSelect": "Izberite sekundo",
+        "millisecondSelect": "Izberite milisekundo",
+        "meridiemSelect": "Izberite del dneva"
+      }
+    }
+  },
+  "sq_AL": {
+    "ColorPicker": {
+      "picker": "Zgjedhësi i ngjyrës",
+      "clearColor": "Pastro ngjyrën",
+      "colorFormat": "Formati i ngjyrës",
+      "hexColor": "Ngjyrë heksadecimale",
+      "saturationAndBrightness": "Ngopja dhe ndriçimi",
+      "hue": "Nuanca",
+      "alpha": "Patejdukshmëria",
+      "gradientStop": "Pika e gradientit",
+      "red": "E kuqe",
+      "green": "E gjelbër",
+      "blue": "Blu",
+      "saturation": "Ngopja",
+      "brightness": "Ndriçimi"
+    },
+    "Image": {
+      "preview": "Pamja paraprake e figurës",
+      "prev": "Figura e mëparshme",
+      "next": "Figura tjetër",
+      "flipX": "Pasqyro horizontalisht",
+      "flipY": "Pasqyro vertikalisht",
+      "rotateLeft": "Rrotullo majtas",
+      "rotateRight": "Rrotullo djathtas",
+      "zoomIn": "Zmadho",
+      "zoomOut": "Zvogëlo"
+    },
+    "InputNumber": {
+      "increase": "Rrit vlerën",
+      "decrease": "Ul vlerën"
+    },
+    "DatePicker": {
+      "lang": {
+        "hourSelect": "Zgjidh orën",
+        "minuteSelect": "Zgjidh minutën",
+        "secondSelect": "Zgjidh sekondën",
+        "millisecondSelect": "Zgjidh milisekondën",
+        "meridiemSelect": "Zgjidh paradite ose pasdite"
+      }
+    }
+  },
+  "sr_RS": {
+    "ColorPicker": {
+      "picker": "Izbor boje",
+      "clearColor": "Obriši boju",
+      "colorFormat": "Format boje",
+      "hexColor": "Heksadecimalna boja",
+      "saturationAndBrightness": "Zasićenost i osvetljenost",
+      "hue": "Nijansa",
+      "alpha": "Neprozirnost",
+      "gradientStop": "Tačka gradijenta",
+      "red": "Crvena",
+      "green": "Zelena",
+      "blue": "Plava",
+      "saturation": "Zasićenost",
+      "brightness": "Osvetljenost"
+    },
+    "Image": {
+      "preview": "Pregled slike",
+      "prev": "Prethodna slika",
+      "next": "Sledeća slika",
+      "flipX": "Preslikaj vodoravno",
+      "flipY": "Preslikaj uspravno",
+      "rotateLeft": "Rotiraj ulevo",
+      "rotateRight": "Rotiraj udesno",
+      "zoomIn": "Uvećaj",
+      "zoomOut": "Umanji"
+    },
+    "InputNumber": {
+      "increase": "Povećaj vrednost",
+      "decrease": "Smanji vrednost"
+    },
+    "Pagination": {
+      "jump_to_confirm": "Potvrdi"
+    }
+  },
+  "sv_SE": {
+    "ColorPicker": {
+      "picker": "Färgväljare",
+      "clearColor": "Rensa färg",
+      "colorFormat": "Färgformat",
+      "hexColor": "Hexadecimal färg",
+      "saturationAndBrightness": "Mättnad och ljusstyrka",
+      "hue": "Nyans",
+      "alpha": "Opacitet",
+      "gradientStop": "Färgstopp i övertoning",
+      "red": "Röd",
+      "green": "Grön",
+      "blue": "Blå",
+      "saturation": "Mättnad",
+      "brightness": "Ljusstyrka"
+    },
+    "Image": {
+      "preview": "Förhandsvisning av bild",
+      "prev": "Föregående bild",
+      "next": "Nästa bild",
+      "flipX": "Vänd vågrätt",
+      "flipY": "Vänd lodrätt",
+      "rotateLeft": "Rotera åt vänster",
+      "rotateRight": "Rotera åt höger",
+      "zoomIn": "Zooma in",
+      "zoomOut": "Zooma ut"
+    },
+    "InputNumber": {
+      "increase": "Öka värdet",
+      "decrease": "Minska värdet"
+    }
+  },
+  "ta_IN": {
+    "Input": {
+      "otpCell": "${total} எழுத்துகளில் ${index} வது எழுத்து"
+    },
+    "ColorPicker": {
+      "picker": "வண்ணத் தேர்வி",
+      "clearColor": "வண்ணத்தை அழி",
+      "colorFormat": "வண்ண வடிவம்",
+      "hexColor": "பதினறும வண்ணக் குறியீடு",
+      "saturationAndBrightness": "செறிவும் பிரகாசமும்",
+      "hue": "வண்ணச் சாயல்",
+      "alpha": "ஒளிபுகாமை",
+      "gradientStop": "வண்ணச் சாய்வுப் புள்ளி",
+      "red": "சிவப்பு",
+      "green": "பச்சை",
+      "blue": "நீலம்",
+      "saturation": "செறிவு",
+      "brightness": "பிரகாசம்"
+    },
+    "Image": {
+      "preview": "படத்தின் முன்னோட்டம்",
+      "prev": "முந்தைய படம்",
+      "next": "அடுத்த படம்",
+      "flipX": "கிடைமட்டமாகப் புரட்டு",
+      "flipY": "செங்குத்தாகப் புரட்டு",
+      "rotateLeft": "இடப்புறம் சுழற்று",
+      "rotateRight": "வலப்புறம் சுழற்று",
+      "zoomIn": "பெரிதாக்கு",
+      "zoomOut": "சிறிதாக்கு"
+    },
+    "InputNumber": {
+      "increase": "மதிப்பை அதிகரி",
+      "decrease": "மதிப்பைக் குறை"
+    }
+  },
+  "th_TH": {
+    "ColorPicker": {
+      "picker": "ตัวเลือกสี",
+      "clearColor": "ล้างสี",
+      "colorFormat": "รูปแบบสี",
+      "hexColor": "สีแบบเลขฐานสิบหก",
+      "saturationAndBrightness": "ความอิ่มตัวและความสว่าง",
+      "hue": "เฉดสี",
+      "alpha": "ความทึบแสง",
+      "gradientStop": "จุดไล่ระดับสี",
+      "red": "แดง",
+      "green": "เขียว",
+      "blue": "น้ำเงิน",
+      "saturation": "ความอิ่มตัว",
+      "brightness": "ความสว่าง"
+    },
+    "Image": {
+      "preview": "ตัวอย่างภาพ",
+      "prev": "ภาพก่อนหน้า",
+      "next": "ภาพถัดไป",
+      "flipX": "พลิกแนวนอน",
+      "flipY": "พลิกแนวตั้ง",
+      "rotateLeft": "หมุนซ้าย",
+      "rotateRight": "หมุนขวา",
+      "zoomIn": "ขยาย",
+      "zoomOut": "ย่อ"
+    },
+    "InputNumber": {
+      "increase": "เพิ่มค่า",
+      "decrease": "ลดค่า"
+    }
+  },
+  "tk_TK": {
+    "Input": {
+      "otpCell": "Nyşan ${index}, jemi ${total}"
+    },
+    "ColorPicker": {
+      "picker": "Reňk saýlaýjy",
+      "clearColor": "Reňki aýyr",
+      "colorFormat": "Reňk görnüşi",
+      "hexColor": "On altylyk reňk kody",
+      "saturationAndBrightness": "Doýgunlyk we ýagtylyk",
+      "hue": "Reňk öwüşgini",
+      "alpha": "Dury dällik",
+      "gradientStop": "Gradient nokady",
+      "red": "Gyzyl",
+      "green": "Ýaşyl",
+      "blue": "Gök",
+      "saturation": "Doýgunlyk",
+      "brightness": "Ýagtylyk"
+    },
+    "Image": {
+      "preview": "Suraty öňünden gör",
+      "prev": "Öňki surat",
+      "next": "Indiki surat",
+      "flipX": "Keseligine öwür",
+      "flipY": "Dikligine öwür",
+      "rotateLeft": "Çepe aýla",
+      "rotateRight": "Saga aýla",
+      "zoomIn": "Ulalt",
+      "zoomOut": "Kiçelt"
+    },
+    "InputNumber": {
+      "increase": "Bahany artdyr",
+      "decrease": "Bahany azalt"
+    }
+  },
+  "tr_TR": {
+    "Input": {
+      "otpCell": "${total} karakterden ${index}. karakter"
+    },
+    "ColorPicker": {
+      "picker": "Renk seçici",
+      "clearColor": "Rengi temizle",
+      "colorFormat": "Renk biçimi",
+      "hexColor": "Onaltılık renk",
+      "saturationAndBrightness": "Doygunluk ve parlaklık",
+      "hue": "Renk tonu",
+      "alpha": "Opaklık",
+      "gradientStop": "Gradyan durağı",
+      "red": "Kırmızı",
+      "green": "Yeşil",
+      "blue": "Mavi",
+      "saturation": "Doygunluk",
+      "brightness": "Parlaklık"
+    },
+    "Image": {
+      "preview": "Görüntü önizlemesi",
+      "prev": "Önceki görüntü",
+      "next": "Sonraki görüntü",
+      "flipX": "Yatay çevir",
+      "flipY": "Dikey çevir",
+      "rotateLeft": "Sola döndür",
+      "rotateRight": "Sağa döndür",
+      "zoomIn": "Yakınlaştır",
+      "zoomOut": "Uzaklaştır"
+    },
+    "InputNumber": {
+      "increase": "Değeri artır",
+      "decrease": "Değeri azalt"
+    }
+  },
+  "uk_UA": {
+    "ColorPicker": {
+      "picker": "Вибір кольору",
+      "clearColor": "Очистити колір",
+      "colorFormat": "Формат кольору",
+      "hexColor": "Колір у форматі HEX",
+      "saturationAndBrightness": "Насиченість і яскравість",
+      "hue": "Колірний тон",
+      "alpha": "Непрозорість",
+      "gradientStop": "Точка градієнта",
+      "red": "Червоний",
+      "green": "Зелений",
+      "blue": "Синій",
+      "saturation": "Насиченість",
+      "brightness": "Яскравість"
+    },
+    "Image": {
+      "preview": "Перегляд зображення",
+      "prev": "Попереднє зображення",
+      "next": "Наступне зображення",
+      "flipX": "Віддзеркалити горизонтально",
+      "flipY": "Віддзеркалити вертикально",
+      "rotateLeft": "Повернути ліворуч",
+      "rotateRight": "Повернути праворуч",
+      "zoomIn": "Збільшити",
+      "zoomOut": "Зменшити"
+    },
+    "InputNumber": {
+      "increase": "Збільшити значення",
+      "decrease": "Зменшити значення"
+    }
+  },
+  "ur_PK": {
+    "Input": {
+      "otpCell": "${total} میں سے حرف ${index}"
+    },
+    "ColorPicker": {
+      "picker": "رنگ کا انتخاب",
+      "clearColor": "رنگ صاف کریں",
+      "colorFormat": "رنگ کی شکل",
+      "hexColor": "ہیکسا ڈیسیمل رنگ",
+      "saturationAndBrightness": "سیرابی اور چمک",
+      "hue": "رنگت",
+      "alpha": "غیر شفافیت",
+      "gradientStop": "تدریجی رنگ کا نقطہ",
+      "red": "سرخ",
+      "green": "سبز",
+      "blue": "نیلا",
+      "saturation": "سیرابی",
+      "brightness": "چمک"
+    },
+    "Image": {
+      "preview": "تصویر کا پیش منظر",
+      "prev": "پچھلی تصویر",
+      "next": "اگلی تصویر",
+      "flipX": "افقی طور پر پلٹیں",
+      "flipY": "عمودی طور پر پلٹیں",
+      "rotateLeft": "بائیں گھمائیں",
+      "rotateRight": "دائیں گھمائیں",
+      "zoomIn": "بڑا کریں",
+      "zoomOut": "چھوٹا کریں"
+    },
+    "InputNumber": {
+      "increase": "قدر بڑھائیں",
+      "decrease": "قدر گھٹائیں"
+    }
+  },
+  "uz_UZ": {
+    "Input": {
+      "otpCell": "${total} ta belgidan ${index}-belgi"
+    },
+    "ColorPicker": {
+      "picker": "Rang tanlash",
+      "clearColor": "Rangni tozalash",
+      "colorFormat": "Rang formati",
+      "hexColor": "O‘n oltilik rang kodi",
+      "saturationAndBrightness": "To‘yinganlik va yorqinlik",
+      "hue": "Rang tusi",
+      "alpha": "Noshaffoflik",
+      "gradientStop": "Gradient nuqtasi",
+      "red": "Qizil",
+      "green": "Yashil",
+      "blue": "Ko‘k",
+      "saturation": "To‘yinganlik",
+      "brightness": "Yorqinlik"
+    },
+    "Image": {
+      "preview": "Rasmni oldindan ko‘rish",
+      "prev": "Oldingi rasm",
+      "next": "Keyingi rasm",
+      "flipX": "Gorizontal akslantirish",
+      "flipY": "Vertikal akslantirish",
+      "rotateLeft": "Chapga burish",
+      "rotateRight": "O‘ngga burish",
+      "zoomIn": "Kattalashtirish",
+      "zoomOut": "Kichraytirish"
+    },
+    "InputNumber": {
+      "increase": "Qiymatni oshirish",
+      "decrease": "Qiymatni kamaytirish"
+    }
+  },
+  "vi_VN": {
+    "ColorPicker": {
+      "picker": "Bộ chọn màu",
+      "clearColor": "Xóa màu",
+      "colorFormat": "Định dạng màu",
+      "hexColor": "Màu thập lục phân",
+      "saturationAndBrightness": "Độ bão hòa và độ sáng",
+      "hue": "Sắc độ",
+      "alpha": "Độ mờ đục",
+      "gradientStop": "Điểm dừng chuyển màu",
+      "red": "Đỏ",
+      "green": "Xanh lá",
+      "blue": "Xanh dương",
+      "saturation": "Độ bão hòa",
+      "brightness": "Độ sáng"
+    },
+    "Image": {
+      "preview": "Xem trước hình ảnh",
+      "prev": "Ảnh trước",
+      "next": "Ảnh tiếp theo",
+      "flipX": "Lật ngang",
+      "flipY": "Lật dọc",
+      "rotateLeft": "Xoay trái",
+      "rotateRight": "Xoay phải",
+      "zoomIn": "Phóng to",
+      "zoomOut": "Thu nhỏ"
+    },
+    "InputNumber": {
+      "increase": "Tăng giá trị",
+      "decrease": "Giảm giá trị"
+    }
+  },
+  "zh_CN": {
+    "ColorPicker": {
+      "picker": "颜色选择器",
+      "clearColor": "清除颜色",
+      "colorFormat": "颜色格式",
+      "hexColor": "十六进制颜色",
+      "saturationAndBrightness": "饱和度和亮度",
+      "hue": "色相",
+      "alpha": "不透明度",
+      "gradientStop": "渐变色标",
+      "red": "红色",
+      "green": "绿色",
+      "blue": "蓝色",
+      "saturation": "饱和度",
+      "brightness": "亮度"
+    },
+    "Image": {
+      "preview": "图片预览",
+      "prev": "上一张图片",
+      "next": "下一张图片",
+      "flipX": "水平翻转",
+      "flipY": "垂直翻转",
+      "rotateLeft": "向左旋转",
+      "rotateRight": "向右旋转",
+      "zoomIn": "放大",
+      "zoomOut": "缩小"
+    },
+    "InputNumber": {
+      "increase": "增大数值",
+      "decrease": "减小数值"
+    }
+  },
+  "zh_HK": {
+    "ColorPicker": {
+      "picker": "顏色選擇器",
+      "clearColor": "清除顏色",
+      "colorFormat": "顏色格式",
+      "hexColor": "十六進制顏色",
+      "saturationAndBrightness": "飽和度和亮度",
+      "hue": "色相",
+      "alpha": "不透明度",
+      "gradientStop": "漸變色標",
+      "red": "紅色",
+      "green": "綠色",
+      "blue": "藍色",
+      "saturation": "飽和度",
+      "brightness": "亮度"
+    },
+    "Image": {
+      "preview": "圖片預覽",
+      "prev": "上一張圖片",
+      "next": "下一張圖片",
+      "flipX": "水平翻轉",
+      "flipY": "垂直翻轉",
+      "rotateLeft": "向左旋轉",
+      "rotateRight": "向右旋轉",
+      "zoomIn": "放大",
+      "zoomOut": "縮小"
+    },
+    "InputNumber": {
+      "increase": "增加數值",
+      "decrease": "減少數值"
+    }
+  },
+  "zh_TW": {
+    "ColorPicker": {
+      "picker": "色彩選擇器",
+      "clearColor": "清除色彩",
+      "colorFormat": "色彩格式",
+      "hexColor": "十六進位色彩",
+      "saturationAndBrightness": "飽和度和亮度",
+      "hue": "色相",
+      "alpha": "不透明度",
+      "gradientStop": "漸層色標",
+      "red": "紅色",
+      "green": "綠色",
+      "blue": "藍色",
+      "saturation": "飽和度",
+      "brightness": "亮度"
+    },
+    "Image": {
+      "preview": "圖片預覽",
+      "prev": "上一張圖片",
+      "next": "下一張圖片",
+      "flipX": "水平翻轉",
+      "flipY": "垂直翻轉",
+      "rotateLeft": "向左旋轉",
+      "rotateRight": "向右旋轉",
+      "zoomIn": "放大",
+      "zoomOut": "縮小"
+    },
+    "InputNumber": {
+      "increase": "增加數值",
+      "decrease": "減少數值"
+    }
+  }
+}

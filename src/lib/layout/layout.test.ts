@@ -42,9 +42,9 @@ describe('Layout sizing and registration', () => {
     }
   );
   it(
-    'uses the Sider.tsx xxxl threshold rather than silently replacing it with the documentation value',
+    'collapses below the 1920px xxxl breakpoint',
     () => {
-      expect(siderMaxWidths.xxxl).toBe('1839.98px');
+      expect(siderMaxWidths.xxxl).toBe('1919.98px');
     }
   );
 });

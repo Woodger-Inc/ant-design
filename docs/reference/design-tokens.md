@@ -77,10 +77,10 @@ The AliasToken textDecoration fields use CSS strings.
 
 ## Reference and checks
 
-The port follows Ant Design 6.7.3 getDesignToken, algorithms, and alias formatter.
+The port follows Ant Design 6.7.4 getDesignToken, algorithms, and alias formatter.
 It also draws on @ant-design/colors 8.0.1, @ant-design/cssinjs 2.1.2, and
 @ant-design/fast-color 3.0.1, with no runtime dependency on those packages.
-[Upstream getDesignToken](https://github.com/ant-design/ant-design/blob/bf7ab6fd4f786344d96bc8b818e14bdb09150522/components/theme/getDesignToken.ts)
+[Upstream getDesignToken](https://github.com/ant-design/ant-design/blob/f7d669e065e0d1a4cc0f36c9afbb37a98a699812/components/theme/getDesignToken.ts)
 
 The reference data comes from the official `package/dist/antd.js` after
 SHA-256 verification of the npm archive. It records current map and alias

@@ -104,23 +104,23 @@ test(
   'Image zoom buttons honor scale bounds and transforms rotate and flip the displayed image',
   async ({ page }) => {
     await trigger(page).click();
-    await viewer(page).getByRole('button', { name: 'zoomIn', exact: true }).click();
+    await viewer(page).getByRole('button', { name: 'Увеличить', exact: true }).click();
 
     await expect.poll(async () => (await lastTransform(page))?.transform.scale).toBe(1.5);
-    await viewer(page).getByRole('button', { name: 'zoomIn', exact: true }).click();
+    await viewer(page).getByRole('button', { name: 'Увеличить', exact: true }).click();
 
     await expect.poll(async () => (await lastTransform(page))?.transform.scale).toBe(2.25);
 
-    await expect(viewer(page).getByRole('button', { name: 'zoomIn', exact: true })).toBeDisabled();
+    await expect(viewer(page).getByRole('button', { name: 'Увеличить', exact: true })).toBeDisabled();
 
-    await viewer(page).getByRole('button', { name: 'rotateRight', exact: true }).click();
+    await viewer(page).getByRole('button', { name: 'Повернуть вправо', exact: true }).click();
 
     await expect(picture(page)).toHaveAttribute('style', /rotate\(90deg\)/);
 
-    await viewer(page).getByRole('button', { name: 'flipX', exact: true }).click();
+    await viewer(page).getByRole('button', { name: 'Отразить по горизонтали', exact: true }).click();
 
     await expect.poll(async () => (await lastTransform(page))?.transform.flipX).toBe(true);
-    await viewer(page).getByRole('button', { name: 'flipY', exact: true }).click();
+    await viewer(page).getByRole('button', { name: 'Отразить по вертикали', exact: true }).click();
 
     await expect.poll(async () => (await lastTransform(page))?.transform.flipY).toBe(true);
 
@@ -138,7 +138,7 @@ test(
     await picture(page).hover();
     await page.mouse.wheel(0, -100);
 
-    await expect(viewer(page).getByRole('button', { name: 'zoomOut', exact: true })).toBeDisabled();
+    await expect(viewer(page).getByRole('button', { name: 'Уменьшить', exact: true })).toBeDisabled();
 
     await setCheckbox(page, 'Image wheel', true);
     await page.mouse.wheel(0, -100);
@@ -148,7 +148,7 @@ test(
 
     await expect.poll(async () => (await lastTransform(page))?.transform.scale).toBe(1);
 
-    await expect(viewer(page).getByRole('button', { name: 'zoomOut', exact: true })).toBeDisabled();
+    await expect(viewer(page).getByRole('button', { name: 'Уменьшить', exact: true })).toBeDisabled();
   }
 );
 
@@ -157,10 +157,10 @@ test(
   async ({ page }) => {
     await trigger(page).click();
     await expect(afterOpening(page)).toHaveText('[true]');
-    await viewer(page).getByRole('button', { name: 'zoomIn', exact: true }).click();
+    await viewer(page).getByRole('button', { name: 'Увеличить', exact: true }).click();
 
     await expect.poll(async () => (await lastTransform(page))?.transform.scale).toBe(1.5);
-    await viewer(page).getByRole('button', { name: 'zoomIn', exact: true }).click();
+    await viewer(page).getByRole('button', { name: 'Увеличить', exact: true }).click();
 
     await expect.poll(async () => (await lastTransform(page))?.transform.scale).toBe(2.25);
     await page.mouse.move(640, 350);
@@ -192,7 +192,7 @@ test(
 
     await expect(page.getByLabel('Image transforms', { exact: true })).toHaveText('[]');
 
-    await viewer(page).getByRole('button', { name: 'zoomIn', exact: true }).click();
+    await viewer(page).getByRole('button', { name: 'Увеличить', exact: true }).click();
 
     await expect.poll(async () => (await lastTransform(page))?.transform.scale).toBe(1.5);
   }
@@ -203,7 +203,7 @@ test(
   async ({ page }) => {
     await page.getByLabel('Custom image actions', { exact: true }).check();
     await trigger(page).click();
-    await viewer(page).getByRole('button', { name: 'rotateLeft', exact: true }).click();
+    await viewer(page).getByRole('button', { name: 'Повернуть влево', exact: true }).click();
 
     await expect(viewer(page).getByLabel('Rendered image transform', { exact: true }))
       .toContainText('"rotate":-90');
@@ -224,7 +224,7 @@ test(
   'Image closing resets transformations and reopens the retained preview at its initial scale',
   async ({ page }) => {
     await trigger(page).click();
-    await viewer(page).getByRole('button', { name: 'zoomIn', exact: true }).click();
+    await viewer(page).getByRole('button', { name: 'Увеличить', exact: true }).click();
 
     await expect.poll(async () => (await lastTransform(page))?.transform.scale).toBe(1.5);
     await page.keyboard.press('Escape');
@@ -232,7 +232,7 @@ test(
     await expect.poll(async () => (await lastTransform(page))?.action).toBe('close');
     await trigger(page).click();
 
-    await expect(viewer(page).getByRole('button', { name: 'zoomOut', exact: true }))
+    await expect(viewer(page).getByRole('button', { name: 'Уменьшить', exact: true }))
       .toBeDisabled();
   }
 );
@@ -399,7 +399,7 @@ test(
 
 test('Image unmount releases dialog scroll and queued transform work', async ({ page }) => {
   await trigger(page).click();
-  await viewer(page).getByRole('button', { name: 'zoomIn', exact: true })
+  await viewer(page).getByRole('button', { name: 'Увеличить', exact: true })
     .dispatchEvent('click');
   await page.getByRole('button', { name: 'Toggle image mount', exact: true })
     .dispatchEvent('click');

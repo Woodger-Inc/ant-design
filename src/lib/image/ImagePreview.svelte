@@ -30,6 +30,7 @@
   } from './image-preview-motion.dom';
   import RenderContent from '../RenderContent.svelte';
   import { useConfig } from '../config-provider/config-context';
+  import { englishControls } from '../locale-controls';
   import { createDialogContainer } from '../dialog/dialog-container.model.svelte.js';
   import { getDialogActiveElement } from '../dialog/dialog-focus.dom';
   import { useComponentTheme } from '../theme/theme-component.svelte';
@@ -90,6 +91,7 @@
     countRender?: ImagePreviewGroupConfig['countRender'];
   } = $props();
   const context = useConfig();
+  const labels = $derived({ ...englishControls.Image, ...context.locale.image });
   const artwork = $derived<ImagePreviewIcons>(customIcons ?? (context.direction === 'rtl'
     ? { ...defaultImagePreviewIcons, prev: defaultImagePreviewIcons.next, next: defaultImagePreviewIcons.prev }
     : defaultImagePreviewIcons));
@@ -549,7 +551,7 @@
 {/snippet}
 {#snippet actionButton(action: PreviewOperation, handleAction: () => void, disabled = false)}
   {@const glyph = artwork[action]}
-  <button data-ant-image-preview-action type="button" aria-label={action} class={[
+  <button data-ant-image-preview-action type="button" aria-label={labels[action]} class={[
       `${previewPrefix}-actions-action`,
       `${previewPrefix}-actions-action-${action}`,
       disabled && `${previewPrefix}-actions-action-disabled`
@@ -599,7 +601,8 @@
         preview.movable !== false && `${previewPrefix}-movable`,
         moving && `${previewPrefix}-moving`
       ]}
-      dir={context.direction} aria-label={image.alt || context.locale.image?.preview || 'Image preview'} aria-modal={focusTrap ? 'true' : undefined}
+      dir={context.direction} aria-label={image.alt || labels.preview || englishControls.Image.preview}
+      aria-modal={focusTrap ? 'true' : undefined}
       style={dialogStyle} {...container.portalAttributes} oncancel={event => {
               event.preventDefault();
               handleRequestClose();
@@ -634,13 +637,13 @@
         <button type="button" class={[
             `${previewPrefix}-switch ${previewPrefix}-switch-prev`,
             current === 0 && `${previewPrefix}-switch-disabled`
-          ]} aria-label="prev" disabled={current === 0} onclick={() => activate(-1)}>
+          ]} aria-label={labels.prev} disabled={current === 0} onclick={() => activate(-1)}>
           {#if artwork.prev}{@render artwork.prev()}{/if}
         </button>
         <button type="button" class={[
             `${previewPrefix}-switch ${previewPrefix}-switch-next`,
             current === count - 1 && `${previewPrefix}-switch-disabled`
-          ]} aria-label="next" disabled={current === count - 1} onclick={() => activate(1)}>
+          ]} aria-label={labels.next} disabled={current === count - 1} onclick={() => activate(1)}>
           {#if artwork.next}{@render artwork.next()}{/if}
         </button>
       {/if}

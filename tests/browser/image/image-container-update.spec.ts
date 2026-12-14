@@ -23,7 +23,7 @@ for (const sample of observation.cases) {
 
     const opener = page.locator('#open-viewer');
     const viewer = page.locator('dialog.image-container-update-viewer');
-    const zoom = viewer.getByRole('button', { name: 'zoomIn', exact: true });
+    const zoom = viewer.getByRole('button', { name: 'Увеличить', exact: true });
     await opener.click();
     await expect(viewer).toBeVisible();
     const original = await viewer.elementHandle();

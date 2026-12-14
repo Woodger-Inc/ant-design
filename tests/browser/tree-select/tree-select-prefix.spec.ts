@@ -18,7 +18,7 @@ for (const entry of reference.cases) {
 
       const expected = structuredClone(entry.result[scope]);
       if (scope !== 'sibling' && entry.nativeTreeStyles) {
-        // Source local prefix loses tree CSS; raw control/popup remains the benchmark.
+        // The 6.6.8 capture loses tree CSS with a local prefix. Its control and popup still apply.
         expected.tree = entry.nativeTreeStyles[scope].tree;
         expected.nodes = entry.nativeTreeStyles[scope].nodes;
       }

@@ -56,6 +56,23 @@ for (const [index, entry] of reference.cases.entries()) {
     });
 }
 
+test('manual directory changes expose the path and modification time on info.file', async ({ page }) => {
+  await page.goto('/?fixture=upload-directory');
+  await page.getByRole('checkbox', { name: 'Live directory Upload' }).check();
+  const source = { name: 'intro.txt', path: 'folder/intro.txt', lastModified: 1234567890000 };
+
+  await page.locator('input[type=file]').evaluate((input: HTMLInputElement, source) => {
+    const file = new File(['content'], source.name, { lastModified: source.lastModified });
+    Object.defineProperty(file, 'webkitRelativePath', { value: source.path });
+    const selection = new DataTransfer();
+    selection.items.add(file);
+    input.files = selection.files;
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  }, source);
+
+  await expect(page.getByLabel('Manual file')).toHaveText(JSON.stringify(source));
+});
+
 test('Upload directory toggles picker attributes without replacing refs or the focused trigger',
   async ({ page }) => {
     await page.goto('/?fixture=upload-directory');

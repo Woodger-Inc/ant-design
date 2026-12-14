@@ -31,7 +31,7 @@ async function snapshot(page: Page, includeBlur = false) {
 async function interact(page: Page, action: string) {
   const [kind, index, argument] = action.split(':', 3);
   const total = await page.locator('#otp-owner-fixture .ant-otp-input-wrapper').count();
-  const input = page.getByLabel(`Character ${Number(index) + 1} of ${total}`, { exact: true });
+  const input = page.getByLabel(`Символ ${Number(index) + 1} из ${total}`, { exact: true });
   if (kind === 'focus') await input.focus();
   else if (kind === 'fill') await input.fill(argument);
   else if (kind === 'type') {

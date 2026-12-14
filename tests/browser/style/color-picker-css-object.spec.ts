@@ -13,7 +13,7 @@ test('ColorPicker matches root and popup CSS objects while keeping the open hex 
   await page.locator('.probe-root').click();
   const popup = page.locator('.probe-popup');
   await expect(popup).toBeVisible();
-  const editor = popup.getByRole('textbox', { name: 'Hex color' });
+  const editor = popup.getByRole('textbox', { name: 'Цвет в формате HEX' });
   await editor.fill('2');
   await editor.evaluate((node: HTMLInputElement) => node.setSelectionRange(0, 1));
   const readStyles = await observeStyles(page, source.settings.parts);

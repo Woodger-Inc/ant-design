@@ -28,6 +28,7 @@ describe('ColorPicker local/shared prefixes', () => {
     expect(body).toContain('colors-trigger');
     expect(body).toContain('ant-color-picker-css-var');
     expect(body).toContain('aria-expanded="false"');
+    expect(body).not.toContain('aria-label="Цвет в формате HEX"');
     expect(body).not.toContain('aria-label="Hex color"');
     expect(head).toContain('.colors-trigger:where(');
     expect(getPopupContainer).not.toHaveBeenCalled();
@@ -58,7 +59,8 @@ describe('ColorPicker local/shared prefixes', () => {
       expect(body).toContain('suite-collapse');
       expect(body).toContain('inner-collapse-panel');
       expect(body).toContain('inner-divider');
-      expect(body).toContain('aria-label="Hex color"');
+      expect(body).toContain('aria-label="Цвет в формате HEX"');
+      expect(body).toContain('aria-label="Красный"');
       expect(body).toContain('hidden');
       expect(head).toContain('.colors-inner .colors-presets .inner-collapse');
       expect(head).toContain('--ant-color-text');

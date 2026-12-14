@@ -30,7 +30,7 @@ type SourceTableLocale = Pick<TableLocale,
   triggerDesc: string;
 };
 
-/** Dictionary Ant Design in its original form. ConfigProvider connects it to components Svelte. */
+/** Ant Design dictionary with supplementary control labels for the Svelte components. */
 export interface AntDesignLocale {
   locale: string;
   Pagination?: Partial<SourcePaginationLocale>;
@@ -47,6 +47,8 @@ export interface AntDesignLocale {
   Empty?: Partial<EmptyLocale>;
   Splitter?: Locale['Splitter'];
   Input?: Locale['Input'];
+  Image?: Locale['image'];
+  InputNumber?: Locale['inputNumber'];
   global?: {
     placeholder?: string;
     clear?: string;

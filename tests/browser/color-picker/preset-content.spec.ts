@@ -27,7 +27,7 @@ for (const { direction, frames, events } of reference.cases) {
     async ({ page }) => {
       await page.goto('/select-components-hydration.html?direction=' + direction);
       await page.addScriptTag({ type: 'module', url: '/color-picker-preset-content.client.ts' });
-      const palette = page.getByRole('dialog', { name: 'Color picker', exact: true });
+      const palette = page.getByRole('dialog', { name: 'Выбор цвета', exact: true });
       const brand = palette.getByRole('button', { name: frames[0].labels[0], exact: true });
       const emblem = palette.locator('[data-preset-emblem]');
       const original = await Promise.all([brand.elementHandle(), emblem.elementHandle()]);

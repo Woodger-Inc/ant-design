@@ -1,7 +1,7 @@
 import { render } from 'svelte/server';
 import { expect, it } from 'vitest';
 import { Table, type TableColumn } from '@woodger/antd';
-import registry, { current } from '../../porting-registry';
+import registry, { react673 } from '../../porting-registry';
 import Fixture from '../../browser/fixtures/TableSorterFixture.svelte';
 import source from '../../browser/fixtures/ant-design-table-sorter-reference.json';
 import mixed from '../../browser/table/ant-design-table-mixed-sort-6.7.3.json';
@@ -27,9 +27,9 @@ it('pins the independent sorter snapshots to the supported Ant Design archive', 
   expect(source.cases).toHaveLength(15);
   expect(source.cases.reduce((count, entry) => count + entry.states.length, 0)).toBe(63);
   expect(mixed.reference).toMatchObject({
-    version: current.upstream.version, revision: current.upstream.revision, repeat: 2
+    version: react673.version, revision: react673.revision, repeat: 2
   });
-  expect(mixed.reference.archives[2].sha256).toBe(current.upstream.archiveSha256);
+  expect(mixed.reference.archives[2].sha256).toBe(react673.archiveSha256);
   expect(mixed.id).toBe('mixed-controlled');
   expect(mixed.states.map(frame => frame.action)).toEqual([null, 'score', 'id']);
 });

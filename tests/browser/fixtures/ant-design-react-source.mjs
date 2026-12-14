@@ -27,7 +27,7 @@ export const currentAntDesignReactReference = {
       name: `antd-${target.version}.tgz`,
       member: 'package/dist/antd.js',
       sha256: target.archiveSha256,
-      scriptSha256: '40e92e08808bdb22f2d1c4a849806ba6f2346278d16bfbef6eba636f5b8fad5b'
+      scriptSha256: '1686b5c514590d9c702abdce0d37daba7efe73b65db99c3f6dab15f69b2e6b56'
     }
   ]
 };

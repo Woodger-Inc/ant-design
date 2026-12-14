@@ -32,7 +32,7 @@ for (const preset of ['global-filled', 'form-over-input-fallback']) {
       await page.getByRole('combobox', { name: 'Color format', exact: true }).click();
       await physicalSelectOption(page, { name: 'RGB', exact: true }).click();
 
-      await expect(page.getByLabel('Color r', { exact: true })).toHaveValue('22');
+      await expect(page.getByLabel('Red', { exact: true })).toHaveValue('22');
       await expect(page.getByLabel('Variant changes', { exact: true })).toHaveText('0');
     });
 }

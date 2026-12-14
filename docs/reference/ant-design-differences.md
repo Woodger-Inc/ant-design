@@ -1,6 +1,6 @@
 # Intentional differences from Ant Design React
 
-This guide compares `@woodger/antd` 0.2.3 with [Ant Design React 6.7.3](ant-design-porting/upstream.md).
+This guide compares `@woodger/antd` 0.2.4 with [Ant Design React 6.7.4](ant-design-porting/upstream.md).
 It explains the choices that affect application code, rendering and interaction.
 The [component catalog](components/readme.md) covers individual props and edge cases.
 The [coverage report](ant-design-porting/status.md) tracks missing features and partial matches
@@ -9,7 +9,7 @@ separately. Unresolved observations stay open until the expected behavior is est
 ## Imports and dependencies
 
 Ant Design React attaches related components to their parent, as in
-[`Input.Password`](https://github.com/ant-design/ant-design/blob/bf7ab6fd4f786344d96bc8b818e14bdb09150522/components/input/index.tsx).
+[`Input.Password`](https://github.com/ant-design/ant-design/blob/f7d669e065e0d1a4cc0f36c9afbb37a98a699812/components/input/index.tsx).
 Attaching them at runtime keeps the entire family reachable when an application
 imports just the parent. We export independently usable components by name from
 `@woodger/antd` so bundlers can omit unused variants.
@@ -26,7 +26,7 @@ and [custom date adapters](components/date-picker.md#custom-date-type).
 
 ### Table controls
 
-[React Table](https://github.com/ant-design/ant-design/blob/bf7ab6fd4f786344d96bc8b818e14bdb09150522/components/table/InternalTable.tsx)
+[React Table](https://github.com/ant-design/ant-design/blob/f7d669e065e0d1a4cc0f36c9afbb37a98a699812/components/table/InternalTable.tsx)
 includes pagination, column filter panels and a row selection menu. Disabling a
 control through props hides it at runtime. A bundler still has to keep the code
 available for later prop changes. In this package the application supplies each
@@ -63,7 +63,7 @@ such as `getMentions` does not require a stylesheet. Applications that explicitl
 - **Refs.** A component handle and a DOM node can expose different operations.
   For Input, `bind:this` gives the handle, `bind:inputElement` the editor and
   `bind:nativeElement` the root. [Ref types](components/readme.md#derive-component-types)
-- **Forms.** [React Form](https://github.com/ant-design/ant-design/blob/bf7ab6fd4f786344d96bc8b818e14bdb09150522/components/form/Form.tsx)
+- **Forms.** [React Form](https://github.com/ant-design/ant-design/blob/f7d669e065e0d1a4cc0f36c9afbb37a98a699812/components/form/Form.tsx)
   defaults to horizontal layout. This package keeps its vertical
   default. Set `layout="horizontal"` to match React. A named FormItem can connect
   an editor through a `control` snippet, which makes prop and event forwarding explicit.
@@ -95,6 +95,13 @@ observations are versioned. In 6.7.3 the React implementation also takes
 508 calls for the tree filter example. Svelte also keeps
 [DirectoryTree selection colors](components/tree.md#directorytree) together
 on hover despite a regression in 6.7.3. See the [new comparisons](ant-design-porting/upgrade-6.7.3.md#rechecking-previous-differences).
+
+In the default dark theme, React 6.7.3 renders `processing` and `error` Tag
+labels at 3.35:1 and 4.01:1 on tinted backgrounds. White labels on solid
+`success`, `warning` and `error` backgrounds also fall below 4.5:1. Svelte
+[adjusts the label colors](components/tag.md) for these pairs.
+The [browser tests](../../tests/browser/theme/status-theme.spec.ts) check
+the rendered colors with both the dark preset and the dark algorithm.
 
 | Case | Observed in React 6.6.8 or its dependencies | Svelte behavior |
 | --- | --- | --- |

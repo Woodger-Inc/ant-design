@@ -109,7 +109,7 @@ test('Splitter hydrates CSS object styles and keeps size callbacks when dragged 
   await page.mouse.up();
   await expect(root.locator('.probe-second')).toHaveCSS('flex-basis', splitterCase.frames.dragged[1]);
   await expect(bar).not.toHaveClass(/\bprobe-active\b/);
-  await root.getByRole('button', { name: 'Toggle start panel', exact: true }).click();
+  await root.getByRole('button', { name: 'Переключить начальную панель', exact: true }).click();
   await expect(root.locator('.probe-first')).toHaveCSS('flex-basis', splitterCase.frames.collapsed[0]);
   await expect(root.locator('.probe-second')).toHaveCSS('flex-basis', splitterCase.frames.collapsed[1]);
   await expect(root.locator('#probe-events')).toHaveText(JSON.stringify(splitterCase.frames.events));

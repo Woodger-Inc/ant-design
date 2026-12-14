@@ -32,7 +32,7 @@ for (const entry of reference.cases) {
       // The fade uses the Image prefix until the viewer settles.
       await expect(viewer).not.toHaveClass(/photo-preview/);
     }
-    expect(await viewer.getByRole('button', { name: 'zoomIn', exact: true })
+    expect(await viewer.getByRole('button', { name: 'Увеличить', exact: true })
       .evaluate(
         (node, prefix) => node.classList.contains(`${prefix}-actions-action-zoomIn`),
         prefix
@@ -51,7 +51,7 @@ test('Independent Image preview prefix changes retain image/zoom/dialog/action f
   await root.click();
   const viewer = page.getByRole('dialog');
   const image = viewer.locator('img');
-  const zoom = viewer.getByRole('button', { name: 'zoomIn', exact: true });
+  const zoom = viewer.getByRole('button', { name: 'Увеличить', exact: true });
   await zoom.click();
   await zoom.focus();
   await page.mouse.move(1090, 5);

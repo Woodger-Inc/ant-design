@@ -88,10 +88,10 @@ for (const name of ['retarget', 'group-retarget']) {
     const viewer = panel(page);
     await expect(viewer).toBeVisible();
     if (name === 'group-retarget') {
-      await viewer.getByRole('button', { name: 'next', exact: true }).click();
+      await viewer.getByRole('button', { name: 'Следующее изображение', exact: true }).click();
       await expect(viewer.getByText('2 / 2', { exact: true })).toBeVisible();
     }
-    const zoom = viewer.getByRole('button', { name: 'zoomIn', exact: true });
+    const zoom = viewer.getByRole('button', { name: 'Увеличить', exact: true });
     await zoom.click();
     const image = viewer.locator('[data-ant-image-preview-img]');
     await expect(image).toHaveCSS('transform', reference.relocation.transform);
@@ -135,7 +135,7 @@ test('Image portal updates the owner theme while retaining local root styles and
 
   const viewer = panel(page);
   const mask = viewer.locator('.ant-image-preview-mask');
-  const zoom = viewer.getByRole('button', { name: 'zoomIn', exact: true });
+  const zoom = viewer.getByRole('button', { name: 'Увеличить', exact: true });
   await expect(page.locator('#image-container-selected').locator(viewer)).toBeVisible();
   await expect(mask).toHaveCSS('background-color', 'rgb(28, 38, 64)');
   await expect(zoom).toHaveCSS('font-size', '24px');
@@ -219,7 +219,7 @@ test('Image default container keeps a non-modal preview interactive inside its n
   const viewer = host.locator(panel(page));
   await expect(viewer).toBeVisible();
   expect(await viewer.evaluate(node => node.matches(':modal'))).toBe(false);
-  await viewer.getByRole('button', { name: 'zoomIn', exact: true }).click();
+  await viewer.getByRole('button', { name: 'Увеличить', exact: true }).click();
   await expect(viewer.locator('[data-ant-image-preview-img]'))
     .toHaveCSS('transform', reference.relocation.transform);
 

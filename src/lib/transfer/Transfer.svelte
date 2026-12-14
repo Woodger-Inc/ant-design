@@ -172,7 +172,7 @@
     return {
       ...locale,
       prefixCls: prefix,
-      direction: config.direction === 'rtl' ? left ? 'right' : 'left' : direction,
+      direction,
       disabled,
       dataSource: left ? data.left : data.right,
       checkedKeys: left ? sourceSelected : targetSelected,

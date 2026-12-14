@@ -87,12 +87,12 @@ export function dialogRequestCount(profile: DialogRequestProfile) {
 }
 
 /** Открывает окно через кнопку или начальное состояние владельца. */
-export async function openRequestPanel(page: Page, profile: DialogRequestProfile) {
+export async function openRequestPanel(page: Page, profile: DialogRequestProfile, zoomIn = 'zoomIn') {
   if (!profile.initiallyOpen) await page.locator('#' + dialogRequestIds.open).click();
   const panel = page.locator('.' + dialogRequestHostClass);
   const visible = isImageRequest(profile) ? panel : panel.getByRole('textbox', { name: dialogRequestDraftLabel });
   await visible.waitFor();
-  if (profile.zoom) await panel.getByRole('button', { name: 'zoomIn', exact: true }).click();
+  if (profile.zoom) await panel.getByRole('button', { name: zoomIn, exact: true }).click();
   await settleDismissal(page);
 }
 

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tick } from 'svelte';
   import '../style/base.css';
   import './splitter.css';
   import { useConfig } from '../config-provider/config-context';
@@ -7,11 +8,13 @@
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
-  import { getSplitterAria, splitterDraggerClasses, splitterDraggerStyles } from './splitter.engine';
-  import { observeSplitterSize } from './splitter.dom';
+  import {
+    getSplitterAria, splitterDraggerClasses, splitterDraggerStyles, splitterPanelHidden
+  } from './splitter.engine';
+  import { captureSplitterFocus, observeSplitterSize } from './splitter.dom';
   import { createSplitterModel } from './splitter.model.svelte.js';
   import { spaceOrientation } from '../space/space.engine';
-  import type { SplitterProps, SplitterSemantic } from './splitter.types';
+  import type { SplitterProps, SplitterSemantic, SplitterSize } from './splitter.types';
   import SplitterBar from './SplitterBar.svelte';
   import SplitterPanel from './SplitterPanel.svelte';
 
@@ -96,6 +99,29 @@
     ].filter(Boolean).join(' ')
   });
   let draggerStyle = $derived(splitterDraggerStyles(contextStyles.dragger, localStyles.dragger));
+
+  // Only committed sizes can hide a panel. A controlled owner may reject a collapse request.
+  let previousSizes: (SplitterSize | undefined)[] = [];
+  $effect.pre(() => {
+    const previous = previousSizes;
+    const sizes = model.sizes.panels;
+    previousSizes = sizes;
+    if (!nativeElement) {
+      return;
+    }
+
+    for (const [index, size] of sizes.entries()) {
+      if (!splitterPanelHidden(size) || splitterPanelHidden(previous[index])) {
+        continue;
+      }
+
+      const transfer = captureSplitterFocus(nativeElement, index);
+      if (transfer) {
+        void tick().then(transfer);
+        break;
+      }
+    }
+  });
 
   $effect(() => {
     if (!nativeElement) {

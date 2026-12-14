@@ -100,14 +100,14 @@ test(
 );
 
 test(
-  'Sider preserves the code-level xxxl threshold, locale and light theme tokens',
+  'Sider collapses below 1920px and preserves locale and light theme tokens',
   async ({ page }) => {
-    await page.setViewportSize({ width: 1900, height: 800 });
+    await page.setViewportSize({ width: 1920, height: 800 });
     await page.getByRole('combobox', { name: 'Sider breakpoint' }).selectOption('xxxl');
 
     await expect(page.getByRole('status', { name: 'Layout breakpoints' })).toHaveText('[false]');
 
-    await page.setViewportSize({ width: 1839, height: 800 });
+    await page.setViewportSize({ width: 1919, height: 800 });
 
     await expect(page.getByRole('status', { name: 'Layout breakpoints' }))
       .toHaveText('[false,true]');

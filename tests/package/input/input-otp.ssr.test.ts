@@ -15,7 +15,7 @@ describe('InputOTP public package SSR', () => {
 
   it('renders inherited config and keeps FormItem associations on the group', () => {
     const body = render(InputOTPFixtures).body;
-    const inputs = body.match(/<input[^>]*aria-label="Character \d+ of \d+"[^>]*>/g)!;
+    const inputs = body.match(/<input[^>]*aria-label="Символ \d+ из \d+"[^>]*>/g)!;
 
     expect(body).toContain('otp-context');
     expect(body).toContain('input-context');

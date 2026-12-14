@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 import reference from '../../reference/ant-design-control-status.json' with { type: 'json' };
-import { current as registry } from '../../porting-registry';
+import { react673 } from '../../porting-registry';
 import { directControlStatusClasses } from '../form-status-metrics';
 import { expect, test } from '../test';
 
@@ -16,9 +16,9 @@ async function mountControls(page: Page) {
 
 test('direct and inherited status classes match the pinned controls on update', async ({ page }) => {
   expect(reference.reference).toMatchObject({
-    version: registry.upstream.version,
-    revision: registry.upstream.revision,
-    archiveSha256: registry.upstream.archiveSha256,
+    version: react673.version,
+    revision: react673.revision,
+    archiveSha256: react673.archiveSha256,
     repeat: 2
   });
   const { formStatus, controlStatus } = await mountControls(page);

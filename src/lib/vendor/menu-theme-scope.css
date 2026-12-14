@@ -1,6 +1,6 @@
-/* Ant Design 6.7.3 — MIT; vendor/LICENSE.ant-design.
+/* Ant Design 6.7.4 — MIT; vendor/LICENSE.ant-design.
  * Menu theme scope: native popovers сохраняют DOM и отделяют вложенную тему.
- * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488
+ * SHA-256: faabef25e55c24ebce25a0c220cf4f79e0f8a60f562f51c3b7d0e6fa97b2d7fb
  */
 @scope (.ant-menu-css-var) to (:scope .ant-menu-submenu-popup){
 :where(:scope).ant-menu-light,:where(:scope).ant-menu-light>.ant-menu:where(.ant-menu-css-var){color:var(--ant-menu-item-color);background:var(--ant-menu-item-bg);}

@@ -1,4 +1,18 @@
+import type { Locator } from '@playwright/test';
 import { test, expect } from '../test';
+
+// Compare horizontal edges independently of the bar's position on the page and RTL scrollLeft.
+async function expectLinkInStrip(link: Locator, strip: Locator) {
+  await expect.poll(async () => {
+    const bar = await strip.boundingBox();
+    const title = await link.boundingBox();
+    if (!bar || !title) {
+      return false;
+    }
+
+    return title.x >= bar.x - 1 && title.x + title.width <= bar.x + bar.width + 1;
+  }).toBe(true);
+}
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/?fixture=anchor');
@@ -125,6 +139,67 @@ test(
   }
 );
 
+test('mounting a horizontal Anchor below the fold keeps the page in place', async ({ page }) => {
+  const mount = page.getByLabel('Mount Anchor', { exact: true });
+  await mount.uncheck();
+  await page.getByLabel('Horizontal Anchor', { exact: true }).check();
+  await page.locator('#anchor-fixture').evaluate(node => {
+    node.style.marginTop = '150vh';
+  });
+
+  // A Playwright click would scroll the offscreen checkbox into view before mounting.
+  await mount.dispatchEvent('click');
+
+  const root = page.locator('#fixture-anchor');
+  await expect(root.locator('.ant-anchor-link-title-active')).toHaveText('First section');
+  await expect(root.locator('.ant-anchor-ink')).toHaveAttribute('style', /width:\s*[1-9]/);
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(root).not.toBeInViewport();
+});
+
+for (const direction of ['ltr', 'rtl']) {
+  test(`active link reveal only scrolls the horizontal Anchor in ${direction}`, async ({ page }) => {
+    await page.getByLabel('Right to left', { exact: true }).setChecked(direction === 'rtl');
+    await page.getByLabel('Horizontal Anchor', { exact: true }).check();
+
+    const panel = page.locator('#anchor-fixture');
+    await panel.evaluate(node => {
+      node.style.marginTop = '150vh';
+      node.style.height = '120px';
+      node.style.overflow = 'auto';
+      node.scrollTop = 20;
+      window.scrollTo(0, 100);
+    });
+    const root = page.locator('#fixture-anchor');
+    const last = root.getByRole('link', { name: 'Section with space', exact: true });
+
+    await page.locator('#anchor-scroll').evaluate(node => { node.scrollTop = 700; });
+
+    await expect(last).toHaveClass(/-title-active/);
+    await expectLinkInStrip(last, root.locator('.ant-anchor'));
+    expect(await panel.evaluate(node => node.scrollTop)).toBe(20);
+    expect(await page.evaluate(() => window.scrollY)).toBe(100);
+  });
+}
+
+test('horizontal Anchor respects link scroll margins under scaling', async ({ page }) => {
+  await page.getByLabel('Horizontal Anchor', { exact: true }).check();
+  const bar = page.locator('#fixture-anchor .ant-anchor');
+  const third = bar.getByRole('link', { name: 'Third section', exact: true });
+  await bar.evaluate(node => { node.style.transform = 'scale(0.75)'; });
+  await third.evaluate(node => { node.style.scrollMarginRight = '16px'; });
+
+  await page.locator('#anchor-scroll').evaluate(node => { node.scrollTop = 525; });
+
+  await expect(third).toHaveClass(/-title-active/);
+  await expect.poll(async () => {
+    const right = await bar.evaluate(node => node.getBoundingClientRect().right);
+    const edge = await third.evaluate(node => node.getBoundingClientRect().right);
+
+    return right - edge;
+  }).toBeCloseTo(12, 0);
+});
+
 test(
   'Anchor horizontal mode excludes nested links, reveals LTR links and positions its indicator in RTL',
   async ({ page }) => {
@@ -140,12 +215,7 @@ test(
 
     await expect(link).toHaveClass(/-title-active/);
 
-    await expect.poll(async () => {
-      const box = (await link.boundingBox())!;
-      const holder = (await root.boundingBox())!;
-
-      return box.x >= holder.x - 1 && box.x + box.width <= holder.x + holder.width + 1;
-    }).toBe(true);
+    await expectLinkInStrip(link, root);
     await page.getByLabel('Right to left', { exact: true }).check();
 
     await expect(root).toHaveCSS('direction', 'rtl');

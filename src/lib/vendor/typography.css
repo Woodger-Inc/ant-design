@@ -1,8 +1,8 @@
-/* Ant Design 6.7.3 — MIT; см. LICENSE.ant-design.
+/* Ant Design 6.7.4 — MIT; см. LICENSE.ant-design.
  * Typography: headings, decorations, actions, editing и ellipsis.
  * Базовый корень ограничен :where(.ant-typography-css-var).
- * https://registry.npmjs.org/antd/-/antd-6.7.3.tgz
- * SHA-256: f3fd854e5549d0266e6a9be222dcb42e998dc8f01384d077691ae145747fc488
+ * https://registry.npmjs.org/antd/-/antd-6.7.4.tgz
+ * SHA-256: faabef25e55c24ebce25a0c220cf4f79e0f8a60f562f51c3b7d0e6fa97b2d7fb
  */
 .ant-card .ant-card-head-title >.ant-typography:where(.ant-typography-css-var){inset-inline-start:0;margin-top:0;margin-bottom:0;}
 .ant-typography:where(.ant-typography-css-var){font-family:var(--ant-font-family);font-size:var(--ant-font-size);box-sizing:border-box;}

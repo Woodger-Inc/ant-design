@@ -230,12 +230,13 @@
       {/if}
       {#if props.allowClear}
         <button type="button" class={[`${prefixCls}-clear`, 'color-picker-clear']}
-          aria-label="Clear color" disabled={props.disabled} onclick={handleClear}></button>
+          aria-label={locale.clearColor} disabled={props.disabled} onclick={handleClear}></button>
       {/if}
     </div>
   {/if}
   {#if mode === 'gradient'}
-    <ColorPickerSlider {prefixCls} colors={colorList} value={colorList.map(entry => entry.percent)}
+    <ColorPickerSlider {prefixCls} label={locale.gradientStop}
+      colors={colorList} value={colorList.map(entry => entry.percent)}
       max={100} gradient {activeIndex} onActive={index => { activeIndex = index; }}
       onDragStart={handleDragStart} onDragChange={handleDragChange} onKeyDelete={deletePoint}
       onChangeComplete={completeGradient} />
@@ -250,7 +251,7 @@
           + `top:${(1 - picker.toHsb().b) * 100}%;`
           + `z-index:1;`
           + `transform:translate(-50%,-50%)`}>
-          <button bind:this={handler} type="button" aria-label="Saturation and brightness"
+          <button bind:this={handler} type="button" aria-label={locale.saturationAndBrightness}
             class={[`${prefixCls}-handler`, 'color-picker-point']}
             style={`background-color:${picker.toRgbString()}`} onkeydown={handlePaletteKey}></button>
         </div>
@@ -261,13 +262,14 @@
     </div>
     <div class={`${prefixCls}-slider-container`}>
       <div class={[`${prefixCls}-slider-group`, props.disabledAlpha && `${prefixCls}-slider-group-disabled-alpha`]}>
-        <ColorPickerSlider {prefixCls} colors={hueColors} value={[picker.toHsb().h]} max={359}
+        <ColorPickerSlider {prefixCls} label={locale.hue}
+          colors={hueColors} value={[picker.toHsb().h]} max={359}
           pointColor={`hsl(${picker.toHsb().h},100%,50%)`}
           onChange={values => changePicker(new ColorCore(picker.toHsb()).setHue(values[0]),
             { type: 'hue', value: values[0] })}
           onChangeComplete={values => completePicker(new ColorCore(picker.toHsb()).setHue(values[0]))} />
         {#if !props.disabledAlpha}
-          <ColorPickerSlider {prefixCls} value={[picker.toHsb().a * 100]} max={100}
+          <ColorPickerSlider {prefixCls} label={locale.alpha} value={[picker.toHsb().a * 100]} max={100}
             colors={[{ percent: 0, color: 'rgba(255,0,4,0)' },
               { percent: 100, color: new ColorCore(picker.toHsb()).setA(1).toRgbString() }]}
             pointColor={picker.toRgbString()}
@@ -280,6 +282,6 @@
         style={`background:${picker.toRgbString()}`}></div></div>
     </div>
   </div>
-  <ColorPickerInputs {prefixCls} value={active ?? generateColor('#000')} {format}
+  <ColorPickerInputs {prefixCls} {locale} value={active ?? generateColor('#000')} {format}
     disabledAlpha={props.disabledAlpha} disabledFormat={props.disabledFormat}
     onFormatChange={onFormat} onChange={color => onChange(fill(color))} />

@@ -98,7 +98,7 @@ test('Image and ImagePreviewGroup apply the pinned semantic and provider layers'
 test('Image provider updates preserve the open viewer, transform, and focused action', async ({ page }) => {
   await page.goto('/?fixture=image-semantics');
   const viewer = page.getByRole('dialog', { name: 'Single', exact: true });
-  const zoom = viewer.getByRole('button', { name: 'zoomIn', exact: true });
+  const zoom = viewer.getByRole('button', { name: 'Увеличить', exact: true });
   const picture = viewer.locator('img');
   const mask = viewer.locator('.ant-image-preview-mask');
   const close = viewer.locator('.ant-image-preview-close');

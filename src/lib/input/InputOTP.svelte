@@ -9,6 +9,7 @@
   // filled.
   import { onDestroy, untrack } from 'svelte';
   import InputOTPCell from './InputOTPCell.svelte';
+  import { englishControls } from '../locale-controls';
   import { useConfig } from '../config-provider/config-context';
   import { useVariant } from '../config-provider/variant.svelte';
   import { provideFormField, useForm, useFormField } from '../form/form-context';
@@ -104,7 +105,7 @@
   let blocked = $derived(
     disabled ?? field?.disabled ?? form?.disabled ?? config.componentDisabled
   );
-  const cellLabel = $derived(config.locale.Input?.otpCell ?? 'Character ${index} of ${total}');
+  const cellLabel = $derived(config.locale.Input?.otpCell ?? englishControls.Input.otpCell);
   let resolvedStatus = $derived(status ?? field?.status);
   let appearance = $derived(variantContext.variant);
   let info = $derived<{ props: InputOTPProps; }>({

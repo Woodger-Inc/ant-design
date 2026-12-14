@@ -108,6 +108,19 @@ export interface ColorPickerLocale {
   transparent: string;
   singleColor: string;
   gradientColor: string;
+  picker?: string;
+  clearColor?: string;
+  colorFormat?: string;
+  hexColor?: string;
+  saturationAndBrightness?: string;
+  hue?: string;
+  alpha?: string;
+  gradientStop?: string;
+  red?: string;
+  green?: string;
+  blue?: string;
+  saturation?: string;
+  brightness?: string;
 }
 
 /** The source distinguishes a deferred drag from a stop deletion with two completions. */

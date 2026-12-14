@@ -58,7 +58,7 @@ for (const entry of observation.cases) {
   test(profile.id + ' resolves the destination after a dialog request', async ({ page }) => {
     const query = new URLSearchParams({ fixture: 'dialog-request-host', profile: profile.id });
     await page.goto('/?' + query);
-    await openRequestPanel(page, profile);
+    await openRequestPanel(page, profile, 'Zoom in');
 
     const panel = page.locator('dialog.' + dialogRequestHostClass);
     const opener = page.locator('#' + ids.open);

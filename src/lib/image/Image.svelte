@@ -8,6 +8,7 @@
     ImageProps, ImageCoverConfig, ImagePreviewConfig, ImageElementData, ImageSemanticProps
   } from './image.types';
   import { useConfig } from '../config-provider/config-context';
+  import { englishControls } from '../locale-controls';
   import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
   import { getImagePrefixCss } from './image-prefix.engine';
   import type { ImagePoint } from './image-preview.engine';
@@ -254,7 +255,7 @@
     ]}
     style={inlineStyleText(...rootLayers, semantics.styles.root)}
     tabindex={canPreview ? tabindex ?? 0 : tabindex} aria-label={canPreview
-      ? attributes['aria-label'] ?? alt ?? context.locale.image?.preview ?? 'Image preview'
+      ? attributes['aria-label'] ?? alt ?? context.locale.image?.preview ?? englishControls.Image.preview
       : attributes['aria-label']}
     onclick={click} onkeydown={keydown}>
     {#if !waitingForSource}

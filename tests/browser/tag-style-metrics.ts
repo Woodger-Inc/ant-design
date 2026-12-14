@@ -16,7 +16,8 @@ export function snapshotTagStyle(host: HTMLElement) {
       fontWeight: style.fontWeight,
       opacity: style.opacity,
       letterSpacing: style.letterSpacing,
-      outline: style.outline,
+      // Browsers serialize the shorthand in different orders. Keep the reference's field order.
+      outline: `${style.outlineColor} ${style.outlineStyle} ${style.outlineWidth}`,
       shadow: style.boxShadow
     };
     return slot ? common : {

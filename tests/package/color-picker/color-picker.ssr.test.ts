@@ -42,8 +42,8 @@ describe('ColorPicker public package', () => {
     expect(body).toContain('Shade #ff5500 / 0');
     expect(body).toContain('Custom palette ');
     expect(body).toContain('Author colors');
-    expect(body).toContain('aria-label="Hex color"');
-    expect(body.indexOf('Author colors')).toBeLessThan(body.indexOf('aria-label="Hex color"'));
+    expect(body).toContain('aria-label="Цвет в формате HEX"');
+    expect(body.indexOf('Author colors')).toBeLessThan(body.indexOf('aria-label="Цвет в формате HEX"'));
     expect(body).not.toContain('ant-color-picker-inner-content');
   });
 
@@ -62,9 +62,9 @@ describe('ColorPicker public package', () => {
 
     expect(body).toContain('linear-gradient(90deg, rgb(255,0,0) 100%, rgb(0,0,255) 0%)');
     expect(body).toContain('ant-color-picker-gradient-slider');
-    expect(body.match(/aria-label="Gradient stop"/g)).toHaveLength(2);
-    expect(body).toContain('aria-label="Hue"');
-    expect(body).toContain('aria-label="Alpha"');
+    expect(body.match(/aria-label="Точка градиента"/g)).toHaveLength(2);
+    expect(body).toContain('aria-label="Цветовой тон"');
+    expect(body).toContain('aria-label="Непрозрачность"');
   });
 
   it('inherits locale/config/size/RTL and applies local semantic layers in order', () => {
@@ -90,7 +90,7 @@ describe('ColorPicker public package', () => {
         onChangeComplete: callback, getPopupContainer: callback };
       const body = render(ColorPicker, { props }).body;
 
-      expect(body).toContain('aria-label="Hex color"');
+      expect(body).toContain('aria-label="Цвет в формате HEX"');
       expect(body).toContain('hidden');
       expect(callback).not.toHaveBeenCalled();
       expect(vi.getTimerCount()).toBe(0);

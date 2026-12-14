@@ -4,7 +4,7 @@ import { strict as assert } from 'node:assert';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import { current } from '../../porting-registry';
+import { react673 } from '../../porting-registry';
 import type { IconCase, IconPoint } from '../select-icons-reference';
 import type { readSelectIconsSSR } from '../select-icons-ssr-metrics';
 
@@ -28,9 +28,9 @@ assert.equal(createHash('sha256').update(bytes).digest('hex'),
   '0c2ed5c8e4a1d0136ec480f6c8cf387a3bc691c43ff95c63e36ac2d1c81f39a3');
 const measurements: Measurements = JSON.parse(gunzipSync(bytes).toString());
 const { reference } = measurements;
-assert.equal(reference.version, current.upstream.version);
-assert.equal(reference.revision, current.upstream.revision);
-assert.equal(reference.archives.at(-1)?.sha256, current.upstream.archiveSha256);
+assert.equal(reference.version, react673.version);
+assert.equal(reference.revision, react673.revision);
+assert.equal(reference.archives.at(-1)?.sha256, react673.archiveSha256);
 
 /** Read changed server affixes for the exact owner and prop state. */
 export function currentIconMarkup(id: string, state: string) {

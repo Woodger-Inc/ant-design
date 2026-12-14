@@ -75,8 +75,11 @@ sets class, style, semantic slots, and arrow. Local style takes precedence.
 Direct and semantic styles accept CSS text or CSS objects. An object
 property set to `null` clears its inline declaration. This includes the
 generated swatch background in `styles.content`.
-English and Russian, the locale.ColorPicker alias, inherited size, Compact,
-themes, and RTL are supported. Inner color tracks are always LTR.
+The `ColorPicker` dictionary section supplies accessible names for the trigger,
+dialog, format selector, color fields, sliders, gradient stops, and clear button.
+Override individual names with `locale.colorPicker` or `locale.ColorPicker`.
+An explicit trigger label takes precedence. Inherited size, Compact, themes,
+and RTL are supported. Inner color tracks are always LTR.
 
 Trigger, clear, and presets are native buttons. The popup uses a native popover
 with 12 placements, click and hover, arrow and pointAtCenter, and

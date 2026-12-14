@@ -43,22 +43,22 @@ test(
   'ImagePreviewGroup navigation resets transformed images, reports previous index and stops at both boundaries',
   async ({ page }) => {
     await page.getByRole('button', { name: 'Group two', exact: true }).click();
-    await viewer(page).getByRole('button', { name: 'zoomIn', exact: true }).click();
+    await viewer(page).getByRole('button', { name: 'Увеличить', exact: true }).click();
 
     await expect(page.getByLabel('Group transforms', { exact: true })).toContainText('zoomIn:1.5');
 
     await page.keyboard.press('ArrowRight');
 
     await expect(progress(page)).toHaveText('3 / 3');
-    await expect(viewer(page).getByRole('button', { name: 'next', exact: true }))
+    await expect(viewer(page).getByRole('button', { name: 'Следующее изображение', exact: true }))
       .toBeDisabled();
     await expect(page.getByLabel('Group transforms', { exact: true })).toContainText('next:1');
 
-    await viewer(page).getByRole('button', { name: 'prev', exact: true }).click();
+    await viewer(page).getByRole('button', { name: 'Предыдущее изображение', exact: true }).click();
     await page.keyboard.press('ArrowLeft');
 
     await expect(progress(page)).toHaveText('1 / 3');
-    await expect(viewer(page).getByRole('button', { name: 'prev', exact: true })).toBeDisabled();
+    await expect(viewer(page).getByRole('button', { name: 'Предыдущее изображение', exact: true })).toBeDisabled();
     await expect(page.getByLabel('Group events', { exact: true }))
       .toContainText('change:2:1');
   }
@@ -73,7 +73,7 @@ test(
     await expect(progress(page)).toHaveText('1 / 3');
 
     await check(page, 'Accept group changes', false);
-    await viewer(page).getByRole('button', { name: 'next', exact: true }).click();
+    await viewer(page).getByRole('button', { name: 'Следующее изображение', exact: true }).click();
 
     await expect(progress(page)).toHaveText('1 / 3');
     await expect(page.getByLabel('Group events', { exact: true })).toContainText('change:1:0');
@@ -105,7 +105,7 @@ test(
 
     await expect(viewer(page)).toBeVisible();
     await expect(progress(page)).toHaveCount(0);
-    await expect(viewer(page).getByRole('button', { name: 'next', exact: true }))
+    await expect(viewer(page).getByRole('button', { name: 'Следующее изображение', exact: true }))
       .toHaveCount(0);
 
     await viewer(page).getByRole('button', { name: 'Закрыть', exact: true }).click();
@@ -132,7 +132,7 @@ test(
   async ({ page }) => {
     await page.getByLabel('Control group current', { exact: true }).check();
     await page.getByRole('button', { name: 'Group one', exact: true }).click();
-    await viewer(page).getByRole('button', { name: 'zoomIn', exact: true }).click();
+    await viewer(page).getByRole('button', { name: 'Увеличить', exact: true }).click();
 
     await expect(page.getByLabel('Group transforms', { exact: true })).toContainText('zoomIn:1.5');
 
@@ -142,7 +142,7 @@ test(
     await expect(progress(page)).toHaveText('3 / 3');
     await expect(picture(page)).toHaveAttribute('style', /scale3d\(1\.5/);
 
-    await viewer(page).getByRole('button', { name: 'prev', exact: true }).click();
+    await viewer(page).getByRole('button', { name: 'Предыдущее изображение', exact: true }).click();
 
     await expect(picture(page)).toHaveAttribute('style', /scale3d\(1,/);
   }
@@ -253,7 +253,7 @@ test(
   async ({ page }) => {
     await page.getByLabel('Custom group counter', { exact: true }).check();
     await page.getByRole('button', { name: 'Group one', exact: true }).click();
-    await viewer(page).getByRole('button', { name: 'zoomIn', exact: true }).click();
+    await viewer(page).getByRole('button', { name: 'Увеличить', exact: true }).click();
 
     await expect(page.getByLabel('Group transforms', { exact: true }))
       .toContainText('zoomIn:1.5');
@@ -281,11 +281,11 @@ test(
     await page.getByLabel('Control group current', { exact: true }).check();
     await page.getByLabel('Change current in transform callback', { exact: true }).check();
     await page.getByRole('button', { name: 'Group one', exact: true }).click();
-    await viewer(page).getByRole('button', { name: 'zoomIn', exact: true }).click();
+    await viewer(page).getByRole('button', { name: 'Увеличить', exact: true }).click();
 
     await expect(page.getByLabel('Group transforms', { exact: true })).toContainText('zoomIn:1.5');
 
-    await viewer(page).getByRole('button', { name: 'next', exact: true }).click();
+    await viewer(page).getByRole('button', { name: 'Следующее изображение', exact: true }).click();
 
     await expect(page.getByLabel('Group events', { exact: true })).toContainText('change:1:0');
     await expect(progress(page)).toHaveText('2 / 3');
