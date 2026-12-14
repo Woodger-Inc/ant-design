@@ -68,7 +68,7 @@ become “Previous page” and “Next page”.
 </ConfigProvider>
 ```
 
-All 73 Ant Design 6.7.3 dictionaries are available as separate imports from
+All 73 Ant Design 6.7.4 dictionaries are available as separate imports from
 `@woodger/antd/locale/<code>`. The dictionaries follow the `AntDesignLocale` shape,
 with sections such as `DatePicker`, `Calendar`, and `Pagination`. They also include
 accessible names for OTP cells, color controls, image preview actions, number

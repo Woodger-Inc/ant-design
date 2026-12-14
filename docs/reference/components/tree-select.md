@@ -982,7 +982,9 @@ ConfigProvider. Only tree and nodes use that comparison.
 Control and popup use raw measurements. Its classes differ,
 so the comparison checks styling while preserving the markup
 difference. Svelte retains the native Tree adapter and styling
-under a local prefix.
+under a local prefix. [React 6.7.4](../ant-design-porting/upgrade-6.7.4.md)
+corrected the style hook. The [dark popup test](../../../tests/browser/config-provider/patch-controls.spec.ts)
+checks the virtual scrollbar color and the width inherited from ConfigProvider.
 
 The data scenarios compare aliases, simple topology, search
 and check strategies, literal labels, and data, schema, and

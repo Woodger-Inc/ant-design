@@ -1395,7 +1395,9 @@ FormItem.extra sets a persistent description displayed with errors and warnings.
 Strings, numbers, arrays, and Svelte snippets are supported. Null, undefined,
 false, and the empty string hide it. Zero is visible. True, an empty array, and
 an empty snippet retain the container. Extra gets its own id and is appended
-after messages in aria-describedby. Existing control descriptions are preserved.
+after messages in `aria-describedby`. IDs supplied by the control come first,
+including on ColorPicker, Rate, and Segmented.
+[Browser example](../../tests/browser/form/form-description-controls.spec.ts)
 
 FormItem.help accepts the same content types. Errors and warnings take the
 place of help, and extra stays visible. Numeric 0 renders and appears in

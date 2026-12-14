@@ -7,6 +7,21 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+### Changed
+
+- Align with [Ant Design React 6.7.4](docs/reference/ant-design-porting/upgrade-6.7.4.md).
+  Refresh localized clear actions, InputOTP cell labels, Hindi, Indonesian
+  and Malay translations, and the versioned theme scope.
+
+### Fixed
+
+- LayoutSider collapses below 1920px at the `xxxl` breakpoint.
+- Manual Upload changes retain the original file path and modification time.
+- FormItem preserves descriptions on ColorPicker, Rate and Segmented when
+  linking help, validation messages and extra content.
+- Transfer keeps the source on logical `left` and the target on logical `right`
+  for filters, renderers and empty messages in RTL.
+
 ## [0.2.3]
 
 ### Added
