@@ -9,6 +9,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- InputNumber keeps the numeric editor visible when a prefix and suffix
+  share the field with the step controls.
 - Listy respects reduced motion for both ordinary and virtual rows when a
   custom prefix is supplied locally or through ConfigProvider.
 

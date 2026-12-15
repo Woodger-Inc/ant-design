@@ -166,6 +166,10 @@ zero as text. An icon set to `0`, `false`, or an empty string uses the
 standard icon. An empty array keeps the action without a visible icon.
 [Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-input-number-content-reference.json)
 
+In input mode with both affixes, the control reserves room for the stepper
+before focus. This keeps the editor visible even with a prefix such as
+`USD` and a suffix such as `kg`. Give the field more width for longer labels.
+
 `upHandler` and `downHandler` replace the corresponding step icons in both modes.
 An explicitly supplied falsy value, including `undefined`, leaves an empty
 placeholder. Omit the prop to use the icon from `controls` or the default glyph.
