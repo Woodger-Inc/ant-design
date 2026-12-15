@@ -44,5 +44,9 @@ export function comparableFlexAlignment(value: string, display: string | undefin
 /** Applies the rule of alignment to the picture of calculated styles, saving the original picture. */
 export function comparableSelectComponentCSS(css: Record<string, string>) {
   const alignItems = comparableFlexAlignment(css.alignItems, css.display);
-  return alignItems === css.alignItems ? css : { ...css, alignItems };
+  // Older CSSOM snapshots serialized the overflow sentinel (INT_MAX) in scientific notation.
+  const order = css.order === '2.14748e+09' ? '2147483647' : css.order;
+  if (alignItems === css.alignItems && order === css.order) return css;
+
+  return { ...css, alignItems, ...(order === undefined ? {} : { order }) };
 }

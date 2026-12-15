@@ -45,7 +45,7 @@ export function snapshotTagLink(host: HTMLElement) {
   return {
     color: style.color,
     decoration: style.textDecorationLine,
-    outline: style.outline,
+    outline: `${style.outlineColor} ${style.outlineStyle} ${style.outlineWidth}`,
     outlineOffset: style.outlineOffset,
     cursor: style.cursor,
     pointerEvents: style.pointerEvents,

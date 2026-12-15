@@ -5,16 +5,38 @@ import { snapshotGridColPrefix } from '../grid-col-prefix-metrics';
 
 test.use({ viewport: reference.reference.viewport });
 
+// Resolve the opposite inset independently. CSSOM may snap the percentage to a layout unit.
+async function readPushInset(page: Page) {
+  return page.evaluate(() => {
+    const row = document.createElement('div');
+    row.style.width = '496px'; // 480px host and the two halves of the 16px gutter.
+    const column = row.appendChild(document.createElement('div'));
+    column.style.position = 'relative';
+    column.style.insetInlineStart = 'calc(100% / 24)';
+    document.body.append(row);
+    const end = getComputedStyle(column).insetInlineEnd;
+    row.remove();
+    return end;
+  });
+}
+
 for (const entry of reference.cases) {
   test(`Col prefixes match Source columns and Form layout for ${entry.sample.id}`, async ({ page }) => {
     await page.goto('/?fixture=grid-col-prefix');
     await page.getByRole('combobox', { name: 'Col prefix sample', exact: true })
       .selectOption(entry.sample.id);
 
+    const end = entry.sample.offset ? await readPushInset(page) : undefined;
     for (const result of entry.widths) {
       await page.setViewportSize({ width: result.width, height: 1100 });
 
-      await expect.poll(() => page.evaluate(snapshotGridColPrefix)).toEqual(result.expectedNative);
+      const expected = structuredClone(result.expectedNative);
+      if (end !== undefined) {
+        for (const scope of Object.values(expected)) {
+          scope.columns[0].style['inset-inline-end'] = end;
+        }
+      }
+      await expect.poll(() => page.evaluate(snapshotGridColPrefix)).toEqual(expected);
     }
   });
 }

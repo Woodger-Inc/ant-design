@@ -360,8 +360,9 @@ function verifyChildAttributes(
     ...(input === 'input' ? ['value'] : []), 'style', ...(expanded ? ['aria-owns', 'aria-controls', 'aria-activedescendant'] : [])], label + ' full Original child attributes');
   // Select the expected editor fields for this child variant.
   const fields = (...keys: string[]) => keys.map(key => [key, original[key]]);
-  const expected = [...fields('id', 'placeholder'), ['dir', 'ltr'], ['autocomplete', 'off'],
+  const expected = [...fields('id', 'placeholder'), ['dir', 'ltr'],
     ...fields(
+      'autocomplete',
       'role',
       'aria-label',
       'aria-expanded',
