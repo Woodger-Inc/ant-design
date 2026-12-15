@@ -1,3 +1,4 @@
+import current from '../../reference/ant-design-browser-6.7.4.json' with { type: 'json' };
 import type { Page } from '@playwright/test';
 import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-tree-select-max-count-reference.json' with { type: 'json' };
@@ -66,8 +67,13 @@ for (const entry of reference.cases) {
     for (const step of entry.steps) {
       await perform(page, step.action as TreeSelectMaxCountAction,
         entry.sample as TreeSelectMaxCountSample);
+      const limitReached = entry.sample.id === 'search-root' && step.action.kind === 'choose'
+        && (step.action.value === 1 || step.action.value === 'tail');
+      const view = limitReached
+        ? { ...step.view, nodes: current.treeSelect.searchRootAfterLimit }
+        : step.view;
       await expect.poll(() => read(page), { message: JSON.stringify(step.action) })
-        .toEqual({ view: step.view, events: step.events });
+        .toEqual({ view, events: step.events });
       await expect(integrity(page)).toHaveText('{"payloadShared":true,"inputMutated":false}');
     }
   });

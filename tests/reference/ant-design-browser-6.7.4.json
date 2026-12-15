@@ -1,0 +1,262 @@
+{
+  "reference": {
+    "version": "6.7.4",
+    "revision": "f7d669e065e0d1a4cc0f36c9afbb37a98a699812",
+    "archiveSha256": "faabef25e55c24ebce25a0c220cf4f79e0f8a60f562f51c3b7d0e6fa97b2d7fb",
+    "source": "package/dist/antd.js, React and ReactDOM 18.3.1, Chromium 159.0.8154.58",
+    "operation": "Replay the affected public interactions with both verified distributions. Only fields changed since 6.6.8 are stored here. All other assertions use the original recordings."
+  },
+  "clear": {
+    "lineHeight": "0px",
+    "focusedSuffixOpacity": "0"
+  },
+  "tour": {
+    "rightSectionRadius": "8px"
+  },
+  "inputNumber": {
+    "affixedSpinnerWidth": "354.109px"
+  },
+  "treeSelect": {
+    "afterSearch": [
+      "Café 0DeskDecorated!",
+      "StockDecorated after",
+      "Flat0",
+      "Decorated"
+    ],
+    "aliasesAfterReset": [
+      {
+        "title": "Node Parent",
+        "marker": "parent",
+        "ariaLabel": null,
+        "expanded": false,
+        "selected": false,
+        "ariaSelected": "false",
+        "checked": false,
+        "checkbox": false,
+        "disabled": false,
+        "className": false,
+        "margin": "",
+        "icon": null,
+        "customIcon": false,
+        "switcher": "p|0|0|0|parent"
+      },
+      {
+        "title": "Node Tail",
+        "marker": "tail",
+        "ariaLabel": null,
+        "expanded": false,
+        "selected": false,
+        "ariaSelected": "false",
+        "checked": false,
+        "checkbox": false,
+        "disabled": false,
+        "className": false,
+        "margin": "",
+        "icon": null,
+        "customIcon": false,
+        "switcher": "Leaf switcher"
+      }
+    ],
+    "searchRootAfterLimit": [
+      {
+        "value": "0",
+        "title": "Root",
+        "expanded": false,
+        "selected": false,
+        "checked": false,
+        "halfChecked": true,
+        "disabled": true,
+        "filtered": false
+      },
+      {
+        "value": "tail",
+        "title": "Tail",
+        "expanded": false,
+        "selected": false,
+        "checked": false,
+        "halfChecked": false,
+        "disabled": true,
+        "filtered": false
+      }
+    ]
+  },
+  "feedback": {
+    "suffix-custom": {
+      "icon": {
+        "className": "ant-form-item-feedback-icon ant-form-item-feedback-icon-success",
+        "text": "local 0 success",
+        "color": "rgb(82, 196, 26)",
+        "fontSize": "14px",
+        "visibility": "visible",
+        "path": null,
+        "custom": {
+          "status": "success",
+          "errors": [],
+          "warnings": []
+        }
+      },
+      "suffix": {
+        "text": "Custom suffixlocal 0 success",
+        "width": 178.53,
+        "rendered": null
+      }
+    },
+    "suffix-rendered": {
+      "icon": {
+        "className": "ant-form-item-feedback-icon ant-form-item-feedback-icon-warning",
+        "text": "local 0 warning",
+        "color": "rgb(250, 173, 20)",
+        "fontSize": "14px",
+        "visibility": "visible",
+        "path": null,
+        "custom": {
+          "status": "warning",
+          "errors": [],
+          "warnings": []
+        }
+      },
+      "suffix": {
+        "text": "falselocal 0 warning",
+        "width": 142.47,
+        "rendered": "false"
+      }
+    }
+  },
+  "steps": {
+    "zeroIcon": "0"
+  },
+  "tabs": {
+    "cardSelection": [
+      [
+        "click",
+        "d"
+      ],
+      [
+        "change",
+        "d"
+      ],
+      [
+        "change",
+        "d"
+      ]
+    ]
+  },
+  "switch": {
+    "controlled-rejects": {
+      "eventCounts": [
+        0,
+        2,
+        4,
+        5,
+        7
+      ],
+      "events": [
+        [
+          "change",
+          0,
+          true,
+          "click",
+          "BUTTON",
+          false
+        ],
+        [
+          "click",
+          0,
+          true,
+          "click",
+          "BUTTON",
+          false,
+          true
+        ],
+        [
+          "change",
+          0,
+          true,
+          "click",
+          "BUTTON",
+          false
+        ],
+        [
+          "click",
+          0,
+          true,
+          "click",
+          "BUTTON",
+          false,
+          true
+        ],
+        [
+          "key",
+          0,
+          "ArrowLeft",
+          "keydown",
+          "BUTTON",
+          false,
+          false
+        ],
+        [
+          "change",
+          0,
+          true,
+          "keydown",
+          "BUTTON",
+          false
+        ],
+        [
+          "key",
+          0,
+          "ArrowRight",
+          "keydown",
+          "BUTTON",
+          false,
+          true
+        ]
+      ]
+    },
+    "arrow-replaces-owner": {
+      "eventCounts": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "events": [
+        [
+          "change",
+          0,
+          false,
+          "keydown",
+          "BUTTON",
+          false
+        ],
+        [
+          "key",
+          0,
+          "ArrowLeft",
+          "keydown",
+          "BUTTON",
+          false,
+          true
+        ],
+        [
+          "key",
+          1,
+          "ArrowRight",
+          "keydown",
+          "BUTTON",
+          false,
+          false
+        ],
+        [
+          "key",
+          1,
+          "ArrowRight",
+          "keydown",
+          "BUTTON",
+          false,
+          false
+        ]
+      ]
+    }
+  }
+}

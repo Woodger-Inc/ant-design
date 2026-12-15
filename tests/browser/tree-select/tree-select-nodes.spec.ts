@@ -1,3 +1,4 @@
+import current from '../../reference/ant-design-browser-6.7.4.json' with { type: 'json' };
 import type { Page } from '@playwright/test';
 import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-tree-select-nodes-reference.json' with { type: 'json' };
@@ -51,7 +52,10 @@ for (const entry of reference.cases) {
     await expect.poll(read).toEqual(entry.initial);
     for (const [index, step] of entry.steps.entries()) {
       await apply(page, step.action as TreeSelectNodesAction, index, sample);
-      await expect.poll(read, { message: step.action }).toEqual(step.view);
+      const expected = entry.id === 'aliases' && step.action === 'reset-search'
+        ? { ...step.view, rows: current.treeSelect.aliasesAfterReset }
+        : step.view;
+      await expect.poll(read, { message: step.action }).toEqual(expected);
     }
     if (sample.lazy) {
       await expect(page.locator('[data-node-load-calls]')).toHaveAttribute(

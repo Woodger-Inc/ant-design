@@ -1,3 +1,4 @@
+import current from '../../reference/ant-design-browser-6.7.4.json' with { type: 'json' };
 import { mkdtemp, rm } from 'node:fs/promises';
 import { createServer as createHttpServer } from 'node:http';
 import { tmpdir } from 'node:os';
@@ -35,12 +36,18 @@ for (const sample of source.cases) {
     await page.goto(`/steps-content.html?profile=${sample.profile}`);
     await page.addScriptTag(script);
     const read = () => page.evaluate(readStepsContent);
-    await expect.poll(read).toEqual(sample.initial);
+    const { initial, updated } = structuredClone(sample);
+    if (sample.profile === 'steps') {
+      // The explicit zero icon takes precedence over the one-based item number.
+      initial[1].icon.text = current.steps.zeroIcon;
+      updated[1].icon.text = current.steps.zeroIcon;
+    }
+    await expect.poll(read).toEqual(initial);
     const draft = await prepareDraft(page);
 
     await page.getByRole('button', { name: updateButtonName, exact: true }).dispatchEvent('click');
 
-    await expect.poll(read).toEqual(sample.updated);
+    await expect.poll(read).toEqual(updated);
     expect(await draft.read()).toEqual(sample.draft);
     await draft.dispose();
   });

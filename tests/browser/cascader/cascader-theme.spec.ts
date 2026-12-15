@@ -1,3 +1,4 @@
+import current from '../../reference/ant-design-browser-6.7.4.json' with { type: 'json' };
 import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-cascader-metrics.json' with { type: 'json' };
 
@@ -54,7 +55,10 @@ for (const sample of reference.cases) {
 
     await openPopup('Themed path popup');
 
-    for (const [name, expected] of Object.entries(sample.metrics)) {
+    for (const [name, recorded] of Object.entries(sample.metrics)) {
+      const expected = name === 'clear'
+        ? { ...recorded, lineHeight: current.clear.lineHeight }
+        : recorded;
       if (name === 'popupParentCheckbox') {
         await openPopup('Themed path checks');
       }

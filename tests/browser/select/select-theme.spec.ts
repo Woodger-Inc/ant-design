@@ -1,3 +1,4 @@
+import current from '../../reference/ant-design-browser-6.7.4.json' with { type: 'json' };
 import { physicalSelectOption, physicalSelectPopup } from '../select-physical';
 import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-select-metrics.json' with { type: 'json' };
@@ -33,7 +34,10 @@ for (const sample of reference.cases) {
     }
     await page.getByRole('combobox', { name: 'Themed popup', exact: true }).click();
 
-    for (const [name, expected] of Object.entries(sample.metrics)) {
+    for (const [name, recorded] of Object.entries(sample.metrics)) {
+      const expected = name === 'clear'
+        ? { ...recorded, lineHeight: current.clear.lineHeight }
+        : recorded;
       if (name === 'empty') {
         await page.getByRole('combobox', { name: 'Themed empty', exact: true }).click();
       }

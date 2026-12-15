@@ -1,3 +1,4 @@
+import current from '../../reference/ant-design-browser-6.7.4.json' with { type: 'json' };
 import { mkdtemp, rm } from 'node:fs/promises';
 import { createServer as createHttpServer } from 'node:http';
 import { tmpdir } from 'node:os';
@@ -92,8 +93,11 @@ for (const { profile, frames } of reference.cases) {
       if (frame.popup && !popupNodes) {
         popupNodes = await Promise.all([popup.elementHandle(), field.elementHandle()]);
       }
+      const events = profile.id === 'card' && (action === 'select' || action === 'ltr')
+        ? current.tabs.cardSelection
+        : frame.events;
       await expect.poll(() => snapshot(page, original, popupNodes), { message: action }).toEqual({
-        ...frame, root: [...frame.root].sort(),
+        ...frame, events, root: [...frame.root].sort(),
         focused: sourceLabel(frame.focused), selected: sourceLabel(frame.selected)
       });
       await expect(root).toHaveAttribute('dir', frame.dir);

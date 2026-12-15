@@ -95,9 +95,20 @@ for (const { profile, states } of source.cases) {
       if (action) {
         await act(page, action);
       }
+      // Since 6.7, a custom filter sees the raw query, including spaces and casing.
+      if (profile.id === 'menu-custom' && action === 'query: ID2 ') {
+        await expect.poll(() => page.evaluate(snapshot)).toEqual({
+          ...state, empty: true, menu: []
+        });
+        await act(page, 'query:id2');
+      }
+
+      const expected = profile.id === 'menu-custom' && state.search === ' ID2 '
+        ? { ...state, search: 'id2' }
+        : state;
       await expect.poll(() => page.evaluate(snapshot), {
         message: `${profile.id} ${action ?? 'initial'}`
-      }).toEqual(state);
+      }).toEqual(expected);
     }
   });
 }
