@@ -65,10 +65,11 @@ for (const entry of reference.cases) {
 
     await expect.poll(() => read(page)).toEqual(entry.initial);
     for (const step of entry.steps) {
-      await perform(page, step.action as TreeSelectMaxCountAction,
-        entry.sample as TreeSelectMaxCountSample);
-      const limitReached = entry.sample.id === 'search-root' && step.action.kind === 'choose'
-        && (step.action.value === 1 || step.action.value === 'tail');
+      const { action } = step;
+      await perform(page, action as TreeSelectMaxCountAction, entry.sample as TreeSelectMaxCountSample);
+
+      const limitReached = entry.sample.id === 'search-root' && action.kind === 'choose'
+        && 'value' in action && (action.value === 1 || action.value === 'tail');
       const view = limitReached
         ? { ...step.view, nodes: current.treeSelect.searchRootAfterLimit }
         : step.view;

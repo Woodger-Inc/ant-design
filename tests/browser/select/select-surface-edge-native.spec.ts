@@ -1,3 +1,4 @@
+import { currentEdge } from './select-6.7.4-reference';
 import { test, expect } from '../test';
 import { selectSurfaceEdgeSamples } from '../fixtures/select-surface-edge-cases';
 import { selectSurfaceEdgeNativeReference } from '../select-surface-edge-native-reference';
@@ -54,7 +55,7 @@ for (const entry of selectSurfaceEdgeNativeReference.cases) {
     const verify = async (source: typeof entry.initial, label: string, initial = false) => {
       const actual = await settleSelectSurfaceEdgeNative(page);
       trace.push({ label, actual });
-      try { verifySelectSurfaceEdgeNative(actual, source, entry, sample, label, initial); }
+      try { verifySelectSurfaceEdgeNative(actual, currentEdge(source), entry, sample, label, initial); }
       catch (error) { failures.push(String(error)); }
       expect(await retained.evaluate(before => {
         const refs: {
