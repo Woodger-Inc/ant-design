@@ -7,6 +7,11 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+### Fixed
+
+- Listy respects reduced motion for both ordinary and virtual rows when a
+  custom prefix is supplied locally or through ConfigProvider.
+
 ## [0.2.4]
 
 ### Added

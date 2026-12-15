@@ -117,8 +117,12 @@
     outline: var(--ant-line-width-focus) solid var(--ant-color-primary-border);
     outline-offset: 2px;
   }
-  /* The prefix stylesheet is added to the head after the bundle. Native reduced motion still takes precedence. */
-  @media (prefers-reduced-motion: reduce) { :global([data-ant-listy][data-ant-listy-prefix] [data-ant-listy-item]) { transition: none; } }
+  /* The hover rule in a custom prefix stylesheet loads later and has three class selectors. */
+  @media (prefers-reduced-motion: reduce) {
+    :global(.ant-listy-css-var[data-ant-listy][data-ant-listy-prefix] [data-ant-listy-item]) {
+      transition: none;
+    }
+  }
 </style>
 
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`listy-prefix:${prefixCls}`} />{/if}{#if virtual ?? config.virtual ?? false}

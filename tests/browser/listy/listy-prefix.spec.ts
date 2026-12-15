@@ -60,6 +60,31 @@ test('Listy shared/local prefix updates preserve raw nodes, refs, draft, focus a
   await expect(editor).toHaveCSS('outline-style', 'solid');
 });
 
+test('Listy honors motion changes for raw and virtual rows across prefix updates', async ({ page }) => {
+  await page.goto('/?fixture=listy-prefix');
+  await page.getByRole('checkbox', { name: 'Live Listy prefix', exact: true }).check();
+  const scope = page.locator('[data-listy-prefix-scope="normal"]');
+  const raw = scope.locator('[data-listy-prefix-part="raw"] [data-ant-listy-item]').first();
+  const virtual = scope.locator('[data-listy-prefix-part="virtual"] [data-ant-listy-item]').first();
+
+  await expect(raw).toHaveCSS('transition-property', 'background-color');
+  await expect(virtual).toHaveCSS('transition-property', 'background-color');
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(raw).toHaveCSS('transition-duration', '0s');
+  await expect(virtual).toHaveCSS('transition-duration', '0s');
+
+  await setPrefix(page, 'records', true);
+  await expect(raw).toHaveClass(/records-item/);
+  await expect(virtual).toHaveClass(/records-item/);
+  await expect(raw).toHaveCSS('transition-duration', '0s');
+  await expect(virtual).toHaveCSS('transition-duration', '0s');
+
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect(raw).toHaveCSS('transition-duration', '0.2s');
+  await expect(virtual).toHaveCSS('transition-duration', '0.2s');
+});
+
 test('Listy prefix updates retain virtual scroll, sticky header and the edited keyed row', async ({
   page
 }) => {
