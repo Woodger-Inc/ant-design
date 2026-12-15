@@ -6,6 +6,7 @@
   import { useVariant } from '../config-provider/variant.svelte';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
+  import { getInlineStyleDeclarations } from '../style/inline-style.engine';
   import type { CSSStyle } from '../style/inline-style.types';
   import { getInputNumberPrefixCss } from './input-number-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
@@ -160,6 +161,15 @@
     localStyles,
     { root: props.style }
   ));
+  const affixed = $derived(mode === 'input' && controls && props.prefix !== undefined && hasSuffix);
+  const sizeToAffixes = $derived.by(() => {
+    if (!affixed) return false;
+
+    for (const { property } of getInlineStyleDeclarations([styles.root])) {
+      if (property === 'width' || property === 'inline-size') return false;
+    }
+    return true;
+  });
   const owned = new Set([
     'value', 'defaultValue', 'stringMode', 'min', 'max', 'step', 'precision', 'decimalSeparator',
     'formatter', 'parser', 'controls', 'upHandler', 'downHandler', 'keyboard', 'changeOnWheel',
@@ -649,6 +659,27 @@
     height: 100%;
   }
   .input-number-root .input-number-suffix { height: auto; }
+  /* Reserve two digits and the stepper before focus so neither the field nor its neighbors jump. */
+  .input-number-root.input-number-auto-width {
+    width: fit-content;
+    min-width: min(100%, var(--ant-input-number-control-width));
+  }
+  .input-number-affixed .input-number-input {
+    width: 2ch;
+    flex: 1 0 auto;
+  }
+  .input-number-affixed .input-number-prefix,
+  .input-number-affixed .input-number-suffix {
+    flex-shrink: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .input-number-root.input-number-affixed.ant-input-number-css-var > .input-number-suffix {
+    /* The absolutely positioned stepper already occupies the trailing padding. */
+    margin-inline-end: max(0px,
+      var(--ant-input-number-handle-width) - var(--ant-input-number-input-padding-inline));
+  }
   @media (prefers-reduced-motion: reduce) {
     .input-number-root, .input-number-input, .input-number-actions { transition: none; }
   }
@@ -666,6 +697,7 @@
 <svelte:document onreset={handleReset} />
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`input-number-prefix:${prefixCls}`} />{/if}<!-- svelte-ignore a11y_no_static_element_interactions, a11y_click_events_have_key_events, a11y_mouse_events_have_key_events (The root receives mouse callbacks. The native input handles keyboard input and focus.) --><div bind:this={() => controlRoot, setControlRoot} class={[
   prefixCls, 'ant-input-number-css-var', 'input-number-root', `${prefixCls}-${variant}`,
+  affixed && 'input-number-affixed', sizeToAffixes && 'input-number-auto-width',
   `${prefixCls}-mode-${mode}`, disabled && `${prefixCls}-disabled`, readonly && `${prefixCls}-readonly`,
   focused && !disabled && `${prefixCls}-focused`, focused && `${prefixCls}-mode-${mode}-focused`,
   size === 'large' && `${prefixCls}-lg`, size === 'small' && `${prefixCls}-sm`,
@@ -707,8 +739,9 @@
   }}>
   {#if mode === 'spinner' && controls}{@render action('down')}{/if}
   {#if props.prefix !== undefined}
-    <div class={[`${prefixCls}-prefix`, classes.prefix]} style={styles.prefix}><RenderContent
-      value={props.prefix} /></div>
+    <div class={[`${prefixCls}-prefix`, 'input-number-prefix', classes.prefix]} style={styles.prefix}>
+      <RenderContent value={props.prefix} />
+    </div>
   {/if}
   <!-- svelte-ignore a11y_autofocus (Public autoFocus and HTML autofocus honor the consumer's choice.) -->
   <input {...attributes} {...numericAria} bind:this={() => control, setControl}

@@ -9,7 +9,16 @@ test('InputNumber matches source styles without disturbing an incomplete decimal
   await page.goto('/select-components-hydration.html?fixture=input-number');
   await page.addScriptTag({ type: 'module', url: '/input-number-css-object.client.ts' });
   const input = page.getByRole('spinbutton', { name: 'amount' });
+  const initialWidth = await input.evaluate(node => node.getBoundingClientRect().width);
+
   await input.press('ArrowUp');
+
+  await expect(input).toBeFocused();
+  await expect(input).toBeVisible();
+  expect(await input.evaluate(node => node.getBoundingClientRect().width)).toBe(initialWidth);
+  await expect(page.locator('#probe-amount .probe-prefix')).toHaveText('USD');
+  await expect(page.locator('#probe-amount .probe-suffix')).toHaveText('kg');
+
   await input.fill('13.');
   await expect(input).toHaveValue('13.');
   await input.evaluate((node: HTMLInputElement) => node.setSelectionRange(0, 2));

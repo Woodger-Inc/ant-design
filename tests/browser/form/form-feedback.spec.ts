@@ -1,3 +1,4 @@
+import current from '../../reference/ant-design-browser-6.7.4.json' with { type: 'json' };
 import type { Page } from '@playwright/test';
 import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-form-feedback-reference.json' with { type: 'json' };
@@ -48,7 +49,10 @@ for (const entry of reference.cases) {
     await mount(page, entry.id);
     const read = () => page.evaluate(readFormFeedback);
 
-    await expect.poll(read).toEqual(entry.initial);
+    const initial = entry.id === 'suffix-custom' || entry.id === 'suffix-rendered'
+      ? { ...entry.initial, ...current.feedback[entry.id] }
+      : entry.initial;
+    await expect.poll(read).toEqual(initial);
     for (const [index, step] of entry.steps.entries()) {
       await apply(page, step.action as FeedbackAction, index);
       await expect.poll(read, { message: step.action }).toEqual(step.view);

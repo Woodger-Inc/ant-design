@@ -1,3 +1,4 @@
+import { currentControlNode } from './select/select-6.7.4-reference';
 import { strict as assert } from 'node:assert';
 import type { Page } from '@playwright/test';
 import { readSelectIcons, type SelectComponentsACStyleDOM, type SelectComponentsACStyleNode } from './select-components-ac-style-metrics.mjs';
@@ -240,7 +241,7 @@ export function verifySelectComponentsACStylePoint(
     for (const [index, node] of source.icons.layout.entries()) {
       verifyLayoutNode(
         layout[index],
-        node,
+        currentControlNode(node, source.icons),
         label + '/layout' + index
       );
     }

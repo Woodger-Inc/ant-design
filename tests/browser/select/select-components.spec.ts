@@ -1,3 +1,4 @@
+import measured from '../../reference/ant-design-select-browser-6.7.4.json' with { type: 'json' };
 import { test, expect } from '../test';
 import { prepareSelectSurface, drainSelectSurface } from '../select-surface-driver';
 import { selectIconsGeometry } from '../select-icons-cases.mjs';
@@ -15,7 +16,20 @@ for (const sample of selectComponentsSamples) test(`Select components complete O
   { page },
   testInfo
 ) => {
-  const source = readSelectComponentsCase(sample.id);
+  const recorded = readSelectComponentsCase(sample.id);
+  let source = recorded;
+  if (sample.id === 'select-icons-components-flow-input-composite') {
+    source = structuredClone(recorded);
+    // A zero suffix and an omitted suffix now reserve different amounts of space.
+    for (const [index, size] of measured.compositeEditor.entries()) {
+      const step = source.steps[8 + index];
+      expect(step.action).toEqual(size.action);
+      const editor = step.icons.current.editor;
+      if (!editor?.box) throw new Error('Missing composite editor measurement');
+      editor.css.width = size.cssWidth;
+      editor.box.width = size.width;
+    }
+  }
   const editorLayout = readSelectComponentsEditorLayout(source);
   const flow = sample.id.startsWith('select-icons-components-flow-');
   const trace: unknown[] = [], failures: string[] = [];

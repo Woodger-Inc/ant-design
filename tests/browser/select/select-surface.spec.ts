@@ -1,3 +1,4 @@
+import { currentSurface } from './select-6.7.4-reference';
 import { test, expect } from '../test';
 import { selectSurfaceSamples } from '../fixtures/select-surface-cases';
 import { selectSurfaceReference } from '../select-surface-reference';
@@ -44,7 +45,7 @@ for (const entry of selectSurfaceReference.cases) {
     const verify = async (source: typeof entry.initial, label: string, initial = false) => {
       const actual = await settleSelectSurface(page);
       trace.push({ label, actual });
-      try { verifySelectSurfacePoint(actual, source, entry, sample, label, initial); }
+      try { verifySelectSurfacePoint(actual, currentSurface(source), entry, sample, label, initial); }
       catch (error) { failures.push(String(error)); }
       expect(await retained.evaluate(before => {
         const refs: { root?: HTMLElement; editor?: HTMLInputElement; control?: Record<string, unknown>;

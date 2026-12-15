@@ -43,11 +43,15 @@ test('source fallback color and live resize metrics come from the target', async
   await expect(wave).toHaveClass(/wave-motion-appear-active/);
   await expect(wave).toHaveCSS('color', 'rgb(255, 0, 0)');
 
+  // ResizeObserver reads the current paint once per resize. Let the button's
+  // border transition finish before triggering the measurement.
+  await button.evaluate(element => { element.style.borderColor = 'rgb(0, 128, 0)'; });
+  await expect(button).toHaveCSS('border-top-color', 'rgb(0, 128, 0)');
+
   await button.evaluate(element => {
     element.style.width = '240px';
     element.style.height = '48px';
     element.style.borderRadius = '12px 10px 8px 6px';
-    element.style.borderColor = 'rgb(0, 128, 0)';
   });
 
   await expect(wave).toHaveCSS('width', '240px');

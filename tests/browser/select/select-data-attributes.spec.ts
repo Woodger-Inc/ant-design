@@ -1,3 +1,4 @@
+import measured from '../../reference/ant-design-select-browser-6.7.4.json' with { type: 'json' };
 import { createHash } from 'node:crypto';
 import { readReferenceBytes } from '../reference-bytes';
 import { test, expect } from '../test';
@@ -43,7 +44,25 @@ function attributes(row: Row, scope?: string, physical = false) {
   return values;
 }
 
-function verify(actual: Snapshot, expected: Snapshot, visible: boolean) {
+type Listbox = Snapshot['raw']['popups'][number]['listboxes'][number];
+
+/** Only virtual listboxes omit group headings and expose logical positions in 6.7.4. */
+function optionAttributes(listbox: Listbox, id: string) {
+  const recorded = listbox.rows.map(row => attributes(row));
+  const classes = Object.fromEntries(listbox.attributes).class?.split(/\s+/);
+  if (classes?.includes('ant-select-dropdown-list-holder-inner')) return recorded;
+
+  const sample = measured.virtualOptions.find(entry => entry.id === id);
+  if (!sample) throw new Error('Missing Select virtual option measurements for ' + id);
+
+  return recorded.filter(row => row.role !== 'presentation').map(row => {
+    const position = sample.positions.find(option => option.id === row.id);
+    if (!position) throw new Error('Missing measured position for ' + row.id);
+    return { ...row, ...position.attributes };
+  });
+}
+
+function verify(actual: Snapshot, expected: Snapshot, visible: boolean, id: string) {
   expect(actual.view).toEqual(expected.view);
   expect(actual.raw.receipts).toEqual(expected.raw.receipts);
   if (!visible) {
@@ -72,10 +91,11 @@ function verify(actual: Snapshot, expected: Snapshot, visible: boolean) {
     expect(current.listboxes.length).toBe(popup.listboxes.length);
     for (const [boxIndex, listbox] of popup.listboxes.entries()) {
       const rows = current.listboxes[boxIndex].rows;
-      expect(rows.length).toBe(listbox.rows.length);
-      for (const [rowIndex, row] of listbox.rows.entries()) {
+      const options = optionAttributes(listbox, id);
+      expect(rows.length).toBe(options.length);
+      for (const [rowIndex, option] of options.entries()) {
         const native = rows[rowIndex];
-        expect(attributes(native, scope, native.tag === 'BUTTON')).toEqual(attributes(row));
+        expect(attributes(native, scope, native.tag === 'BUTTON')).toEqual(option);
       }
     }
   }
@@ -104,7 +124,7 @@ for (const entry of source.cases) {
       const settled = await settleSelectData(page);
       const actual = await page.evaluate(readSelectDataAttributes);
       trace.push({ action, actual });
-      verify(actual, expected, settled.view.popup !== null);
+      verify(actual, expected, settled.view.popup !== null, entry.id);
       expect(settled.view.leaks).toEqual([]);
     };
     try {

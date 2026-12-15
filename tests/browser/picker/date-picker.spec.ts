@@ -4,6 +4,33 @@ test.beforeEach(
   async ({ page }) => { await page.goto('/?fixture=date-picker'); }
 );
 
+test('DatePicker centers Today in the date-only footer', async ({ page }) => {
+  await page.getByRole('combobox', { name: 'Calendar date', exact: true }).click();
+
+  const today = page.getByRole('dialog').getByRole('button', { name: 'Сегодня', exact: true });
+  await expect(today).toBeVisible();
+
+  const metrics = await today.evaluate((button: HTMLButtonElement) => {
+    const footer = button.closest<HTMLElement>('.ant-picker-footer');
+    if (!footer) {
+      throw new Error('Missing DatePicker footer');
+    }
+
+    const footerRect = footer.getBoundingClientRect();
+    const buttonRect = button.getBoundingClientRect();
+    const footerCenter = footerRect.left + footerRect.width / 2;
+    const buttonCenter = buttonRect.left + buttonRect.width / 2;
+
+    return {
+      centerOffset: Math.round(Math.abs(buttonCenter - footerCenter)),
+      footerHeight: footer.offsetHeight,
+      buttonHeight: button.offsetHeight
+    };
+  });
+
+  expect(metrics).toEqual({ centerOffset: 0, footerHeight: 39, buttonHeight: 38 });
+});
+
 test(
   'DatePicker selects a native calendar cell, updates Dayjs through callbacks and closes',
   async ({ page }) => {

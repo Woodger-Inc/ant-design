@@ -1,3 +1,4 @@
+import measured from '../../reference/ant-design-select-browser-6.7.4.json' with { type: 'json' };
 import { test, expect } from '../test';
 import type { JSHandle } from '@playwright/test';
 import { selectSurfaceContextReference } from '../select-surface-context-reference';
@@ -31,7 +32,15 @@ for (const original of selectSurfaceContextReference.cases) {
     const verify = async (source: typeof original.initial, label: string) => {
       const actual = await settleSelectSurfaceContext(page);
       trace.push({ label, actual });
-      verifySelectSurfaceContextPoint(actual, source, label, original.calls);
+      // 6.7.4 propagates the filled variant to buttons on both sides of the popup.
+      const expected = structuredClone(source);
+      if (source.state.variant === 'filled') {
+        for (const { slot, nodes } of expected.dom.controls) {
+          if (slot !== 'inside-button' && slot !== 'outside-button') continue;
+          for (const node of nodes) Object.assign(node.css, measured.filledButton);
+        }
+      }
+      verifySelectSurfaceContextPoint(actual, expected, label, original.calls);
       expect(await retained.evaluate(before => {
         const refs: { root?: HTMLElement; editor?: HTMLElement; control?: unknown } = {};
         document.querySelector('[data-surface-context-command]')!.dispatchEvent(new CustomEvent(

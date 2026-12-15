@@ -1,3 +1,4 @@
+import current from '../../reference/ant-design-browser-6.7.4.json' with { type: 'json' };
 import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-tour-theme-reference.json' with { type: 'json' };
 import zIndexObservation from '../fixtures/ant-design-tour-z-index-observation.json' with { type: 'json' };
@@ -19,7 +20,12 @@ for (const sample of reference.cases) {
       });
   }
 
-  for (const [mode, expected] of Object.entries(sample.modes)) {
+  for (const [mode, recorded] of Object.entries(sample.modes)) {
+    const expected = mode === 'right' ? {
+      ...recorded,
+      section: { ...recorded.section, 'border-radius': current.tour.rightSectionRadius }
+    } : recorded;
+
     test(`Tour ${mode} theme matches source sections and controls for ${sample.name}`,
       async ({ page }) => {
         await page.getByLabel('Tour theme preset', { exact: true }).selectOption(sample.name);

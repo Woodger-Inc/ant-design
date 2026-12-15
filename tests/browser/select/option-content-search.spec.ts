@@ -1,3 +1,4 @@
+import current from '../../reference/ant-design-browser-6.7.4.json' with { type: 'json' };
 import reference from '../../reference/ant-design-option-content-search.json' with { type: 'json' };
 import { readOptionSearchRows } from '../option-content-search-metrics';
 import { expect, test } from '../test';
@@ -10,11 +11,18 @@ for (const { profile, observations } of reference.cases) {
     await expect(editor).toHaveAttribute('aria-expanded', 'true');
     const element = await editor.elementHandle();
 
-    for (const { query, rows } of observations) {
+    for (const [index, { query, rows }] of observations.entries()) {
       await editor.fill(query);
 
-      // The AutoComplete adapter keeps snippet labels outside its search text.
-      const expected = profile === 'auto-complete' && query === '[object Object]' ? [] : rows;
+      let expected = rows;
+      if (profile === 'auto-complete' && query === '[object Object]') {
+        // The AutoComplete adapter keeps snippet labels outside its search text.
+        expected = [];
+      }
+      else if (profile === 'tree-select' && index > 0 && query === '') {
+        // Clearing a search collapses the branches expanded for its matches.
+        expected = current.treeSelect.afterSearch;
+      }
       await expect.poll(() => page.evaluate(readOptionSearchRows, profile), { message: query })
         .toEqual(expected);
       await expect(editor).toHaveValue(query);

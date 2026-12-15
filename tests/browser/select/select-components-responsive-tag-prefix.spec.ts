@@ -8,12 +8,52 @@ import { openNativeResponsiveTagPrefix, actNativeResponsiveTagPrefix, settleNati
   readNativeResponsiveTagPrefixFocusoutProbe, releaseNativeResponsiveTagPrefixFocusoutProbe } from '../select-components-responsive-tag-prefix-driver';
 import { verifyResponsiveTagPrefixPoint, verifyResponsiveTagPrefixLedger } from '../select-components-responsive-tag-prefix-assertions';
 import { verifyResponsiveTagPrefixDisposal, type ResponsiveTagPrefixDisposalOwner } from '../select-components-responsive-tag-prefix-disposal-assertions';
+import type { ResponsiveTagPrefixSourcePoint } from '../select-components-responsive-tag-prefix-reference';
+
+// Use the browser's shorthand spelling in both the button markup and the containing tag.
+// Individual longhands, priorities, computed colors and attribute order are still checked.
+function serializeCloseButtons(
+  source: ResponsiveTagPrefixSourcePoint,
+  background: { shorthand: string; properties: Record<string, string> }
+) {
+  const customTagsPrefix = structuredClone(source.customTagsPrefix);
+  const declaration = `background: ${background.shorthand};`;
+  for (const node of [...customTagsPrefix.customTags, ...customTagsPrefix.customCloseButtons]) {
+    node.html = node.html.replace('background: transparent;', declaration);
+    if (!node.cssText.includes('background: transparent;')) continue;
+
+    node.cssText = node.cssText.replace('background: transparent;', declaration);
+    if (node.styleAttribute) {
+      node.styleAttribute = node.styleAttribute.replace('background: transparent;', declaration);
+    }
+    for (const attribute of node.attributes) {
+      if (attribute[0] === 'style') {
+        attribute[1] = attribute[1].replace('background: transparent;', declaration);
+      }
+    }
+    for (const property of node.inlineProperties) {
+      if (property.value === 'initial' && Object.hasOwn(background.properties, property.name)) {
+        property.value = background.properties[property.name];
+      }
+    }
+  }
+  return { ...source, customTagsPrefix };
+}
+
 test.use({ viewport: selectCustomTagPrefixGeometry.viewport });
 for (const sample of selectCustomTagPrefixSamples) test(`Select responsive custom tag/prefix full Original ${sample.id}`, async (
   { page },
   testInfo
 ) => {
   test.setTimeout(180000);
+  const background = await page.evaluate(() => {
+    const { style } = document.createElement('button');
+    style.background = 'transparent';
+    const properties = Object.fromEntries(
+      [...style].map(name => [name, style.getPropertyValue(name)])
+    );
+    return { shorthand: style.background, properties };
+  });
   const source = readSelectComponentsResponsiveTagPrefixCase(sample.id), failures: string[] = [], trace: unknown[] = [];
   const diagnostics: unknown[] = [], errors: unknown[] = [], requests: unknown[] = [], responses: unknown[] = [], requestFailures: unknown[] = [];
   page.on(
@@ -54,7 +94,7 @@ for (const sample of selectCustomTagPrefixSamples) test(`Select responsive custo
     ledger = observed;
     failures.push(...verifyResponsiveTagPrefixPoint(
       actual,
-      point,
+      serializeCloseButtons(point, background),
       label,
       { id: sample.id, index, path: 'csr', applied }
     ),

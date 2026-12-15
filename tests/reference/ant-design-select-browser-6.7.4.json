@@ -1,0 +1,293 @@
+{
+  "reference": {
+    "version": "6.7.4",
+    "revision": "f7d669e065e0d1a4cc0f36c9afbb37a98a699812",
+    "archiveSha256": "faabef25e55c24ebce25a0c220cf4f79e0f8a60f562f51c3b7d0e6fa97b2d7fb",
+    "source": "package/dist/antd.js, React and ReactDOM 18.3.1, Chromium 159.0.8154.58",
+    "operation": "Independent public Select and AutoComplete scenarios on Chromium. Two identical 6.7.4 runs per scenario. These fields supplement the original 6.6.8 records."
+  },
+  "focusedClear": {
+    "lineHeight": "0px",
+    "font": "12px / 0px -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "opacity": "1"
+  },
+  "coveredSuffix": {
+    "opacity": "0",
+    "pointerEvents": "none"
+  },
+  "focusedContent": {
+    "css": {
+      "width": "238px",
+      "margin": "0px 18px 0px 0px"
+    },
+    "metrics": {
+      "clientWidth": 238,
+      "offsetWidth": 238,
+      "scrollWidth": 238
+    },
+    "width": 238
+  },
+  "compositeEditor": [
+    {
+      "action": {
+        "type": "props",
+        "set": {
+          "suffix": {
+            "kind": "function",
+            "result": "zero"
+          }
+        }
+      },
+      "cssWidth": "230.422px",
+      "width": 230.421875
+    },
+    {
+      "action": {
+        "type": "props",
+        "set": {
+          "suffix": {
+            "kind": "function",
+            "result": "undefined"
+          }
+        }
+      },
+      "cssWidth": "225.297px",
+      "width": 225.296875
+    }
+  ],
+  "filledButton": {
+    "backgroundColor": "rgba(0, 0, 0, 0.04)",
+    "borderTopColor": "rgba(0, 0, 0, 0)"
+  },
+  "surfaceWidths": [
+    {
+      "before": 223.78125,
+      "after": 211.78125
+    },
+    {
+      "before": 220.609375,
+      "after": 208.609375
+    },
+    {
+      "before": 231.78125,
+      "after": 219.78125
+    },
+    {
+      "before": 250,
+      "after": 238,
+      "cssWidth": "238px"
+    },
+    {
+      "before": 167.234375,
+      "after": 155.234375,
+      "cssWidth": "155.234px"
+    }
+  ],
+  "zeroLabel": {
+    "id": "data-field_list_2",
+    "text": "c",
+    "label": "0",
+    "selected": "false",
+    "disabled": null
+  },
+  "virtualOptions": [
+    {
+      "id": "select-all-four-mapped",
+      "positions": [
+        {
+          "id": "data-field_list_0",
+          "attributes": {
+            "aria-posinset": "1",
+            "aria-setsize": "5"
+          }
+        },
+        {
+          "id": "data-field_list_2",
+          "attributes": {
+            "aria-posinset": "2",
+            "aria-setsize": "5"
+          }
+        },
+        {
+          "id": "data-field_list_3",
+          "attributes": {
+            "aria-posinset": "3",
+            "aria-setsize": "5"
+          }
+        },
+        {
+          "id": "data-field_list_4",
+          "attributes": {
+            "aria-posinset": "4",
+            "aria-setsize": "5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "select-empty-disabled-groups",
+      "positions": [
+        {
+          "id": "data-field_list_0",
+          "attributes": {
+            "aria-posinset": "1",
+            "aria-setsize": "5"
+          }
+        },
+        {
+          "id": "data-field_list_7",
+          "attributes": {
+            "aria-posinset": "5",
+            "aria-setsize": "5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "select-keys-and-index",
+      "positions": [
+        {
+          "id": "data-field_list_0",
+          "attributes": {
+            "aria-posinset": "1",
+            "aria-setsize": "7"
+          }
+        },
+        {
+          "id": "data-field_list_1",
+          "attributes": {
+            "aria-posinset": "2",
+            "aria-setsize": "7"
+          }
+        }
+      ]
+    },
+    {
+      "id": "select-raw-attrs-labels",
+      "positions": [
+        {
+          "id": "data-field_list_0",
+          "attributes": {
+            "aria-posinset": "1",
+            "aria-setsize": "4"
+          }
+        },
+        {
+          "id": "data-field_list_1",
+          "attributes": {
+            "aria-posinset": "2",
+            "aria-setsize": "4"
+          }
+        },
+        {
+          "id": "data-field_list_2",
+          "attributes": {
+            "aria-posinset": "3",
+            "aria-setsize": "4",
+            "aria-label": "0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "auto-complete-all-four-mapped",
+      "positions": [
+        {
+          "id": "data-field_list_0",
+          "attributes": {
+            "aria-posinset": "1",
+            "aria-setsize": "5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "auto-complete-empty-disabled-groups",
+      "positions": [
+        {
+          "id": "data-field_list_0",
+          "attributes": {
+            "aria-posinset": "1",
+            "aria-setsize": "5"
+          }
+        },
+        {
+          "id": "data-field_list_7",
+          "attributes": {
+            "aria-posinset": "5",
+            "aria-setsize": "5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "auto-complete-keys-and-index",
+      "positions": [
+        {
+          "id": "data-field_list_0",
+          "attributes": {
+            "aria-posinset": "1",
+            "aria-setsize": "7"
+          }
+        }
+      ]
+    },
+    {
+      "id": "auto-complete-raw-attrs-labels",
+      "positions": [
+        {
+          "id": "data-field_list_0",
+          "attributes": {
+            "aria-posinset": "1",
+            "aria-setsize": "4"
+          }
+        },
+        {
+          "id": "data-field_list_1",
+          "attributes": {
+            "aria-posinset": "2",
+            "aria-setsize": "4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "select-group-attribute-probe",
+      "positions": [
+        {
+          "id": "data-field_list_0",
+          "attributes": {
+            "aria-posinset": "1",
+            "aria-setsize": "5"
+          }
+        },
+        {
+          "id": "data-field_list_2",
+          "attributes": {
+            "aria-posinset": "2",
+            "aria-setsize": "5"
+          }
+        },
+        {
+          "id": "data-field_list_3",
+          "attributes": {
+            "aria-posinset": "3",
+            "aria-setsize": "5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "auto-complete-group-attribute-probe",
+      "positions": [
+        {
+          "id": "data-field_list_0",
+          "attributes": {
+            "aria-posinset": "1",
+            "aria-setsize": "5"
+          }
+        }
+      ]
+    }
+  ]
+}

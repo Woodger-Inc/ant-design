@@ -1,3 +1,4 @@
+import current from '../../reference/ant-design-browser-6.7.4.json' with { type: 'json' };
 import type { Page } from '@playwright/test';
 import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-input-number-prefix-reference.json' with {
@@ -13,7 +14,13 @@ for (const entry of reference.cases) {
     await page.getByRole('combobox', { name: 'InputNumber prefix sample', exact: true })
       .selectOption(entry.sample.id);
 
-    await expect.poll(() => page.evaluate(snapshotInputNumberPrefix)).toEqual(entry.result);
+    const expected = structuredClone(entry.result);
+    if (entry.sample.id === 'spinner-affix') {
+      for (const { root } of Object.values(expected)) {
+        root.width = current.inputNumber.affixedSpinnerWidth;
+      }
+    }
+    await expect.poll(() => page.evaluate(snapshotInputNumberPrefix)).toEqual(expected);
   });
 }
 

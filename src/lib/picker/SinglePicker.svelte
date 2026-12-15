@@ -2473,13 +2473,18 @@
                 finish(true);
                 if (!destroyed) input?.focus();
               }} children={actualLocale.ok} /></li>{/if}
-          </ul>{:else if showCurrent}<PickerCurrentButton
-            component={components?.nowButton}
-            class={`${prefix}-today-btn`}
-            disabled={pickerDateDisabled(now, restrictions)}
-            onclick={() => selectCurrentDate(false)}
-            children={actualLocale.today}
-          />{/if}
+          </ul>
+          {:else if showCurrent}
+            <div class={`${prefix}-ranges`}>
+              <PickerCurrentButton
+                component={components?.nowButton}
+                class={`${prefix}-today-btn ${prefix}-now`}
+                disabled={pickerDateDisabled(now, restrictions)}
+                onclick={() => selectCurrentDate(false)}
+                children={actualLocale.today}
+              />
+            </div>
+          {/if}
         </div>{/if}
       </div></div>
 {/snippet}

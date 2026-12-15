@@ -1,3 +1,4 @@
+import measured from '../../reference/ant-design-select-browser-6.7.4.json' with { type: 'json' };
 import { test, expect } from '../test';
 import { selectDataSamples } from '../fixtures/select-data-cases';
 import { actSelectData, prepareSelectData } from '../select-data-driver';
@@ -68,7 +69,19 @@ for (const primary of reference.cases) {
         const actual = await settleSelectData(page);
         const label = `${entry.id}/${index}/${JSON.stringify(step.action)}`;
         trace.push({ action: step.action, actual });
-        verifySelectData(actual, step, sample, label);
+        // Numeric option labels are accessible names, including zero.
+        if (entry.id === 'select-raw-attrs-labels' && index === 1) {
+          expect(step.action).toEqual({ type: 'key', key: 'ArrowDown' });
+          const expected = structuredClone(step);
+          const option = expected.view.popup?.viewport.aria[0].options[2];
+          if (!option) throw new Error('Missing zero-label option');
+          expect(option.id).toBe(measured.zeroLabel.id);
+          option.label = measured.zeroLabel.label;
+          verifySelectData(actual, expected, sample, label);
+        }
+        else {
+          verifySelectData(actual, step, sample, label);
+        }
         expect(await stable(), label).toEqual(bindings);
         expect(await page.evaluate(readSelectDataAriaIntegrity), label).toBe(true);
       }

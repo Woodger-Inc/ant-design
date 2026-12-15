@@ -7,6 +7,17 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+## [0.2.5]
+
+### Fixed
+
+- DatePicker centers the Today button and restores the standard footer
+  height when the calendar shows only dates.
+- InputNumber keeps the numeric editor visible when a prefix and suffix
+  share the field with the step controls.
+- Listy respects reduced motion for both ordinary and virtual rows when a
+  custom prefix is supplied locally or through ConfigProvider.
+
 ## [0.2.4]
 
 ### Added

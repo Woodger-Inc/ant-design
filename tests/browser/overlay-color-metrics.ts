@@ -30,7 +30,10 @@ export function snapshotOverlayColors(component: string) {
       foregroundVariable: container.style.getPropertyValue('--ant-tooltip-overlay-color'),
       container: {
         ...paint(container),
-        inlineBackground: container.style.background,
+        // Chromium can serialize a transparent background as "none".
+        inlineBackground: container.style.background === 'none'
+          && container.style.backgroundColor === 'transparent'
+          ? container.style.backgroundColor : container.style.background,
         priority: container.style.getPropertyPriority('background')
       },
       arrow: arrow ? paint(arrow, '::before') : null,

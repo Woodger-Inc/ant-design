@@ -31,7 +31,8 @@ export async function snapshotBadgeApi(page: Page, includeText = false, prefixDe
         color: style.color, background: style.backgroundColor,
         backgroundImage: style.backgroundImage, padding: style.padding,
         opacity: style.opacity, radius: style.borderRadius, shadow: style.boxShadow,
-        outline: style.outline, marginTop: style.marginTop,
+        outline: `${style.outlineColor} ${style.outlineStyle} ${style.outlineWidth}`,
+        marginTop: style.marginTop,
         insetInlineEnd: style.insetInlineEnd, borderColor: style.borderColor,
         ...(prefixDetails ? {
           boxSizing: style.boxSizing, display: style.display, position: style.position,

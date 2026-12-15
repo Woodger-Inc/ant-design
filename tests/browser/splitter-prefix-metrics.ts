@@ -39,7 +39,7 @@ export function snapshotSplitterPrefix() {
           .map(name => dragger.getAttribute(name)) },
         before: style(dragger, surface, '::before'),
         after: style(dragger, surface, '::after'),
-        collapse: [...bar.querySelectorAll('[aria-label^="Toggle "]')].map(button => ({
+        collapse: [...bar.querySelectorAll('[data-ant-splitter-collapse][aria-label]')].map(button => ({
           classes: classes(button),
           style: style(button, [
             'width', 'height', 'left', 'right', 'background-color', 'color',

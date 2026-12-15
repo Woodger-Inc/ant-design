@@ -1,3 +1,4 @@
+import current from '../../reference/ant-design-browser-6.7.4.json' with { type: 'json' };
 import type { Page } from '@playwright/test';
 import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-form-feedback-autocomplete-reference.json' with { type: 'json' };
@@ -47,7 +48,13 @@ for (const entry of reference.cases) {
     let previous = await input.elementHandle();
     for (const [index, step] of entry.steps.entries()) {
       await apply(page, step.action as FeedbackAction, index);
-      await expect.poll(read, { message: step.action }).toEqual(step.view);
+      const clearOnFocus = step.action === 'focus'
+        && (entry.id === 'clear' || entry.id === 'clear-controlled');
+      const expected = clearOnFocus ? {
+        ...step.view,
+        suffix: { ...step.view.suffix, opacity: current.clear.focusedSuffixOpacity }
+      } : step.view;
+      await expect.poll(read, { message: step.action }).toEqual(expected);
       expect(await input.evaluate((node, original) => node === original, previous), step.action).toBe(step.sameInput);
       previous = await input.elementHandle();
     }

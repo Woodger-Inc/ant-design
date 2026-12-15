@@ -4,9 +4,16 @@ export function snapshotFloatButtonPrefix() {
   const style = (node: Element, properties: string[]) => {
     const computed = getComputedStyle(node);
 
-    return Object.fromEntries(properties.map(property => [
+    const result = Object.fromEntries(properties.map(property => [
       property, computed.getPropertyValue(property)
     ]));
+    // The two-layer border uses the same origin for both layers. CSSOM may list it only once.
+    if (result['background-clip'] === 'padding-box, border-box'
+      && !result['background-origin'].includes(',')) {
+      const origin = result['background-origin'];
+      result['background-origin'] = `${origin}, ${origin}`;
+    }
+    return result;
   };
   // Capture one floating button independently of its surrounding group.
   const button = (node: Element) => ({
