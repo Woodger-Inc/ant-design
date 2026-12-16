@@ -59,6 +59,11 @@ object with a `render(color)` method. `panelRender` accepts a Snippet or a
 Both methods can return text, numbers, Snippets, and nested arrays. An empty
 result retains the description or popup shell with empty custom content.
 
+With `showText={true}`, the built-in HEX label uses the theme's `fontFamilyCode`.
+The default monospace font keeps the trigger width stable as the hue changes.
+RGB, HSB, gradients, cleared values and custom labels keep their usual font.
+You can override the label font with `styles.description.fontFamily`.
+
 ```svelte
 <ColorPicker
   presets={[{ label: 'Brand', colors: ['#1677ff', '#ff5500'] }]}
