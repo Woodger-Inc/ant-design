@@ -96,3 +96,50 @@ test('Mentions keeps the clickable padding around the clear icon', async ({ page
   await expect(field.locator('textarea')).toHaveValue('');
   await expect(clear).toHaveCount(0);
 });
+
+/** Include fractional pixels when checking for layout shifts on hover and focus. */
+function fieldWidth(node: Element) {
+  return node.getBoundingClientRect().width;
+}
+
+for (const [size, height] of Object.entries(heights)) {
+  test(`InputNumber reserves room for Clear and the stepper at ${size} size`, async ({ page }) => {
+    await page.goto('/?fixture=clear-controls');
+    await page.getByLabel('Field size').selectOption(size);
+    await expect(page.locator('#price .ant-input-number')).toHaveCSS('height', height);
+
+    for (const id of ['currency', 'weight', 'price', 'narrow']) {
+      const field = page.locator(`#${id} .ant-input-number`);
+      const editor = field.getByRole('spinbutton');
+      const clear = field.locator('.ant-input-number-clear-icon');
+      const stepper = field.locator('.ant-input-number-actions');
+      const initialWidth = await field.evaluate(fieldWidth);
+
+      await field.hover();
+      await expect(stepper).toHaveCSS('width', '22px');
+      await expect(editor).toHaveValue('42');
+      expect(await editor.evaluate(node => node.clientWidth)).toBeGreaterThanOrEqual(16);
+      expect(await field.evaluate(fieldWidth)).toBe(initialWidth);
+
+      if (id === 'price') {
+        expect(initialWidth).toBe(200);
+        const suffix = field.locator('.ant-input-number-suffix');
+        await expect(suffix).toHaveCSS('margin-inline-end', '22px');
+      }
+      if (id === 'narrow') {
+        expect(initialWidth).toBe(90);
+        const clipped = await clear.evaluate(button => {
+          const suffix = button.parentElement?.getBoundingClientRect();
+          const icon = button.getBoundingClientRect();
+          return !suffix || icon.left < suffix.left || icon.right > suffix.right;
+        });
+        expect(clipped).toBe(false);
+      }
+
+      await editor.focus();
+      expect(await field.evaluate(fieldWidth)).toBe(initialWidth);
+      await clear.click();
+      await expect(editor).toHaveValue('');
+    }
+  });
+}

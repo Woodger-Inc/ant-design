@@ -1,6 +1,7 @@
 <script lang="ts">
   import {
-    AutoComplete, Cascader, ConfigProvider, Mentions, Select, TreeSelect, type ComponentSize
+    AutoComplete, Cascader, ConfigProvider, InputNumber, Mentions, Select, TreeSelect,
+    type ComponentSize
   } from '@woodger/antd';
 
   const options = [{ value: 'a', label: 'Alpha' }];
@@ -28,5 +29,13 @@
     <div id="path"><Cascader {options} defaultValue={['a']} allowClear /></div>
     <div id="completion"><AutoComplete {options} defaultValue="Alpha" allowClear /></div>
     <div id="mentions"><Mentions defaultValue="Alpha" rows={3} allowClear /></div>
+    <div id="currency"><InputNumber prefix="USD" defaultValue={42} allowClear /></div>
+    <div id="weight"><InputNumber suffix="kg" defaultValue={42} allowClear /></div>
+    <div id="price">
+      <InputNumber prefix="$" suffix="kg" defaultValue={42} allowClear style={{ width: '200px' }} />
+    </div>
+    <div id="narrow">
+      <InputNumber prefix="USD" suffix="kg" defaultValue={42} allowClear style={{ width: '90px' }} />
+    </div>
   </ConfigProvider>
 </section>

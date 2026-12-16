@@ -20,6 +20,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
   button in place. AutoComplete centers the button vertically. These
   controls now use the same layout with or without theme variables.
 - Mentions restores the clickable area around the clear icon.
+- InputNumber keeps the number and clear button visible when a prefix
+  or suffix shares the field with the step controls.
 
 ## [0.2.5]
 

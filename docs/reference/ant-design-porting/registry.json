@@ -14652,7 +14652,8 @@
         "tests/browser/fixtures/PrefixTextBoundariesFixtures.svelte",
         "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
         "docs/reference/ant-design-porting/upgrade-6.7.3.md",
-        "tests/browser/config-provider/upgrade-controls.spec.ts"
+        "tests/browser/config-provider/upgrade-controls.spec.ts",
+        "tests/browser/style/clear-controls.spec.ts"
       ],
       "features": [
         {
@@ -14952,7 +14953,8 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/input-number/InputNumber.svelte",
-            "tests/browser/config-provider/upgrade-controls.spec.ts"
+            "tests/browser/config-provider/upgrade-controls.spec.ts",
+            "tests/browser/style/clear-controls.spec.ts"
           ],
           "note": "A clear action proposes null before onClear and returns focus to the editor. Clear accepts an icon, tab index, label and disabled state."
         }
