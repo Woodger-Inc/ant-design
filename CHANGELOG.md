@@ -7,6 +7,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+## [0.2.6]
+
 ### Changed
 
 - The GitHub repository is now [Woodger-Inc/ant-design](https://github.com/Woodger-Inc/ant-design).
