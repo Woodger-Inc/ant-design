@@ -7,6 +7,24 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+## [0.2.8]
+
+### Added
+
+- A [guide to interface standards](docs/reference/interface-standards.md) and
+  [WUIS working drafts](docs/standards/readme.md) on web user interfaces,
+  design tokens and theming.
+
+### Fixed
+
+- Select, TreeSelect, DatePicker and TimePicker keep `aria-controls` linked to
+  their popup before the first opening and after dismissal. Both fields of a
+  range share one dialog. Popup content still loads on demand.
+- TreeSelect keeps its `tree` role when the list is empty. Select and
+  TreeSelect expose plain “no results” messages as disabled items.
+- ColorPicker uses the theme's code font for the built-in HEX label. Changing
+  the hue with `showText` enabled no longer shifts adjacent controls.
+
 ## [0.2.7]
 
 ### Added
