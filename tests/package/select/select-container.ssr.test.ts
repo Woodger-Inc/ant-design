@@ -1,3 +1,4 @@
+import { expectClosedPopups } from '../closed-popup';
 import { describe, expect, it } from 'vitest';
 import { render } from 'svelte/server';
 import { AutoComplete } from '@woodger/antd';
@@ -26,7 +27,8 @@ describe('Select popup containers SSR', () => {
       expect(body).toContain('role="combobox"');
       expect(body).toContain('aria-expanded="false"');
       expect(body).toContain('aria-label="Select container calls">[]');
-      expect(body).not.toContain('role="listbox"');
+      if (sample.component.startsWith('select')) expectClosedPopups(body, 'listbox');
+      else expect(body).not.toContain('role="listbox"');
       expect(body.toLowerCase()).not.toContain('getpopupcontainer=');
     });
   }

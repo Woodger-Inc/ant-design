@@ -1,3 +1,4 @@
+import { expectClosedPopups } from '../closed-popup';
 import { render } from 'svelte/server';
 import { describe, expect, it, vi } from 'vitest';
 import registry from '../../porting-registry';
@@ -28,7 +29,7 @@ describe('DatePicker and TimePicker theme public package SSR', () => {
         expect(body).toContain('Themed picker normal range');
         expect(body).toContain('Themed picker normal time');
         expect(body).toContain('Themed picker normal time-range');
-        expect(body).not.toContain('role="dialog"');
+        expectClosedPopups(body, 'dialog');
         expect(body).not.toContain('[object Object]');
         expect(vi.getTimerCount()).toBe(0);
       } finally {

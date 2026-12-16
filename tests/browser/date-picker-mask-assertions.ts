@@ -605,16 +605,16 @@ export function verifyMaskNativeAccessibility(point: NativeMaskPoint) {
   assert.equal(visible.length, point.owner.open ? 1 : 0, 'Real Native controlled dialog visibility');
   const controls = point.inputs.map(input => attr(input, 'aria-controls'));
   assert.equal(new Set(controls).size, 1, 'Range inputs control the same actual popup');
-  if (point.popups.length) {
-    assert.equal(point.popups.length, 1);
-    const { surface } = point.popups[0];
-    const popupId = attr(surface, 'id');
-    assert(popupId, 'A mounted popup must have an id');
-    assert.equal(attr(surface, 'role'), 'dialog');
-    assert.equal(controls[0], popupId);
-  }
-  else {
-    assert.equal(controls[0], null, 'No reference before the popup is mounted');
+  assert.equal(point.popups.length, 1);
+  const { surface, panels } = point.popups[0];
+  const popupId = attr(surface, 'id');
+  assert(popupId, 'A mounted popup must have an id');
+  assert.equal(attr(surface, 'role'), 'dialog');
+  assert.equal(controls[0], popupId);
+  if (attr(surface, 'data-picker-popup') === null) {
+    assert.equal(panels.length, 0);
+    assert.notEqual(attr(surface, 'hidden'), null);
+    assert.notEqual(attr(surface, 'inert'), null);
   }
   let active = point.inputs.findIndex(input => input.focused);
   if (active < 0) {

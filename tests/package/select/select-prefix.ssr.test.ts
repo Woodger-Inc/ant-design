@@ -1,3 +1,4 @@
+import { expectClosedPopups } from '../closed-popup';
 import { render } from 'svelte/server';
 import { describe, expect, it, vi } from 'vitest';
 import { Select, type SelectProps } from '@woodger/antd';
@@ -31,7 +32,7 @@ describe('Select local/shared prefixes', () => {
       expect(body).toContain(mode ? 'choices-multiple' : 'choices-single');
       expect(body).toContain('ant-select-css-var');
       expect(body).toContain('aria-expanded="false"');
-      expect(body).not.toContain('role="listbox"');
+      expectClosedPopups(body, 'listbox');
       expect(body).not.toContain('prefixCls=');
       expect(rendered.head).toContain('select-prefix:choices:ant');
       expect(onOpenChange).not.toHaveBeenCalled();
@@ -48,7 +49,7 @@ describe('Select local/shared prefixes', () => {
       expect(body).toContain('suite-select-input');
       expect(body).toContain('choices-selection-item');
       expect(body).toContain('--inner-select-height');
-      expect(body).not.toContain('role="listbox"');
+      expectClosedPopups(body, 'listbox');
       expect(rendered.head).toContain('select-prefix:choices:inner');
       expect(rendered.head).toContain('--inner-select-multi-item-height');
       expect(rendered.head).toContain('--ant-select-multiple-item-height');

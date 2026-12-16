@@ -138,6 +138,8 @@
   const enterDelay = $derived(config.popover?.mouseEnterDelay ?? 0.1);
   const leaveDelay = $derived(config.popover?.mouseLeaveDelay ?? 0.1);
   let locale = $derived({ ...colorPickerRuRU, ...config.locale.colorPicker });
+  const showHexCode = $derived(props.showText === true && (format ?? 'hex') === 'hex'
+    && !color.cleared && !color.isGradient());
   const triggerLabel = $derived.by(() => {
     if (props.showText !== true) return locale.picker;
 
@@ -651,6 +653,11 @@
     outline-offset: 2px;
   }
   .color-picker-trigger-clear { display: block; }
+  /* Equal glyph widths prevent jitter. Keep the button's line height when switching fonts. */
+  .color-picker-hex {
+    font-family: var(--ant-font-family-code, monospace);
+    line-height: 1lh;
+  }
   @media (prefers-reduced-motion: reduce) { .color-picker-button { transition: none; } }
 </style>
 
@@ -692,7 +699,8 @@
         </span>
       {/if}
       {#if props.showText}
-        <span class={[`${prefixCls}-trigger-text`, classes.description]} style={styles.description}>
+        <span class={[`${prefixCls}-trigger-text`, showHexCode && 'color-picker-hex', classes.description]}
+          style={styles.description}>
           {#if typeof props.showText === 'function'}{@render props.showText(color)}
           {:else if typeof props.showText === 'object'}<RenderContent value={props.showText.render(color)} />
           {:else if color.cleared}{locale.transparent}

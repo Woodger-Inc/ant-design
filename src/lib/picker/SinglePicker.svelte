@@ -1949,7 +1949,7 @@
       role: 'combobox',
       'aria-haspopup': 'dialog',
       'aria-expanded': visible,
-      'aria-controls': container.rendered ? popupId : undefined,
+      'aria-controls': popupId,
       'aria-invalid': editorInvalid || field?.invalid || resolvedStatus === 'error'
         || attributes['aria-invalid'] || undefined,
       'aria-describedby': describedBy.join(' ') || undefined,
@@ -2674,7 +2674,7 @@
       role="combobox"
       aria-haspopup="dialog"
       aria-expanded={visible}
-      aria-controls={container.rendered ? popupId : undefined}
+      aria-controls={popupId}
       aria-invalid={field?.invalid || resolvedStatus === 'error' || attributes['aria-invalid'] || undefined}
       aria-describedby={[attributes['aria-describedby'], field?.describedBy].filter(Boolean).join(' ') || undefined}
       aria-required={attributes.required ?? field?.required ?? attributes['aria-required']}
@@ -2705,12 +2705,26 @@
       {@render pickerSuffixAndClear()}
     </div>
   {/if}
-</div><NoCompactStyle>{#key container.key}{#if container.rendered}
-    {@const initialPopupStyle = untrack(() => container.style)}
-    {@const panelContainer = readPanelContainer()}
+</div><NoCompactStyle>{#key container.key}
+    {@const ready = container.rendered}
     {@const panelHidden = !shown || !container.present}
+    {@const dialogLabel = ready
+      ? attributes['aria-label'] ?? (time ? placeholderText || actualLocale.timeSelect : actualLocale.placeholder)
+      : undefined}
+    <!-- Keep the dialog addressable without creating its panels or attaching a portal before use. -->
     <!-- svelte-ignore a11y_click_events_have_key_events, a11y_interactive_supports_focus (The panel observes descendant clicks. The input and panel controls own focus and keyboard activation.) -->
-    <div bind:this={popup} data-picker-popup data-ant-picker-prefix={prefix} data-ant-picker-root-prefix={rootPrefix} id={popupId} popover="manual" role="dialog" aria-label={attributes['aria-label'] ?? (time ? placeholderText || actualLocale.timeSelect : actualLocale.placeholder)} hidden={panelHidden} inert={!visible} onfocusout={handleBlurWithin} class={[
+    <div
+      bind:this={popup}
+      id={popupId}
+      role="dialog"
+      aria-label={dialogLabel}
+      data-picker-popup={ready ? '' : undefined}
+      data-ant-picker-prefix={ready ? prefix : undefined}
+      data-ant-picker-root-prefix={ready ? rootPrefix : undefined}
+      popover={ready ? 'manual' : undefined}
+      hidden={panelHidden}
+      inert={!visible}
+      class={ready ? [
         `${prefix}-dropdown ant-picker-css-var`,
         panelHidden && `${prefix}-dropdown-hidden`,
         componentTheme.className,
@@ -2719,37 +2733,45 @@
         container.frame.className,
         semantic?.classes.popup.root,
         time && rootClassName
-      ]} style={initialPopupStyle}
-      {@attach container.attachStyle} {@attach container.attachMotion} {@attach container.portal}
-      {@attach container.attachFormBoundary} onclick={handlePopupClick}>
-      {#if renderedPanel.clockEditor}
-        <div
-          class={[`${prefix}-panel-container`,
-            (renderedPanel.panelReplacement || renderedPanel.mode !== 'time')
-              && `${prefix}-${renderedPanel.replacementMode}-panel-container`,
-            panelContainer.className]}
-          style={panelContainer.style}
-          tabindex="-1"
-          data-picker-authored-content={renderedPanel.panelRender ? true : undefined}
-          onfocusin={rootTimeProps ? handlePanelFocusIn : undefined}
-          onfocusout={handlePanelFocusOut}
-        >
-          {#if typeof renderedPanel.panelRender === 'function'}{@render renderedPanel.panelRender(timePanelLayout)}
-          {:else if renderedPanel.panelRender}<RenderContent value={authoredPanel.panel} />
-          {:else}{@render timePanelLayout()}{/if}
-        </div>
-      {:else}
-      <div bind:this={datePanelContainer}
-        class={[`${prefix}-panel-container`,
-          renderedPanel.panelReplacement && `${prefix}-${renderedPanel.replacementMode}-panel-container`,
-          panelContainer.className]}
-        style={panelContainer.style} tabindex="-1"
-        data-picker-authored-content={renderedPanel.panelRender ? true : undefined}
-        onfocusin={handlePanelFocusIn} onfocusout={handlePanelFocusOut}>
-        {#if typeof renderedPanel.panelRender === 'function'}{@render renderedPanel.panelRender(datePanelLayout)}
-        {:else if renderedPanel.panelRender}<RenderContent value={authoredPanel.panel} />
-        {:else}{@render datePanelLayout()}{/if}
-      </div>
+      ] : undefined}
+      style={ready ? untrack(() => container.style) : undefined}
+      {@attach ready ? container.attachStyle : undefined}
+      {@attach ready ? container.attachMotion : undefined}
+      {@attach ready ? container.portal : undefined}
+      {@attach ready ? container.attachFormBoundary : undefined}
+      onfocusout={handleBlurWithin}
+      onclick={handlePopupClick}>
+      {#if ready}
+        {@const panelContainer = readPanelContainer()}
+        {#if renderedPanel.clockEditor}
+          <div
+            class={[`${prefix}-panel-container`,
+              (renderedPanel.panelReplacement || renderedPanel.mode !== 'time')
+                && `${prefix}-${renderedPanel.replacementMode}-panel-container`,
+              panelContainer.className]}
+            style={panelContainer.style}
+            tabindex="-1"
+            data-picker-authored-content={renderedPanel.panelRender ? true : undefined}
+            onfocusin={rootTimeProps ? handlePanelFocusIn : undefined}
+            onfocusout={handlePanelFocusOut}
+          >
+            {#if typeof renderedPanel.panelRender === 'function'}{@render renderedPanel.panelRender(timePanelLayout)}
+            {:else if renderedPanel.panelRender}<RenderContent value={authoredPanel.panel} />
+            {:else}{@render timePanelLayout()}{/if}
+          </div>
+        {:else}
+          <div bind:this={datePanelContainer}
+            class={[`${prefix}-panel-container`,
+              renderedPanel.panelReplacement && `${prefix}-${renderedPanel.replacementMode}-panel-container`,
+              panelContainer.className]}
+            style={panelContainer.style} tabindex="-1"
+            data-picker-authored-content={renderedPanel.panelRender ? true : undefined}
+            onfocusin={handlePanelFocusIn} onfocusout={handlePanelFocusOut}>
+            {#if typeof renderedPanel.panelRender === 'function'}{@render renderedPanel.panelRender(datePanelLayout)}
+            {:else if renderedPanel.panelRender}<RenderContent value={authoredPanel.panel} />
+            {:else}{@render datePanelLayout()}{/if}
+          </div>
+        {/if}
       {/if}
     </div>
-{/if}{/key}</NoCompactStyle>
+{/key}</NoCompactStyle>

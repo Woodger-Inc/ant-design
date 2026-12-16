@@ -37,5 +37,12 @@ for (const sample of reference.cases) test(`TreeSelect data matches Source for $
       view: step.view, events: step.events, inputMutated: step.inputMutated,
       filterClone: step.filterClone, rendererData: step.rendererData
     });
+    if (step.view.opened && step.view.nodes.length === 0) {
+      const tree = page.getByRole('tree', { name: 'Data selection' });
+      await expect(tree.getByRole('treeitem')).toBeDisabled();
+      const field = page.getByRole('combobox', { name: 'Data selection' });
+      await expect(field).toHaveAttribute('aria-controls', await tree.evaluate(node => node.id));
+      await expect(field).not.toHaveAttribute('aria-activedescendant');
+    }
   }
 });

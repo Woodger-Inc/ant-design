@@ -475,6 +475,41 @@ for (const placement of ['top', 'bottom', 'left', 'right', 'topLeft', 'topRight'
 
 test.describe('mobile ColorPicker', () => {
   test.use({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true });
+
+  test('HEX edits keep the trigger width and the adjacent field in place', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.getByLabel('Controlled color', { exact: true }).uncheck();
+    await page.getByLabel('Disable color alpha').check();
+    await page.getByLabel('Disable color format').check();
+    await page.getByLabel('Color presets', { exact: true }).uncheck();
+    await page.getByLabel('Fixed color format').selectOption('hex');
+
+    const trigger = colorTrigger(page);
+    const neighbor = page.getByLabel('Formatted number', { exact: true });
+    await trigger.tap();
+    const popup = await settledPalette(page);
+    const hex = popup.getByLabel('Цвет в формате HEX', { exact: true });
+    await hex.fill('16FFFF');
+    await expect(trigger).toHaveText('#16FFFF');
+    await page.evaluate(() => document.fonts.ready);
+
+    const layout = async () => ({
+      width: await trigger.evaluate(node => node.getBoundingClientRect().width),
+      left: await neighbor.evaluate(node => node.getBoundingClientRect().left)
+    });
+    const initial = await layout();
+    const right = await trigger.evaluate(node => node.getBoundingClientRect().right);
+    expect(initial.left).toBeGreaterThan(right);
+
+    await hex.fill('16D4FF');
+    await expect(trigger).toHaveText('#16D4FF');
+    expect(await layout()).toEqual(initial);
+
+    await popup.getByRole('slider', { name: 'Цветовой тон', exact: true }).press('Home');
+    await expect(trigger).toHaveText('#FF1616');
+    expect(await layout()).toEqual(initial);
+  });
+
   test('uses real palette touch and releases a cancelled gesture on unmount', async ({ page }) => {
     await colorTrigger(page).tap();
     const popup = await settledPalette(page);

@@ -94,6 +94,9 @@ export function ownStyleNativeComputedBridge(
     );
   }
   const extra: Record<string, string> = {
+    '--ant-action-fill': '#1668dc',
+    '--ant-action-hover': '#0958d9',
+    '--ant-action-ink': '#0958d9',
     '--ant-native-select-height': '32px',
     '--ant-native-select-color': 'rgba(0,0,0,0.88)',
     '--ant-rate-default-star-color': '#fadb14',
@@ -244,7 +247,7 @@ function fieldAttributes(
 ) {
   // The inherited attribute comparator reads tag only from these records.
   verifySelectComponentsDOMAttributes(actual as unknown as SelectComponentsModesNode, source as unknown as SelectComponentsModesNode,
-    attrs(actual.attributes), attrs(source.attributes), label);
+    attrs(actual.attributes), attrs(source.attributes), label, source.tag === 'INPUT' ? 'select' : 'autocomplete');
 }
 // Check the state of the editor at its first ref assignment.
 export function verifyOwnStyleFirstRef(
@@ -437,7 +440,7 @@ export function verifyOwnStyleRecordedPopupContour(
   control: 'select' | 'autocomplete',
   label: string,
   buildMode: OwnStyleBuildMode = 'development',
-  expectMotionMarker = false
+  livePopup = false
 ) {
   const pairs = new Map<number, number>(), projected = new Map<number, OwnStyleNode>();
   const a = actual.details.popup, b = source.details.popup;
@@ -455,18 +458,22 @@ export function verifyOwnStyleRecordedPopupContour(
     ['data-ant-select-prefix', 'ant-select'],
     ['data-ant-select-root-prefix', 'ant']
   ];
-  if (expectMotionMarker) {
+  if (livePopup) {
     prefixAttrs.push(['data-ant-select-popup-motion', 'true']);
   }
+  // The live Select shell receives its scoped class and direction before the
+  // menu mounts. Frozen captures still use the original create-on-open order.
+  const hostClass = ['class', nativeClasses.join(' ')];
+  const direction = ['dir', 'ltr'];
   const nativeAttrs = control === 'select' ? [
+    ...(livePopup ? [hostClass, direction] : []),
     ['data-ant-select-dropdown', 'true'],
     ...prefixAttrs,
     ['data-ant-select-component-popup', ''],
     ['data-ant-select-source-popup', 'true'],
     ['popover', 'manual'],
-    ['dir', 'ltr'],
-    ['class', nativeClasses.join(' ')],
-    ['aria-label', 'Icon value']
+    // Only the listbox carries the label in live Select popups.
+    ...(livePopup ? [] : [direction, hostClass, ['aria-label', 'Icon value']])
   ] : [
     ...prefixAttrs,
     ['data-ant-auto-complete-source-popup', 'true'],

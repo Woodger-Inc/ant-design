@@ -84,7 +84,7 @@
   import { useVariant } from '../config-provider/variant.svelte';
   import RenderContent from '../RenderContent.svelte';
   import { renderContentSearchText } from '../render-content.engine';
-  import RenderEmpty from '../empty/RenderEmpty.svelte';
+  import SelectEmpty from '../select/SelectEmpty.svelte';
   import { useForm, useFormField } from '../form/form-context';
   import { useFormItemStatusContext } from '../form/form-item-status';
   import { useFormFeedback } from '../form/form-feedback-context';
@@ -399,6 +399,8 @@
   let placeholderText = $derived(typeof placeholder === 'string' || typeof placeholder === 'number'
     ? String(placeholder) : undefined);
   let controlId = $derived(id ?? field?.id ?? `ant-tree-select-${generated}`);
+  const treeId = $derived(`${controlId}-list`);
+  const treeLabel = $derived(attributes['aria-label'] ?? placeholderText ?? config.locale.searchText);
   let internalOpen = $state(untrack(() => defaultOpen));
   let rawOpen = $derived(Boolean(open ?? internalOpen));
   // TreeSelect checks the original tree before filtering. Numeric zero remains displayable.
@@ -492,6 +494,12 @@
   let hiddenRest = $derived(!tagOverflow.omitted.length || responsiveTags && !clientMounted
     || componentResponsive && !componentOverflow?.restReady);
   let popup = $state<HTMLDivElement>();
+  // The dormant shell cannot be measured or shown until its popover attribute is set.
+  function registerPopup(node: HTMLDivElement) {
+    popup = node;
+    return () => { popup = undefined; };
+  }
+
   const ownedPopups = new WeakSet<EventTarget>();
   $effect(() => {
     const surface = popup;
@@ -548,6 +556,8 @@
       popup.style.removeProperty('max-width');
   });
   let menuElement = $state<HTMLDivElement>();
+  // Custom content can replace the tree entirely instead of wrapping the supplied menu.
+  const controlledTree = $derived(mounted && customPopup && !menuElement ? undefined : treeId);
   let popupMouseDownTimer: ReturnType<typeof setTimeout> | undefined;
   const anchorWidthVariable = '--ant-tree-select-anchor-width';
   let matchedWidth = $derived(popupMatchSelectWidth ?? config.popupMatchSelectWidth ?? true);
@@ -1212,7 +1222,7 @@
       autofocus: attributes.autofocus ?? undefined, ...selectEditorAutofocusAttributes(editorAutoFocus),
       autocomplete: attributes.autocomplete || 'new-password',
       disabled: blocked, readonly: !canSearch, value: editorQuery,
-      'aria-haspopup': 'tree', 'aria-controls': visible && (!popupRender || menuElement) ? `${controlId}-list` : undefined,
+      'aria-haspopup': 'tree', 'aria-controls': controlledTree,
       'aria-expanded': visible, 'aria-autocomplete': canSearch ? 'list' : 'none',
       'aria-activedescendant': visible && shown && treeElement ? activeDescendant : undefined,
       'aria-invalid': field?.invalid || resolvedStatus === 'error' || attributes['aria-invalid'] || undefined,
@@ -2096,11 +2106,11 @@
     {#if filtered.length && announcement !== undefined}
       <span aria-live="assertive">{announcement}</span>
     {/if}
-    {#if filtered.length}<Tree prefixCls="ant-tree" motion={false} _themeStyle={componentStyle} _componentConfig={false} _nodeDisabled={node => limit.disabled.has(node.key as TreeSelectRawValue)} _clearActiveOnMouseMove bind:this={tree} bind:nativeElement={treeElement} treeData={filteredIndex.data} id={`${controlId}-list`} class={treeSelectTheme.className && 'ant-tree-select-source-tree'}
+    {#if filtered.length}<Tree prefixCls="ant-tree" motion={false} _themeStyle={componentStyle} _componentConfig={false} _nodeDisabled={node => limit.disabled.has(node.key as TreeSelectRawValue)} _clearActiveOnMouseMove bind:this={tree} bind:nativeElement={treeElement} treeData={filteredIndex.data} id={treeId} class={treeSelectTheme.className && 'ant-tree-select-source-tree'}
       height={listHeight} {itemHeight} itemScrollOffset={listItemScrollOffset} virtual={panelVirtual} onScroll={onPopupScroll}
       classNames={{ item: classes.popup.item, itemTitle: classes.popup.itemTitle, itemSwitcher: classes.popup.itemSwitcher }}
       styles={{ item: css.popup.item, itemTitle: css.popup.itemTitle, itemSwitcher: css.popup.itemSwitcher }}
-      aria-label={attributes['aria-label'] ?? placeholderText ?? config.locale.searchText}
+      aria-label={treeLabel}
       focusable={false} multiple={isMultiple} checkable={checkable} checkStrictly
       checkedKeys={{ checked: checks.checked, halfChecked: checks.halfChecked }} selectedKeys={checkable ? [] : checks.checked}
       expandedKeys={panelExpanded} defaultExpandAll={treeDefaultExpandAll} expandAction={treeExpandAction}
@@ -2108,10 +2118,12 @@
         active = key;
       }} onSelect={(_keys, info) => panelSelect(info.node)} onCheck={(_keys, info) => panelSelect(info.node)} onExpand={expandPanel} loadedKeys={treeLoadedKeys ?? loaded}
       loadData={visible && !search && loadData ? loadPanel : undefined} {showLine} showIcon={Boolean(treeIcon)} switcherIcon={switcher} titleRender={treeTitleRender ? panelTitle : undefined} filterTreeNode={highlightSearchMatch} />
-    {:else}<div id={`${controlId}-list`} role="listbox" class={`${prefix}-empty`}>
-      {#snippet nativeEmpty()}{config.locale.emptyText}{/snippet}
-      <RenderEmpty componentName="TreeSelect" local={notFoundContent} fallback={nativeEmpty} />
-    </div>{/if}
+    {:else}
+      <div id={treeId} role="tree" aria-label={treeLabel} aria-busy={loading || undefined}
+        class={`${prefix}-empty`}>
+        <SelectEmpty componentName="TreeSelect" local={notFoundContent} {loading} />
+      </div>
+    {/if}
   </div>
 {/snippet}
 {#snippet controlPlaceholder()}
@@ -2256,7 +2268,10 @@
     {:else}<TreeSelectComponentScope>{@render renderInput(inputContext)}</TreeSelectComponentScope>{/if}{:else}
     <input {...attributes} bind:this={defaultEditor} id={controlId} data-ant-tree-choice-input class={[`${prefix}-input`, classes.input]} style={css.input} type="text" role="combobox" tabindex={attributes.tabindex ?? tabIndex}
       {...selectEditorAutofocusAttributes(editorAutoFocus)}
-      aria-haspopup="tree" aria-controls={visible && (!popupRender || menuElement) ? `${controlId}-list` : undefined} aria-expanded={visible} aria-autocomplete={canSearch ? 'list' : 'none'} aria-activedescendant={visible && shown && treeElement ? activeDescendant : undefined} aria-invalid={field?.invalid || resolvedStatus === 'error'
+      aria-haspopup="tree" aria-controls={controlledTree} aria-expanded={visible}
+      aria-autocomplete={canSearch ? 'list' : 'none'}
+      aria-activedescendant={visible && shown && treeElement ? activeDescendant : undefined}
+      aria-invalid={field?.invalid || resolvedStatus === 'error'
         || attributes['aria-invalid']
         || undefined} aria-describedby={[attributes['aria-describedby'], field?.describedBy].filter(
             Boolean
@@ -2297,14 +2312,21 @@
       <RenderContent value={clearIcon.content} />
     </button>
   {/if}
-</div>{/if}<NoCompactStyle>{#if popupView.mounted}
-{@const initialPopupStyle = untrack(() => serializeInlineStyleLayers(popupLayers))}
-<div data-ant-select-prefix={prefix} data-ant-select-root-prefix={rootPrefix}
-  data-ant-tree-select-motion=""
-  data-ant-tree-select-prefix={treePrefix} data-ant-tree-select-root-prefix={rootPrefix}
-  {...popupPortalAttributes} bind:this={popup} role="presentation" popover="manual"
-  hidden={!popupPresent || !shown} dir={config.direction}
-  onclick={handlePopupClick} class={[
+</div>{/if}<NoCompactStyle>{#if popupView.mounted || !renderRoot}
+<!-- The same popup hosts the tree after first use. Only the inner tree owns the ID then. -->
+<div {@attach mounted ? registerPopup : undefined}
+  id={mounted ? undefined : treeId}
+  role={mounted ? 'presentation' : 'tree'}
+  data-ant-select-prefix={mounted ? prefix : undefined}
+  data-ant-select-root-prefix={mounted ? rootPrefix : undefined}
+  data-ant-tree-select-motion={mounted ? '' : undefined}
+  data-ant-tree-select-prefix={mounted ? treePrefix : undefined}
+  data-ant-tree-select-root-prefix={mounted ? rootPrefix : undefined}
+  {...mounted && popupPortalAttributes}
+  popover={mounted ? 'manual' : undefined}
+  hidden={!mounted || !popupPresent || !shown} inert={!mounted}
+  dir={mounted ? config.direction : undefined}
+  onclick={handlePopupClick} class={mounted ? [
     `popup ${prefix}-dropdown ant-select-css-var ${treePrefix}-dropdown ant-tree-select-css-var`,
     selectTheme.className,
     selectTheme.className && 'ant-tree-select-source-popup',
@@ -2313,11 +2335,13 @@
     popupMotionState.className,
     !visible && !popupMotionState.present && `${prefix}-dropdown-hidden`,
     rootClassName, classes.popup.root
-  ]} style={initialPopupStyle}
-  {@attach popupStyle.attach}
-  {@attach popupMotion.attach}
-  {@attach portal}
+  ] : undefined} style={mounted ? untrack(() => serializeInlineStyleLayers(popupLayers)) : undefined}
+  {@attach mounted ? popupStyle.attach : undefined}
+  {@attach mounted ? popupMotion.attach : undefined}
+  {@attach mounted ? portal : undefined}
   onfocusout={handleBlurWithin}>
-  <SelectPopupContent value={popupView.value} origin={menu} active={popupView.active}
-    isolate={popupView.isolate} cacheWhenClosed={popupView.cacheWhenClosed} />
+  {#if mounted}
+    <SelectPopupContent value={popupView.value} origin={menu} active={popupView.active}
+      isolate={popupView.isolate} cacheWhenClosed={popupView.cacheWhenClosed} />
+  {/if}
 </div>{/if}</NoCompactStyle>

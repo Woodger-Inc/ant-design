@@ -1,3 +1,4 @@
+import { expectedSelectEditorSSR, expectedSelectListboxAttributes } from './select-listbox-attributes';
 import { strict as assert } from 'node:assert';
 import { readSelectComponentsResponsiveSSR } from './select-components-responsive-ssr-metrics';
 import { readSelectComponentsSSRFields } from './select-components-ssr-metrics';
@@ -41,7 +42,8 @@ export function verifyOwnStyleSSRLayout(
   );
   // Check the paired responsive measurements in their layout context.
   const compare = (actual: ContentElement, source: ContentElement, path: string, itemTitle?: string) => {
-    const left = fields(actual.attributes), right = fields(source.attributes);
+    const left = fields(actual.attributes);
+    const right = expectedSelectListboxAttributes(fields(source.attributes), control);
     const classes = right.find(([key]) => key === 'class')?.[1].split(/\s+/) ?? [];
     let currentAttrs = left, expectedAttrs = right, currentTag = actual.tag;
     // Exclude the specified implementation field from the cross-runtime comparison.
@@ -213,7 +215,7 @@ export function verifyOwnStyleSSR(
     sample as never,
     label + '/inherited-icons'
   );
-  const native = readSelectComponentsSSRFields(html), original = readSelectComponentsSSRFields(source.rawHtml);
+  const native = readSelectComponentsSSRFields(html), original = expectedSelectEditorSSR(source.rawHtml, sample.control);
   assert.equal(native.fields.length, original.fields.length);
   for (const [index, field] of native.fields.entries()) {
     const expected = original.fields[index];

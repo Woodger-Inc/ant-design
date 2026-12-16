@@ -173,7 +173,10 @@ export function verifyResponsiveTagPrefixPhysicalNode(
     return;
   }
   assert.equal(actual.tag, source.tag, label + '/tag');
-  verifySelectComponentsDOMAttributes(actual, source, actual.attributes, source.attributes, label);
+  // Without a live CSR scope the integrity checks compare the React recordings directly.
+  verifySelectComponentsDOMAttributes(
+    actual, source, actual.attributes, source.attributes, label, scope ? 'select' : 'react'
+  );
   for (const key of ['connected', 'text', 'styleAttribute', 'cssText', 'inlineProperties', 'css', 'box', 'clientRects', 'metrics',
     'focused', 'value', 'defaultValue'] as const) {
     assert.deepEqual(
@@ -257,7 +260,8 @@ export function verifyResponsiveTagPrefixPoint(
     () => verifySelectComponentsNode(
       actual.icons.current.editor,
       source.icons.current.editor,
-      label + '/editor'
+      label + '/editor',
+      scope ? 'select' : 'react'
     )
   );
   check('stable-physical-editor', () => {

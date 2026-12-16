@@ -1,3 +1,4 @@
+import { expectClosedPopups } from '../closed-popup';
 import { render } from 'svelte/server';
 import { describe, it, expect, vi } from 'vitest';
 import { TreeSelect } from '@woodger/antd';
@@ -55,7 +56,7 @@ describe('TreeSelect SSR', () => {
       expect(body).toContain('value="Zero"');
       expect(body).toContain('type="hidden" name="parent" value="0"');
       expect(body).toContain('aria-haspopup="tree"');
-      expect(body).not.toContain('role="tree"');
+      expectClosedPopups(body, 'tree');
     }
   );
   it(

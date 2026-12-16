@@ -1,3 +1,4 @@
+import { expectedSelectListboxAttributes } from './select-listbox-attributes';
 import { strict as assert } from 'node:assert';
 import { isDeepStrictEqual } from 'node:util';
 import { decodeSelectSurface } from './select-surface-receipts';
@@ -249,14 +250,15 @@ export function verifyHydrationOwnershipPoint(
           { tag: original.name },
           current.attributes,
           original.attributes,
-          phase + '/' + key + '/editor'
+          phase + '/' + key + '/editor',
+          entry.scenario.control.control
         );
         boundaries?.add(ownershipInputTypeBoundary);
       }
       else {
         assert.deepEqual(
           current.attributes,
-          original.attributes,
+          expectedSelectListboxAttributes(original.attributes, entry.scenario.control.control),
           'complete own editor attrs and order'
         );
       }
@@ -303,8 +305,14 @@ export function verifyHydrationOwnershipPoint(
       if (!current || !original) {
         return;
       }
-      for (const field of ['name', 'connected', 'ownerKey', 'value', 'defaultValue', 'selection', 'documentFocused', 'scopeFocused', 'cssText', 'inlineProperties', 'styleAttribute', 'attributes'] as const)
+      for (const field of ['name', 'connected', 'ownerKey', 'value', 'defaultValue', 'selection', 'documentFocused', 'scopeFocused', 'cssText', 'inlineProperties', 'styleAttribute'] as const)
         assert.deepEqual(current[field], original[field], field);
+      assert(original.attributes);
+      assert.deepEqual(
+        current.attributes,
+        expectedSelectListboxAttributes(original.attributes, entry.scenario.control.control),
+        'first ref attributes'
+      );
       assert.equal(current.identity, a.parsed.editor?.identity);
       assert.equal(original.identity, b.parsed.editor?.identity);
     });

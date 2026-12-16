@@ -57,6 +57,11 @@ It does not exhaust props, consumer snippets, errors, all locales or every inter
 The [keyboard tests](../../tests/browser/accessibility/keyboard.spec.ts) cover the English
 examples and a multi-step Tour with Russian controls in Chromium. See the [keyboard guide](keyboard.md) for application behavior.
 
+- **Comboboxes.** The [relationship tests](../../tests/browser/accessibility/relationships.spec.ts)
+  check Select, TreeSelect and date and time pickers in both themes. Before opening,
+  while expanded and after Escape, each field must reference exactly one popup
+  of the expected role. The closed popup stays outside the accessibility tree.
+  Both ends of a range refer to the same dialog. See [custom popup requirements](ant-design-differences.md#combobox-popup-references).
 - **InputOTP.** With zero, two or four digits in four cells, Tab moves from the first
   empty cell or the last filled cell to Amount. Shift+Tab returns to the same cell.
 - **Rate.** With keyboard support enabled, Tab visits the group once. The selected

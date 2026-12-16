@@ -1,3 +1,4 @@
+import { expectedSelectEditorSSR } from '../../browser/select-listbox-attributes';
 import { render } from 'svelte/server';
 import type { ComponentProps } from 'svelte';
 import { expect, it, vi } from 'vitest';
@@ -96,7 +97,8 @@ for (const owner of entries) for (const source of owner.states) it(`matches full
       actual.componentObservations as ComponentsObservation[],
       source.state.calls,
       owner.id + '/SSR all component contexts',
-      true
+      true,
+      sample.control
     );
     expect(actual.events).toEqual(source.state.events);
     expect(actual.rawEvents).toEqual(source.state.rawEvents);
@@ -110,7 +112,7 @@ for (const owner of entries) for (const source of owner.states) it(`matches full
       sample as never,
       owner.id + '/SSR inherited icon templates'
     );
-    const view = readSelectComponentsSSRFields(body), original = readSelectComponentsSSRFields(source.rawHtml);
+    const view = readSelectComponentsSSRFields(body), original = expectedSelectEditorSSR(source.rawHtml, sample.control);
     expect(view.fields).toHaveLength(original.fields.length);
     for (const [index, field] of view.fields.entries()) {
       expect(field.tag).toBe(original.fields[index].tag);
@@ -128,7 +130,8 @@ for (const owner of entries) for (const source of owner.states) it(`matches full
       verifySelectComponentsAttributes(
         observation,
         call,
-        owner.id + '/SSR incoming component attrs'
+        owner.id + '/SSR incoming component attrs',
+        sample.control
       );
     }
     expect(resource).not.toHaveBeenCalled();

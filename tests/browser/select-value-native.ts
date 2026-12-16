@@ -74,6 +74,10 @@ export function selectValueNativeView(
       popup: { ...view.popup, rows: rows.map((row, index) => ({ ...row, selected: index === 1 })) }
     };
   }
+  if (view.editor.expanded === 'false') {
+    if (view.editor.controls !== null) throw Error('The closed React listbox reference changed');
+    view = { ...view, editor: { ...view.editor, controls: 'value-field_list' } };
+  }
   if (sample.mode || view.editor.expanded !== 'false') {
     return view;
   }

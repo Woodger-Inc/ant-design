@@ -1,5 +1,6 @@
 import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-color-picker-theme-reference.json' with { type: 'json' };
+import { applyHexFontMetrics } from '../color-picker-hex-metrics';
 import {
   snapshotColorPickerThemeTriggers, snapshotColorPickerThemePopup
 } from '../color-picker-theme-metrics';
@@ -12,7 +13,15 @@ for (const sample of reference.cases) {
     async ({ page }) => {
       await page.getByLabel('ColorPicker theme preset', { exact: true }).selectOption(sample.name);
 
-      await expect.poll(() => page.evaluate(snapshotColorPickerThemeTriggers)).toEqual(sample.metrics);
+      const expected = structuredClone(sample.metrics);
+      for (const group of Object.values(expected)) {
+        await applyHexFontMetrics(page, group.basic);
+      }
+      for (const mode of ['small', 'large', 'disabled'] as const) {
+        await applyHexFontMetrics(page, expected.normal[mode]);
+      }
+
+      await expect.poll(() => page.evaluate(snapshotColorPickerThemeTriggers)).toEqual(expected);
     });
 
   for (const [mode, expected] of Object.entries(sample.popups)) {

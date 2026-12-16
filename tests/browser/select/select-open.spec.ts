@@ -31,6 +31,12 @@ for (const entry of reference.cases) {
     if (entry.sample.id === 'default-zero-empty' || entry.sample.id === 'default-array-zero') {
       await expect(page.locator('.ant-select-item-empty')).toHaveText('0');
     }
+    if (entry.sample.id === 'default-zero-empty') {
+      const list = page.getByRole('listbox', { name: 'Open choice' });
+      await expect(list.getByRole('option', { name: '0' })).toBeDisabled();
+      await expect(input).toHaveAttribute('aria-controls', await list.evaluate(node => node.id));
+      await expect(input).not.toHaveAttribute('aria-activedescendant');
+    }
     if ('action' in entry.sample) {
       if (entry.sample.action === 'click') {
         await input.click();

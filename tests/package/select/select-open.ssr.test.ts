@@ -1,3 +1,4 @@
+import { expectClosedPopups } from '../closed-popup';
 import { Select, type SelectProps } from '@woodger/antd';
 import { render } from 'svelte/server';
 import { describe, expect, it, vi } from 'vitest';
@@ -26,7 +27,7 @@ describe('Select popup visibility public package', () => {
       const body = render(Select<number, typeof mode>, { props }).body;
 
       expect(body).toContain('aria-expanded="false"');
-      expect(body).not.toContain('role="listbox"');
+      expectClosedPopups(body, 'listbox');
       expect(body).not.toContain('defaultOpen=');
       expect(body).not.toMatch(/<input[^>]*\sopen=/);
       expect(onOpenChange).not.toHaveBeenCalled();

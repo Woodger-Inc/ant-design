@@ -8,6 +8,39 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/?fixture=select-container');
 });
 
+test('Select retains its listbox target across portal visits until unmount', async ({ page }) => {
+  await page.getByLabel('Select reference', { exact: true }).selectOption('select-local');
+  const field = page.getByRole('combobox', { name: 'Container select', exact: true });
+  const id = await field.getAttribute('aria-controls');
+  if (!id) throw new Error('Missing initial listbox reference');
+
+  const target = page.locator(`[id="${id}"]`);
+  const container = page.locator('#select-local');
+  const shell = await target.elementHandle();
+  await expect(container.locator('[role="listbox"]')).toHaveCount(0);
+
+  for (let visit = 0; visit < 2; visit++) {
+    await field.click();
+    await expect(field).toHaveAttribute('aria-controls', id);
+    await expect(container.getByRole('listbox')).toHaveAttribute('id', id);
+    await expect(target).toHaveCount(1);
+    expect(await target.evaluate((list, host) => host.contains(list), shell)).toBe(true);
+
+    await field.press('Escape');
+    await expect(field).toHaveAttribute('aria-expanded', 'false');
+    await expect(field).toHaveAttribute('aria-controls', id);
+    await expect(target).toHaveCount(1);
+    await expect(target).toHaveAttribute('inert', '');
+    await expect(target).toBeHidden();
+    await expect(container.locator('[role="listbox"]')).toHaveCount(0);
+    expect(await target.evaluate((node, host) => node === host, shell)).toBe(true);
+  }
+
+  await page.getByLabel('Mount select component').uncheck();
+  await expect(target).toHaveCount(0);
+  await shell.dispose();
+});
+
 async function open(page: Page, name: string) {
   await page.getByLabel('Select reference', { exact: true }).selectOption(name);
   await page.evaluate(async () => {

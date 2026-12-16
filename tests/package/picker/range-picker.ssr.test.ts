@@ -1,3 +1,4 @@
+import { expectClosedPopups } from '../closed-popup';
 import dayjs from 'dayjs';
 import { render } from 'svelte/server';
 import { describe, expect, it, vi } from 'vitest';
@@ -24,7 +25,7 @@ describe('RangePicker SSR', () => {
     expect(body).toContain('id="to"');
     expect(body).toContain('value="2026-10-10 10:20:30"');
     expect(body).toContain('value="2026-10-20 14:15:16"');
-    expect(body).not.toContain('role="dialog"');
+    expectClosedPopups(body, 'dialog');
     expect(body).not.toContain('[object Object]');
   });
   it('gives controlled null priority over defaults and preserves disabled empty boundaries', () => {

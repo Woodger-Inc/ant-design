@@ -4,6 +4,7 @@
 
 - Repository structure. [Architecture](architecture/overview.md)
 - Dependency direction and contract ownership. [UI architecture](architecture/ui.md)
+- Component design and interaction patterns. [User interface standards and guidelines](reference/interface-standards.md)
 - Coverage tracking and style extraction. [Registry and CSS tools](reference/ant-design-porting/readme.md)
 - Source code for comparison. [Local Ant Design source](reference/ant-design-porting/upstream.md)
 - Shared development rules. [Development policies](https://woodger.org/development)

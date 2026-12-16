@@ -1,3 +1,4 @@
+import { expectedSelectListboxAttributes } from './select-listbox-attributes';
 import { strict as assert } from 'node:assert';
 import { readSelectComponentsResponsiveSSR } from './select-components-responsive-ssr-metrics';
 type Element = ReturnType<typeof readSelectComponentsResponsiveSSR>['contents'][number];
@@ -40,7 +41,8 @@ export function verifySelectComponentsResponsiveSSRLayout(
   ) => {
     assert.equal(actual.tag, source.tag, label + ' tag');
     let left = attributes(actual);
-    const right = attributes(source), names = classes(source);
+    const right = expectedSelectListboxAttributes(attributes(source));
+    const names = classes(source);
     // Exclude the specified implementation field from the cross-runtime comparison.
     const drop = (key: string, expected: string) => {
       assert.equal(

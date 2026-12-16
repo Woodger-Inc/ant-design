@@ -10,7 +10,7 @@
   import { getSelectPrefixCss } from './select-prefix.engine';
   import { defaultIconPrefix } from '../icon/icon-prefix.engine';
   import { useVariant } from '../config-provider/variant.svelte';
-  import RenderEmpty from '../empty/RenderEmpty.svelte';
+  import SelectEmpty from './SelectEmpty.svelte';
   import RenderContent from '../RenderContent.svelte';
   import SelectPopupContent from './SelectPopupContent.svelte';
   import { hasSelectControlSemantics, hasSelectDisplayContent, mergeSelectSemanticMaps, mergeSelectStyle, resolveSelectSemanticValue, serializeSelectStyle } from './select-semantic.engine';
@@ -346,6 +346,13 @@
         value: componentInputValue });
   });
   let list = $state<HTMLDivElement>();
+  // defaultOpen can change during mount. Expose the popup to alignment only after
+  // Svelte has committed its popover attribute, even when the shell already exists.
+  function registerPopup(node: HTMLDivElement) {
+    list = node;
+    return () => { list = undefined; };
+  }
+
   const ownedPopups = new WeakSet<EventTarget>();
   let popupPress: ReturnType<typeof connectSelectPopupPress> | undefined;
   $effect(() => {
@@ -386,6 +393,7 @@
   let forwardedSelectorClick: { openBeforeFocus: boolean | undefined; event?: MouseEvent } | undefined;
   let editorPaste: SelectEditorPaste | undefined;
   let controlId = $derived(id ?? field?.id ?? `ant-select-${generatedId}`);
+  const listId = $derived(`${controlId}_list`);
   let tagMode = $derived(mode === 'tags');
   let multiple = $derived(mode === 'multiple' || tagMode);
   let canSearch = $derived(tagMode || (typeof mergedShowSearch === 'object' ? true : mergedShowSearch ?? multiple));
@@ -750,8 +758,9 @@
   let customPopup = $derived(Boolean(popupRender) || popupVisited);
   let popupPresent = $derived(popupVisible || popupVisited
     || Boolean(rootSlot || inputSlot) && componentPopupVisited);
-  // Reading present computes the entire object, so producers run for closed controls and during
-  // SSR. Only the DOM below is conditional.
+  // A replacement that omits the menu cannot expose its options or claim a listbox.
+  const controlledList = $derived(popupPresent && customPopup && !menuElement ? undefined : listId);
+  // Read the whole view so producers still run for closed controls and during SSR.
   let popupView = $derived.by(() => {
     void semantics;
     return { present: popupPresent, content: popupRender ? popupRender(originMenu) : originMenu };
@@ -823,9 +832,24 @@
   const popupStyle = createOverlayStyle(() => popupBaseLayers, anchorWidthVariable, () => expanded, {
     style: () => popupRootStyle, after: () => popupAfterLayers
   });
+
+  // The style writer saves accepted CSS declarations on detach. Clearing the
+  // attribute earlier would lose the caller's styles on the next opening.
+  function attachPopupStyle(node: HTMLDivElement) {
+    if (!node.hasAttribute('style')) {
+      const initial = untrack(popupStyle.initialStyle);
+      if (initial) node.setAttribute('style', initial);
+    }
+
+    const detach = popupStyle.attach(node);
+    return () => {
+      detach();
+      node.removeAttribute('style');
+    };
+  }
+
   const portal = createPopupContainer(() => ({
     open: expanded,
-    rendered: popupPresent,
     reference,
     getPopupContainer: popupContainerGetter,
     themeStyle: serializeInlineStyleLayers(popupLayers),
@@ -1424,9 +1448,11 @@
       oncompositionstart: (event: CompositionEvent) => handleCompositionStart(event as CompositionEvent & { currentTarget: HTMLInputElement }),
       oncompositionend: (event: CompositionEvent) => handleCompositionEnd(event as CompositionEvent & { currentTarget: HTMLInputElement }),
       role: 'combobox', 'aria-expanded': expanded, 'aria-haspopup': 'listbox',
-      'aria-owns': expanded ? `${controlId}_list` : undefined, 'aria-autocomplete': 'list',
-      'aria-controls': expanded ? `${controlId}_list` : undefined,
-      'aria-activedescendant': expanded ? `${controlId}_list_${componentAccessibilityIndex}` : undefined
+      'aria-owns': expanded ? controlledList : undefined, 'aria-autocomplete': 'list',
+      'aria-controls': controlledList,
+      'aria-activedescendant': expanded && controlledList && componentAccessibilityIndex >= 0
+        && componentAccessibilityIndex < filtered.length
+        ? `${listId}_${componentAccessibilityIndex}` : undefined
     };
     const own = ownComponentProps(inputSlot);
     const merged = mergeSelectComponentAttributes<Record<string, unknown>>({},
@@ -2915,16 +2941,15 @@
         <SelectOptionList model={optionList} renderItem={optionRow}
           bind:listElement={menuElement}
           class={semantics.classes.popup.list} style={semantics.styles.popup.list}
-          id={`${controlId}_list`}
+          id={listId}
           prefixCls={prefix} {direction} {showScrollBar} {activeIndex}
           ariaLabel={listLabel} {multiple} busy={loading}
           onScroll={onPopupScroll} />
       {:else}
-        <div bind:this={menuElement} class={`${prefix}-item-empty`} id={`${controlId}_list`} role="listbox"
-          aria-label={listLabel} aria-multiselectable={multiple || undefined} aria-busy={loading || undefined}>{#snippet nativeEmpty()}{loading
-              ? (config.locale.spin ?? ruRU.spin!).loadingText
-              : config.locale.emptyText}{/snippet}<RenderEmpty componentName="Select"
-              local={notFoundContent} fallback={nativeEmpty} /></div>
+        <div bind:this={menuElement} class={`${prefix}-item-empty`} id={listId} role="listbox"
+          aria-label={listLabel} aria-multiselectable={multiple || undefined} aria-busy={loading || undefined}>
+          <SelectEmpty componentName="Select" local={notFoundContent} {loading} />
+        </div>
       {/if}
   {/snippet}
 
@@ -3159,9 +3184,9 @@
         role="combobox"
         aria-expanded={expanded}
         aria-busy={loading || undefined}
-        aria-controls={expanded && (!customPopup || menuElement) ? `${controlId}_list` : undefined}
-        aria-activedescendant={expanded && (!customPopup || menuElement) && activeIndex >= 0
-            ? `${controlId}_list_${activeIndex}`
+        aria-controls={controlledList}
+        aria-activedescendant={expanded && controlledList && activeIndex >= 0
+            ? `${listId}_${activeIndex}`
             : undefined}
         aria-autocomplete={canSearch ? 'list' : 'none'}
         aria-invalid={field?.invalid || resolvedStatus === 'error'
@@ -3209,32 +3234,44 @@
 </div>{/if}
 
 {#snippet componentPopup()}
-  {#if popupView.present}
-    {@const initialPopupStyle = untrack(() => popupStyle.initialStyle())}
+  {@const ready = popupView.present}
+  {#if ready || !rootSlot}
+    {@const initialPopupStyle = untrack(() => ready ? popupStyle.initialStyle() : undefined)}
+    <!-- The dormant popup owns the ID until its virtual or ordinary listbox takes over. -->
     <div
-      bind:this={list}
-      {...popupPortalAttributes}
-      data-ant-select-dropdown data-ant-select-prefix={prefix} data-ant-select-root-prefix={rootPrefix}
-      data-ant-select-popup-motion
-      data-ant-select-component-popup={rootSlot || inputSlot ? '' : undefined}
-      data-ant-select-source-popup={Boolean(componentTheme.className) && filtered.length > 0 || undefined}
-      data-ant-select-custom-popup={customPopup || undefined}
-      popover="manual" onclick={handlePopupClick}
-      hidden={!popupVisible || !shown}
-      dir={direction}
-      class={[`popup ${prefix}-dropdown`, componentTheme.className && 'ant-select-css-var',
+      {@attach ready ? registerPopup : undefined}
+      id={ready ? undefined : listId}
+      role={ready ? undefined : 'listbox'}
+      aria-multiselectable={!ready && multiple || undefined}
+      {...ready && popupPortalAttributes}
+      data-ant-select-dropdown={ready || undefined}
+      data-ant-select-prefix={ready ? prefix : undefined}
+      data-ant-select-root-prefix={ready ? rootPrefix : undefined}
+      data-ant-select-popup-motion={ready || undefined}
+      data-ant-select-component-popup={ready && (rootSlot || inputSlot) ? '' : undefined}
+      data-ant-select-source-popup={ready && Boolean(componentTheme.className) && filtered.length > 0 || undefined}
+      data-ant-select-custom-popup={ready && customPopup || undefined}
+      popover={ready ? 'manual' : undefined} onclick={handlePopupClick}
+      hidden={!ready || !popupVisible || !shown}
+      inert={!ready}
+      dir={ready ? direction : undefined}
+      class={ready ? [`popup ${prefix}-dropdown`, componentTheme.className && 'ant-select-css-var',
         componentTheme.className && filtered.length > 0 && `${prefix}-source-popup`,
         componentTheme.className && direction === 'rtl' && `${prefix}-dropdown-rtl`,
         popupPlacement && `${prefix}-dropdown-placement-${popupPlacement}`,
         popupMotionState.className, !popupVisible && `${prefix}-dropdown-hidden`,
-        componentTheme.className, semantics.classes.popup.root, rootClassName]} style={initialPopupStyle}
-      {...selectStyleAttributes(popupRootStyle)} {@attach popupStyle.attach}
-      {@attach popupMotion.attach}
-      {@attach portal}
-      aria-busy={loading || undefined}
+        componentTheme.className, semantics.classes.popup.root, rootClassName] : undefined}
+      style={initialPopupStyle}
+      {...ready && selectStyleAttributes(popupRootStyle)}
+      {@attach ready ? attachPopupStyle : undefined}
+      {@attach ready ? popupMotion.attach : undefined}
+      {@attach ready ? portal : undefined}
+      aria-busy={ready && loading || undefined}
       onfocusout={handleListFocusOut}
     >
-      <SelectPopupContent value={popupView.content} origin={originMenu} active={expanded} isolate={Boolean(popupRender)} />
+      {#if ready}
+        <SelectPopupContent value={popupView.content} origin={originMenu} active={expanded} isolate={Boolean(popupRender)} />
+      {/if}
     </div>
   {/if}
 {/snippet}

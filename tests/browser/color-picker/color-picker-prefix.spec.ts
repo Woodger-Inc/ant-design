@@ -1,6 +1,7 @@
 import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-color-picker-prefix-reference.json' with { type: 'json' };
 import { snapshotColorPickerPrefix } from '../color-picker-prefix-metrics';
+import { applyHexFontMetrics } from '../color-picker-hex-metrics';
 
 test.use({ viewport: reference.reference.viewport });
 
@@ -14,8 +15,13 @@ for (const entry of reference.cases) {
         .selectOption(scope);
       await page.mouse.move(1270, 890);
 
-      const expected = scope === 'nested' && entry.freshNamespace
+      const recorded = scope === 'nested' && entry.freshNamespace
         ? entry.freshNamespace.nested : entry.result[scope];
+      const expected = structuredClone(recorded);
+      const { format, cleared, gradient } = entry.sample;
+      if ((format ?? 'hex') === 'hex' && !cleared && !gradient) {
+        await applyHexFontMetrics(page, expected);
+      }
 
       await expect.poll(() => page.evaluate(snapshotColorPickerPrefix)).toEqual(expected);
     });
@@ -43,7 +49,9 @@ test('ColorPicker prefix updates retain open popup, hex draft, caret, focus and 
           node.dispatchEvent(new Event('input', { bubbles: true }));
         }, step.prefix);
 
-      await expect.poll(() => page.evaluate(snapshotColorPickerPrefix)).toEqual(step.result);
+      const expected = structuredClone(step.result);
+      await applyHexFontMetrics(page, expected);
+      await expect.poll(() => page.evaluate(snapshotColorPickerPrefix)).toEqual(expected);
       expect(await trigger.evaluate((node, old) => node === old, oldTrigger)).toBe(true);
       expect(await popup.evaluate((node, old) => node === old, oldPopup)).toBe(true);
       expect(await input.evaluate((node, old) => node === old, oldInput)).toBe(true);

@@ -1,3 +1,4 @@
+import { expectedSelectEditorSSR } from './select-listbox-attributes';
 import { currentSelectIconAttributes } from './select-icons-assertions';
 import { strict as assert } from 'node:assert';
 import { readSelectComponentsSSRFields } from './select-components-ssr-metrics';
@@ -69,7 +70,7 @@ export function verifyTagCloseHandleSSR(
   );
   assert.deepEqual(
     readSelectComponentsSSRFields(body),
-    readSelectComponentsSSRFields(source.rawHtml),
+    expectedSelectEditorSSR(source.rawHtml),
     label + ' entire input attrs/order/value'
   );
   const icons = readSelectIconsSSR(body), originalIcons = readSelectIconsSSR(source.rawHtml);

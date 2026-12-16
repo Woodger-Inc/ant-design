@@ -102,6 +102,10 @@ export function selectDataNativeView(
 ): SelectDataView {
   let result = view;
   const editor = view.editor;
+  if (sample.family === 'select' && editor?.expanded === 'false') {
+    if (editor.controls !== null) throw Error('The closed React listbox reference changed');
+    result = { ...view, editor: { ...editor, controls: 'data-field_list' } };
+  }
   if (editor?.expanded === 'true' && editor.controls && editor.activeDescendant === `${editor.controls}_-1`) {
     const active = view.events.findLast((entry: unknown) => Array.isArray(entry) && entry[0] === 'active');
     const targets = view.popup?.viewport.aria.flatMap(listbox => listbox.options) ?? [];

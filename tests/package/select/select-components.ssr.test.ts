@@ -1,3 +1,4 @@
+import { expectedSelectEditorSSR } from '../../browser/select-listbox-attributes';
 import { render } from 'svelte/server';
 import type { ComponentProps } from 'svelte';
 import { expect, it, vi } from 'vitest';
@@ -124,7 +125,8 @@ for (const owner of entries) for (const source of owner.states) it(`matches full
       actual.componentObservations as ComponentsObservation[],
       source.state.calls,
       owner.id + '/SSR all component contexts',
-      true
+      true,
+      sample.control
     );
     expect(actual.events).toEqual(source.state.events);
     expect(actual.rawEvents).toEqual(source.state.rawEvents);
@@ -135,7 +137,7 @@ for (const owner of entries) for (const source of owner.states) it(`matches full
     const markerScope = slot === 'input' ? 'input-root'
       : kind === 'intrinsic' || kind === 'element' ? 'root-input' : undefined;
     expect(source.rawHtml).not.toContain(componentSSRMarker);
-    const view = nativeFields(body, markerScope), original = readSelectComponentsSSRFields(source.rawHtml);
+    const view = nativeFields(body, markerScope), original = expectedSelectEditorSSR(source.rawHtml, sample.control);
     expect(view.fields).toHaveLength(original.fields.length);
     for (const [index, field] of view.fields.entries()) {
       expect(field.tag).toBe(original.fields[index].tag);
@@ -152,7 +154,8 @@ for (const owner of entries) for (const source of owner.states) it(`matches full
       verifySelectComponentsAttributes(
         observation,
         call,
-        owner.id + '/SSR incoming component attrs'
+        owner.id + '/SSR incoming component attrs',
+        sample.control
       );
     }
     expect(resource).not.toHaveBeenCalled();
@@ -199,7 +202,7 @@ for (const entry of selectComponentsHydrationReference.cases) it(`renders compon
     for (const source of Object.values(entry.server)) {
       expect(source.rawHtml).not.toContain(componentSSRMarker);
       expect(capture.read!()).toEqual(source.state);
-      const original = readSelectComponentsSSRFields(source.rawHtml);
+      const original = expectedSelectEditorSSR(source.rawHtml, entry.sample.control);
       expect(view.fields).toHaveLength(original.fields.length);
       for (const [index, field] of view.fields.entries()) {
         expect(field.tag).toBe(original.fields[index].tag);

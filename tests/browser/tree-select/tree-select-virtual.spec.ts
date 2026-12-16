@@ -94,10 +94,18 @@ test('TreeSelect explicit undefined inherits the provider virtual setting', asyn
 test('TreeSelect scrollTo is safe when the open search has no results', async ({ page }) => {
   await mount(page, 'empty-ref');
 
-  await expect(page.getByRole('listbox')).toBeVisible();
+  const tree = page.getByRole('tree', { name: 'Virtual tree selection' });
+  await expect(tree).toBeVisible();
+  const message = tree.getByRole('treeitem');
+  await expect(message).toHaveCount(1);
+  await expect(message).toBeDisabled();
+  await expect(input(page)).not.toHaveAttribute('aria-activedescendant');
+  await expect(input(page)).toHaveAttribute('aria-controls', await tree.evaluate(node => node.id));
   await apply(page, 0);
 
-  await expect(page.getByRole('listbox')).toBeVisible();
+  await expect(tree).toBeVisible();
+  await expect(message).toBeDisabled();
+  await expect(input(page)).not.toHaveAttribute('aria-activedescendant');
   await expect(output(page)).toHaveAttribute('data-virtual-scrolls', '0');
 });
 

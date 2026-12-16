@@ -6,7 +6,9 @@ export function readTreeSelectData(options: { treePrefix: string; }) {
   const popup = [...document.querySelectorAll<HTMLElement>('.ant-select-dropdown')]
     .find(node => !node.hidden && getComputedStyle(node).display !== 'none');
   const { treePrefix } = options;
-  const rows = opened && popup ? [...popup.querySelectorAll<HTMLElement>('[role="treeitem"]')] : [];
+  // The disabled empty message has no data node. Keep all actual rows, including disabled ones.
+  const rows = opened && popup ? [...popup.querySelectorAll<HTMLElement>('[role="treeitem"]')]
+    .filter(row => !row.matches('.ant-select-empty > span[aria-disabled="true"]:not([id])')) : [];
   const rich = root.querySelector('.single-snippet');
   const selected = root.querySelector('.ant-select-selection-item');
   const content = root.querySelector('.ant-select-content');

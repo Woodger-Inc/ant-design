@@ -89,8 +89,6 @@ for (const entry of reference.cases) {
         const expected = nativeView
           ? structuredClone(nativeView) : nativeTreeSelectInputView(view, sample, descendant);
 
-        // The canceled-paste recording predates removal of references to closed trees.
-        if (nativeView && !nativeView.open) expected.attrs['aria-controls'] = null;
         expect(actual).toEqual(expected);
       }).toPass({ timeout: 5000 });
     }

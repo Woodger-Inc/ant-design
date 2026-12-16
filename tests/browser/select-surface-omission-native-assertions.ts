@@ -2,6 +2,7 @@ import { strict as assert } from 'node:assert';
 import type { Page } from '@playwright/test';
 import { drainSelectSurface } from './select-surface-driver';
 import { readSelectSurface } from './select-surface-metrics';
+import { assertClosedSelectPopup } from './select-listbox-attributes';
 import { readSelectSurfaceOmission, type SelectSurfaceOmissionDOM, type SelectSurfaceOmissionNodeName } from './select-surface-omission-metrics.mjs';
 import { readNativeSurfaceTopology, normalizedSelectSurfaceAuthoredProps, selectSurfaceEventValue,
   verifySelectSurfaceEventGraph, verifySelectSurfaceNode } from './select-surface-assertions';
@@ -149,7 +150,7 @@ export function verifyNativeOmissionPoint(
     && sample.control === 'select' && sample.initialPopup === 'omitted';
   const closedDefaultBeforeWrapper = defaultFirstSelect && Boolean(observed.original.popupShell)
     && !observed.original.wrap && !source.owner.open;
-  const replacedDefaultShell = defaultFirstSelect && Boolean(observed.original.wrap);
+  const wrappedDefaultShell = defaultFirstSelect && Boolean(observed.original.wrap);
   check('owner', () => {
     assert.equal(actual.owner.alive, true);
     for (const key of ['axis', 'popup', 'model', 'open', 'query', 'fontSize', 'unrelated', 'popupOwnKey', 'popupIsSameCallback'] as const)
@@ -218,7 +219,6 @@ export function verifyNativeOmissionPoint(
       expectedSame.popupShell = false;
       expectedSame.list = false;
     }
-    if (replacedDefaultShell) expectedSame.popupShell = false;
     assert.deepEqual(
       actual.omission.sameAsOriginal,
       expectedSame,
@@ -258,8 +258,7 @@ export function verifyNativeOmissionPoint(
         absentOldDefault ? false : Boolean(original),
         `${label}/${name} actual retained node presence`
       );
-      const disconnectedOldDefault = (name === 'popupShell' && (closedDefaultBeforeWrapper || replacedDefaultShell))
-        || (name === 'list' && closedDefaultBeforeWrapper);
+      const disconnectedOldDefault = name === 'list' && closedDefaultBeforeWrapper;
       if (disconnectedOldDefault) assert.equal(observed.original[name]?.connected, true,
         `${label}/${name} Original retains its first default popup node`);
       assert.equal(actual.omission.original[name]?.connected ?? null,
@@ -281,14 +280,17 @@ export function verifyNativeOmissionPoint(
       if (name === 'footerInput') assert.equal(actual.omission.original[name]?.value ?? null, observed.original[name]?.value ?? null,
         `${label} detached original footer still contains its actual draft`);
     }
-    if (replacedDefaultShell) {
-      // Only this default-first Select has the pre-existing conditional default
-      // popup lifetime. Its old shell is gone before custom content ever mounts.
-      // The new custom shell must then remain the same actual connected node.
+    if (closedDefaultBeforeWrapper) {
+      const popup = actual.omission.original.popupShell;
+      assert(popup);
+      assertClosedSelectPopup(popup, actual.omission.current.editor);
+    }
+    if (wrappedDefaultShell) {
+      // Adding a custom wrapper changes the content of the same controlled popup.
       const currentShell = actual.omission.current.popupShell!;
       assert.equal(currentShell.connected, true, `${label} connected custom shell`);
-      assert.notEqual(currentShell.identity, actual.omission.original.popupShell?.identity,
-        `${label} custom shell differs from removed default shell`);
+      assert.equal(currentShell.identity, actual.omission.original.popupShell?.identity,
+        `${label} retained default shell`);
       const previousSource = previous && (previous.source.omission ?? previous.source.width!);
       if (previousSource?.original.wrap) assert.equal(currentShell.identity,
         previous!.actual.omission.current.popupShell?.identity, `${label} retained custom shell identity after first wrapped open`);
