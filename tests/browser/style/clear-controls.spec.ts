@@ -72,3 +72,27 @@ test('TreeSelect keeps the same clear target across theme changes', async ({ pag
   await clear.press('Enter');
   await expect(clear).toHaveCount(0);
 });
+
+test('Mentions keeps the clickable padding around the clear icon', async ({ page }) => {
+  await page.goto('/?fixture=clear-controls');
+  const field = page.locator('#mentions .ant-mentions');
+  const clear = field.locator('button');
+
+  for (const rtl of [false, true]) {
+    await page.getByLabel('Right to left').setChecked(rtl);
+    const button = await clear.boundingBox();
+    const icon = await center(clear.locator('svg'));
+    if (!button) {
+      throw new Error('Missing Mentions clear button');
+    }
+
+    expect(button.width).toBeGreaterThanOrEqual(25);
+    expect(button.height).toBeGreaterThanOrEqual(20);
+    expect(icon.y).toBeCloseTo((await center(field)).y, 1);
+  }
+
+  const icon = await center(clear.locator('svg'));
+  await page.mouse.click(icon.x + 10, icon.y);
+  await expect(field.locator('textarea')).toHaveValue('');
+  await expect(clear).toHaveCount(0);
+});

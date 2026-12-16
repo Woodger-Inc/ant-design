@@ -15076,7 +15076,8 @@
         "tests/browser/mentions-prefix-metrics.ts",
         "tests/browser/mentions/mentions-prefix.spec.ts",
         "tests/package/mentions/mentions-prefix.ssr.test.ts",
-        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md",
+        "tests/browser/style/clear-controls.spec.ts"
       ],
       "features": [
         {
@@ -15521,7 +15522,8 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/mentions/mentions.engine.test.ts",
-            "tests/browser/mentions/mentions.spec.ts"
+            "tests/browser/mentions/mentions.spec.ts",
+            "tests/browser/style/clear-controls.spec.ts"
           ],
           "note": "The default separator recognizes line breaks. A disabled clear action stays hidden."
         }
