@@ -7,6 +7,11 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+### Changed
+
+- The GitHub repository is now [Woodger-Inc/ant-design](https://github.com/Woodger-Inc/ant-design).
+  The npm package name remains `@woodger/antd`.
+
 ## [0.2.5]
 
 ### Fixed

@@ -5,7 +5,7 @@
   "homepage": "https://woodger.org/ant-design",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Woodger-Inc/antd.git"
+    "url": "git+https://github.com/Woodger-Inc/ant-design.git"
   },
   "author": {
     "name": "Stanislav Potemkin",
