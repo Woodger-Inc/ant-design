@@ -94,6 +94,9 @@ export function ownStyleNativeComputedBridge(
     );
   }
   const extra: Record<string, string> = {
+    '--ant-action-fill': '#1668dc',
+    '--ant-action-hover': '#0958d9',
+    '--ant-action-ink': '#0958d9',
     '--ant-native-select-height': '32px',
     '--ant-native-select-color': 'rgba(0,0,0,0.88)',
     '--ant-rate-default-star-color': '#fadb14',
@@ -469,8 +472,8 @@ export function verifyOwnStyleRecordedPopupContour(
     ['data-ant-select-component-popup', ''],
     ['data-ant-select-source-popup', 'true'],
     ['popover', 'manual'],
-    ...(livePopup ? [] : [direction, hostClass]),
-    ['aria-label', 'Icon value']
+    // Only the listbox carries the label in live Select popups.
+    ...(livePopup ? [] : [direction, hostClass, ['aria-label', 'Icon value']])
   ] : [
     ...prefixAttrs,
     ['data-ant-auto-complete-source-popup', 'true'],

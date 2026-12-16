@@ -44,12 +44,21 @@ export function readNativeSurfaceTopology() {
   const rootCopy = root.cloneNode(true) as HTMLElement;
   rootCopy.querySelectorAll('.ant-select-dropdown').forEach(node => node.remove());
   const editor = refs.editor, parent = editor?.parentElement;
+  const popup = document.querySelector('.ant-select-dropdown');
+  const listboxes = popup?.querySelectorAll('[role="listbox"]') ?? [];
+
   return { rootTextWithoutChildPopup: rootCopy.textContent,
     rootClasses: [...root.classList], outerClasses: [...outer.classList],
     outerHTML: outer.outerHTML, outerStyle: outer.getAttribute('style'),
     publicRootIsInner: outer !== root,
     rootHasEditor: Boolean(refs.editor && root.contains(refs.editor)),
     editorLayout: {
+      controlledId: editor?.getAttribute('aria-controls') ?? null,
+      hasMenu: Boolean(popup?.querySelector('.ant-select-dropdown-list, .ant-select-item-empty')),
+      listboxes: Array.from(listboxes, node => ({
+        id: node.id,
+        label: node.getAttribute('aria-label')
+      })),
       nativeSelectInput: editor?.hasAttribute('data-ant-select-input') ?? false,
       nativeAutoCompleteInput: editor?.hasAttribute('data-ant-auto-complete-input') ?? false,
       directSelectContent: parent?.hasAttribute('data-ant-select-content') ?? false,
@@ -331,16 +340,32 @@ export function verifySelectSurfaceNode(
     );
     delete currentAttributes['aria-label'];
   }
-  if (slot === 'popup.root' && !Object.hasOwn(originalAttributes, 'aria-label') && typeof native?.callerLabel === 'string') {
-    // The pre-existing Native wrapper and list retain the caller's own label.
-    assert.equal(
-      currentAttributes['aria-label'],
-      native.callerLabel,
-      `${label} retained caller-labelled Native popup`
-    );
-    delete currentAttributes['aria-label'];
-  }
   const nativeAttributes = Object.fromEntries(native?.raw?.attributes ?? []);
+  if (slot === 'popup.root' && !Object.hasOwn(originalAttributes, 'aria-label')
+    && typeof native?.callerLabel === 'string') {
+    if (sample.control === 'select') {
+      const layout = native.inputLayout;
+      assert(layout, `${label} Select editor layout`);
+
+      // A custom popup may replace the entire menu, leaving no listbox to reference.
+      if (nativeAttributes['data-ant-select-custom-popup'] && !layout.hasMenu) {
+        assert.equal(layout.controlledId, null, `${label} no missing listbox reference`);
+        assert.deepEqual(layout.listboxes, [], `${label} replacement omits the menu`);
+      }
+      else {
+        assert(layout.controlledId, `${label} editor controls the menu`);
+        assert.deepEqual(
+          layout.listboxes,
+          [{ id: layout.controlledId, label: native.callerLabel }],
+          `${label} caller labels the controlled listbox`
+        );
+      }
+    }
+    else {
+      assert.equal(currentAttributes['aria-label'], native.callerLabel, `${label} AutoComplete popup`);
+      delete currentAttributes['aria-label'];
+    }
+  }
   if (slot === 'extra' && actual.tag === 'DIV' && source.tag === 'DIV'
     && nativeAttributes.class?.split(/\s+/).includes('ant-select-item-empty')
     && originalAttributes.role === 'listbox' && currentAttributes.role === 'listbox'
