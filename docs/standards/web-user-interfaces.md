@@ -1,28 +1,31 @@
-**WOODGER**
+**WOODGER INC.**
 
-# WUIS 001 — Woodger User Interface Standard
+DRAFT ORGANIZATIONAL STANDARD
 
-**Web User Interfaces**
+<a name="wuis-001--woodger-user-interface-standard"></a>
 
-*Interaction, State Management and Accessibility of Reusable Controls*
+# WUIS 001
 
-**Working Draft 0.1** · December 2026
+**Web user interfaces — Interaction, state management and accessibility of reusable controls**
 
-Woodger Inc.
+**Working Draft 0.1**
 
----
-
-| Document control | Particulars |
+| Item | Specification |
 | --- | --- |
-| Designation | WUIS 001, Working Draft 0.1 |
-| Date of issue of the draft | 16 December 2026 |
-| Status | Proposal for technical review |
+| Series | Woodger User Interface Standard |
+| Draft date | 2026-12-16 |
+| Review status | For technical review |
+| Approval status | Not approved |
+| Effective date | Not set |
 | Language | English |
-| Intended users | Authors of design systems, component libraries, applications and evaluation procedures |
-| Reference implementation examined | [@woodger/antd 0.2.7][release], Svelte 5 |
 | Supersedes | No previous edition |
+| Reference implementation | [@woodger/antd 0.2.7][release], Svelte 5 |
+| Subject of assessment | An identified control in a specified host fixture or a task in a specified application |
 
 ## Foreword
+
+The intended readers are authors of design systems, component libraries,
+applications and evaluation procedures.
 
 This document proposes a specification for the behaviour of interactive web
 controls across implementations. It is issued as a working draft. No adoption
@@ -43,6 +46,7 @@ direct examinations of popup relationships and panel resizing. The scope of each
 observation is limited to the stated conditions. An implementation may satisfy
 a provision by any mechanism producing the required result.
 
+Tables in the main text and in each annex have separate numbering sequences.
 Figures are numbered consecutively through the annexes. Each ASCII figure
 occupies at most 80 columns. Arrows indicate the direction of a transition,
 reference or transfer. In sequence diagrams, time progresses down the vertical
@@ -59,7 +63,7 @@ hides or reveals the diagram while the description remains available.
 | --- | --- |
 | [1](#1-scope) | Scope and allocation of responsibility |
 | [2](#2-normative-references) | Normative references and resolution of conflicts |
-| [3](#3-terms-and-conventions) | Terms, interpretation and observation boundaries |
+| [3](#3-terms-and-definitions) | Terms and definitions |
 | [4](#4-assessment-model) | Applicability and assessment results |
 | [5](#5-semantics-and-input) | Names, relationships, input and feedback |
 | [6](#6-state-and-identity) | Ownership, identity, commitments and events |
@@ -70,64 +74,157 @@ hides or reveals the diagram while the description remains available.
 | [11](#11-asynchronous-operations) | Requests, cancellation and disposal |
 | [12](#12-rendering-and-configuration) | Rendering, configuration, localisation and data processing |
 | [13](#13-verification-and-reporting) | Verification, reporting and change control |
-| [Annex A](#annex-a-verification-procedures) | Verification procedures |
-| [Annex B](#annex-b-technical-evidence) | Technical evidence and limitations |
-| [Annex C](#annex-c-application-of-the-assessment-model) | Worked assessment and report form |
-| [Annex D](#annex-d-related-publications) | Related publications and design guidance |
+| [Annex A](#annex-a) | Verification procedures (proposed normative) |
+| [Annex B](#annex-b) | Technical evidence (informative) |
+| [Annex C](#annex-c) | Application of the assessment model (informative) |
+| [Annex D](#annex-d) | Related publications (informative) |
+| [Bibliography](#bibliography) | Supporting publications |
+
+<details>
+<summary>List of tables</summary>
+
+- [Table 1 — Responsibilities of the parties to an assessment](#table-1)
+- [Table 2 — Normative publications, editions and subjects incorporated](#table-2)
+- [Table 3 — Terms and definitions](#table-3)
+- [Table 4 — Applicability of clauses and verification procedures](#table-4)
+- [Table 5 — Determinations and required evidence](#table-5)
+- [Table 6 — Property ownership, transfer and reset](#table-6)
+- [Table 7 — Keyboard interaction and selection by control pattern](#table-7)
+- [Table 8 — Interaction and observations during the lifecycle of a surface](#table-8)
+- [Table 9 — Interpretation of calendar and clock boundaries](#table-9)
+- [Table 10 — Minimum contrast ratios under the applicable WCAG criteria](#table-10)
+- [Table 11 — Conditions for text resizing, reflow and spacing](#table-11)
+- [Table 12 — Selection of assessment conditions](#table-12)
+- [Table A.1 — Verification of state transitions and item identity](#table-a-1)
+- [Table A.2 — Verification of keyboard traversal and composite controls](#table-a-2)
+- [Table A.3 — Test cases for temporal and numeric boundaries](#table-a-3)
+- [Table A.4 — Verification of completion order, cancellation and disposal](#table-a-4)
+- [Table B.1 — Types of evidence and limits on their use](#table-b-1)
+- [Table B.2 — Popup references before opening, while open and after dismissal](#table-b-2)
+- [Table B.3 — Keyboard traversal and pointer adjustment of the panel separator](#table-b-3)
+- [Table B.4 — Document scroll range after opening the colour palette](#table-b-4)
+- [Table B.5 — Observations on drafts, identity and calendar context](#table-b-5)
+- [Table B.6 — Predicate calls when filtering a collapsed tree of 127 records](#table-b-6)
+- [Table B.7 — Automated accessibility findings by release](#table-b-7)
+- [Table B.8 — Regression test selections and results for this draft](#table-b-8)
+- [Table C.1 — Assessment of the DatePicker popup relationship](#table-c-1)
+- [Table C.2 — Review of passive scrolling in a horizontal navigation strip](#table-c-2)
+- [Table C.3 — External criteria, supplementary provisions and verification procedures](#table-c-3)
+- [Table D.1 — ISO publications on ergonomics and usability](#table-d-1)
+- [Table D.2 — ARIA Authoring Practices Guide patterns and design decisions](#table-d-2)
+
+</details>
+
+<details>
+<summary>List of figures</summary>
+
+- [Figure 1 — Separate findings for the same task](#figure-1)
+- [Figure 2 — Determination for an assessed unit](#figure-2)
+- [Figure 3 — Draft, preview and commitment](#figure-3)
+- [Figure 4 — Re-entry during notification of an accepted change](#figure-4)
+- [Figure 5 — Continuity of an edit across equivalent editors](#figure-5)
+- [Figure 6 — Focus when a retained panel collapses](#figure-6)
+- [Figure 7 — Focus and selection in a tab set with manual activation](#figure-7)
+- [Figure 8 — Traversal of a partially completed code](#figure-8)
+- [Figure 9 — Lifetime of popup and active item references](#figure-9)
+- [Figure 10 — Active descendant during virtualised list navigation](#figure-10)
+- [Figure 11 — Dismissal of a list within a modal dialog](#figure-11)
+- [Figure 12 — Preservation and reversion of an invalid draft](#figure-12)
+- [Figure 13 — Reconstruction of a range endpoint](#figure-13)
+- [Figure 14 — Local scrolling of an off-screen navigation strip](#figure-14)
+- [Figure 15 — Spacing between two undersized pointer targets](#figure-15)
+- [Figure 16 — Replacement of a suffix by a clear action](#figure-16)
+- [Figure 17 — Completion of superseded work](#figure-17)
+- [Figure 18 — Disposal before a cancellation handle is returned](#figure-18)
+- [Figure 19 — Preservation of a supported edit during hydration](#figure-19)
+- [Figure 20 — Configuration of a detached popup](#figure-20)
+- [Figure 21 — Predicate calls for a collapsed binary tree](#figure-21)
+- [Figure 22 — Record of an individual observation](#figure-22)
+
+</details>
 
 ## 1 Scope
 
 ### 1.1 Subject matter
 
-This specification applies to controls delivered through HTML in a web browser.
+<a name="clause-1-1-1"></a>
+
+**1.1.1** This specification applies to controls delivered through HTML in a web browser.
 It covers a control in isolation and in a composition, including application
 code, custom content and detached surfaces that participate in the same task.
 It covers initial rendering, user interaction, external updates, interruption,
 removal and subsequent reuse of the same logical position.
 
-The specification applies independently of rendering framework, programming
+<a name="clause-1-1-2"></a>
+
+**1.1.2** The specification applies independently of rendering framework, programming
 language, component naming, CSS class scheme and distribution format.
 It does not prescribe visual branding, a token vocabulary, a particular DOM
 tree, an event API, a library dependency or an application architecture.
 
 ### 1.2 Units of assessment
 
-A **component assessment** concerns an identified control and its specified
-host fixture. An **integration assessment** concerns an identified task in a
-specified application, including every intervening control and surface. An
-assessment of a library comprises an inventory and separate results for the
-identified units. Evidence from one unit shall not be extrapolated to another
-unit without an explicit demonstration of equivalence.
+<a name="clause-1-2-1"></a>
 
-A report shall identify the component author, the integrating party and the
+**1.2.1** A **component assessment** concerns an identified control and its specified
+host fixture. An **integration assessment** concerns an identified task in a specified
+application, including every intervening control and surface. An assessment of a library
+comprises an inventory and separate results for the identified units.
+
+<a name="clause-1-2-2"></a>
+
+**1.2.2** Evidence from one unit shall not be extrapolated to another unit without an
+explicit demonstration of equivalence.
+
+<a name="clause-1-2-3"></a>
+
+**1.2.3** A report shall identify the component author, the integrating party and the
 evaluator by role. One party may fulfil more than one role.
 
-| Party | Responsibility within the scope of the assessment |
-| --- | --- |
-| Component author | Specify defaults, states, interaction, events, supported substitutions and information required from the host. Provide an operable implementation under those conditions. |
-| Integrating party | Supply contextual names, data, error explanations, configured actions and suitable destinations following navigation or removal. Preserve the required behaviour when replacing content. |
-| Evaluator | Determine applicability, record actual conditions, exercise transitions and distinguish measured results from inferences. |
+<a name="table-1"></a>
 
-A shared responsibility shall be tested at the boundary between the parties.
+*Table 1 — Responsibilities of the parties to an assessment*
+
+| Clause | Party | Responsibility within the scope of the assessment |
+| --- | --- | --- |
+| <a name="clause-1-2-4"></a>**1.2.4** | Component author | Specify defaults, states, interaction, events, supported substitutions and information required from the host. Provide an operable implementation under those conditions. |
+| <a name="clause-1-2-5"></a>**1.2.5** | Integrating party | Supply contextual names, data, error explanations, configured actions and suitable destinations following navigation or removal. Preserve the required behaviour when replacing content. |
+| <a name="clause-1-2-6"></a>**1.2.6** | Evaluator | Determine applicability, record actual conditions, exercise transitions and distinguish measured results from inferences. |
+
+<a name="clause-1-2-7"></a>
+
+**1.2.7** A shared responsibility shall be tested at the boundary between the parties.
 For example, the application may supply a label while the component determines
 which focusable element receives it. Neither fact alone establishes the
 accessible name of that element.
 
 ### 1.3 Limits of an assessment
 
-This specification provides supplementary requirements for the behaviour of
-controls. It does not establish that a complete site, application or process
-conforms to WCAG. A WCAG claim shall be determined independently under the
-[conformance requirements of WCAG 2.2][wcag-conf]. A finding against a
-supplementary provision alone shall not be reported as a WCAG violation.
+<a name="clause-1-3-1"></a>
+
+**1.3.1** This specification provides supplementary requirements for the behaviour of
+controls. It does not establish that a complete site, application or process conforms to
+WCAG.
+
+<a name="clause-1-3-2"></a>
+
+**1.3.2** A WCAG claim shall be determined independently under the
+[conformance requirements of WCAG 2.2][wcag-conf]. A finding against a supplementary
+provision alone shall not be reported as a WCAG violation.
 
 ## 2 Normative references
 
 ### 2.1 Editions
 
-The following editions govern the subjects specified in the third column.
+<a name="clause-2-1-1"></a>
+
+**2.1.1** The editions in [Table 2](#table-2) govern the subjects specified in the third column.
 References to individual clauses are locators. The definitions, conditions,
 exceptions and scope of those clauses remain applicable.
+
+<a name="table-2"></a>
+
+*Table 2 — Normative publications, editions and subjects incorporated*
 
 | Key | Publication | Subject incorporated |
 | --- | --- | --- |
@@ -137,39 +234,67 @@ exceptions and scope of those clauses remain applicable.
 | ACCNAME | [Accessible Name and Description Computation 1.1, W3C Recommendation of 18 December 2018][accname] | Interpretation of computed accessible names and descriptions |
 | WCAG | [Web Content Accessibility Guidelines 2.2, W3C Recommendation of 12 December 2024][wcag] | Applicable Level A and AA success criteria within the identified task and the limits of conformance claims |
 
-An undated explanatory link shall not change the edition specified in this
-table. A later edition or published correction shall be identified separately
-in the assessment where it affects interpretation. Any proposal to change a
-dated reference shall be considered under 13.5.
+<a name="clause-2-1-2"></a>
+
+**2.1.2** An undated explanatory link shall not change the edition specified in
+[Table 2](#table-2). A later edition or published correction shall be identified
+separately in the assessment where it affects interpretation.
+
+<a name="clause-2-1-3"></a>
+
+**2.1.3** Any proposal to change a dated reference shall be considered under
+[13.5](#135-change-control).
 
 ### 2.2 Order of application
 
-1. Establish the behaviour and semantics of the native host element under HTML.
-2. Apply HTML-ARIA to determine whether an explicit role or attribute is permitted.
-   Apply ARIA to the resulting role, including its required context, children,
-   states, properties and relationships. Account for equivalent host semantics.
-3. Determine the computed name and description under ACCNAME and the applicable
-   host language rules. Inspect the actual exposed result.
-4. Evaluate the applicable WCAG outcomes. A valid role assignment alone is
-   insufficient evidence of any interaction outcome.
-5. Apply the additional provisions of this document within those boundaries.
+<a name="clause-2-2-1"></a>
 
-A provision addressed to a user agent shall not be reassigned to a component
+**2.2.1** Establish the behaviour and semantics of the native host element under HTML.
+
+<a name="clause-2-2-2"></a>
+
+**2.2.2** Apply HTML-ARIA to determine whether an explicit role or attribute is
+permitted. Apply ARIA to the resulting role, including its required context, children,
+states, properties and relationships. Account for equivalent host semantics.
+
+<a name="clause-2-2-3"></a>
+
+**2.2.3** Determine the computed name and description under ACCNAME and the applicable
+host language rules. Inspect the actual exposed result.
+
+<a name="clause-2-2-4"></a>
+
+**2.2.4** Evaluate the applicable WCAG outcomes. A valid role assignment alone is
+insufficient evidence of any interaction outcome.
+
+<a name="clause-2-2-5"></a>
+
+**2.2.5** Apply the additional provisions of this document within those boundaries.
+
+<a name="clause-2-2-6"></a>
+
+**2.2.6** A provision addressed to a user agent shall not be reassigned to a component
 author. Where an observed result depends on the user agent, the report shall
 identify the environment and the evidence of that dependency.
 
 ### 2.3 Conflicts and omissions
 
-An implementation example, including an example in the W3C ARIA Authoring
-Practices Guide (APG), shall not be used to waive a requirement in 2.1. An
+<a name="clause-2-3-1"></a>
+
+**2.3.1** An implementation example, including an example in the W3C ARIA Authoring
+Practices Guide (APG), shall not be used to waive a requirement in [2.1](#21-editions). An
 observed behaviour in a reference product has no normative priority.
 
-Where the external texts permit alternatives, this document may select a
+<a name="clause-2-3-2"></a>
+
+**2.3.2** Where the external texts permit alternatives, this document may select a
 narrower alternative. Where they establish an exception, an evaluator shall
 record the exception against its original criterion. A separate, stricter
 provision shall be assessed under its own identifier.
 
-If simultaneous satisfaction appears impossible, the evaluator shall identify
+<a name="clause-2-3-3"></a>
+
+**2.3.3** If simultaneous satisfaction appears impossible, the evaluator shall identify
 the precise provisions, element, state and competing outcomes, retain a minimal
 reproduction and record the affected determination as unresolved. An independently
 established failure shall remain a failure. The text shall be referred for
@@ -177,8 +302,10 @@ technical review before a positive determination is issued.
 [The comparison in C.4](#c4-boundaries-of-selected-provisions) illustrates
 the distinction between an external criterion and an additional obligation.
 
+<a name="figure-1"></a>
+
 <details open>
-<summary>Figure 1. Separate findings for the same task</summary>
+<summary>Figure 1 — Separate findings for the same task</summary>
 
 ```text
                   +------------------------------------+
@@ -204,24 +331,44 @@ the distinction between an external criterion and an additional obligation.
 For a defined task, host and environment, the evaluator records external
 and supplementary findings separately. Both sets enter the assessment
 statement. Evidence supporting one set does not discharge the other.
-See [2.3](#23-conflicts-and-omissions).
+See [2.3.2](#clause-2-3-2) and [2.3.3](#clause-2-3-3).
 
-## 3 Terms and conventions
+<a name="3-terms-and-conventions"></a>
+
+## 3 Terms and definitions
 
 ### 3.1 Interpretation
 
-Clauses 1 to 13 and Annex A constitute the proposed normative text. The
-foreword, illustrations, figure captions, examples and Annexes B to D are
-informative. A requirement remains applicable when its illustration is omitted.
+<a name="clause-3-1-1"></a>
 
-The word **shall** denotes a requirement. **Shall not** denotes a prohibition.
-**Should** denotes a recommendation. **May** denotes permission. **Can**
-denotes capability or possibility. Recommendations shall be reported separately
-from failures. Identifiers such as **6.3** refer to the numbered subclauses
-of this edition. Each applicable obligation within a subclause is assessed
+**3.1.1** Clauses [1](#1-scope) to [13](#13-verification-and-reporting) and
+[Annex A](#annex-a) constitute the proposed normative text. The foreword, illustrations,
+figure captions, examples, Annexes [B](#annex-b) to [D](#annex-d) and the
+[bibliography](#bibliography) are informative. A requirement remains applicable when its
+illustration is omitted.
+
+<a name="clause-3-1-2"></a>
+
+**3.1.2** The word **shall** denotes a requirement. **Shall not** denotes a prohibition.
+**Should** denotes a recommendation. **May** denotes permission. **Can** denotes
+capability or possibility.
+
+<a name="clause-3-1-3"></a>
+
+**3.1.3** Recommendations shall be reported separately from failures.
+
+<a name="clause-3-1-4"></a>
+
+**3.1.4** Identifiers such as **[6.3](#63-event-delivery-and-re-entry)** refer to the
+numbered subclauses of this edition. A third number identifies an individual provision,
+as in [6.3.1](#clause-6-3-1). Each applicable obligation within a subclause is assessed
 individually.
 
 ### 3.2 Definitions
+
+<a name="table-3"></a>
+
+*Table 3 — Terms and definitions*
 
 | Term | Meaning for the purposes of this document |
 | --- | --- |
@@ -239,68 +386,107 @@ individually.
 | Invoker | The control from which a surface or task was initiated. |
 | Revision | An identity distinguishing work initiated for a particular state from work initiated for an earlier or later state. |
 | Disposal | The end of a control instance's authority to publish results or handle interaction. |
-| Stable observation | An observation taken after the relevant update has become effective under 3.3. |
+| Stable observation | An observation taken after the relevant update has become effective under [3.3](#33-observation-boundaries). |
 
 ### 3.3 Observation boundaries
 
-The evaluator shall distinguish input dispatch, each public callback, owner
-acceptance, the next rendered state and completion of any relevant finite
-transition. The order of those observations shall be recorded where material.
-A stable observation shall be based on a stated condition, such as a committed
+<a name="clause-3-3-1"></a>
+
+**3.3.1** The evaluator shall distinguish input dispatch, each public callback, owner
+acceptance, the next rendered state and completion of any relevant finite transition.
+The order of those observations shall be recorded where material.
+
+<a name="clause-3-3-2"></a>
+
+**3.3.2** A stable observation shall be based on a stated condition, such as a committed
 value becoming visible, a panel completing its exit or an operation signalling
 completion. An arbitrary delay alone is insufficient.
 
-A transient state shall also be examined if it is exposed through focus,
-activation, a public callback, an accessibility event or submission. A later
-correct rendering shall not conceal an earlier duplicate submission or
-unintended focus transfer. Continuous decorative animation shall not be treated
-as pending work that prevents observation indefinitely.
+<a name="clause-3-3-3"></a>
+
+**3.3.3** A transient state shall also be examined if it is exposed through focus,
+activation, a public callback, an accessibility event or submission. A later correct
+rendering shall not conceal an earlier duplicate submission or unintended focus
+transfer.
+
+<a name="clause-3-3-4"></a>
+
+**3.3.4** Continuous decorative animation shall not be treated as pending work that
+prevents observation indefinitely.
 
 ### 3.4 Boundaries of identity
 
-DOM identity, logical item identity, the identity of an operation and the
+<a name="clause-3-4-1"></a>
+
+**3.4.1** DOM identity, logical item identity, the identity of an operation and the
 revision of its input are distinct. An implementation may reuse DOM nodes.
-A public handle shall resolve to the current instance for the purpose specified
-by the contract. Replacement of a node shall not, by itself, authorise loss of
+
+<a name="clause-3-4-2"></a>
+
+**3.4.2** A public handle shall resolve to the current instance for the purpose
+specified by the contract. Replacement of a node shall not, by itself, authorise loss of
 a pending edit or transfer of a previous operation to another item.
 
 ## 4 Assessment model
 
 ### 4.1 Declaration of scope
 
-Before execution, the evaluator shall identify the implementation and build,
-the control or task, its supported configurations, the environment, the
-external specifications used and the path by which the control is reached.
-The declaration shall identify a default case and the supported variations
-which may affect the determination. Excluded variations and the reasons for
-exclusion shall be stated. A supported variation omitted from execution shall
-not acquire a positive result through omission.
+<a name="clause-4-1-1"></a>
+
+**4.1.1** Before execution, the evaluator shall identify the implementation and build,
+the control or task, its supported configurations, the environment, the external
+specifications used and the path by which the control is reached.
+
+<a name="clause-4-1-2"></a>
+
+**4.1.2** The declaration shall identify a default case and the supported variations
+which may affect the determination.
+
+<a name="clause-4-1-3"></a>
+
+**4.1.3** Excluded variations and the reasons for exclusion shall be stated. A supported
+variation omitted from execution shall not acquire a positive result through omission.
 
 ### 4.2 Applicability
 
-Clauses 1 to 5 and 13 govern every assessment. The following schedule determines
-the additional provisions. Rows are cumulative. Each subclause applies when
+<a name="clause-4-2-1"></a>
+
+**4.2.1** Clauses [1](#1-scope) to [5](#5-semantics-and-input) and
+[13](#13-verification-and-reporting) govern every assessment. [Table 4](#table-4)
+determines the additional provisions. Rows are cumulative. Each subclause applies when
 the behaviour described in it is present or is required for the declared task.
 
-| Condition within the declared task | Clauses | Procedures in Annex A |
-| --- | --- | --- |
-| A user can perceive or operate a control | 5, 7.1, 10 | A.1, A.3, A.7 |
-| An item, value, selection or open state can change | 6 | A.2 |
-| A control combines several interactive parts | 7 | A.3 |
-| Content is revealed, concealed or presented over another surface | 7.2, 8 | A.3, A.4 |
-| Text, a structured value or a range can be edited or validated | 9 | A.5, A.6 |
-| The control starts work that may complete asynchronously or allow disposal during initiation | 11 | A.8 |
-| The host renders, configures, translates or processes a collection for a control | 12 | A.9, A.10 |
+<a name="table-4"></a>
 
-Absence of a required facility shall be assessed as a failure of the relevant
+*Table 4 — Applicability of clauses and verification procedures*
+
+| Condition within the declared task | Clauses | Procedures in [Annex A](#annex-a) |
+| --- | --- | --- |
+| A user can perceive or operate a control | [5](#5-semantics-and-input), [7.1](#71-entry-traversal-and-exit), [10](#10-presentation-and-geometry) | [A.1](#a1-names-state-and-actions), [A.3](#a3-traversal-and-composite-operation), [A.7](#a7-presentation-scrolling-and-hit-testing) |
+| An item, value, selection or open state can change | [6](#6-state-and-identity) | [A.2](#a2-state-transitions-and-identity) |
+| A control combines several interactive parts | [7](#7-keyboard-interaction) | [A.3](#a3-traversal-and-composite-operation) |
+| Content is revealed, concealed or presented over another surface | [7.2](#72-concealment-and-removal), [8](#8-popups-and-modal-surfaces) | [A.3](#a3-traversal-and-composite-operation), [A.4](#a4-surfaces-and-dismissal) |
+| Text, a structured value or a range can be edited or validated | [9](#9-editing-and-validation) | [A.5](#a5-editing-and-validation), [A.6](#a6-temporal-and-numeric-boundaries) |
+| The control starts work that may complete asynchronously or allow disposal during initiation | [11](#11-asynchronous-operations) | [A.8](#a8-completion-order-and-disposal) |
+| The host renders, configures, translates or processes a collection for a control | [12](#12-rendering-and-configuration) | [A.9](#a9-delivery-context-and-localisation), [A.10](#a10-collection-processing) |
+
+<a name="clause-4-2-2"></a>
+
+**4.2.2** Absence of a required facility shall be assessed as a failure of the relevant
 obligation. For example, absence of keyboard support for a pointer-operated
 action does not make a keyboard test inapplicable. A feature genuinely outside
 the declared task may be excluded with a reason.
 
 ### 4.3 Determinations
 
-The report shall assign one of the following determinations to each obligation
-in each material configuration.
+<a name="clause-4-3-1"></a>
+
+**4.3.1** The report shall assign one of the determinations in [Table 5](#table-5) to
+each obligation in each material configuration.
+
+<a name="table-5"></a>
+
+*Table 5 — Determinations and required evidence*
 
 | Determination | Evidence required |
 | --- | --- |
@@ -309,24 +495,37 @@ in each material configuration.
 | Not applicable | The condition for application is absent, or a documented exclusion in the governing text applies. |
 | Unresolved | A relevant observation is missing, inconclusive, disputed or dependent on an unsettled interpretation. |
 
-A test which was not executed shall be recorded as unresolved with the reason.
-An automated result requiring manual inspection shall remain unresolved until
-adequate evidence is supplied. Where an exception is used, the exact criterion,
-exception and supporting facts shall be recorded. An exception to one criterion
-shall have no effect on the determination of another.
+<a name="clause-4-3-2"></a>
+
+**4.3.2** A test which was not executed shall be recorded as unresolved with the reason.
+An automated result requiring manual inspection shall remain unresolved until adequate
+evidence is supplied.
+
+<a name="clause-4-3-3"></a>
+
+**4.3.3** Where an exception is used, the exact criterion, exception and supporting
+facts shall be recorded. An exception to one criterion shall have no effect on the
+determination of another.
 
 ### 4.4 Aggregation
 
-An identified unit fails if any applicable requirement fails. In the absence of
-a failure, it remains unresolved if any applicable requirement is unresolved.
-It passes only when all applicable requirements pass and every exclusion is
-substantiated. An empty set of applicable requirements affords no basis for a
-positive determination. The report shall preserve the individual results,
-including unresolved matters in a failed unit. No numerical average or
-percentage shall override a failed requirement.
+<a name="clause-4-4-1"></a>
+
+**4.4.1** An identified unit fails if any applicable requirement fails. In the absence
+of a failure, it remains unresolved if any applicable requirement is unresolved. It
+passes only when all applicable requirements pass and every exclusion is substantiated.
+An empty set of applicable requirements affords no basis for a positive determination.
+
+<a name="clause-4-4-2"></a>
+
+**4.4.2** The report shall preserve the individual results, including unresolved matters
+in a failed unit. No numerical average or percentage shall override a failed
+requirement.
+
+<a name="figure-2"></a>
 
 <details open>
-<summary>Figure 2. Determination for an assessed unit</summary>
+<summary>Figure 2 — Determination for an assessed unit</summary>
 
 ```text
   Individual determinations
@@ -354,115 +553,196 @@ A failure takes precedence over an unresolved finding. Otherwise, a missing
 determination or an unsupported exclusion prevents a pass. A pass requires
 at least one applicable requirement, all applicable requirements satisfied
 and all exclusions substantiated. Individual findings remain on record.
-See [4.4](#44-aggregation).
+See [4.4.1](#clause-4-4-1) and [4.4.2](#clause-4-4-2).
 
 ## 5 Semantics and input
 
 Applicable references include HTML, HTML-ARIA, ARIA, ACCNAME and WCAG
 1.1.1, 1.3.1, 1.3.2, 2.1.1, 2.5.2, 2.5.3, 2.5.7, 3.3.2, 4.1.2 and 4.1.3.
-Verification is specified in A.1 and A.3.
+Verification is specified in [A.1](#a1-names-state-and-actions) and
+[A.3](#a3-traversal-and-composite-operation).
 
 ### 5.1 Native operation
 
-The author should select a native control where it provides the required
-operation. An alternative implementation shall supply the applicable name,
-role, state, keyboard behaviour, pointer behaviour and form participation.
-An added role shall be permitted on its host. An attribute declaring an action
+<a name="clause-5-1-1"></a>
+
+**5.1.1** The author should select a native control where it provides the required
+operation. An alternative implementation shall supply the applicable name, role, state,
+keyboard behaviour, pointer behaviour and form participation.
+
+<a name="clause-5-1-2"></a>
+
+**5.1.2** An added role shall be permitted on its host. An attribute declaring an action
 or state shall correspond to behaviour that the implementation provides.
 
-An independent action shall have an independently operable target. An auxiliary
-action within a composite shall not cause unintended activation of its parent.
-The same user action shall not dispatch a second logical action through both
-a native activation path and an author-supplied keyboard handler.
+<a name="clause-5-1-3"></a>
+
+**5.1.3** An independent action shall have an independently operable target. An
+auxiliary action within a composite shall not cause unintended activation of its parent.
+
+<a name="clause-5-1-4"></a>
+
+**5.1.4** The same user action shall not dispatch a second logical action through both a
+native activation path and an author-supplied keyboard handler.
 
 ### 5.2 Names and descriptions
 
-A control requiring a name shall have a non-empty computed name in every
-applicable state. Where the visible label comprises text or an image of text,
-the name shall include the label text as required by WCAG 2.5.3. The visible
-wording should precede added context. A description or tooltip shall not be
-the sole source of information required before an action can be undertaken.
+<a name="clause-5-2-1"></a>
 
-Repeated controls shall be distinguishable in context. The context may be
-provided by a labelled group, a table header, a position in a set or the name
-of the control itself. A date button may add its month and year to the displayed
-day. A time button displaying `05` should retain the displayed digits when
-adding its unit. A decorative icon shall not create a duplicate spoken label.
+**5.2.1** A control requiring a name shall have a non-empty computed name in every
+applicable state.
+
+<a name="clause-5-2-2"></a>
+
+**5.2.2** Where the visible label comprises text or an image of text, the name shall
+include the label text as required by WCAG 2.5.3. The visible wording should precede
+added context.
+
+<a name="clause-5-2-3"></a>
+
+**5.2.3** A description or tooltip shall not be the sole source of information required
+before an action can be undertaken.
+
+<a name="clause-5-2-4"></a>
+
+**5.2.4** Repeated controls shall be distinguishable in context. The context may be
+provided by a labelled group, a table header, a position in a set or the name of the
+control itself. A date button may add its month and year to the displayed day. A time
+button displaying `05` should retain the displayed digits when adding its unit.
+
+<a name="clause-5-2-5"></a>
+
+**5.2.5** A decorative icon shall not create a duplicate spoken label.
 
 ### 5.3 Relationships and changing state
 
-An author-supplied identifier reference shall resolve to the intended element
-within the scope in which the platform resolves that relationship. An
-identifier shall not be reassigned to an unrelated item while a live reference
-still designates it. Required references shall remain valid through expansion,
-collapse, filtering, virtualisation, reordering and replacement.
+<a name="clause-5-3-1"></a>
 
-A hidden element may supply information where the governing computation
-permits that use. This permission does not authorise focus on an unavailable
-item. A relationship to an existing hidden target and a relationship to an
-absent target shall be distinguished. Clause 8.2 governs explicit comboboxes.
+**5.3.1** An author-supplied identifier reference shall resolve to the intended element
+within the scope in which the platform resolves that relationship. An identifier shall
+not be reassigned to an unrelated item while a live reference still designates it.
+
+<a name="clause-5-3-2"></a>
+
+**5.3.2** Required references shall remain valid through expansion, collapse, filtering,
+virtualisation, reordering and replacement.
+
+<a name="clause-5-3-3"></a>
+
+**5.3.3** A hidden element may supply information where the governing computation
+permits that use. This permission does not authorise focus on an unavailable item. A
+relationship to an existing hidden target and a relationship to an absent target shall
+be distinguished. [Clause 8.2](#82-explicit-comboboxes) governs explicit comboboxes.
 
 ### 5.4 Status and feedback
 
-Information about selection, error, progress or completion shall be available
-independently of colour. A status message within WCAG 4.1.3 shall be
-programmatically determinable without requiring focus to move to the message.
-Routine progress should be consolidated where successive announcements would
-interfere with the user's task. Consolidation shall preserve the terminal
-outcome. An implementation shall not issue a success message for a rejected
-proposal or for a superseded operation.
+<a name="clause-5-4-1"></a>
+
+**5.4.1** Information about selection, error, progress or completion shall be available
+independently of colour.
+
+<a name="clause-5-4-2"></a>
+
+**5.4.2** A status message within WCAG 4.1.3 shall be programmatically determinable
+without requiring focus to move to the message.
+
+<a name="clause-5-4-3"></a>
+
+**5.4.3** Routine progress should be consolidated where successive announcements would
+interfere with the user's task. Consolidation shall preserve the terminal outcome.
+
+<a name="clause-5-4-4"></a>
+
+**5.4.4** An implementation shall not issue a success message for a rejected proposal or
+for a superseded operation.
 
 ### 5.5 Concurrent input methods
 
-Keyboard and pointer input shall operate on the same accepted data. A
-pointer-only preview may be omitted from the keyboard path where it conveys
-no additional information or function. Author-defined pointer actions shall
-permit cancellation under WCAG 2.5.2. A separate pointer alternative shall be
-provided for dragging where required by WCAG 2.5.7. Keyboard access alone
-does not establish that the pointer alternative exists.
+<a name="clause-5-5-1"></a>
 
-An editable control shall preserve native text editing and input method
-composition. A key used to select or confirm a composition candidate shall
-not simultaneously submit a form, commit a tag or dismiss an enclosing
-surface. The actual composition events and the committed text shall be
-examined in an environment supporting the input method.
+**5.5.1** Keyboard and pointer input shall operate on the same accepted data. A
+pointer-only preview may be omitted from the keyboard path where it conveys no
+additional information or function.
+
+<a name="clause-5-5-2"></a>
+
+**5.5.2** Author-defined pointer actions shall permit cancellation under WCAG 2.5.2.
+
+<a name="clause-5-5-3"></a>
+
+**5.5.3** A separate pointer alternative shall be provided for dragging where required
+by WCAG 2.5.7. Keyboard access alone does not establish that the pointer alternative
+exists.
+
+<a name="clause-5-5-4"></a>
+
+**5.5.4** An editable control shall preserve native text editing and input method
+composition. A key used to select or confirm a composition candidate shall not
+simultaneously submit a form, commit a tag or dismiss an enclosing surface.
+
+<a name="clause-5-5-5"></a>
+
+**5.5.5** The actual composition events and the committed text shall be examined in an
+environment supporting the input method.
 
 ## 6 State and identity
 
 The provisions of this clause supplement the requirements for predictable
 interaction and exposure of state in WCAG 3.2.1, 3.2.2 and 4.1.2. The model
 for ownership and the number of notifications are provisions of this draft.
-Verification is specified in A.2.
+Verification is specified in [A.2](#a2-state-transitions-and-identity).
 
 ### 6.1 Ownership of a property
 
-Each mutable property shall have one identifiable owner at a given observation
-boundary. A component may own the search query while its host owns the
-selected value. Initial values, subsequent owner assignments and user
-proposals shall be distinguished in the public description.
+<a name="clause-6-1-1"></a>
 
-| Circumstance | Required result |
-| --- | --- |
-| The host supplies an authoritative value | The control presents the accepted value. An unaccepted proposal does not replace it. |
-| The control owns the property | The initial default is applied once for the declared lifetime. A later render alone does not reapply it. |
-| The host rejects a proposal or retains a previous value | The accepted value remains authoritative. The declared policy determines whether the draft remains editable. |
-| Ownership changes during use | The documented transfer rule determines the first accepted value under the new owner. The transfer alone does not constitute a user action. |
-| The host explicitly requests a reset | The documented reset values and validation state take effect. Pending work for the displaced draft loses authority. |
+**6.1.1** Each mutable property shall have one identifiable owner at a given observation
+boundary. A component may own the search query while its host owns the selected value.
 
-The representation of absence shall be defined for each property. A zero,
+<a name="clause-6-1-2"></a>
+
+**6.1.2** Initial values, subsequent owner assignments and user proposals shall be
+distinguished in the public description.
+
+<a name="table-6"></a>
+
+*Table 6 — Property ownership, transfer and reset*
+
+| Clause | Circumstance | Required result |
+| --- | --- | --- |
+| <a name="clause-6-1-3"></a>**6.1.3** | The host supplies an authoritative value | The control presents the accepted value. An unaccepted proposal does not replace it. |
+| <a name="clause-6-1-4"></a>**6.1.4** | The control owns the property | The initial default is applied once for the declared lifetime. A later render alone does not reapply it. |
+| <a name="clause-6-1-5"></a>**6.1.5** | The host rejects a proposal or retains a previous value | The accepted value remains authoritative. The declared policy determines whether the draft remains editable. |
+| <a name="clause-6-1-6"></a>**6.1.6** | Ownership changes during use | The documented transfer rule determines the first accepted value under the new owner. The transfer alone does not constitute a user action. |
+| <a name="clause-6-1-7"></a>**6.1.7** | The host explicitly requests a reset | The documented reset values and validation state take effect. Pending work for the displaced draft loses authority. |
+
+<a name="clause-6-1-8"></a>
+
+**6.1.8** The representation of absence shall be defined for each property. A zero,
 an empty string, a false Boolean value and an empty collection shall remain
 distinguishable from absence wherever the data model permits those values.
 
 ### 6.2 Draft, preview and commitment
 
-A preview shall be reversible without publication of a commitment. The
-implementation shall specify the operation that converts a draft to a proposal,
-including any effect of blur, outside activation, confirmation and cancellation.
-While a decision is pending the distinction between an unconfirmed choice and
+<a name="clause-6-2-1"></a>
+
+**6.2.1** A preview shall be reversible without publication of a commitment.
+
+<a name="clause-6-2-2"></a>
+
+**6.2.2** The implementation shall specify the operation that converts a draft to a
+proposal, including any effect of blur, outside activation, confirmation and
+cancellation.
+
+<a name="clause-6-2-3"></a>
+
+**6.2.3** While a decision is pending the distinction between an unconfirmed choice and
 an accepted choice shall remain available to the user.
 
+<a name="figure-3"></a>
+
 <details open>
-<summary>Figure 3. Draft, preview and commitment</summary>
+<summary>Figure 3 — Draft, preview and commitment</summary>
 
 ```text
   Accepted value A --------------------------+-------------------+
@@ -489,25 +769,38 @@ an accepted choice shall remain available to the user.
 The accepted value A survives a cancelled preview, an invalid draft and
 a rejected proposal. Editing an invalid draft initiates a new validation
 decision. Only acceptance of a current proposal replaces A. A preview
-can coexist with a draft. See [6.2](#62-draft-preview-and-commitment).
+can coexist with a draft. See [6.2.1](#clause-6-2-1), [6.2.2](#clause-6-2-2) and
+[6.2.3](#clause-6-2-3).
 
 ### 6.3 Event delivery and re-entry
 
-The author shall distinguish proposal events from notifications of an accepted
-change. The event description shall state the value represented, the phase of
-delivery, the effect of refusal and the order of dependent events. Distinct
-events may describe one action. A single transition shall produce at most one
-delivery of each promised logical notification to each registered recipient.
+<a name="clause-6-3-1"></a>
 
-A callback may synchronously close a surface, replace a value or dispose of
-the control. On return from a callback, remaining operations shall be applied
-only to an instance and revision still authorised to receive them. A new
-authoritative value shall not be overwritten by the resumption of an earlier
-handler. A commitment already delivered shall not be repeated by a subsequent
-blur or exit handler for the same transition.
+**6.3.1** The author shall distinguish proposal events from notifications of an accepted
+change. The event description shall state the value represented, the phase of delivery,
+the effect of refusal and the order of dependent events.
+
+<a name="clause-6-3-2"></a>
+
+**6.3.2** Distinct events may describe one action. A single transition shall produce at
+most one delivery of each promised logical notification to each registered recipient.
+
+<a name="clause-6-3-3"></a>
+
+**6.3.3** A callback may synchronously close a surface, replace a value or dispose of
+the control. On return from a callback, remaining operations shall be applied only to an
+instance and revision still authorised to receive them. A new authoritative value shall
+not be overwritten by the resumption of an earlier handler.
+
+<a name="clause-6-3-4"></a>
+
+**6.3.4** A commitment already delivered shall not be repeated by a subsequent blur or
+exit handler for the same transition.
+
+<a name="figure-4"></a>
 
 <details open>
-<summary>Figure 4. Re-entry during notification of an accepted change</summary>
+<summary>Figure 4 — Re-entry during notification of an accepted change</summary>
 
 ```text
   Control                                      Host
@@ -530,43 +823,69 @@ blur or exit handler for the same transition.
 The host receives one notification for B. Before returning, it closes
 the editor and supplies C. The resulting blur does not commit B a second
 time. On resumption, the original handler finds that C has displaced B
-and leaves C in effect. See [6.3](#63-event-delivery-and-re-entry).
+and leaves C in effect. See [6.3.3](#clause-6-3-3) and [6.3.4](#clause-6-3-4).
 
 ### 6.4 Identity of items and representations
 
-Item identity shall be determined by the documented key or comparison operation.
-Identity shall be independent of translated labels and display order unless
+<a name="clause-6-4-1"></a>
+
+**6.4.1** Item identity shall be determined by the documented key or comparison
+operation. Identity shall be independent of translated labels and display order unless
 the declared model expressly identifies an item by one of those properties.
-Where typed keys or path segments are admitted, a conversion shall not merge
+
+<a name="clause-6-4-2"></a>
+
+**6.4.2** Where typed keys or path segments are admitted, a conversion shall not merge
 distinct valid identities.
 
-For example, where the model distinguishes the number `0` and the string
-`"0"`, the paths `[0]` and `["0"]` designate different items. A separator in a
-label shall not introduce an additional level in a path.
+For example, where the model distinguishes the number `0` and the string `"0"`, the
+paths `[0]` and `["0"]` designate different items.
 
-A retained selection shall continue to identify the same item when its option
+<a name="clause-6-4-3"></a>
+
+**6.4.3** A separator in a label shall not introduce an additional level in a path.
+
+<a name="clause-6-4-4"></a>
+
+**6.4.4** A retained selection shall continue to identify the same item when its option
 is temporarily absent, filtered out or unmounted. The documented fallback
 for a missing label shall be used. Substitution of a label or action belonging
 to a different item is prohibited.
 
 ### 6.5 Replacement during interaction
 
-A presentation-only change, including a change of theme, prefix, direction
-or equivalent editor, shall preserve the logical value, outstanding draft,
-applicable selection and focus destination. Where the replacement editor
-admits the same text selection, the selection shall be restored. A change
-that invalidates the draft shall follow the declared validation or reset
-policy. Removal of an editing node for replacement shall not be interpreted
-as an independent decision to submit.
+<a name="clause-6-5-1"></a>
 
-The public focus operation shall address the replacement editor upon
-completion. Where composition is active, replacement should be deferred until
-composition completes or the platform permits preservation of the active
-composition. A real departure from the control shall remain distinguishable
-from an internal transfer of focus.
+**6.5.1** A presentation-only change, including a change of theme, prefix, direction or
+equivalent editor, shall preserve the logical value, outstanding draft, applicable
+selection and focus destination. Where the replacement editor admits the same text
+selection, the selection shall be restored.
+
+<a name="clause-6-5-2"></a>
+
+**6.5.2** A change that invalidates the draft shall follow the declared validation or
+reset policy. Removal of an editing node for replacement shall not be interpreted as an
+independent decision to submit.
+
+<a name="clause-6-5-3"></a>
+
+**6.5.3** The public focus operation shall address the replacement editor upon
+completion.
+
+<a name="clause-6-5-4"></a>
+
+**6.5.4** Where composition is active, replacement should be deferred until composition
+completes or the platform permits preservation of the active composition.
+
+<a name="clause-6-5-5"></a>
+
+**6.5.5** A real departure from the control shall remain distinguishable from an
+internal transfer of focus.
+
+<a name="figure-5"></a>
 
 <details open>
-<summary>Figure 5. Continuity of an edit across equivalent editors</summary>
+<summary>Figure 5 — Continuity of an edit across equivalent editors</summary>
 
 ```text
   One logical field, committed value "York"
@@ -587,46 +906,75 @@ from an internal transfer of focus.
 The focused input contains the draft “New York” with “New” selected.
 The replacement text area receives the same draft, selection and focus.
 The public focus operation now addresses B. The accepted value remains
-“York” until the user commits an edit. See [6.5](#65-replacement-during-interaction).
+“York” until the user commits an edit. See [6.5.1](#clause-6-5-1) and [6.5.3](#clause-6-5-3).
 
 ## 7 Keyboard interaction
 
 This clause applies WCAG 2.1.1, 2.1.2, 2.4.3, 2.4.7 and 2.4.11 to the
 declared task. The specific keyboard conventions in this clause are proposed
 interaction requirements. Selected conventions are drawn from the
-[APG patterns][apg]. Verification is specified in A.3.
+[APG patterns][apg]. Verification is specified in [A.3](#a3-traversal-and-composite-operation).
 
 ### 7.1 Entry, traversal and exit
 
-Operable functions shall be available through a keyboard interface subject
-to the exceptions in WCAG 2.1.1. A user shall be able to enter, operate and
-leave a control. Where departure requires a non-standard command, its use
-shall be explained as required by WCAG 2.1.2. Tab and Shift+Tab shall follow
-the meaningful order of the task. Modal containment is governed by 8.4.
+<a name="clause-7-1-1"></a>
 
-A composite with internal directional navigation should present a single
-sequential entry point for that navigation group. Independently operable
-auxiliary actions may require additional stops. A composite shall distinguish
-the current keyboard destination, the accepted selection and the pointer
-preview. Disabled items may remain discoverable where the pattern permits it.
-They shall not execute an action represented as unavailable.
+**7.1.1** Operable functions shall be available through a keyboard interface subject to
+the exceptions in WCAG 2.1.1. A user shall be able to enter, operate and leave a
+control. Where departure requires a non-standard command, its use shall be explained as
+required by WCAG 2.1.2.
+
+<a name="clause-7-1-2"></a>
+
+**7.1.2** Tab and Shift+Tab shall follow the meaningful order of the task. Modal
+containment is governed by [8.4](#84-modality-and-focus-restoration).
+
+<a name="clause-7-1-3"></a>
+
+**7.1.3** A composite with internal directional navigation should present a single
+sequential entry point for that navigation group. Independently operable auxiliary
+actions may require additional stops.
+
+<a name="clause-7-1-4"></a>
+
+**7.1.4** A composite shall distinguish the current keyboard destination, the accepted
+selection and the pointer preview.
+
+<a name="clause-7-1-5"></a>
+
+**7.1.5** Disabled items may remain discoverable where the pattern permits it. They
+shall not execute an action represented as unavailable.
 
 ### 7.2 Concealment and removal
 
-When a region becomes unavailable, its descendants shall cease to participate
+<a name="clause-7-2-1"></a>
+
+**7.2.1** When a region becomes unavailable, its descendants shall cease to participate
 in keyboard traversal, pointer activation and interaction through assistive
 technology. An element that remains visible and operable outside that region,
 such as a disclosure button, shall retain its own semantics. Clipping to zero
 width or setting opacity to zero alone is insufficient.
 
-If the region contains focus, the implementation shall provide an appropriate
-destination upon concealment. It shall prefer the controlling element where
-that element remains available and meaningful. A change affecting an unrelated
-region shall not take focus from the user's current task. On re-expansion, a
-region configured to retain its contents shall retain the corresponding draft.
+<a name="clause-7-2-2"></a>
+
+**7.2.2** If the region contains focus, the implementation shall provide an appropriate
+destination upon concealment. It shall prefer the controlling element where that element
+remains available and meaningful.
+
+<a name="clause-7-2-3"></a>
+
+**7.2.3** A change affecting an unrelated region shall not take focus from the user's
+current task.
+
+<a name="clause-7-2-4"></a>
+
+**7.2.4** On re-expansion, a region configured to retain its contents shall retain the
+corresponding draft.
+
+<a name="figure-6"></a>
 
 <details open>
-<summary>Figure 6. Focus when a retained panel collapses</summary>
+<summary>Figure 6 — Focus when a retained panel collapses</summary>
 
 ```text
   Expanded region                         Collapsed region
@@ -646,25 +994,36 @@ region configured to retain its contents shall retain the corresponding draft.
 When panel A collapses with focus inside, focus moves to an available
 control. The divider is a suitable destination only if it is operable.
 The retained editor leaves the interaction order. Focus outside A remains
-undisturbed. See [7.2](#72-concealment-and-removal).
+undisturbed. See [7.2.1](#clause-7-2-1), [7.2.2](#clause-7-2-2) and [7.2.3](#clause-7-2-3).
 
 ### 7.3 Disclosure, tabs and trees
 
-| Pattern | Required behaviour under this profile |
-| --- | --- |
-| Disclosure or accordion | The header action reports expansion. Activation by Enter or Space changes the associated region when permitted. Independent header actions shall not also toggle the region. |
-| Tab set | Each tab identifies its panel through the applicable relationship. Directional movement follows the orientation. In manual activation mode, moving focus does not select another panel. Enter or Space requests activation. |
-| Tree | Movement follows the visible hierarchy. The applicable expansion command opens a closed branch. The corresponding collapse command closes an open branch. A removed active descendant shall cease to be referenced. |
-| List of choices | Navigation identifies an available destination. Where selection requires confirmation, navigation alone does not commit it. The distinction between focus and selection shall be exposed. |
+<a name="table-7"></a>
 
-For automatic tab activation, changing focus may select a tab. The author
-should use this mode only where presenting its panel does not introduce a
-noticeable delay. A control shall disclose its activation mode. Within a
-right-to-left presentation the relationship between physical keys and the
-displayed order shall be specified and verified.
+*Table 7 — Keyboard interaction and selection by control pattern*
+
+| Clause | Pattern | Required behaviour under this profile |
+| --- | --- | --- |
+| <a name="clause-7-3-1"></a>**7.3.1** | Disclosure or accordion | The header action reports expansion. Activation by Enter or Space changes the associated region when permitted. Independent header actions shall not also toggle the region. |
+| <a name="clause-7-3-2"></a>**7.3.2** | Tab set | Each tab identifies its panel through the applicable relationship. Directional movement follows the orientation. In manual activation mode, moving focus does not select another panel. Enter or Space requests activation. |
+| <a name="clause-7-3-3"></a>**7.3.3** | Tree | Movement follows the visible hierarchy. The applicable expansion command opens a closed branch. The corresponding collapse command closes an open branch. A removed active descendant shall cease to be referenced. |
+| <a name="clause-7-3-4"></a>**7.3.4** | List of choices | Navigation identifies an available destination. Where selection requires confirmation, navigation alone does not commit it. The distinction between focus and selection shall be exposed. |
+
+<a name="clause-7-3-5"></a>
+
+**7.3.5** For automatic tab activation, changing focus may select a tab. The author
+should use this mode only where presenting its panel does not introduce a noticeable
+delay. A control shall disclose its activation mode.
+
+<a name="clause-7-3-6"></a>
+
+**7.3.6** Within a right-to-left presentation the relationship between physical keys and
+the displayed order shall be specified and verified.
+
+<a name="figure-7"></a>
 
 <details open>
-<summary>Figure 7. Focus and selection in a tab set with manual activation</summary>
+<summary>Figure 7 — Focus and selection in a tab set with manual activation</summary>
 
 ```text
   Horizontal order, left to right
@@ -685,34 +1044,54 @@ displayed order shall be specified and verified.
 Initially, tab A has focus and its panel is visible. ArrowRight moves
 focus to B while A remains selected. When the owner accepts activation
 by Enter, B becomes selected and panel B replaces panel A.
-See [7.3](#73-disclosure-tabs-and-trees).
+See [7.3.2](#clause-7-3-2).
 
 ### 7.4 Ratings and bounded values
 
-A single rating exposed as a radio group shall identify at most one checked
-option. A non-empty accepted rating shall identify exactly one such option.
-If one option represents a fractional rating, the fraction shall be available
-programmatically. A pointer preview shall leave the accepted value and checked
-option unchanged. A different rating model shall expose its own applicable
-role and value semantics.
+<a name="clause-7-4-1"></a>
 
-A keyboard-adjustable range shall disclose its bounds and current value.
-Forward and reverse adjustment shall respect the configured steps, direction,
-disabled values and constraints on adjacent handles. Home and End, when
-provided, shall reach the respective permissible extremes. For a multi-handle
-range, a handle shall keep its logical identity when the displayed values
-coincide.
+**7.4.1** A single rating exposed as a radio group shall identify at most one checked
+option. A non-empty accepted rating shall identify exactly one such option. If one
+option represents a fractional rating, the fraction shall be available programmatically.
+
+<a name="clause-7-4-2"></a>
+
+**7.4.2** A pointer preview shall leave the accepted value and checked option unchanged.
+
+<a name="clause-7-4-3"></a>
+
+**7.4.3** A different rating model shall expose its own applicable role and value
+semantics.
+
+<a name="clause-7-4-4"></a>
+
+**7.4.4** A keyboard-adjustable range shall disclose its bounds and current value.
+Forward and reverse adjustment shall respect the configured steps, direction, disabled
+values and constraints on adjacent handles. Home and End, when provided, shall reach the
+respective permissible extremes.
+
+<a name="clause-7-4-5"></a>
+
+**7.4.5** For a multi-handle range, a handle shall keep its logical identity when the
+displayed values coincide.
 
 ### 7.5 Segmented text entry
 
-A segmented editor for a single code shall identify the group and the position
-of each separately exposed cell. Where entry must proceed in sequence,
-navigating to the first empty cell shall not prevent the next forward traversal
-from leaving the editor. A later unavailable cell shall not redirect the same
-traversal back to the first gap.
+<a name="clause-7-5-1"></a>
+
+**7.5.1** A segmented editor for a single code shall identify the group and the position
+of each separately exposed cell.
+
+<a name="clause-7-5-2"></a>
+
+**7.5.2** Where entry must proceed in sequence, navigating to the first empty cell shall
+not prevent the next forward traversal from leaving the editor. A later unavailable cell
+shall not redirect the same traversal back to the first gap.
+
+<a name="figure-8"></a>
 
 <details open>
-<summary>Figure 8. Traversal of a partially completed code</summary>
+<summary>Figure 8 — Traversal of a partially completed code</summary>
 
 ```text
   Code length 4, sequential entry
@@ -730,72 +1109,112 @@ traversal back to the first gap.
 After two digits, cell 3 is the first empty cell. Tab from cell 3 skips
 cell 4 and reaches the next control. Shift+Tab returns to cell 3. Previously
 filled cells remain reachable. A single native input with visual segmentation
-may provide equivalent operation without separate stops. See [7.5](#75-segmented-text-entry).
+may provide equivalent operation without separate stops. See [7.5.2](#clause-7-5-2).
 
-The editor shall preserve permitted paste and autofill operations. Where
-authentication is involved, the integrating party shall assess the complete
-authentication procedure against WCAG 3.3.8. A successful traversal test
-alone gives no result for that criterion.
+<a name="clause-7-5-3"></a>
+
+**7.5.3** The editor shall preserve permitted paste and autofill operations.
+
+<a name="clause-7-5-4"></a>
+
+**7.5.4** Where authentication is involved, the integrating party shall assess the
+complete authentication procedure against WCAG 3.3.8. A successful traversal test alone
+gives no result for that criterion.
 
 ### 7.6 Resizing and movement
 
-A control offering adjustment of a panel boundary shall provide a keyboard
-means of reaching the permitted sizes and, where required, a single-pointer
-alternative to dragging. A collapse command alone is insufficient when
-intermediate sizes are material to the task. The documented minimum, maximum
-and current position shall agree with the operative limits. Cancellation of
-a gesture shall release the input capture and follow the stated policy for
-previewed changes.
+<a name="clause-7-6-1"></a>
+
+**7.6.1** A control offering adjustment of a panel boundary shall provide a keyboard
+means of reaching the permitted sizes and, where required, a single-pointer alternative
+to dragging. A collapse command alone is insufficient when intermediate sizes are
+material to the task.
+
+<a name="clause-7-6-2"></a>
+
+**7.6.2** The documented minimum, maximum and current position shall agree with the
+operative limits.
+
+<a name="clause-7-6-3"></a>
+
+**7.6.3** Cancellation of a gesture shall release the input capture and follow the
+stated policy for previewed changes.
 
 ## 8 Popups and modal surfaces
 
 This clause concerns HTML focus and inertness, the ARIA
 [combobox][aria-combo], [dialog][aria-dialog] and
 [active descendant][aria-active] provisions and WCAG 1.3.1, 1.4.13, 2.1.2,
-2.4.3, 2.4.7, 2.4.11 and 4.1.2. Verification is specified in A.4 and A.7.
+2.4.3, 2.4.7, 2.4.11 and 4.1.2. Verification is specified in
+[A.4](#a4-surfaces-and-dismissal) and [A.7](#a7-presentation-scrolling-and-hit-testing).
 
 ### 8.1 Lifecycle
 
-A surface shall have an identifiable owner and an unambiguous open state.
-An implementation may mount content on demand or retain content between
-interactions. Physical presence in the document shall not, by itself,
-determine availability for interaction. Opening and closing shall update the
-state exposed by the invoking control where that state is applicable.
+<a name="clause-8-1-1"></a>
 
-| State | Permitted interaction | Required observation |
-| --- | --- | --- |
-| Closed | Invoker and surrounding task remain available. | No unavailable content receives input. Required references resolve. |
-| Opening | Input is directed according to the current operative state. | A focus destination exists before focus is assigned to it. |
-| Open | The user operates the surface and any permitted surrounding controls. | The reported role, expansion, modality and active item correspond to the interaction. |
-| Closing | Input follows the effective dismissal decision. | An exiting surface cannot intercept an action intended for a successor. |
-| Closed after use | The user resumes the intended task. | Focus, scrolling, references and background availability are consistent with the remaining surfaces. |
+**8.1.1** A surface shall have an identifiable owner and an unambiguous open state. An
+implementation may mount content on demand or retain content between interactions.
+Physical presence in the document shall not, by itself, determine availability for
+interaction.
 
-An implementation which supports reopening during exit shall ensure that
+<a name="clause-8-1-2"></a>
+
+**8.1.2** Opening and closing shall update the state exposed by the invoking control
+where that state is applicable.
+
+<a name="table-8"></a>
+
+*Table 8 — Interaction and observations during the lifecycle of a surface*
+
+| Clause | State | Permitted interaction | Required observation |
+| --- | --- | --- | --- |
+| <a name="clause-8-1-3"></a>**8.1.3** | Closed | Invoker and surrounding task remain available. | No unavailable content receives input. Required references resolve. |
+| <a name="clause-8-1-4"></a>**8.1.4** | Opening | Input is directed according to the current operative state. | A focus destination exists before focus is assigned to it. |
+| <a name="clause-8-1-5"></a>**8.1.5** | Open | The user operates the surface and any permitted surrounding controls. | The reported role, expansion, modality and active item correspond to the interaction. |
+| <a name="clause-8-1-6"></a>**8.1.6** | Closing | Input follows the effective dismissal decision. | An exiting surface cannot intercept an action intended for a successor. |
+| <a name="clause-8-1-7"></a>**8.1.7** | Closed after use | The user resumes the intended task. | Focus, scrolling, references and background availability are consistent with the remaining surfaces. |
+
+<a name="clause-8-1-8"></a>
+
+**8.1.8** An implementation which supports reopening during exit shall ensure that
 completion of the previous exit cannot remove the reopened surface, revoke
 its focus or restore a background state belonging to the previous opening.
 
 ### 8.2 Explicit comboboxes
 
-For an author-assigned `combobox` role, where the relationship is not supplied
+<a name="clause-8-2-1"></a>
+
+**8.2.1** For an author-assigned `combobox` role, where the relationship is not supplied
 by equivalent host semantics, this profile requires a valid `aria-controls`
 relationship to the associated popup throughout the lifetime of the exposed
 combobox, including the initial collapsed state. The referenced element shall
 belong to that combobox or to the explicitly shared interaction. A reference
 to a placeholder unrelated to the actual popup is insufficient.
 
-The operative value of `aria-expanded` shall agree with expansion. An explicit
-popup role other than the implicit listbox shall be communicated through
-the appropriate `aria-haspopup` value. The popup role shall be valid for
-the combobox. The author shall also provide `aria-autocomplete` when required
-by the chosen completion behaviour.
+<a name="clause-8-2-2"></a>
 
-A conforming construction may retain a hidden, identified popup container
-and create its contents upon opening. The cost of retaining a complete
-option list is therefore avoidable. Native controls with implicit semantics
-shall be assessed under HTML and HTML-ARIA before adding any attribute.
+**8.2.2** The operative value of `aria-expanded` shall agree with expansion. An explicit
+popup role other than the implicit listbox shall be communicated through the appropriate
+`aria-haspopup` value. The popup role shall be valid for the combobox.
+
+<a name="clause-8-2-3"></a>
+
+**8.2.3** The author shall also provide `aria-autocomplete` when required by the chosen
+completion behaviour.
+
+A conforming construction may retain a hidden, identified popup container and create its
+contents upon opening. The cost of retaining a complete option list is therefore
+avoidable.
+
+<a name="clause-8-2-4"></a>
+
+**8.2.4** Native controls with implicit semantics shall be assessed under HTML and
+HTML-ARIA before adding any attribute.
+
+<a name="figure-9"></a>
 
 <details open>
-<summary>Figure 9. Lifetime of popup and active item references</summary>
+<summary>Figure 9 — Lifetime of popup and active item references</summary>
 
 ```text
   Explicit combobox C               Popup container P
@@ -822,23 +1241,40 @@ In this listbox example, the combobox refers to the same popup before,
 during and after expansion. While the list is open, the editor also refers
 to the active item. On closure the item reference is removed and the hidden
 popup container remains available as the target of the controls relationship.
-See [8.2](#82-explicit-comboboxes).
+See [8.2.1](#clause-8-2-1) and [8.3.1](#clause-8-3-1).
 
 ### 8.3 Active item and focus
 
-Where focus remains on the editor, an `aria-activedescendant` reference shall
+<a name="clause-8-3-1"></a>
+
+**8.3.1** Where focus remains on the editor, an `aria-activedescendant` reference shall
 identify a present item in an allowed relationship to the focused element.
-The implementation shall expose the active item and bring its indication into
-view. A virtualised list shall provide the destination before referencing it.
+
+<a name="clause-8-3-2"></a>
+
+**8.3.2** The implementation shall expose the active item and bring its indication into
+view.
+
+<a name="clause-8-3-3"></a>
+
+**8.3.3** A virtualised list shall provide the destination before referencing it.
 Recycling a row for another record shall not silently transfer the reference.
 
-Where operation moves DOM focus into a dialog, the implementation shall use
-the dialog's focus model. An active descendant on an editor shall not be used
-as a substitute for focus inside a modal dialog. On return to the editor,
-an obsolete item reference shall be removed or replaced with a valid one.
+<a name="clause-8-3-4"></a>
+
+**8.3.4** Where operation moves DOM focus into a dialog, the implementation shall use
+the dialog's focus model. An active descendant on an editor shall not be used as a
+substitute for focus inside a modal dialog.
+
+<a name="clause-8-3-5"></a>
+
+**8.3.5** On return to the editor, an obsolete item reference shall be removed or
+replaced with a valid one.
+
+<a name="figure-10"></a>
 
 <details open>
-<summary>Figure 10. Active descendant during virtualised list navigation</summary>
+<summary>Figure 10 — Active descendant during virtualised list navigation</summary>
 
 ```text
   DOM focus remains on the editor throughout.
@@ -862,39 +1298,65 @@ an obsolete item reference shall be removed or replaced with a valid one.
 The editor initially refers to item 41 in row A. The list mounts item 42
 in row B before the editor refers to it. Once item 42 is active and visible,
 row A can represent item 43 without changing the active reference. DOM
-focus stays on the editor. See [8.3](#83-active-item-and-focus).
+focus stays on the editor. See [8.3.1](#clause-8-3-1), [8.3.2](#clause-8-3-2) and
+[8.3.3](#clause-8-3-3).
 
 ### 8.4 Modality and focus restoration
 
-A surface presented as modal shall have an accessible name. Upon opening,
-focus shall move to an appropriate destination within the modal task. The
-destination shall permit the user to perceive the purpose and consequences
-of the task. For an irreversible choice, initial focus should favour a
-non-destructive action when appropriate.
+<a name="clause-8-4-1"></a>
 
-While modality is effective, background content shall be unavailable for
+**8.4.1** A surface presented as modal shall have an accessible name.
+
+<a name="clause-8-4-2"></a>
+
+**8.4.2** Upon opening, focus shall move to an appropriate destination within the modal
+task. The destination shall permit the user to perceive the purpose and consequences of
+the task. For an irreversible choice, initial focus should favour a non-destructive
+action when appropriate.
+
+<a name="clause-8-4-3"></a>
+
+**8.4.3** While modality is effective, background content shall be unavailable for
 interaction. Sequential focus shall remain within the active modal task.
-A means of completing or dismissing the task shall be keyboard accessible.
-A modal declaration alone is insufficient to establish containment.
-A non-modal coach mark permitting interaction with a highlighted target
-shall preserve access to that target and shall not claim exclusive modality.
 
-On closure, the implementation shall return focus to the invoker when it
-remains available and the task continues there. Where the invoker has been
-removed, a new task has begun or the action creates a more appropriate
-destination, focus shall move to a documented logical successor. An explicit
-focus assignment by the continuing task shall take precedence over a delayed
-restoration belonging to the previous task.
+<a name="clause-8-4-4"></a>
+
+**8.4.4** A means of completing or dismissing the task shall be keyboard accessible. A
+modal declaration alone is insufficient to establish containment.
+
+<a name="clause-8-4-5"></a>
+
+**8.4.5** A non-modal coach mark permitting interaction with a highlighted target shall
+preserve access to that target and shall not claim exclusive modality.
+
+<a name="clause-8-4-6"></a>
+
+**8.4.6** On closure, the implementation shall return focus to the invoker when it
+remains available and the task continues there. Where the invoker has been removed, a
+new task has begun or the action creates a more appropriate destination, focus shall
+move to a documented logical successor.
+
+<a name="clause-8-4-7"></a>
+
+**8.4.7** An explicit focus assignment by the continuing task shall take precedence over
+a delayed restoration belonging to the previous task.
 
 ### 8.5 Nested dismissal
 
-A dismissal request shall be directed to the innermost active surface that
+<a name="clause-8-5-1"></a>
+
+**8.5.1** A dismissal request shall be directed to the innermost active surface that
 owns the request. A handled Escape command shall not also dismiss its parent.
-The owner may reject dismissal where the contract permits refusal. Refusal
+
+<a name="clause-8-5-2"></a>
+
+**8.5.2** The owner may reject dismissal where the contract permits refusal. Refusal
 shall preserve the operative surface and an accessible means of proceeding.
 
+<a name="figure-11"></a>
+
 <details open>
-<summary>Figure 11. Dismissal of a list within a modal dialog</summary>
+<summary>Figure 11 — Dismissal of a list within a modal dialog</summary>
 
 ```text
   Page control P
@@ -919,54 +1381,88 @@ shall preserve the operative surface and an accessible means of proceeding.
 The first Escape closes the choice list and leaves the modal dialog active.
 The second closes the dialog and returns focus to the invoker or its
 documented successor. Both owners accept dismissal in this example and
-no composition operation consumes either command. See [8.5](#85-nested-dismissal).
+no composition operation consumes either command. See [8.5.1](#clause-8-5-1).
 
 ### 8.6 Placement and reachability
 
-The implementation shall permit operation of each available action even
+<a name="clause-8-6-1"></a>
+
+**8.6.1** The implementation shall permit operation of each available action even
 where the surface exceeds the initial viewport. Placement above or below the
 invoker, taken alone, is insufficient evidence. The user shall be able to
 reach the last enabled item by the supported input methods. An overflow
 mechanism shall make the item available without requiring an unrelated
 change of viewport size.
 
-A portalled surface shall preserve its task's language, direction, operative
-theme, relationships and dismissal ownership. Pointer hit testing shall
-respect the actual interactive area, including clipping applied by the host.
-A press inside a nested surface shall not be classified as an outside press
+<a name="clause-8-6-2"></a>
+
+**8.6.2** A portalled surface shall preserve its task's language, direction, operative
+theme, relationships and dismissal ownership.
+
+<a name="clause-8-6-3"></a>
+
+**8.6.3** Pointer hit testing shall respect the actual interactive area, including
+clipping applied by the host.
+
+<a name="clause-8-6-4"></a>
+
+**8.6.4** A press inside a nested surface shall not be classified as an outside press
 solely because the surface is attached to a different DOM parent.
 
 ### 8.7 Content revealed by hover or focus
 
-For content within WCAG 1.4.13 the evaluator shall examine dismissal,
-pointer movement to the revealed content and persistence under the conditions
-of that criterion. Moving between the trigger and an associated surface shall
-not prematurely terminate a supported interaction. A delayed opening shall
-be cancelled when its originating interaction is no longer eligible.
-An essential instruction shall remain obtainable without a pointing device.
+<a name="clause-8-7-1"></a>
+
+**8.7.1** For content within WCAG 1.4.13 the evaluator shall examine dismissal, pointer
+movement to the revealed content and persistence under the conditions of that criterion.
+Moving between the trigger and an associated surface shall not prematurely terminate a
+supported interaction.
+
+<a name="clause-8-7-2"></a>
+
+**8.7.2** A delayed opening shall be cancelled when its originating interaction is no
+longer eligible.
+
+<a name="clause-8-7-3"></a>
+
+**8.7.3** An essential instruction shall remain obtainable without a pointing device.
 
 ## 9 Editing and validation
 
 Applicable WCAG provisions include 1.3.1, 3.2.2, 3.3.1, 3.3.2, 3.3.3,
 3.3.4, 3.3.7 and 4.1.2. The rules for civil time and unit comparison are
-additional data integrity provisions. Verification is specified in A.5 and A.6.
+additional data integrity provisions. Verification is specified in
+[A.5](#a5-editing-and-validation) and [A.6](#a6-temporal-and-numeric-boundaries).
 
 ### 9.1 Separation of representations
 
-An editor shall define its display representation, editable representation,
+<a name="clause-9-1-1"></a>
+
+**9.1.1** An editor shall define its display representation, editable representation,
 accepted model value and submission representation. These may differ. The
 author shall specify the interpretation of empty input, invalid input,
 clear, explicit confirmation, cancellation and loss of focus.
 
-Where an invalid draft remains visible after an attempted commitment, the
-editor shall retain the applicable invalid state and accessible explanation
-until the error has been resolved or the draft has been replaced. Closing a
-popup shall not by itself constitute correction. If the policy restores a
-valid accepted value, the obsolete error belonging solely to the discarded
-draft shall cease to apply. Independent validation errors shall remain intact.
+<a name="clause-9-1-2"></a>
+
+**9.1.2** Where an invalid draft remains visible after an attempted commitment, the
+editor shall retain the applicable invalid state and accessible explanation until the
+error has been resolved or the draft has been replaced. Closing a popup shall not by
+itself constitute correction.
+
+<a name="clause-9-1-3"></a>
+
+**9.1.3** If the policy restores a valid accepted value, the obsolete error belonging
+solely to the discarded draft shall cease to apply.
+
+<a name="clause-9-1-4"></a>
+
+**9.1.4** Independent validation errors shall remain intact.
+
+<a name="figure-12"></a>
 
 <details open>
-<summary>Figure 12. Preservation and reversion of an invalid draft</summary>
+<summary>Figure 12 — Preservation and reversion of an invalid draft</summary>
 
 ```text
   Accepted 15.10.2026                 Accepted 15.10.2026
@@ -986,51 +1482,103 @@ draft shall cease to apply. Independent validation errors shall remain intact.
 Both policies retain the accepted date of 15 October 2026. Preservation
 leaves the invalid draft and its error visible after dismissal. Reversion
 restores the accepted text and removes the error specific to the draft.
-See [9.1](#91-separation-of-representations).
+See [9.1.2](#clause-9-1-2) and [9.1.3](#clause-9-1-3).
 
 ### 9.2 Validation and submission
 
-A failed validation attempt shall identify the affected field and the nature
-of the error. Where a correction is known and may be disclosed, the user
-shall receive a usable suggestion. The explanation shall be associated with
-the affected editor. A colour change or an invalid state alone is insufficient
-as the sole textual explanation of an automatically detected input error.
+<a name="clause-9-2-1"></a>
 
-The form shall apply the declared policy for unconfirmed edits before final
+**9.2.1** A failed validation attempt shall identify the affected field and the nature
+of the error.
+
+<a name="clause-9-2-2"></a>
+
+**9.2.2** Where a correction is known and may be disclosed, the user shall receive a
+usable suggestion.
+
+<a name="clause-9-2-3"></a>
+
+**9.2.3** The explanation shall be associated with the affected editor. A colour change
+or an invalid state alone is insufficient as the sole textual explanation of an
+automatically detected input error.
+
+<a name="clause-9-2-4"></a>
+
+**9.2.4** The form shall apply the declared policy for unconfirmed edits before final
 submission. A task shall not report an invalid draft as successfully accepted.
-Where the system submits an earlier value while retaining an unsaved edit, the
+
+<a name="clause-9-2-5"></a>
+
+**9.2.5** Where the system submits an earlier value while retaining an unsaved edit, the
 distinction and the resulting action shall be apparent before submission.
-Actions within WCAG 3.3.4 require the safeguards of that criterion.
+
+<a name="clause-9-2-6"></a>
+
+**9.2.6** Actions within WCAG 3.3.4 require the safeguards of that criterion.
 
 ### 9.3 Clear and auxiliary actions
 
-The clear operation shall apply the documented empty representation, preserve
+<a name="clause-9-3-1"></a>
+
+**9.3.1** The clear operation shall apply the documented empty representation, preserve
 unrelated fields and publish the events appropriate to the actual transition.
-A clear action shall not also open the popup, invoke a step action or submit
+
+<a name="clause-9-3-2"></a>
+
+**9.3.2** A clear action shall not also open the popup, invoke a step action or submit
 the form unless that combined operation is expressly identified to the user.
 
-If activation removes the clear control, the user shall retain a meaningful
-focus destination. Where clearing is unavailable, an invisible target shall
-not continue to intercept input. An alternative means of clearing shall be
-available to keyboard users where the pointer action is available.
+<a name="clause-9-3-3"></a>
+
+**9.3.3** If activation removes the clear control, the user shall retain a meaningful
+focus destination.
+
+<a name="clause-9-3-4"></a>
+
+**9.3.4** Where clearing is unavailable, an invisible target shall not continue to
+intercept input.
+
+<a name="clause-9-3-5"></a>
+
+**9.3.5** An alternative means of clearing shall be available to keyboard users where
+the pointer action is available.
 
 ### 9.4 Partial edits and range endpoints
 
-The identity of a range endpoint shall be established before applying an
-edit. A partial edit shall use the accepted context of that endpoint for
-the fields omitted by the input grammar, subject to any documented rule
-for defaulting omitted units. In particular, editing a time alone on an
-existing dated endpoint shall preserve its civil date. An explicitly entered
-date shall be interpreted under the applicable format.
+<a name="clause-9-4-1"></a>
 
-Validation shall use the reconstructed candidate. Any permitted reordering
-shall occur under the declared range policy after reconstruction. The policy
-shall identify how a user can distinguish a rejected reversal, an accepted
-reversal and automatic ordering. The opposite endpoint shall not acquire
-the edited endpoint's date as an incidental effect of parsing.
+**9.4.1** The identity of a range endpoint shall be established before applying an edit.
+
+<a name="clause-9-4-2"></a>
+
+**9.4.2** A partial edit shall use the accepted context of that endpoint for the fields
+omitted by the input grammar, subject to any documented rule for defaulting omitted
+units. In particular, editing a time alone on an existing dated endpoint shall preserve
+its civil date.
+
+<a name="clause-9-4-3"></a>
+
+**9.4.3** An explicitly entered date shall be interpreted under the applicable format.
+
+<a name="clause-9-4-4"></a>
+
+**9.4.4** Validation shall use the reconstructed candidate. Any permitted reordering
+shall occur under the declared range policy after reconstruction.
+
+<a name="clause-9-4-5"></a>
+
+**9.4.5** The policy shall identify how a user can distinguish a rejected reversal, an
+accepted reversal and automatic ordering.
+
+<a name="clause-9-4-6"></a>
+
+**9.4.6** The opposite endpoint shall not acquire the edited endpoint's date as an
+incidental effect of parsing.
+
+<a name="figure-13"></a>
 
 <details open>
-<summary>Figure 13. Reconstruction of a range endpoint</summary>
+<summary>Figure 13 — Reconstruction of a range endpoint</summary>
 
 ```text
   Endpoint key ----> accepted date, time zone, calendar
@@ -1056,121 +1604,178 @@ The editor combines the entered fields with the saved date, time zone and
 calendar of the identified endpoint before validation. A valid candidate
 proceeds to ordering and proposal. An invalid draft is retained or reverted.
 Using today's date first may reject a time that exists on the intended date.
-See [9.4](#94-partial-edits-and-range-endpoints).
+See [9.4.1](#clause-9-4-1), [9.4.2](#clause-9-4-2) and [9.4.4](#clause-9-4-4).
 
 ### 9.5 Calendar and clock boundaries
 
-The author shall specify the applicable calendar, time zone, week convention,
-precision and resolution of missing or repeated local times. If no endpoint
-exists, the fallback date shall be specified. A system clock change shall
-not silently replace an existing endpoint's date.
+<a name="clause-9-5-1"></a>
 
-| Input condition | Required interpretation |
-| --- | --- |
-| A local time lies in a clock gap | Apply the declared policy for the intended date and zone. Any adjustment of the user's stated time shall be disclosed before commitment. |
-| A local time has two possible offsets | Apply the declared disambiguation rule, retain any applicable explicit offset and expose the distinction where it affects the task. |
-| A week crosses a calendar year | Determine its week year and number by the declared convention. An equal week number in another week year does not establish equality. |
-| Bounds apply to a period | Compare periods at the declared granularity, using the same boundary convention for typing, panel navigation and submission. |
-| All values of a time unit are unavailable | Preserve a valid context for dependent constraints or omit the dependent evaluation. Do not supply an absent value to an operation requiring a number. |
+**9.5.1** The author shall specify the applicable calendar, time zone, week convention,
+precision and resolution of missing or repeated local times.
 
-A period selection policy permitting a partially bounded week shall be
-distinguished from a policy constraining every individual day. Formatting
-and parsing shall preserve the declared unit of selection. A round trip
-shall not be required to reproduce an undisplayed weekday where the public
-value is a week.
+<a name="clause-9-5-2"></a>
+
+**9.5.2** If no endpoint exists, the fallback date shall be specified. A system clock
+change shall not silently replace an existing endpoint's date.
+
+<a name="table-9"></a>
+
+*Table 9 — Interpretation of calendar and clock boundaries*
+
+| Clause | Input condition | Required interpretation |
+| --- | --- | --- |
+| <a name="clause-9-5-3"></a>**9.5.3** | A local time lies in a clock gap | Apply the declared policy for the intended date and zone. Any adjustment of the user's stated time shall be disclosed before commitment. |
+| <a name="clause-9-5-4"></a>**9.5.4** | A local time has two possible offsets | Apply the declared disambiguation rule, retain any applicable explicit offset and expose the distinction where it affects the task. |
+| <a name="clause-9-5-5"></a>**9.5.5** | A week crosses a calendar year | Determine its week year and number by the declared convention. An equal week number in another week year does not establish equality. |
+| <a name="clause-9-5-6"></a>**9.5.6** | Bounds apply to a period | Compare periods at the declared granularity, using the same boundary convention for typing, panel navigation and submission. |
+| <a name="clause-9-5-7"></a>**9.5.7** | All values of a time unit are unavailable | Preserve a valid context for dependent constraints or omit the dependent evaluation. Do not supply an absent value to an operation requiring a number. |
+
+<a name="clause-9-5-8"></a>
+
+**9.5.8** A period selection policy permitting a partially bounded week shall be
+distinguished from a policy constraining every individual day.
+
+<a name="clause-9-5-9"></a>
+
+**9.5.9** Formatting and parsing shall preserve the declared unit of selection. A round
+trip shall not be required to reproduce an undisplayed weekday where the public value is
+a week.
 
 ### 9.6 Numeric and enumerated constraints
 
-A step, bound or count used to generate choices shall be validated in the
+<a name="clause-9-6-1"></a>
+
+**9.6.1** A step, bound or count used to generate choices shall be validated in the
 representation used for iteration. An effective zero step, a non-finite
 increment or a step with the wrong direction shall not initiate a non-terminating
 iteration. The author shall specify the rejection or fallback behaviour.
 
-A field with no permissible choice shall communicate that condition and
+<a name="clause-9-6-2"></a>
+
+**9.6.2** A field with no permissible choice shall communicate that condition and
 provide a means of leaving the field. It shall not silently confirm a
 disallowed option merely because that option was previously selected.
 
 ## 10 Presentation and geometry
 
 This clause applies WCAG 1.4.1, 1.4.3, 1.4.4, 1.4.10 to 1.4.13,
-2.4.7, 2.4.11 and 2.5.8. Verification is specified in A.7.
+2.4.7, 2.4.11 and 2.5.8. Verification is specified in
+[A.7](#a7-presentation-scrolling-and-hit-testing).
 Measurements in this clause are in CSS pixels unless otherwise specified.
 
 ### 10.1 Contrast in the rendered context
 
-Contrast shall be evaluated using the foreground and adjacent background
+<a name="clause-10-1-1"></a>
+
+**10.1.1** Contrast shall be evaluated using the foreground and adjacent background
 applicable to the rendered state. The evaluator shall account for opacity,
 inherited colour, overlays and the underlying surface. A token name, a
 nominal palette value or a sample of a different surface shall not be used
 as the sole measurement.
 
-| Subject within the scope of the cited criterion | Minimum ratio | Reference |
-| --- | ---: | --- |
-| Ordinary text and images of text | 4.5:1 | WCAG 1.4.3 |
-| Large-scale text and images of large-scale text as defined by WCAG | 3:1 | WCAG 1.4.3 |
-| Required visual information identifying a component or state, and applicable graphical objects | 3:1 against adjacent colours | WCAG 1.4.11 |
+<a name="table-10"></a>
 
-The table is subject to the definitions and exceptions of the cited criteria.
+*Table 10 — Minimum contrast ratios under the applicable WCAG criteria*
+
+| Clause | Subject within the scope of the cited criterion | Minimum ratio | Reference |
+| --- | --- | ---: | --- |
+| <a name="clause-10-1-2"></a>**10.1.2** | Ordinary text and images of text | 4.5:1 | WCAG 1.4.3 |
+| <a name="clause-10-1-3"></a>**10.1.3** | Large-scale text and images of large-scale text as defined by WCAG | 3:1 | WCAG 1.4.3 |
+| <a name="clause-10-1-4"></a>**10.1.4** | Required visual information identifying a component or state, and applicable graphical objects | 3:1 against adjacent colours | WCAG 1.4.11 |
+
+<a name="clause-10-1-5"></a>
+
+**10.1.5** [Table 10](#table-10) is subject to the definitions and exceptions of the cited criteria.
 For example, an enabled date belonging to an adjacent month shall not be
 classified as inactive solely because its colour is subdued. The evaluator
 shall establish whether the date can be selected.
 
-For a determined pair of colours, the ratio shall be calculated using the
-relative luminance definition in WCAG. The lighter luminance is L1 and the
-darker luminance is L2. The ratio is `(L1 + 0.05) / (L2 + 0.05)`. Comparison
-with the threshold shall precede rounding for presentation. If a background
-varies, the report shall identify the evaluated extent and the limiting pair.
-A background that cannot be determined shall result in further examination,
-with an unresolved result pending that examination.
+<a name="clause-10-1-6"></a>
+
+**10.1.6** For a determined pair of colours, the ratio shall be calculated using the
+relative luminance definition in WCAG. The lighter luminance is L1 and the darker
+luminance is L2. The ratio is `(L1 + 0.05) / (L2 + 0.05)`. Comparison with the threshold
+shall precede rounding for presentation.
+
+<a name="clause-10-1-7"></a>
+
+**10.1.7** If a background varies, the report shall identify the evaluated extent and
+the limiting pair. A background that cannot be determined shall result in further
+examination, with an unresolved result pending that examination.
 
 ### 10.2 Text adjustment and reflow
 
-The following conditions shall be evaluated separately so that a failure
+<a name="clause-10-2-1"></a>
+
+**10.2.1** The conditions in [Table 11](#table-11) shall be evaluated separately so that a failure
 can be attributed to the correct cause.
 
-| Condition | Required observation |
-| --- | --- |
-| Text resized up to 200% under WCAG 1.4.4 | Required content and functions remain available. |
-| Vertically scrolling content at a width equivalent to 320 CSS pixels | The task remains available without scrolling in two dimensions, subject to WCAG 1.4.10. |
-| Horizontally scrolling content at a height equivalent to 256 CSS pixels | The corresponding reflow requirement is satisfied in the other direction. |
-| User text spacing under WCAG 1.4.12 | Apply the relevant overrides together. Content and functionality remain available. |
+<a name="table-11"></a>
 
-For the spacing condition the applicable minimum overrides are line height
+*Table 11 — Conditions for text resizing, reflow and spacing*
+
+| Clause | Condition | Required observation |
+| --- | --- | --- |
+| <a name="clause-10-2-2"></a>**10.2.2** | Text resized up to 200% under WCAG 1.4.4 | Required content and functions remain available. |
+| <a name="clause-10-2-3"></a>**10.2.3** | Vertically scrolling content at a width equivalent to 320 CSS pixels | The task remains available without scrolling in two dimensions, subject to WCAG 1.4.10. |
+| <a name="clause-10-2-4"></a>**10.2.4** | Horizontally scrolling content at a height equivalent to 256 CSS pixels | The corresponding reflow requirement is satisfied in the other direction. |
+| <a name="clause-10-2-5"></a>**10.2.5** | User text spacing under WCAG 1.4.12 | Apply the relevant overrides together. Content and functionality remain available. |
+
+<a name="clause-10-2-6"></a>
+
+**10.2.6** For the spacing condition the applicable minimum overrides are line height
 1.5 times the font size, spacing after paragraphs 2 times, letter spacing
 0.12 times and word spacing 0.16 times. The script and language qualifications
 of the criterion apply. These values describe a test condition. They do not
 prescribe the default theme.
 
-Where a two-dimensional arrangement is essential, the evaluator shall identify
+<a name="clause-10-2-7"></a>
+
+**10.2.7** Where a two-dimensional arrangement is essential, the evaluator shall identify
 the specific part requiring that arrangement. An exception applicable to a
 data grid shall not automatically be extended to the surrounding filters,
 pagination or confirmation controls.
 
 ### 10.3 Focus and viewport exposure
 
-Keyboard focus shall be visible. Under WCAG 2.4.11, author-created content
-shall not completely obscure the focused component, subject to the conditions
-of that criterion. This profile additionally requires the active target and
-its identifying focus indication to be fully exposed after automatic reveal
-when both can fit within the available region. Where they cannot fit, the
-user shall be able to inspect the obscured portion without losing the task.
+<a name="clause-10-3-1"></a>
 
-An implementation shall consider intervening scroll containers, clipping,
-fixed headers, footers, transforms and the actual viewport. The existence
-of a scroll range shall not be accepted as evidence that the last action
-can be activated. The evaluator shall operate that action.
+**10.3.1** Keyboard focus shall be visible. Under WCAG 2.4.11, author-created content
+shall not completely obscure the focused component, subject to the conditions of that
+criterion.
+
+<a name="clause-10-3-2"></a>
+
+**10.3.2** This profile additionally requires the active target and its identifying
+focus indication to be fully exposed after automatic reveal when both can fit within the
+available region. Where they cannot fit, the user shall be able to inspect the obscured
+portion without losing the task.
+
+<a name="clause-10-3-3"></a>
+
+**10.3.3** An implementation shall consider intervening scroll containers, clipping,
+fixed headers, footers, transforms and the actual viewport.
+
+<a name="clause-10-3-4"></a>
+
+**10.3.4** The existence of a scroll range shall not be accepted as evidence that the
+last action can be activated. The evaluator shall operate that action.
 
 ### 10.4 Authority to scroll
 
-An initial selection, passive observation of a section or layout update
+<a name="clause-10-4-1"></a>
+
+**10.4.1** An initial selection, passive observation of a section or layout update
 shall not cause an unrelated ancestor or the document to move solely to
 expose an indicator. A horizontally scrolling navigation strip may adjust
 its own horizontal position to expose its active link. Explicit navigation,
 user-initiated focus transfer and the reveal of an item being operated may
 justify movement of the affected ancestors.
 
+<a name="figure-14"></a>
+
 <details open>
-<summary>Figure 14. Local scrolling of an off-screen navigation strip</summary>
+<summary>Figure 14 — Local scrolling of an off-screen navigation strip</summary>
 
 ```text
   Document viewport                         Navigation strip
@@ -1190,24 +1795,30 @@ justify movement of the affected ancestors.
 
 The strip scrolls horizontally to reveal its active link while the reader's
 document position remains unchanged. Activating a link is a separate
-navigation request. See [10.4](#104-authority-to-scroll).
+navigation request. See [10.4.1](#clause-10-4-1).
 
 ### 10.5 Pointer targets and clearance
 
-Targets shall be evaluated under [WCAG 2.5.8][target]. Where the ordinary
+<a name="clause-10-5-1"></a>
+
+**10.5.1** Targets shall be evaluated under [WCAG 2.5.8][target]. Where the ordinary
 size condition applies, the operative target shall be at least 24 by 24 CSS
 pixels. For an undersized target the evaluator shall record the basis for
 the spacing, equivalent control, inline, user agent or essential exception
 where applicable.
 
-For the spacing test, construct a circle of diameter 24 CSS pixels centred
+<a name="clause-10-5-2"></a>
+
+**10.5.2** For the spacing test, construct a circle of diameter 24 CSS pixels centred
 on the bounding box of each undersized target. Examine intersection with
 other targets and with the corresponding circles of other undersized targets
 under the criterion. The visible dimensions of a glyph alone do not establish
 the dimensions of the operative target.
 
+<a name="figure-15"></a>
+
 <details open>
-<summary>Figure 15. Spacing between two undersized pointer targets</summary>
+<summary>Figure 15 — Spacing between two undersized pointer targets</summary>
 
 ```text
   Two 16 by 16 CSS pixel targets on a common horizontal centre line
@@ -1232,16 +1843,24 @@ of 20 CSS pixels, the spacing circles overlap by 4 CSS pixels along the
 centre line. At 28 CSS pixels there is a gap of 4 CSS pixels. Only the
 second pair satisfies the spacing test in isolation. Other targets and
 any applicable exceptions require separate examination.
-See [10.5](#105-pointer-targets-and-clearance).
+See [10.5.2](#clause-10-5-2).
 
-Padding assigned to an action shall actuate that action. A neighbouring
-button, a decorative overlay or an invisible trigger shall not take the
-action's intended pointer events. Where a clear action replaces a suffix in
-the same space, the replacement shall occupy the intended visual position,
-and the displaced icon shall cease to obscure or intercept it.
+<a name="clause-10-5-3"></a>
+
+**10.5.3** Padding assigned to an action shall actuate that action. A neighbouring
+button, a decorative overlay or an invisible trigger shall not take the action's
+intended pointer events.
+
+<a name="clause-10-5-4"></a>
+
+**10.5.4** Where a clear action replaces a suffix in the same space, the replacement
+shall occupy the intended visual position, and the displaced icon shall cease to obscure
+or intercept it.
+
+<a name="figure-16"></a>
 
 <details open>
-<summary>Figure 16. Replacement of a suffix by a clear action</summary>
+<summary>Figure 16 — Replacement of a suffix by a clear action</summary>
 
 ```text
   Unoccupied field end           Clear action available
@@ -1257,43 +1876,64 @@ and the displaced icon shall cease to obscure or intercept it.
 
 The clear action occupies the former centre of the suffix. Alignment of
 the centres, target size, focusability and the action receiving a pointer
-event require separate observations. See [10.5](#105-pointer-targets-and-clearance).
+event require separate observations. See [10.5.3](#clause-10-5-3) and [10.5.4](#clause-10-5-4).
 
 ### 10.6 Changes in geometry
 
-An indicator that depends on a measured element shall reflect changes to
-supported size, style, content, direction and layout settings. If the
-indicator is positioned relative to a container, the measurement shall be
-expressed in the coordinate system used to place it. Recalculation shall
-not reset an unrelated selection, focus, history entry or scroll position.
+<a name="clause-10-6-1"></a>
 
-The implementation shall identify the events that invalidate a cached
-measurement. The report shall distinguish configuration changes, viewport
-changes and changes to externally supplied content. A result established for
-one cause shall not imply coverage of all causes.
+**10.6.1** An indicator that depends on a measured element shall reflect changes to
+supported size, style, content, direction and layout settings. If the indicator is
+positioned relative to a container, the measurement shall be expressed in the coordinate
+system used to place it.
+
+<a name="clause-10-6-2"></a>
+
+**10.6.2** Recalculation shall not reset an unrelated selection, focus, history entry or
+scroll position.
+
+<a name="clause-10-6-3"></a>
+
+**10.6.3** The implementation shall identify the events that invalidate a cached
+measurement.
+
+<a name="clause-10-6-4"></a>
+
+**10.6.4** The report shall distinguish configuration changes, viewport changes and
+changes to externally supplied content. A result established for one cause shall not
+imply coverage of all causes.
 
 ## 11 Asynchronous operations
 
 This clause establishes additional requirements for the integrity of
 interaction over time. WCAG 3.2.2, 3.3.1 and 4.1.3 apply to relevant
-user-visible effects. Verification is specified in A.8.
+user-visible effects. Verification is specified in [A.8](#a8-completion-order-and-disposal).
 
 ### 11.1 Authority to publish
 
-An operation capable of completing after the initiating interaction shall
+<a name="clause-11-1-1"></a>
+
+**11.1.1** An operation capable of completing after the initiating interaction shall
 be associated with its owner, logical subject and effective revision. Two
 operations for the same subject may have different authority. The author
 shall state whether they are sequential, cumulative, independent or mutually
 superseding.
 
-For a superseding operation, a completion shall be applied only while its
-owner, subject and revision remain eligible. Eligibility shall be rechecked
-after any suspension or callback which can change those facts. The same rule
-applies to success, failure, progress, suggestions, validation errors and
-status announcements.
+<a name="clause-11-1-2"></a>
+
+**11.1.2** For a superseding operation, a completion shall be applied only while its
+owner, subject and revision remain eligible.
+
+<a name="clause-11-1-3"></a>
+
+**11.1.3** Eligibility shall be rechecked after any suspension or callback which can
+change those facts. The same rule applies to success, failure, progress, suggestions,
+validation errors and status announcements.
+
+<a name="figure-17"></a>
 
 <details open>
-<summary>Figure 17. Completion of superseded work</summary>
+<summary>Figure 17 — Completion of superseded work</summary>
 
 ```text
   Time ------------------------------------------------------------>
@@ -1312,30 +1952,45 @@ status announcements.
 Input B supersedes input A. B completes first and its result remains
 visible when A subsequently completes. A late error for A has the same
 lack of authority as a late success. An independent request for another
-item is unaffected. See [11.1](#111-authority-to-publish).
+item is unaffected. See [11.1.2](#clause-11-1-2) and [11.1.3](#clause-11-1-3).
 
 ### 11.2 Cancellation and release
 
-The contract shall identify who owns cancellation of each resource and
-whether work may continue independently of the initiating control. On
-supersession, cancellation or disposal, an obsolete operation shall lose
-authority to modify the control before any cancellation callback can
-re-enter it. Where the control owns a cancellable resource and the work is
-no longer required, the resource shall be cancelled exactly once.
+<a name="clause-11-2-1"></a>
 
-When cancellation is unavailable or ineffective, the authority check under
-11.1 shall still apply. The absence of a visible change alone is insufficient
-evidence that an owned timer, listener, observer or transport was released.
+**11.2.1** The contract shall identify who owns cancellation of each resource and
+whether work may continue independently of the initiating control.
+
+<a name="clause-11-2-2"></a>
+
+**11.2.2** On supersession, cancellation or disposal, an obsolete operation shall lose
+authority to modify the control before any cancellation callback can re-enter it.
+
+<a name="clause-11-2-3"></a>
+
+**11.2.3** Where the control owns a cancellable resource and the work is no longer
+required, the resource shall be cancelled exactly once.
+
+<a name="clause-11-2-4"></a>
+
+**11.2.4** When cancellation is unavailable or ineffective, the authority check under
+[11.1](#111-authority-to-publish) shall still apply. The absence of a visible change
+alone is insufficient evidence that an owned timer, listener, observer or transport was
+released.
 
 ### 11.3 Synchronous disposal during initiation
 
-A provider may call the host before returning a cancellation handle.
+<a name="clause-11-3-1"></a>
+
+**11.3.1** A provider may call the host before returning a cancellation handle.
 The implementation shall account for this interval. If disposal occurs
 before the handle becomes available, the implementation shall distinguish
 an outstanding operation from one which has actually completed.
 
+<a name="figure-18"></a>
+
 <details open>
-<summary>Figure 18. Disposal before a cancellation handle is returned</summary>
+<summary>Figure 18 — Disposal before a cancellation handle is returned</summary>
 
 ```text
   Control                    Provider                 Host
@@ -1356,52 +2011,90 @@ The host disposes of the control during the provider's callback. The
 control revokes publication authority, cancels outstanding work once the
 handle arrives and ignores the resulting late error. Completed work needs
 no cancellation. A separate imperative status update need not complete
-the transport. See [11.3](#113-synchronous-disposal-during-initiation).
+the transport. See [11.2.3](#clause-11-2-3) and [11.3.1](#clause-11-3-1).
 
 ### 11.4 Batches, retries and preview generation
 
-The owner shall state how removal, veto, partial failure and retry affect
-the remaining items of a batch. Where a callback disposes of the owner,
-a loop shall not start work for subsequent items on its behalf. A retry
-shall have a distinct operation identity, even if the item key is reused.
+<a name="clause-11-4-1"></a>
 
-Preview generation shall be associated with the declared inputs to the
+**11.4.1** The owner shall state how removal, veto, partial failure and retry affect the
+remaining items of a batch.
+
+<a name="clause-11-4-2"></a>
+
+**11.4.2** Where a callback disposes of the owner, a loop shall not start work for
+subsequent items on its behalf.
+
+<a name="clause-11-4-3"></a>
+
+**11.4.3** A retry shall have a distinct operation identity, even if the item key is
+reused.
+
+<a name="clause-11-4-4"></a>
+
+**11.4.4** Preview generation shall be associated with the declared inputs to the
 preview. A callback updating an unrelated counter or log shall not, by that
 fact alone, request another preview for the same item and revision. A policy
 permitting regeneration shall specify its invalidation conditions.
 
 ### 11.5 Failure reporting
 
-An operative failure shall remain attributable to the action and subject
-that produced it. Cancellation shall be distinguished from failure. An obsolete
-failure may be retained in a diagnostic record but shall not invalidate the
-current input. A valid recovery action shall operate on the intended current
-revision. Cleanup shall not suppress the only observable evidence of a failure
-that remains relevant to the user.
+<a name="clause-11-5-1"></a>
+
+**11.5.1** An operative failure shall remain attributable to the action and subject that
+produced it. Cancellation shall be distinguished from failure. An obsolete failure may
+be retained in a diagnostic record but shall not invalidate the current input.
+
+<a name="clause-11-5-2"></a>
+
+**11.5.2** A valid recovery action shall operate on the intended current revision.
+
+<a name="clause-11-5-3"></a>
+
+**11.5.3** Cleanup shall not suppress the only observable evidence of a failure that
+remains relevant to the user.
 
 ## 12 Rendering and configuration
 
 The obligations in this clause concern equivalent behaviour at delivery
-boundaries. They apply together with clauses 5 to 11. Verification is
-specified in A.9 and A.10.
+boundaries. They apply together with clauses [5](#5-semantics-and-input) to
+[11](#11-asynchronous-operations). Verification is
+specified in [A.9](#a9-delivery-context-and-localisation) and [A.10](#a10-collection-processing).
 
 ### 12.1 Initial rendering and activation
 
-Where server rendering is supported, the author shall identify which
-operations are available before activation and which require client code.
-A control awaiting activation shall not advertise an operation which cannot
-be performed in its current state. A surface delivered closed shall not
-take focus or expose active controls before opening.
+<a name="clause-12-1-1"></a>
 
-Hydration of equivalent server and client states shall preserve associations,
-accepted values, user edits made through supported pre-activation controls
-and the logical focus destination. It shall not replay an action already
-accepted by the server or host. Reconciliation shall not duplicate public
-identifiers. An implementation claiming preservation of node identity shall
-additionally demonstrate identity of the relevant nodes.
+**12.1.1** Where server rendering is supported, the author shall identify which
+operations are available before activation and which require client code. A control
+awaiting activation shall not advertise an operation which cannot be performed in its
+current state.
+
+<a name="clause-12-1-2"></a>
+
+**12.1.2** A surface delivered closed shall not take focus or expose active controls
+before opening.
+
+<a name="clause-12-1-3"></a>
+
+**12.1.3** Hydration of equivalent server and client states shall preserve associations,
+accepted values, user edits made through supported pre-activation controls and the
+logical focus destination. It shall not replay an action already accepted by the server
+or host.
+
+<a name="clause-12-1-4"></a>
+
+**12.1.4** Reconciliation shall not duplicate public identifiers.
+
+<a name="clause-12-1-5"></a>
+
+**12.1.5** An implementation claiming preservation of node identity shall additionally
+demonstrate identity of the relevant nodes.
+
+<a name="figure-19"></a>
 
 <details open>
-<summary>Figure 19. Preservation of a supported edit during hydration</summary>
+<summary>Figure 19 — Preservation of a supported edit during hydration</summary>
 
 ```text
   Server rendering        Before hydration        After hydration
@@ -1423,23 +2116,36 @@ the field and enters “New York” before the client takes over. Hydration
 preserves the draft, the logical focus destination and the label's unique
 target. It causes no second submission. The example makes no assumption
 about the identity of the underlying DOM node.
-See [12.1](#121-initial-rendering-and-activation).
+See [12.1.3](#clause-12-1-3) and [12.1.4](#clause-12-1-4).
 
 ### 12.2 Configuration and context
 
-The author shall state the order of precedence for explicit values, inherited
-settings and defaults. A nested override shall be limited to its declared
-scope. A false or empty setting shall be resolved under the property's
-documented contract.
+<a name="clause-12-2-1"></a>
 
-A cached result shall be invalidated or distinguished when an input that
+**12.2.1** The author shall state the order of precedence for explicit values, inherited
+settings and defaults.
+
+<a name="clause-12-2-2"></a>
+
+**12.2.2** A nested override shall be limited to its declared scope.
+
+<a name="clause-12-2-3"></a>
+
+**12.2.3** A false or empty setting shall be resolved under the property's documented
+contract.
+
+<a name="clause-12-2-4"></a>
+
+**12.2.4** A cached result shall be invalidated or distinguished when an input that
 can affect the result changes. In particular, ordered transformation lists
 shall distinguish their members, their order and their length when those
 properties affect the output. A list and its proper prefix shall not share
 a result merely because their common members are equal.
 
+<a name="figure-20"></a>
+
 <details open>
-<summary>Figure 20. Configuration of a detached popup</summary>
+<summary>Figure 20 — Configuration of a detached popup</summary>
 
 ```text
   Configuration                Affected output
@@ -1464,58 +2170,105 @@ a result merely because their common members are equal.
 The parent control uses the parent theme. A local override supplies the
 effective theme to both the child control and its popup. Moving the popup
 to another DOM container does not, of itself, change that theme.
-See [12.2](#122-configuration-and-context).
+See [8.6.2](#clause-8-6-2) and [12.2.2](#clause-12-2-2).
 
 ### 12.3 Language, direction and alternate renderers
 
-Generated labels, position announcements, units, validation messages and
-auxiliary actions shall follow the effective locale and its declared fallback
-policy. Values intended for programmatic exchange shall remain in their
-specified representation. A change of language shall not reidentify a record
-by its translated name. The order and direction of displayed strings shall be
-verified with mixed text, digits and punctuation.
+<a name="clause-12-3-1"></a>
 
-A custom editor, icon, item renderer or replacement surface shall have a
+**12.3.1** Generated labels, position announcements, units, validation messages and
+auxiliary actions shall follow the effective locale and its declared fallback policy.
+
+<a name="clause-12-3-2"></a>
+
+**12.3.2** Values intended for programmatic exchange shall remain in their specified
+representation. A change of language shall not reidentify a record by its translated
+name.
+
+<a name="clause-12-3-3"></a>
+
+**12.3.3** The order and direction of displayed strings shall be verified with mixed
+text, digits and punctuation.
+
+<a name="clause-12-3-4"></a>
+
+**12.3.4** A custom editor, icon, item renderer or replacement surface shall have a
 documented allocation of responsibility for labels, focus, events, semantic
-relationships and disposal. A substitution supported as equivalent shall
-retain the applicable behaviour of the original control. An integration
-which takes over an obligation shall supply evidence for that obligation.
+relationships and disposal.
+
+<a name="clause-12-3-5"></a>
+
+**12.3.5** A substitution supported as equivalent shall retain the applicable behaviour
+of the original control. An integration which takes over an obligation shall supply
+evidence for that obligation.
 
 ### 12.4 Collections and repeated evaluation
 
-Filtering, sorting, pagination, virtualisation and expansion shall preserve
-the declared identity and parentage of items. A collapsed branch shall
-not contribute hidden keyboard stops. An item retained outside the rendered
-window shall not donate its state to a different item entering the window.
+<a name="clause-12-4-1"></a>
 
-Where user code participates in a traversal, the author shall specify the
-purpose of the callback, whether repeated evaluation is permitted and which
-effects, if any, may occur. A query evaluation shall not multiply user-visible
-side effects by recursively reprocessing a branch. For pure predicates, the
-evaluator should compare the number of calls as the number of records, depth
-and active filters increase. A numerical limit shall be claimed only for
-the data shape and evaluation policy under which it was established.
+**12.4.1** Filtering, sorting, pagination, virtualisation and expansion shall preserve
+the declared identity and parentage of items.
+
+<a name="clause-12-4-2"></a>
+
+**12.4.2** A collapsed branch shall not contribute hidden keyboard stops.
+
+<a name="clause-12-4-3"></a>
+
+**12.4.3** An item retained outside the rendered window shall not donate its state to a
+different item entering the window.
+
+<a name="clause-12-4-4"></a>
+
+**12.4.4** Where user code participates in a traversal, the author shall specify the
+purpose of the callback, whether repeated evaluation is permitted and which effects, if
+any, may occur.
+
+<a name="clause-12-4-5"></a>
+
+**12.4.5** A query evaluation shall not multiply user-visible side effects by
+recursively reprocessing a branch.
+
+<a name="clause-12-4-6"></a>
+
+**12.4.6** For pure predicates, the evaluator should compare the number of calls as the
+number of records, depth and active filters increase. A numerical limit shall be claimed
+only for the data shape and evaluation policy under which it was established.
 
 ## 13 Verification and reporting
 
 ### 13.1 Test specification
 
-For each applicable provision the evaluator shall identify the initial state,
-stimulus, observation boundary, expected outcome, failure condition and
-retained evidence. Annex A specifies the minimum procedures for the behaviours
-it addresses. Where a procedure does not exercise a particular obligation,
-the evaluator shall add an observation specific to that obligation.
+<a name="clause-13-1-1"></a>
 
-An equivalent procedure may be used where its equivalence is demonstrated.
+**13.1.1** For each applicable provision the evaluator shall identify the initial state,
+stimulus, observation boundary, expected outcome, failure condition and retained
+evidence.
+
+<a name="clause-13-1-2"></a>
+
+**13.1.2** [Annex A](#annex-a) specifies the minimum procedures for the behaviours it
+addresses. Where a procedure does not exercise a particular obligation, the evaluator
+shall add an observation specific to that obligation.
+
+<a name="clause-13-1-3"></a>
+
+**13.1.3** An equivalent procedure may be used where its equivalence is demonstrated.
 For example, a native accessibility inspection may establish an exposed
 role. It cannot, by itself, establish which message was announced by a
 particular assistive technology during a transition.
 
 ### 13.2 Selection of conditions
 
-The evaluation plan shall identify the supported alternatives that can
-materially affect the result. The following schedule shall be considered.
+<a name="clause-13-2-1"></a>
+
+**13.2.1** The evaluation plan shall identify the supported alternatives that can
+materially affect the result. [Table 12](#table-12) shall be considered.
 A reduced selection shall record its rationale and residual uncertainty.
+
+<a name="table-12"></a>
+
+*Table 12 — Selection of assessment conditions*
 
 | Dimension | Conditions to distinguish where applicable |
 | --- | --- |
@@ -1527,26 +2280,45 @@ A reduced selection shall record its rationale and residual uncertainty.
 | Data | Empty, zero, repeated display labels, distinct typed keys, invalid, boundary, large collection and reordered collection |
 | Timing | Immediate, delayed, rejected, out-of-order, cancelled and synchronously completed operations |
 
-Combinations known to interact shall be examined together. Testing direction
-and compact size separately, for example, will not establish the clearance of
-a small trailing action in a right-to-left field. A supported input method
-shall not be omitted solely because another method produced a passing result.
+<a name="clause-13-2-2"></a>
+
+**13.2.2** Combinations known to interact shall be examined together. Testing direction
+and compact size separately, for example, will not establish the clearance of a small
+trailing action in a right-to-left field.
+
+<a name="clause-13-2-3"></a>
+
+**13.2.3** A supported input method shall not be omitted solely because another method
+produced a passing result.
 
 ### 13.3 Evidence
 
-The report shall identify the build, source revision, fixture, dependency
-versions material to the result, browser and platform, input method, locale,
-clock, time zone, viewport, zoom and device scale where relevant. It shall
-identify the procedure, investigator or automated run, date and evidence
-location. Test data shall be sufficient to reconstruct the observation.
+<a name="clause-13-3-1"></a>
 
-A decision concerning an announcement shall include an observation with the
-named assistive technology and configuration. An accessibility tree inspection
-shall be described as such. Visual determinations shall identify the rendered
-state and measurement method. A screenshot alone shall not establish keyboard
-operation, source order, an event count or the absence of stale callbacks.
+**13.3.1** The report shall identify the build, source revision, fixture, dependency
+versions material to the result, browser and platform, input method, locale, clock, time
+zone, viewport, zoom and device scale where relevant. It shall identify the procedure,
+investigator or automated run, date and evidence location.
 
-In a comparative study the reference build and the candidate shall be
+<a name="clause-13-3-2"></a>
+
+**13.3.2** Test data shall be sufficient to reconstruct the observation.
+
+<a name="clause-13-3-3"></a>
+
+**13.3.3** A decision concerning an announcement shall include an observation with the
+named assistive technology and configuration. An accessibility tree inspection shall be
+described as such.
+
+<a name="clause-13-3-4"></a>
+
+**13.3.4** Visual determinations shall identify the rendered state and measurement
+method. A screenshot alone shall not establish keyboard operation, source order, an
+event count or the absence of stale callbacks.
+
+<a name="clause-13-3-5"></a>
+
+**13.3.5** In a comparative study the reference build and the candidate shall be
 identified separately. The evaluator shall record the common input, controls
 for differences in environment, observed result for each build and any
 deliberate departure. Expected results derived entirely from the candidate
@@ -1554,43 +2326,61 @@ shall not be reported as independent reference evidence.
 
 ### 13.4 Assessment statement
 
-A statement shall name this draft and edition, assessed unit, version, task,
-applicable clauses, tested configurations, date, determinations and outstanding
-limitations. It shall identify the evidence for each departure from an
-external recommendation. Findings against external provisions and additional
-requirements shall be distinguishable. A result concerning one operation
-shall not be presented as an assessment of a complete component.
+<a name="clause-13-4-1"></a>
 
-For this working draft the appropriate designation is an evaluation against
+**13.4.1** A statement shall name this draft and edition, assessed unit, version, task,
+applicable clauses, tested configurations, date, determinations and outstanding
+limitations. It shall identify the evidence for each departure from an external
+recommendation. Findings against external provisions and additional requirements shall
+be distinguishable.
+
+<a name="clause-13-4-2"></a>
+
+**13.4.2** A result concerning one operation shall not be presented as an assessment of
+a complete component.
+
+<a name="clause-13-4-3"></a>
+
+**13.4.3** For this working draft the appropriate designation is an evaluation against
 the stated clauses of WUIS 001, Working Draft 0.1. No mark of certification
 is defined.
 
 ### 13.5 Change control
 
-A proposed amendment shall identify its affected clauses, originating
-observation, existing and proposed outcomes, supporting references, effects
-on previously permitted behaviour and the corresponding verification method.
-A change to a requirement, exception, applicability condition or acceptance
+<a name="clause-13-5-1"></a>
+
+**13.5.1** A proposed amendment shall identify its affected clauses, originating
+observation, existing and proposed outcomes, supporting references, effects on
+previously permitted behaviour and the corresponding verification method.
+
+<a name="clause-13-5-2"></a>
+
+**13.5.2** A change to a requirement, exception, applicability condition or acceptance
 threshold shall be identified as a technical change.
 
-The record of a previous assessment shall retain its original edition and
+<a name="clause-13-5-3"></a>
+
+**13.5.3** The record of a previous assessment shall retain its original edition and
 evidence. A later correction in a comparison product shall be recorded against
 the later version. It shall not erase an earlier observation or constitute
 evidence that a separate implementation has changed.
 
-## Annex A Verification procedures
+<a name="annex-a-verification-procedures"></a>
+<a name="annex-a"></a>
 
-**Proposed normative annex**
+## Annex A (proposed normative) — Verification procedures
 
-Each procedure applies only to the facilities identified under 4.2. In
+Each procedure applies only to the facilities identified under [4.2](#42-applicability). In
 addition to the observations below, the evaluator shall collect adverse
-results, including intermediate effects, and determine each result under 4.3.
+results, including intermediate effects, and determine each result under [4.3](#43-determinations).
 The named controls and example data may be replaced by equivalent controls
 and data preserving the condition under examination.
 
 ### A.1 Names, state and actions
 
-**Clauses 5.1 to 5.5, 9.2 and 12.3.**
+**Applicable provisions** — [5.1](#51-native-operation) to
+[5.5](#55-concurrent-input-methods), [9.2](#92-validation-and-submission) and
+[12.3](#123-language-direction-and-alternate-renderers).
 
 1. Inventory the interactive elements, their host semantics, visible labels,
    instructions and expected names. Include icon-only actions, repeated
@@ -1608,16 +2398,24 @@ and data preserving the condition under examination.
    Where that verification is unavailable, record that determination as
    unresolved, independently of semantic inspection.
 
-Acceptance requires the intended control to be identified, the correct state
-to be exposed and only the intended action to occur. An accidental duplicate
-activation fails the operation even if the final display is unchanged.
+**Acceptance criterion** — The intended control is identified, the correct state is
+exposed and only the intended action occurs. An accidental duplicate activation fails
+the operation even if the final display is unchanged.
 
 ### A.2 State transitions and identity
 
-**Clauses 6.1 to 6.5 and 12.4.**
+**Applicable provisions** — [6.1](#61-ownership-of-a-property) to
+[6.5](#65-replacement-during-interaction) and
+[12.4](#124-collections-and-repeated-evaluation).
+
+**Acceptance criteria** — See the required observations in [Table A.1](#table-a-1).
 
 Use an instrumented host with an event log. Record the accepted model,
 draft, visible value, active key, selected keys and submitted data separately.
+
+<a name="table-a-1"></a>
+
+*Table A.1 — Verification of state transitions and item identity*
 
 | Stimulus | Observation required for acceptance |
 | --- | --- |
@@ -1634,12 +2432,20 @@ event's declared phase with the accepted geometry.
 
 ### A.3 Traversal and composite operation
 
-**Clauses 5.5, 7.1 to 7.6 and 10.3.**
+**Applicable provisions** — [5.5](#55-concurrent-input-methods),
+[7.1](#71-entry-traversal-and-exit) to [7.6](#76-resizing-and-movement) and
+[10.3](#103-focus-and-viewport-exposure).
+
+**Acceptance criteria** — See the required observations in [Table A.2](#table-a-2).
 
 Place a labelled control before and after the unit. Traverse the unit in both
 directions. At each step record the focused element, active descendant,
 selection, visible focus indication and reachable exit. Test a disabled,
 removed or filtered item while it is active. Repeat with a nested surface.
+
+<a name="table-a-2"></a>
+
+*Table A.2 — Verification of keyboard traversal and composite controls*
 
 | Test case | Required observation |
 | --- | --- |
@@ -1656,7 +2462,10 @@ of an active gesture where applicable.
 
 ### A.4 Surfaces and dismissal
 
-**Clauses 5.3, 7.1, 8.1 to 8.7 and 10.3.**
+**Applicable provisions** — [5.3](#53-relationships-and-changing-state),
+[7.1](#71-entry-traversal-and-exit), [8.1](#81-lifecycle) to
+[8.7](#87-content-revealed-by-hover-or-focus) and
+[10.3](#103-focus-and-viewport-exposure).
 
 1. Begin with a new document. Before any opening, inspect the invoking
    element and every required relationship. Record absent attributes
@@ -1674,14 +2483,17 @@ of an active gesture where applicable.
    For hover or focus content, move the pointer into the revealed region
    and test dismissal without moving focus where required by WCAG 1.4.13.
 
-Acceptance requires the correct surface to receive each operation, every
-required relationship to resolve at the relevant observation boundary and
-focus to remain in the continuing task. An initially absent required
-relationship is a separate finding from a successful first opening.
+**Acceptance criterion** — The correct surface receives each operation, every required
+relationship resolves at the relevant observation boundary and focus remains in the
+continuing task. An initially absent required relationship is a separate finding from a
+successful first opening.
 
 ### A.5 Editing and validation
 
-**Clauses 5.2 to 5.5, 6.2, 6.3 and 9.1 to 9.3.**
+**Applicable provisions** — [5.2](#52-names-and-descriptions) to
+[5.5](#55-concurrent-input-methods), [6.2](#62-draft-preview-and-commitment),
+[6.3](#63-event-delivery-and-re-entry) and [9.1](#91-separation-of-representations) to
+[9.3](#93-clear-and-auxiliary-actions).
 
 Initialise a valid accepted value. Enter an invalid draft, attempt commitment,
 dismiss the editor by an outside action and inspect the text, invalid state,
@@ -1693,19 +2505,26 @@ method. Distinguish that confirmation from a subsequent explicit form
 submission. Repeat with a pasted value and with activation of the clear
 action. Record which elements received each event.
 
-Acceptance requires correspondence between the operative error and the text
-to which it relates, preservation of unrelated errors, one logical transition
-per accepted action and an intelligible distinction between displayed and
-submitted values.
+**Acceptance criterion** — The operative error corresponds to the text to which it
+relates. Unrelated errors are preserved. Each accepted action produces one logical
+transition. The distinction between displayed and submitted values is intelligible.
 
 ### A.6 Temporal and numeric boundaries
 
-**Clauses 6.4 and 9.4 to 9.6.**
+**Applicable provisions** — [6.4](#64-identity-of-items-and-representations) and
+[9.4](#94-partial-edits-and-range-endpoints) to
+[9.6](#96-numeric-and-enumerated-constraints).
+
+**Acceptance criteria** — See the required observations in [Table A.3](#table-a-3).
 
 The evaluator shall fix the calendar, time zone, date source, precision,
-range ordering policy and interpretation of gaps and overlaps. The following
-vectors identify distinct failures. The specified outcomes assume strict
+range ordering policy and interpretation of gaps and overlaps. The
+vectors in [Table A.3](#table-a-3) identify distinct failures. The specified outcomes assume strict
 local-time validation and the stated week convention.
+
+<a name="table-a-3"></a>
+
+*Table A.3 — Test cases for temporal and numeric boundaries*
 
 | Initial state | Action | Required observation |
 | --- | --- | --- |
@@ -1724,13 +2543,17 @@ zone data of the test environment.
 
 ### A.7 Presentation, scrolling and hit testing
 
-**Clauses 5.5, 7.6, 8.6, 9.3 and 10.1 to 10.6.**
+**Applicable provisions** — [5.5](#55-concurrent-input-methods),
+[7.6](#76-resizing-and-movement), [8.6](#86-placement-and-reachability),
+[9.3](#93-clear-and-auxiliary-actions) and [10.1](#101-contrast-in-the-rendered-context)
+to [10.6](#106-changes-in-geometry).
 
 1. Record foreground, underlying surfaces and interaction state. Inspect
    default, hover, focus, selected, invalid and unavailable states where
    implemented. Repeat for the declared alternate theme and a detached
    surface. Calculate contrast before rounding.
-2. Apply the conditions of 10.2. Include a translated label and a task
+2. Apply the conditions of [10.2](#102-text-adjustment-and-reflow). Include a
+   translated label and a task
    requiring transfer between two lists. Measure document overflow and
    complete the transfer. Check the distinction between necessary local
    scrolling and unrelated page overflow.
@@ -1749,18 +2572,26 @@ zone data of the test environment.
    the active item. Compare the indicator's new position and extent with
    the new geometry of that item. Check for accidental activation.
 
-Acceptance requires usable content and controls under the applicable
-conditions. A change in placement, scroll range or pixel coordinates is
-permissible where the required operation and presentation are preserved.
+**Acceptance criterion** — Content and controls remain usable under the applicable
+conditions. A change in placement, scroll range or pixel coordinates is permissible
+where the required operation and presentation are preserved.
 
 ### A.8 Completion order and disposal
 
-**Clauses 5.4, 6.3 and 11.1 to 11.5.**
+**Applicable provisions** — [5.4](#54-status-and-feedback),
+[6.3](#63-event-delivery-and-re-entry) and [11.1](#111-authority-to-publish) to
+[11.5](#115-failure-reporting).
+
+**Acceptance criteria** — See the required observations in [Table A.4](#table-a-4).
 
 Use a provider whose start, completion and cancellation can be controlled
 individually. Count provider calls, returned handles, cancellation requests,
 published status changes and live resources. Keep the native completion
 boundary separate from any imperative status update.
+
+<a name="table-a-4"></a>
+
+*Table A.4 — Verification of completion order, cancellation and disposal*
 
 | Sequence | Required observation |
 | --- | --- |
@@ -1778,7 +2609,10 @@ and correct resource release shall be evaluated independently.
 
 ### A.9 Delivery, context and localisation
 
-**Clauses 5.2, 6.5, 8.6 and 12.1 to 12.3.**
+**Applicable provisions** — [5.2](#52-names-and-descriptions),
+[6.5](#65-replacement-during-interaction), [8.6](#86-placement-and-reachability) and
+[12.1](#121-initial-rendering-and-activation) to
+[12.3](#123-language-direction-and-alternate-renderers).
 
 Capture server output before activation, perform a supported pre-activation
 edit and activate the client with the same data. Inspect the resulting
@@ -1791,13 +2625,14 @@ then `[A]`, then `[A, B]` again. Introduce unrelated configurations between
 visits. Compare effective values with a fresh calculation for each list.
 Run the same operations through a supported custom renderer.
 
-Acceptance requires the declared precedence, context, language and authority
-to survive each transition. A cache hit is not required. An incorrect result
-returned by a cache is a failure.
+**Acceptance criterion** — The declared precedence, context, language and authority
+survive each transition. A cache hit is not required. An incorrect result returned by a
+cache is a failure.
 
 ### A.10 Collection processing
 
-**Clauses 6.4, 7.2 and 12.4.**
+**Applicable provisions** — [6.4](#64-identity-of-items-and-representations),
+[7.2](#72-concealment-and-removal) and [12.4](#124-collections-and-repeated-evaluation).
 
 Use a collection containing nested branches, repeated labels and distinguishable
 keys. Filter, reorder, expand and collapse it. Retain one selection throughout
@@ -1809,13 +2644,14 @@ predicate count, matching distribution, pagination and whether the run includes
 rendering. Use identical data in both implementations. Report repeated predicate
 calls separately from an incorrect visible result.
 
-Acceptance requires the intended records, actions and relationships to remain
-identifiable. The benchmark in B.6 illustrates one data set. Its call count
-is not a universal bound for other filtering algorithms.
+**Acceptance criterion** — The intended records, actions and relationships remain
+identifiable. The benchmark in [B.6](#b6-evaluation-of-a-filtered-tree) illustrates one
+data set. Its call count is not a universal bound for other filtering algorithms.
 
-## Annex B Technical evidence
+<a name="annex-b-technical-evidence"></a>
+<a name="annex-b"></a>
 
-**Informative annex**
+## Annex B (informative) — Technical evidence
 
 ### B.1 Provenance and interpretation
 
@@ -1825,7 +2661,11 @@ configuration used for this examination matched that revision. The
 [comparison baseline][upstream] for that release was Ant Design React 6.7.4.
 Earlier observations retain their original product versions.
 
-Three kinds of evidence are distinguished below.
+[Table B.1](#table-b-1) distinguishes three kinds of evidence.
+
+<a name="table-b-1"></a>
+
+*Table B.1 — Types of evidence and limits on their use*
 
 | Evidence | Permitted use in this annex |
 | --- | --- |
@@ -1841,13 +2681,16 @@ do not constitute counts of distinct defects or normative requirements.
 
 ### B.2 Collapsed comboboxes
 
-**Provisions examined.** 2.3, 5.3 and 8.2. Procedure A.4.
+**Provisions examined.** [2.3](#23-conflicts-and-omissions),
+[5.3](#53-relationships-and-changing-state) and [8.2](#82-explicit-comboboxes).
+Procedure [A.4](#a4-surfaces-and-dismissal).
 
 **Question.** The [ARIA 1.2 combobox definition][aria-combo] lists
 `aria-controls` and `aria-expanded` as required properties. The
 [APG combobox pattern][apg-combo] permits setting the controls reference
 only while the popup is visible. These texts have different standing.
-Subclause 8.2 selects the continuous relationship for an explicit combobox
+[Subclause 8.2](#82-explicit-comboboxes) selects the continuous relationship for an
+explicit combobox
 without an equivalent native relationship. The distinction matters before
 the first popup has been constructed.
 
@@ -1874,19 +2717,23 @@ All three fields were text inputs with an explicit combobox role and no
 native `list` attribute. The expansion sequence was false, true, false.
 The following observations were identical in both themes and both runs.
 
+<a name="table-b-2"></a>
+
+*Table B.2 — Popup references before opening, while open and after dismissal*
+
 | Field | Before opening | Open | After Escape |
 | --- | --- | --- | --- |
 | Select, `Team` | Attribute absent | One visible listbox | Attribute absent |
 | TreeSelect, `Folder` | Attribute absent | One visible tree | Attribute absent |
 | DatePicker, `Invoice date` | Attribute absent | One visible dialog | One retained hidden dialog |
 
-In this table, “attribute” means `aria-controls`. A missing attribute provides
+In [Table B.2](#table-b-2), “attribute” means `aria-controls`. A missing attribute provides
 no evidence of a dangling identifier. A retained hidden target still exists.
 All six first openings per run produced a unique visible target of the
 expected role.
 
 **Finding.** Each initial state fails the additional continuous-reference
-test in 8.2. Select and TreeSelect also fail that test after dismissal.
+test in [8.2.1](#clause-8-2-1). Select and TreeSelect also fail that test after dismissal.
 The DatePicker reference survived dismissal. The [existing relationship
 tests][relationships] check the validity of a reference if present before
 opening and require it when expanded for the fields they cover. Those
@@ -1902,7 +2749,10 @@ relationship to the operative popup.
 
 ### B.3 Panel retention and intermediate resizing
 
-**Provisions examined.** 7.2 and 7.6. Procedures A.3 and A.7.
+**Provisions examined.** [7.2](#72-concealment-and-removal) and
+[7.6](#76-resizing-and-movement). Procedures
+[A.3](#a3-traversal-and-composite-operation) and
+[A.7](#a7-presentation-scrolling-and-hit-testing).
 
 The [Splitter contract][splitter-doc] distinguishes destruction from retention.
 The [browser cases][splitter-test] verify that a retained collapsed panel is
@@ -1911,10 +2761,15 @@ and that focus outside the collapsed region is preserved. A retained draft
 can therefore survive concealment without remaining in the traversal order.
 
 **Direct observation, 16 December 2026.** Two fresh runs used the browser,
-viewport, scale, locale and time zone in B.2, with the fixture clock fixed at
+viewport, scale, locale and time zone in [B.2](#b2-collapsed-comboboxes), with the
+fixture clock fixed at
 `2026-01-01T12:00:00Z`. The [default splitter fixture][splitter-fixture] was
 opened at `/?fixture=splitter`. The two initial panel bases were 300 and
 300 CSS pixels.
+
+<a name="table-b-3"></a>
+
+*Table B.3 — Keyboard traversal and pointer adjustment of the panel separator*
 
 | Operation | Observation in both runs |
 | --- | --- |
@@ -1924,7 +2779,7 @@ opened at `/?fixture=splitter`. The two initial panel bases were 300 and
 
 The [separator implementation][splitter-code] and published contract provide
 collapse buttons but no keyboard control for intermediate resizing. The
-specified intermediate adjustment therefore fails 7.6 for the standalone
+specified intermediate adjustment therefore fails [7.6.1](#clause-7-6-1) for the standalone
 fixture. An integrating application may supply an equivalent size editor.
 An assessment of that integration would require a separate test. The result
 does not establish whether every possible single-pointer alternative has
@@ -1932,13 +2787,20 @@ been provided by an application.
 
 ### B.4 Geometry, scrolling and action ownership
 
-**Provisions examined.** 8.6, 9.3 and 10.3 to 10.6. Procedure A.7.
+**Provisions examined.** [8.6](#86-placement-and-reachability),
+[9.3](#93-clear-and-auxiliary-actions) and [10.3](#103-focus-and-viewport-exposure) to
+[10.6](#106-changes-in-geometry). Procedure
+[A.7](#a7-presentation-scrolling-and-hit-testing).
 
 **Colour palette.** The [independent React 6.6.8 observation][palette-data]
 records an unmodified distribution under Chromium 157.0.8103.78. In the
 [Svelte regression][palette-test], the evaluator opens the palette, scrolls
 to the lower group, expands it and selects the swatch producing `#fa8c16`.
 A separate path visits the presets by keyboard.
+
+<a name="table-b-4"></a>
+
+*Table B.4 — Document scroll range after opening the colour palette*
 
 | Viewport | Initial document | Recorded vertical scroll range after first opening |
 | --- | --- | ---: |
@@ -1975,8 +2837,15 @@ WCAG 2.5.8.
 
 ### B.5 Drafts, identity and calendar context
 
-**Provisions examined.** 6.2 to 6.5 and 9.1 to 9.5. Procedures A.2, A.5
-and A.6.
+**Provisions examined.** [6.2](#62-draft-preview-and-commitment) to
+[6.5](#65-replacement-during-interaction) and [9.1](#91-separation-of-representations)
+to [9.5](#95-calendar-and-clock-boundaries). Procedures
+[A.2](#a2-state-transitions-and-identity), [A.5](#a5-editing-and-validation) and
+[A.6](#a6-temporal-and-numeric-boundaries).
+
+<a name="table-b-5"></a>
+
+*Table B.5 — Observations on drafts, identity and calendar context*
 
 | Case | Observation and design decision |
 | --- | --- |
@@ -1994,15 +2863,18 @@ case is necessary to detect accidental acceptance of a missing local time.
 
 ### B.6 Evaluation of a filtered tree
 
-**Provisions examined.** 12.4 and 13.5. Procedure A.10.
+**Provisions examined.** [12.4](#124-collections-and-repeated-evaluation) and
+[13.5](#135-change-control). Procedure [A.10](#a10-collection-processing).
 
 The [server rendering experiment][table-test] constructs a full binary tree
 with one root and six subsequent levels. Every record matches four active
 filters. Each filter has one selected value. Pagination is disabled and the
 tree is collapsed. The expected visible key sequence contains only the root.
 
+<a name="figure-21"></a>
+
 <details open>
-<summary>Figure 21. Predicate calls for a collapsed binary tree</summary>
+<summary>Figure 21 — Predicate calls for a collapsed binary tree</summary>
 
 ```text
   Level                 0    1    2    3    4    5    6
@@ -2018,7 +2890,11 @@ tree is collapsed. The expected visible key sequence contains only the root.
 Seven levels contain 1, 2, 4, 8, 16, 32 and 64 records respectively.
 Four passes over all 127 records produce 508 predicate calls even though
 only the root is visible. Counting output rows alone does not measure the
-work performed. See [12.4](#124-collections-and-repeated-evaluation).
+work performed. See [12.4.4](#clause-12-4-4), [12.4.5](#clause-12-4-5) and [12.4.6](#clause-12-4-6).
+
+<a name="table-b-6"></a>
+
+*Table B.6 — Predicate calls when filtering a collapsed tree of 127 records*
 
 | Product in the [comparison record][upgrade] | Predicate calls |
 | --- | ---: |
@@ -2034,8 +2910,12 @@ They do not establish a current defect in later React releases.
 
 ### B.7 Operations, derived data and delivery
 
-**Provisions examined.** 6.3, 11.1 to 11.5 and 12.1 to 12.3. Procedures
-A.8 and A.9.
+**Provisions examined.** [6.3](#63-event-delivery-and-re-entry),
+[11.1](#111-authority-to-publish) to [11.5](#115-failure-reporting) and
+[12.1](#121-initial-rendering-and-activation) to
+[12.3](#123-language-direction-and-alternate-renderers). Procedures
+[A.8](#a8-completion-order-and-disposal) and
+[A.9](#a9-delivery-context-and-localisation).
 
 The [Upload controller cases][upload-test] distinguish a provider returning
 a handle after disposal from a provider which already completed before
@@ -2069,6 +2949,10 @@ components in light and dark themes. It records 48 scans using axe-core
 4.14.1 and Chromium 159. Counts refer to pairs of nodes and rules. Several
 pairs can arise from one cause.
 
+<a name="table-b-7"></a>
+
+*Table B.7 — Automated accessibility findings by release*
+
 | Release | Reported violation instances | Inconclusive instances |
 | --- | ---: | ---: |
 | 0.2.6 | 191 | 82 |
@@ -2083,18 +2967,26 @@ establish that 32 failures exist or that every contrast case has been resolved.
 The [keyboard cases][keyboard-test] examine segmented entry, rating previews,
 modal tour steps and list transfer at a width of 320 CSS pixels. The transfer
 case changes line height, letter spacing and word spacing. It does not
-establish coverage of every text adjustment under 10.2. The audit records no
+establish coverage of every text adjustment under
+[10.2](#102-text-adjustment-and-reflow). The audit records no
 assistive technology sessions or complete application workflows. Those
 determinations remain outside the reported evidence.
 
 ### B.9 Reproduction record for this draft
 
-Targeted regression runs on 16 December 2026 used the source revision in B.1,
+Targeted regression runs on 16 December 2026 used the source revision in
+[B.1](#b1-provenance-and-interpretation),
 Node.js 24.22.3, Svelte 5.60.2, Playwright 1.66.0 and Chromium 159.0.8154.58
 on Linux. The browser suite ran with one worker, browser locale `ru-RU` and
 time zone UTC except where a fixture or case selected another setting. The two sets
-of browser cases are disjoint. The direct examinations in B.2 and B.3 are
+of browser cases are disjoint. The direct examinations in
+[B.2](#b2-collapsed-comboboxes) and [B.3](#b3-panel-retention-and-intermediate-resizing)
+are
 excluded from the counts.
+
+<a name="table-b-8"></a>
+
+*Table B.8 — Regression test selections and results for this draft*
 
 | Selection | Cases passed | Evidence covered |
 | --- | ---: | --- |
@@ -2141,9 +3033,10 @@ npm run cli -- test browser -- --workers=1 --forbid-only \
 A passing regression records the result of the named assertions. The draft
 contains additional requirements for which these tests supply no determination.
 
-## Annex C Application of the assessment model
+<a name="annex-c-application-of-the-assessment-model"></a>
+<a name="annex-c"></a>
 
-**Informative annex**
+## Annex C (informative) — Application of the assessment model
 
 ### C.1 Example of a limited determination
 
@@ -2151,14 +3044,18 @@ The following record concerns one relationship during three states of one
 control. It illustrates how the same implementation can satisfy a test for
 an open surface and fail a provision covering the complete relationship.
 
+<a name="table-c-1"></a>
+
+*Table C.1 — Assessment of the DatePicker popup relationship*
+
 | Record field | Entry |
 | --- | --- |
 | Document | WUIS 001, Working Draft 0.1 |
 | Subject | @woodger/antd 0.2.7, DatePicker, `Invoice date` in the editors fixture |
 | Boundary | Explicit combobox and its dialog, from initial rendering through first dismissal |
-| Reference | ARIA 1.2, combobox role and required properties. APG combobox guidance considered under 2.3. |
-| Supplementary obligation | 8.2, continuity of the popup relationship |
-| Method and evidence | A.4, observations in B.2, 16 December 2026, both themes, two runs |
+| Reference | ARIA 1.2, combobox role and required properties. APG combobox guidance considered under [2.3](#23-conflicts-and-omissions). |
+| Supplementary obligation | [8.2.1](#clause-8-2-1), continuity of the popup relationship |
+| Method and evidence | [A.4](#a4-surfaces-and-dismissal), observations in [B.2](#b2-collapsed-comboboxes), 16 December 2026, both themes, two runs |
 | Initial state | Collapsed. No native list relationship and no `aria-controls` attribute. |
 | Expanded state | The reference resolves to exactly one visible dialog. |
 | Dismissed state | The same reference resolves to one hidden dialog. |
@@ -2176,8 +3073,10 @@ established WCAG failure.
 The following fields may be used for each observation. A report may refer
 to a common environment record rather than duplicating that information.
 
+<a name="figure-22"></a>
+
 <details open>
-<summary>Figure 22. Record of an individual observation</summary>
+<summary>Figure 22 — Record of an individual observation</summary>
 
 ```text
   ASSESSMENT RECORD
@@ -2215,52 +3114,61 @@ It records applicability, exceptions, initial state, stimulus, observation
 boundary, expected and actual results, evidence, limitations and follow-up.
 External and supplementary determinations are separate. N/A denotes Not
 applicable and Open denotes Unresolved. Each external provision receives
-its own entry. See [13.4](#134-assessment-statement).
+its own entry. See [13.4.1](#clause-13-4-1).
 
 ### C.3 Review of a proposed departure
 
 A proposal for different behaviour may be prepared using the following
 sequence. The example concerns a horizontal navigation strip.
 
+<a name="table-c-2"></a>
+
+*Table C.2 — Review of passive scrolling in a horizontal navigation strip*
+
 | Item | Example entry |
 | --- | --- |
 | User objective | Read the current section while its link becomes active in an off-screen navigation strip. |
 | Reproduction | Set the document and parent offsets, change the observed section and record all scroll containers. |
-| Governing text | The focus and reflow criteria apply where their conditions arise. The additional restriction on passive scrolling is in 10.4. |
+| Governing text | The focus and reflow criteria apply where their conditions arise. The additional restriction on passive scrolling is in [10.4](#104-authority-to-scroll). |
 | Permitted mechanisms | Adjust the strip's own scroll position or leave the active link visible without moving the strip. |
 | Rejected outcome | The document moves solely to expose the off-screen strip. |
 | Counterexample | An explicit request to navigate to a section may intentionally move the document. |
-| Evidence | B.4 and the linked browser cases in both writing directions. |
+| Evidence | [B.4](#b4-geometry-scrolling-and-action-ownership) and the linked browser cases in both writing directions. |
 | Residual work | Verify the same distinction under zoom and with additional nested scrolling regions. |
 
 ### C.4 Boundaries of selected provisions
 
-The following table identifies the question governed by each source and the
+[Table C.3](#table-c-3) identifies the question governed by each source and the
 additional determination proposed here. It is a guide to interpretation.
 The external criteria retain their complete wording, conditions and exceptions.
 
+<a name="table-c-3"></a>
+
+*Table C.3 — External criteria, supplementary provisions and verification procedures*
+
 | External reference | Subject of the external determination | Additional determination under this draft | Procedure |
 | --- | --- | --- | --- |
-| [WCAG 2.5.3][sc-label] | Inclusion of visible label text in the accessible name | Under 5.2, examine repeated controls in context, including the position of a separately exposed code cell under 7.5. | A.1, A.3 |
-| [WCAG 4.1.2][sc-value] | Programmatic name, role, value and observable changes | Under 6.2 and 7.4, verify that a rating preview does not change the committed selection. | A.2, A.3 |
-| [WCAG 4.1.3][sc-status] | Availability of status messages through accessibility semantics | Under 11.1, verify that a superseded result cannot publish a misleading message. | A.8 |
-| [WCAG 2.1.1][sc-keys] | Availability of functionality through a keyboard interface | Under 7.6, reproduce an intermediate position attainable with the pointer, allowing for the declared adjustment precision. | A.3 |
-| [WCAG 2.1.2][sc-trap] | Ability to leave a component using the keyboard | Under 7.5, verify forward and reverse passage through a segmented editor with incomplete input. | A.3 |
-| [ARIA 1.2 combobox][aria-combo] | Required properties and role of the controlled popup | Under 8.2, test the reference before first opening, while open and after dismissal. Resolve the difference in interpretation described in B.2. | A.4 |
-| [WCAG 3.3.1][sc-error] | Identification and description of automatically detected input errors | Under 9.1, repeat the observation after dismissal under both preservation and reversion policies. | A.5 |
-| [WCAG 1.4.3][sc-contrast] | Contrast of text and images of text | Under 10.1 and 12.2, repeat the measurement on the actual popup surface after a change of theme or host. | A.7, A.9 |
-| [WCAG 1.4.10][sc-reflow] | Availability of information and operation under reflow | Under 8.6, reach and activate the last action on a page that initially has no scroll range. | A.4, A.7 |
-| [WCAG 2.4.11][sc-focus] | Protection against complete obstruction of keyboard focus by author-created content | Under 10.3, examine full exposure of the target and its focus indication where both fit. | A.7 |
-| [WCAG 2.5.7][sc-drag] | Single-pointer operation without dragging where required | Under 7.6, compare the reachable adjustments with the dragging operation. Assess the keyboard route separately. | A.3, A.7 |
-| [WCAG 2.5.8][target] | Operative target size and applicable exceptions | Under 10.5, determine which action receives a hit in the space shared by a suffix and a clear control. | A.7 |
+| [WCAG 2.5.3][sc-label] | Inclusion of visible label text in the accessible name | Under [5.2](#52-names-and-descriptions), examine repeated controls in context, including the position of a separately exposed code cell under [7.5](#75-segmented-text-entry). | [A.1](#a1-names-state-and-actions), [A.3](#a3-traversal-and-composite-operation) |
+| [WCAG 4.1.2][sc-value] | Programmatic name, role, value and observable changes | Under [6.2](#62-draft-preview-and-commitment) and [7.4](#74-ratings-and-bounded-values), verify that a rating preview does not change the committed selection. | [A.2](#a2-state-transitions-and-identity), [A.3](#a3-traversal-and-composite-operation) |
+| [WCAG 4.1.3][sc-status] | Availability of status messages through accessibility semantics | Under [11.1](#111-authority-to-publish), verify that a superseded result cannot publish a misleading message. | [A.8](#a8-completion-order-and-disposal) |
+| [WCAG 2.1.1][sc-keys] | Availability of functionality through a keyboard interface | Under [7.6](#76-resizing-and-movement), reproduce an intermediate position attainable with the pointer, allowing for the declared adjustment precision. | [A.3](#a3-traversal-and-composite-operation) |
+| [WCAG 2.1.2][sc-trap] | Ability to leave a component using the keyboard | Under [7.5](#75-segmented-text-entry), verify forward and reverse passage through a segmented editor with incomplete input. | [A.3](#a3-traversal-and-composite-operation) |
+| [ARIA 1.2 combobox][aria-combo] | Required properties and role of the controlled popup | Under [8.2](#82-explicit-comboboxes), test the reference before first opening, while open and after dismissal. Resolve the difference in interpretation described in [B.2](#b2-collapsed-comboboxes). | [A.4](#a4-surfaces-and-dismissal) |
+| [WCAG 3.3.1][sc-error] | Identification and description of automatically detected input errors | Under [9.1](#91-separation-of-representations), repeat the observation after dismissal under both preservation and reversion policies. | [A.5](#a5-editing-and-validation) |
+| [WCAG 1.4.3][sc-contrast] | Contrast of text and images of text | Under [10.1](#101-contrast-in-the-rendered-context) and [12.2](#122-configuration-and-context), repeat the measurement on the actual popup surface after a change of theme or host. | [A.7](#a7-presentation-scrolling-and-hit-testing), [A.9](#a9-delivery-context-and-localisation) |
+| [WCAG 1.4.10][sc-reflow] | Availability of information and operation under reflow | Under [8.6](#86-placement-and-reachability), reach and activate the last action on a page that initially has no scroll range. | [A.4](#a4-surfaces-and-dismissal), [A.7](#a7-presentation-scrolling-and-hit-testing) |
+| [WCAG 2.4.11][sc-focus] | Protection against complete obstruction of keyboard focus by author-created content | Under [10.3](#103-focus-and-viewport-exposure), examine full exposure of the target and its focus indication where both fit. | [A.7](#a7-presentation-scrolling-and-hit-testing) |
+| [WCAG 2.5.7][sc-drag] | Single-pointer operation without dragging where required | Under [7.6](#76-resizing-and-movement), compare the reachable adjustments with the dragging operation. Assess the keyboard route separately. | [A.3](#a3-traversal-and-composite-operation), [A.7](#a7-presentation-scrolling-and-hit-testing) |
+| [WCAG 2.5.8][target] | Operative target size and applicable exceptions | Under [10.5](#105-pointer-targets-and-clearance), determine which action receives a hit in the space shared by a suffix and a clear control. | [A.7](#a7-presentation-scrolling-and-hit-testing) |
 
 Preservation of a range endpoint's date, separation of typed data keys,
 cache identity and the number of transport cancellations are engineering
 requirements of this draft. They have no direct WCAG acceptance threshold.
 
-## Annex D Related publications
+<a name="annex-d-related-publications"></a>
+<a name="annex-d"></a>
 
-**Informative annex**
+## Annex D (informative) — Related publications
 
 ### D.1 Ergonomics and usability
 
@@ -2269,12 +3177,16 @@ Their inclusion identifies relevant subject matter. No clause of an ISO
 publication is incorporated by implication and no ISO conformity finding
 is made in this draft.
 
+<a name="table-d-1"></a>
+
+*Table D.1 — ISO publications on ergonomics and usability*
+
 | Publication | Application to this document |
 | --- | --- |
 | [ISO 9241-11:2018, Usability][iso11] | Definition of the user task and its context. Effectiveness, efficiency and satisfaction require evidence beyond the component assertions. |
-| [ISO 9241-110:2020, Interaction principles][iso110] | Review of predictability, control, learning and error recovery in clauses 6, 7 and 9. |
-| [ISO 9241-112:2025, Principles for the presentation of information][iso112] | Interpretation of labels, status, instructions and error information in clauses 5 and 9. |
-| [ISO 9241-125:2017, Guidance on visual presentation of information][iso125] | Visual grouping and presentation in clause 10. |
+| [ISO 9241-110:2020, Interaction principles][iso110] | Review of predictability, control, learning and error recovery in clauses [6](#6-state-and-identity), [7](#7-keyboard-interaction) and [9](#9-editing-and-validation). |
+| [ISO 9241-112:2025, Principles for the presentation of information][iso112] | Interpretation of labels, status, instructions and error information in clauses [5](#5-semantics-and-input) and [9](#9-editing-and-validation). |
+| [ISO 9241-125:2017, Guidance on visual presentation of information][iso125] | Visual grouping and presentation in clause [10](#10-presentation-and-geometry). |
 | [ISO 9241-210:2019, Human-centred design for interactive systems][iso210] | Identification of affected users and evaluation of complete tasks during subsequent review. |
 
 ### D.2 Interaction patterns
@@ -2282,6 +3194,10 @@ is made in this draft.
 The [W3C introduction to the APG][apg-status] explains the status of the
 guidance. The following correspondences identify starting points for
 design review. Each implementation still requires the applicable assessment.
+
+<a name="table-d-2"></a>
+
+*Table D.2 — ARIA Authoring Practices Guide patterns and design decisions*
 
 | Subject | Related pattern | Decision requiring examination |
 | --- | --- | --- |
@@ -2300,7 +3216,8 @@ are explanatory ASCII figures. They have no machine-readable IFML semantics.
 
 The [Design Tokens Format Module 2025.10][dtcg] describes an exchange format
 published by the Design Tokens Community Group. It is a community report
-outside the W3C standards track. Clauses 10 and 12 concern the results
+outside the W3C standards track. Clauses [10](#10-presentation-and-geometry) and
+[12](#12-rendering-and-configuration) concern the results
 of applying configuration. They do not require a particular interchange
 format. The [CSS specification index][css] identifies the modules relevant
 to individual presentation mechanisms.
@@ -2339,6 +3256,25 @@ publisher. They describe outstanding work.
 Completion of the originating project's regression suite addresses only part
 of this programme. Independent implementation experience, user evaluation
 and a recorded publication decision remain outstanding.
+
+## Bibliography
+
+The following publications are informative. [Table 2](#table-2) identifies
+the normative references and their applicable editions. [Annex B](#annex-b)
+identifies the software revisions, fixtures and observations used in this draft.
+
+- ISO. *Ergonomics of human-system interaction*. [ISO 9241-11:2018][iso11],
+  [ISO 9241-110:2020][iso110], [ISO 9241-112:2025][iso112],
+  [ISO 9241-125:2017][iso125] and [ISO 9241-210:2019][iso210].
+- W3C. *[ARIA Authoring Practices Guide][apg-status]*. [Patterns][apg].
+- Object Management Group. *[Interaction Flow Modeling Language][ifml]*, version 1.0.
+- Design Tokens Community Group. *[Design Tokens Format Module][dtcg]*, 2025.10.
+- W3C. *[CSS specification index][css]*.
+- Ant Design. *[Design specification][ant]*.
+- Google. *[Material Design 3][material]*.
+- Apple. *[Human Interface Guidelines][apple]*.
+- Microsoft. *[Fluent 2][fluent]*.
+- IBM. *[Carbon Design System][carbon]*.
 
 [html]: https://html.spec.whatwg.org/commit-snapshots/25e12555fc0c5d7156fa37c4f558dec238393625/
 [aria]: https://www.w3.org/TR/2023/REC-wai-aria-1.2-20230606/
