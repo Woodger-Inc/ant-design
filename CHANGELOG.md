@@ -16,6 +16,9 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 - DatePicker now shows the clear button in place of the calendar icon
   without overlapping it or shifting toward the edge of the field.
+- Select, TreeSelect and Cascader replace the arrow with the clear
+  button in place. AutoComplete centers the button vertically. These
+  controls now use the same layout with or without theme variables.
 
 ## [0.2.5]
 

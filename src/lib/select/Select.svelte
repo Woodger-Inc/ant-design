@@ -2725,15 +2725,6 @@
     flex: none;
     color: var(--ant-color-text-quaternary);
   }
-  .clear {
-    display: flex;
-    padding: 0;
-    margin-inline-end: 4px;
-    border: 0;
-    background: none;
-    color: var(--ant-color-text-tertiary);
-    cursor: pointer;
-  }
   .clear:focus-visible {
     outline: 2px solid var(--ant-color-primary);
     outline-offset: 2px;
@@ -2758,14 +2749,6 @@
   }
   .popup[data-ant-select-dropdown][hidden] { display: none; }
   [data-ant-select-source-popup] > [data-ant-select-item] { flex: none; }
-  [data-ant-select-source-theme] .clear {
-    display: inline-block;
-    margin-inline-end: 0;
-    color: var(--ant-color-text-quaternary);
-  }
-  [data-ant-select-source-theme] .clear:hover { color: var(--ant-color-icon); }
-  [data-ant-select-source-theme] .clear:focus-visible { opacity: 1; }
-  [data-ant-select-source-theme]:has(.clear):hover .suffix, [data-ant-select-source-theme]:has(.clear:focus-visible) .suffix { opacity: 0; }
   [data-ant-select-item] {
     width: 100%;
     border: 0;
@@ -2855,9 +2838,6 @@
   [data-ant-select-control][data-ant-select-multiple] [data-ant-select-content] > div[class*="-content-item-prefix"] > [data-ant-select-placeholder] { inset-inline-start: var(--ant-native-select-empty-input-gap); }
   [data-ant-select-control][data-ant-select-multiple] [class*="-prefix"] + [data-ant-select-content] > div[class*="-content-item-prefix"] > [data-ant-select-placeholder] { inset-inline-start: 0; }
   .container[data-ant-select-compact-item] > [data-ant-select-control] { border-radius: inherit; }
-  @media (hover: none) {
-    [data-ant-select-source-theme]:has(.clear) .suffix { opacity: 0; }
-  }
 </style>
 
   {#snippet originMenu()}
@@ -3020,7 +3000,7 @@
         feedback.isFormItemInput && `${prefix}-in-form-item`,
         componentTheme.className && `${prefix}-source-theme`,
         componentTheme.className && canSearch && `${prefix}-show-search`,
-        componentTheme.className && showClear && `${prefix}-allow-clear`,
+        showClear && `${prefix}-allow-clear`,
         componentTheme.className && direction === 'rtl' && `${prefix}-rtl`,
         loading && `${prefix}-loading`,
         multiple ? `${prefix}-multiple` : `${prefix}-single`,
@@ -3216,7 +3196,7 @@
         onblur={handleBlur}
         onfocus={handleFocus}
       />{/if}
-    </div>{/if}{#if resolvedSuffix.visible}<span class={['suffix', `${prefix}-suffix`, loading && `${prefix}-suffix-loading`, semantics.classes.suffix]} style={initialSuffixStyle} {...selectStyleAttributes(semantics.styles.suffix)} {@attach selectStyle(() => semantics.styles.suffix)} {...{ onmousedown: suffixMouseDown }}><RenderContent value={resolvedSuffix.content} />{#if resolvedSuffix.appendFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}</span>{/if}{#if showClear}{@const initialClearStyle = untrack(() => serializeSelectStyle(semantics.styles.clear))}<button type="button" class={['clear', componentTheme.className && `${prefix}-clear`, semantics.classes.clear]} style={initialClearStyle} {...selectStyleAttributes(semantics.styles.clear)} {@attach selectStyle(() => semantics.styles.clear)} aria-label={clearIcon.label} tabindex={clearIcon.tabIndex} onmousedown={handleClearMouseDown} onkeydown={handleClearKeyDown} onclick={handleClearSelection}><RenderContent value={clearIcon.content} /></button>{/if}
+    </div>{/if}{#if resolvedSuffix.visible}<span class={['suffix', `${prefix}-suffix`, loading && `${prefix}-suffix-loading`, semantics.classes.suffix]} style={initialSuffixStyle} {...selectStyleAttributes(semantics.styles.suffix)} {@attach selectStyle(() => semantics.styles.suffix)} {...{ onmousedown: suffixMouseDown }}><RenderContent value={resolvedSuffix.content} />{#if resolvedSuffix.appendFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}</span>{/if}{#if showClear}{@const initialClearStyle = untrack(() => serializeSelectStyle(semantics.styles.clear))}<button type="button" class={['clear', `${prefix}-clear`, semantics.classes.clear]} style={initialClearStyle} {...selectStyleAttributes(semantics.styles.clear)} {@attach selectStyle(() => semantics.styles.clear)} aria-label={clearIcon.label} tabindex={clearIcon.tabIndex} onmousedown={handleClearMouseDown} onkeydown={handleClearKeyDown} onclick={handleClearSelection}><RenderContent value={clearIcon.content} /></button>{/if}
   </div>
   {#if !inputSlot && (name ?? field?.name)}
     {#if multiple}

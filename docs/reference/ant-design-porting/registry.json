@@ -6973,7 +6973,8 @@
         "docs/reference/ant-design-porting/upgrade-6.7.3.md",
         "docs/reference/components/auto-complete.md",
         "tests/browser/fixtures/ant-design-select-icons-6.7.3.json.gz",
-        "tests/browser/select/select-controls.spec.ts"
+        "tests/browser/select/select-controls.spec.ts",
+        "tests/browser/style/clear-controls.spec.ts"
       ],
       "features": [
         {
@@ -8032,7 +8033,8 @@
           "evidence": [
             "docs/reference/components/auto-complete.md",
             "tests/browser/fixtures/ant-design-select-icons-6.7.3.json.gz",
-            "tests/browser/select/select-controls.spec.ts"
+            "tests/browser/select/select-controls.spec.ts",
+            "tests/browser/style/clear-controls.spec.ts"
           ],
           "note": "The suffix prop takes priority over the earlier suffixIcon spelling. Clear supports a tab index, localized labels and disabled state. The 6.7.3 captures distinguish the controls from decorative icons."
         }
@@ -8198,7 +8200,8 @@
         "docs/reference/ant-design-porting/upgrade-6.7.3.md",
         "tests/reference/ant-design-cascader-suffix-icons-6.7.3.json",
         "tests/browser/select/select-controls.spec.ts",
-        "tests/reference/ant-design-cascader-clear-6.7.3.json"
+        "tests/reference/ant-design-cascader-clear-6.7.3.json",
+        "tests/browser/style/clear-controls.spec.ts"
       ],
       "features": [
         {
@@ -9082,7 +9085,8 @@
             "tests/browser/select/select-controls.spec.ts",
             "tests/browser/cascader/cascader.spec.ts",
             "tests/browser/fixtures/CascaderFixtures.svelte",
-            "tests/reference/ant-design-cascader-clear-6.7.3.json"
+            "tests/reference/ant-design-cascader-clear-6.7.3.json",
+            "tests/browser/style/clear-controls.spec.ts"
           ],
           "note": "The suffix prop takes priority over the earlier suffixIcon spelling. Clear supports a tab index, localized labels and disabled state. The 6.7.3 captures distinguish the controls from decorative icons. An empty allowClear object inherits the provider icon or the default in 6.7.3. Eight cases cover omitted, false, zero, null and empty-string overrides."
         },
@@ -16448,7 +16452,8 @@
         "tests/package/select/select-surface-omission.ssr.test.ts",
         "docs/reference/ant-design-porting/upgrade-6.7.3.md",
         "tests/browser/fixtures/ant-design-select-icons-6.7.3.json.gz",
-        "tests/browser/select/select-controls.spec.ts"
+        "tests/browser/select/select-controls.spec.ts",
+        "tests/browser/style/clear-controls.spec.ts"
       ],
       "features": [
         {
@@ -18063,7 +18068,8 @@
           "evidence": [
             "docs/reference/components/select.md",
             "tests/browser/fixtures/ant-design-select-icons-6.7.3.json.gz",
-            "tests/browser/select/select-controls.spec.ts"
+            "tests/browser/select/select-controls.spec.ts",
+            "tests/browser/style/clear-controls.spec.ts"
           ],
           "note": "The suffix prop takes priority over the earlier suffixIcon spelling. Clear supports a tab index, localized labels and disabled state. The 6.7.3 captures distinguish the controls from decorative icons."
         },
@@ -21109,7 +21115,8 @@
         "docs/reference/ant-design-porting/upgrade-6.7.3.md",
         "tests/reference/ant-design-tree-select-6.7.3.json",
         "tests/browser/select/select-controls.spec.ts",
-        "docs/reference/ant-design-porting/upgrade-6.7.4.md"
+        "docs/reference/ant-design-porting/upgrade-6.7.4.md",
+        "tests/browser/style/clear-controls.spec.ts"
       ],
       "features": [
         {
@@ -22698,7 +22705,8 @@
           "evidence": [
             "docs/reference/components/tree-select.md",
             "tests/reference/ant-design-tree-select-6.7.3.json",
-            "tests/browser/select/select-controls.spec.ts"
+            "tests/browser/select/select-controls.spec.ts",
+            "tests/browser/style/clear-controls.spec.ts"
           ],
           "note": "The suffix prop takes priority over the earlier suffixIcon spelling. Clear supports a tab index, localized labels and disabled state. The 6.7.3 captures distinguish the controls from decorative icons."
         }

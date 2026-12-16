@@ -1,0 +1,74 @@
+import type { Locator } from '@playwright/test';
+import { expect, test } from '../test';
+
+/** Measures the center of the icon even when its opacity has transitioned to zero. */
+async function center(target: Locator) {
+  const box = await target.boundingBox();
+  if (!box) {
+    throw new Error('Missing control geometry');
+  }
+
+  return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+}
+
+const heights = { small: '24px', medium: '32px', large: '40px' };
+
+for (const [size, height] of Object.entries(heights)) {
+  for (const direction of ['ltr', 'rtl']) {
+    test(`Clear replaces the arrow in place at ${size} size in ${direction}`, async ({ page }) => {
+      await page.goto('/?fixture=clear-controls');
+      await page.getByLabel('Field size').selectOption(size);
+      await page.getByLabel('Right to left').setChecked(direction === 'rtl');
+      await expect(page.locator('#choice .ant-select')).toHaveCSS('height', height);
+
+      for (const id of ['choice', 'tags', 'tree', 'tree-label', 'path', 'completion']) {
+        await test.step(id, async () => {
+          const field = page.locator(`#${id} .ant-select`);
+          const clear = field.locator('button.clear');
+          const arrow = field.locator('.ant-select-suffix svg');
+          const hasArrow = id !== 'completion';
+
+          await page.mouse.move(0, 0);
+          await expect(clear).toHaveCSS('opacity', '0');
+          const expected = await center(hasArrow ? arrow : field);
+
+          await field.hover();
+          await expect(clear).toHaveCSS('opacity', '1');
+          const icon = await center(clear.locator('svg'));
+          expect(icon.y).toBe(expected.y);
+          if (hasArrow) {
+            expect(icon.x).toBe(expected.x);
+            await expect(field.locator('.ant-select-suffix')).toHaveCSS('opacity', '0');
+          }
+
+          await page.mouse.click(icon.x, icon.y);
+          await expect(clear).toHaveCount(0);
+          if (hasArrow) {
+            await expect(field.locator('.ant-select-suffix')).toHaveCSS('opacity', '1');
+          }
+          else {
+            await expect(field.getByRole('combobox')).toHaveValue('');
+          }
+        });
+      }
+    });
+  }
+}
+
+test('TreeSelect keeps the same clear target across theme changes', async ({ page }) => {
+  await page.goto('/?fixture=clear-controls');
+  const field = page.locator('#tree-label .ant-select');
+  const clear = field.getByRole('button', { name: 'Reset tree' });
+
+  for (const enabled of [true, false]) {
+    await page.getByLabel('Theme variables').setChecked(enabled);
+    await clear.focus();
+
+    await expect(clear).toHaveCSS('opacity', '1');
+    await expect(field.locator('.ant-select-suffix')).toHaveCSS('opacity', '0');
+    expect(await center(clear)).toEqual(await center(field.locator('.ant-select-suffix svg')));
+  }
+
+  await clear.press('Enter');
+  await expect(clear).toHaveCount(0);
+});

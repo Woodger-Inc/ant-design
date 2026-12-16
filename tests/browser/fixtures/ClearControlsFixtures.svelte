@@ -1,0 +1,31 @@
+<script lang="ts">
+  import {
+    AutoComplete, Cascader, ConfigProvider, Select, TreeSelect, type ComponentSize
+  } from '@woodger/antd';
+
+  const options = [{ value: 'a', label: 'Alpha' }];
+  const treeData = [{ value: 'a', title: 'Alpha' }];
+  let size = $state<ComponentSize>('medium');
+  let variables = $state(false);
+</script>
+
+<section id="clear-controls-fixture">
+  <label>Field size
+    <select bind:value={size}>
+      <option value="small">Small</option>
+      <option value="medium">Default</option>
+      <option value="large">Large</option>
+    </select>
+  </label>
+  <label><input type="checkbox" bind:checked={variables} /> Theme variables</label>
+  <ConfigProvider componentSize={size} theme={variables ? { cssVar: {} } : undefined}>
+    <div id="choice"><Select {options} defaultValue="a" allowClear /></div>
+    <div id="tags"><Select {options} mode="multiple" defaultValue={['a']} allowClear /></div>
+    <div id="tree"><TreeSelect {treeData} defaultValue="a" allowClear /></div>
+    <div id="tree-label">
+      <TreeSelect {treeData} defaultValue="a" allowClear={{ label: 'Reset tree' }} />
+    </div>
+    <div id="path"><Cascader {options} defaultValue={['a']} allowClear /></div>
+    <div id="completion"><AutoComplete {options} defaultValue="Alpha" allowClear /></div>
+  </ConfigProvider>
+</section>

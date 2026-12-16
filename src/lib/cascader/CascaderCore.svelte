@@ -1798,17 +1798,12 @@
   /* The wrappers preserve their DOM nodes across theme changes. The upstream overflow layout measures each tag separately. */
   .overflow-item { display:contents; }
   [data-ant-path-choice-source-theme][data-ant-path-choice-multiple] .overflow-item { display:block; }
-  [data-ant-path-choice-selection-item-remove],.clear {
+  [data-ant-path-choice-selection-item-remove] {
     padding:0;
     border:0;
     background:transparent;
     cursor:pointer;
     flex:none;
-  }
-  .clear {
-    margin-inline-end:4px;
-    color:var(--ant-color-text-tertiary);
-    display:flex;
   }
   .suffix {
     display:flex;
@@ -1820,13 +1815,6 @@
     display:block;
     pointer-events:auto;
   }
-  [data-ant-path-choice-source-theme] .clear {
-    margin-inline-end:0;
-    display:inline-block;
-    color:var(--ant-color-text-quaternary);
-  }
-  [data-ant-path-choice-source-theme] .clear:hover { color:var(--ant-color-icon); }
-  [data-ant-path-choice-source-theme]:has(.clear):hover .suffix,[data-ant-path-choice-source-theme]:has(.clear:focus-visible) .suffix { opacity:0; }
   .prefix {
     display:flex;
     flex:none;
@@ -1835,7 +1823,6 @@
   [data-ant-path-choice-selection-item-disabled] { color:var(--ant-select-multiple-item-color-disabled); }
   [data-ant-path-choice-source-theme] [data-ant-path-choice-selection-item-disabled] { color:inherit; }
   [data-ant-path-choice-selection-item-remove]:focus-visible,.clear:focus-visible { outline:2px solid var(--ant-color-primary); }
-  .clear:focus-visible { opacity:1; }
   .measure-tag {
     position:absolute;
     inset-block-start:0;
@@ -1866,9 +1853,6 @@
   /* Upstream keeps the line box around the expand or loading icon, including its height. */
   [data-ant-path-choice-source-theme] :global([data-ant-cascader-expand-icon]),[data-ant-path-choice-source-theme] :global([data-ant-cascader-loading-icon]) { display:block; }
   .custom-trigger { width:auto; }
-  @media (hover:none) {
-    [data-ant-path-choice-source-theme]:has(.clear) .suffix { opacity:0; }
-  }
 </style>
 
 {#snippet clearGlyph()}<Icon name="close-circle-filled" iconName="close-circle" />{/snippet}
