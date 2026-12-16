@@ -583,8 +583,11 @@ function timeRows(point: NativePoint | SourcePoint, prefix: string, native: bool
         else {
           value = attr(cell, 'data-picker-time-value');
           assert(value !== null && /^\d+$/.test(value));
-          assert.equal(attr(button, 'aria-label'), Number(value).toLocaleString('en-US', {
-            style: 'unit', unit: type, unitDisplay: 'long'
+          // The displayed hour may be on a 12-hour clock. The rows below also compare
+          // the visible text and the underlying 24-hour value to the original independently.
+          assert(button.text && /^\d+$/.test(button.text));
+          assert.equal(attr(button, 'aria-label'), Number(button.text).toLocaleString('en-US', {
+            style: 'unit', unit: type, unitDisplay: 'long', minimumIntegerDigits: button.text.length
           }));
         }
       }

@@ -676,6 +676,13 @@
     width: 2ch;
     flex: 1 0 auto;
   }
+  .input-number-auto-width .input-number-input {
+    min-width: 24px;
+  }
+  .input-number-suffix.clearable > button {
+    min-inline-size: 24px;
+    min-block-size: 24px;
+  }
   .input-number-affixed .input-number-prefix,
   .input-number-affixed .input-number-suffix {
     flex-shrink: 1;
@@ -693,11 +700,11 @@
     margin-inline-end: var(--ant-input-number-handle-width);
   }
   .input-number-affixed .input-number-suffix.clearable {
-    min-width: var(--ant-font-size-icon);
+    min-width: max(24px, var(--ant-font-size-icon));
   }
   .input-number-affixed .input-number-suffix.clearable.with-content {
     /* The clear icon has a leading margin when followed by an affix or feedback. */
-    min-width: calc(var(--ant-font-size-icon) + var(--ant-padding-xxs));
+    min-width: calc(max(24px, var(--ant-font-size-icon)) + var(--ant-padding-xxs));
   }
   @media (prefers-reduced-motion: reduce) {
     .input-number-root, .input-number-input, .input-number-actions { transition: none; }

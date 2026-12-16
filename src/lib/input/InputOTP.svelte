@@ -97,6 +97,11 @@
     return ((formatter ? formatter(initial) : initial) || '').split('');
   });
   let cells = $state.raw<string[]>(initialCells);
+  // Later cells redirect focus to the first gap. Skip them during sequential navigation.
+  const firstGap = $derived.by(() => {
+    const gap = cells.findIndex(cell => !cell);
+    return gap < 0 ? cells.length : gap;
+  });
   let elements = $state<(HTMLInputElement | undefined)[]>([]);
   let alive = true;
   let eventSettings = untrack(readEventSettings);
@@ -200,11 +205,8 @@
     index: number
   ) {
     const notify = eventSettings.onFocus;
-    for (let previous = 0; previous < index; previous++) {
-      if (!cells[previous]) {
-        elements[previous]?.focus();
-        break;
-      }
+    if (index > firstGap) {
+      elements[firstGap]?.focus();
     }
 
     notify?.(event);
@@ -278,6 +280,7 @@
     <InputOTPCell
       {index}
       otpPrefix={componentPrefix}
+      tabindex={index > firstGap ? -1 : undefined}
       value={cells[index] || ''}
       bind:inputElement={elements[index]}
       size={resolvedSize}

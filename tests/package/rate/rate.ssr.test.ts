@@ -47,7 +47,9 @@ describe('Rate SSR', () => {
 
       expect(half.match(/ant-rate-star-full/g)).toHaveLength(2);
       expect(half.match(/ant-rate-star-half/g)).toHaveLength(1);
-      expect(half.match(/aria-checked="true"/g)).toHaveLength(3);
+      expect(half.match(/aria-checked="true"/g)).toHaveLength(1);
+      expect(half).toMatch(/aria-describedby="[^"]+-value"/);
+      expect(half).toMatch(/<span id="[^"]+-value" hidden="">2\.5<\/span>/);
       expect(half.match(/\sdisabled(?:[\s=>])/g)).toHaveLength(5);
       expect(half).toContain('ant-rate-large');
       expect(render(Rate, { props: { value: 2.5 } }).body).not.toContain('ant-rate-star-half');

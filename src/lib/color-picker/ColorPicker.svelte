@@ -138,6 +138,14 @@
   const enterDelay = $derived(config.popover?.mouseEnterDelay ?? 0.1);
   const leaveDelay = $derived(config.popover?.mouseLeaveDelay ?? 0.1);
   let locale = $derived({ ...colorPickerRuRU, ...config.locale.colorPicker });
+  const triggerLabel = $derived.by(() => {
+    if (props.showText !== true) return locale.picker;
+
+    const value = color.cleared ? locale.transparent : color.isGradient()
+      ? color.getColors().map(stop => `${stop.color.toRgbString()} ${stop.percent}%`).join(' ')
+      : getColorText(color, format);
+    return `${locale.picker} ${value}`;
+  });
   let mergedProps = $derived({ ...props, trigger: props.trigger ?? 'click',
     allowClear: props.allowClear ?? false, autoAdjustOverflow: props.autoAdjustOverflow ?? true,
     disabledAlpha: props.disabledAlpha ?? false,
@@ -652,7 +660,7 @@
     <button {...attributes} type="button" disabled={disabled} id={props.id ?? field?.id}
       data-ant-color-picker-prefix={prefixCls} data-ant-color-picker-root-prefix={rootPrefix}
       data-ant-color-theme={config.theme.mode} data-ant-color-primary={config.theme.primary}
-      aria-label={props['aria-label'] ?? field?.label ?? locale.picker}
+      aria-label={props['aria-label'] ?? field?.label ?? triggerLabel}
       aria-labelledby={props['aria-labelledby']
         ?? (props['aria-label'] != null ? undefined : field?.labelledBy)}
       aria-haspopup="dialog" aria-expanded={open} aria-controls={`ant-color-picker-${id}`}

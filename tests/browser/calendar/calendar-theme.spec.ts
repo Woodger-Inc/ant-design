@@ -1,3 +1,5 @@
+import { applyCalendarColors } from './calendar-colors';
+import { usesDefaultPalette } from '../theme/contrast-expectations';
 import { test, expect } from '../test';
 import { physicalSelectOption, physicalSelectPopup } from '../select-physical';
 import reference from '../fixtures/ant-design-calendar-theme-reference.json' with { type: 'json' };
@@ -10,12 +12,24 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/?fixture=calendar-theme');
 });
 
+// Match both full and miniature calendars against the same default contrast policy.
+function calendarColors(sample: typeof reference.cases[number] | typeof reference.mobile[number]) {
+  const expected = structuredClone(sample.metrics);
+  const config = 'config' in sample ? sample.config : {};
+  for (const [id, scope] of Object.entries(expected)) {
+    if (!usesDefaultPalette(config, id)) continue;
+
+    for (const panel of Object.values(scope)) applyCalendarColors(panel);
+  }
+  return expected;
+}
+
 for (const sample of reference.cases) {
   test(`Calendar component themes match source cells, header and child scopes for ${sample.name}`,
     async ({ page }) => {
       await page.getByLabel('Calendar theme preset', { exact: true }).selectOption(sample.name);
 
-      await expect.poll(() => page.evaluate(snapshotCalendarTheme)).toEqual(sample.metrics);
+      await expect.poll(() => page.evaluate(snapshotCalendarTheme)).toEqual(calendarColors(sample));
     });
 }
 
@@ -24,7 +38,7 @@ for (const sample of reference.mobile) {
     await page.setViewportSize({ width: 400, height: 1200 });
     await page.getByLabel('Calendar theme preset', { exact: true }).selectOption(sample.name);
 
-    await expect.poll(() => page.evaluate(snapshotCalendarTheme)).toEqual(sample.metrics);
+    await expect.poll(() => page.evaluate(snapshotCalendarTheme)).toEqual(calendarColors(sample));
   });
 }
 
@@ -105,7 +119,7 @@ test('Calendar inheritance reset preserves focused cells and its controlled valu
   const defaults = reference.cases.find(sample => sample.name === 'default')!;
 
   await expect.poll(() => page.evaluate(snapshotCalendarTheme).then(metrics => metrics.nested))
-    .toEqual(defaults.metrics.nested);
+    .toEqual(calendarColors(defaults).nested);
   expect(await selected.evaluate((node, old) => node === old, original)).toBe(true);
   await expect(selected).toBeFocused();
   await expect(selected).toHaveAttribute('aria-selected', 'true');
@@ -137,5 +151,5 @@ test('Calendar restores default styling without replacing fields or changing sib
     const defaults = reference.cases.find(sample => sample.name === 'default')!;
 
     await expect.poll(() => page.evaluate(snapshotCalendarTheme).then(metrics => metrics.sibling))
-      .toEqual(defaults.metrics.sibling);
+      .toEqual(calendarColors(defaults).sibling);
   });

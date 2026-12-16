@@ -13,9 +13,9 @@
   import { inlineStyleText } from '../style/inline-style-layers.engine';
   import type { CSSStyle } from '../style/inline-style.types';
   import {
-    getTourClosable, getTourPanelSnippetInfo, getTourSemantics, type TourHighlight
+    getTourClosable, getTourPanelSnippetInfo, getTourSemantics, hasTourContent, type TourHighlight
   } from './tour.engine';
-  import { connectTourEscape } from './tour-portal.dom';
+  import { connectTourEscape, connectTourFocus } from './tour-portal.dom';
   import {
     connectTourLayout,
     getTourArrowStyle,
@@ -84,7 +84,12 @@
     target ? step.arrow === undefined ? props.arrow ?? true : step.arrow : false
   );
   let pointAtCenter = $derived(typeof arrow === 'object' ? arrow.pointAtCenter : false);
+  const generatedId = $props.id();
   let mask = $derived(step.mask ?? props.mask ?? true);
+  // An exposed target is part of the interaction. Its controls must remain reachable.
+  const modal = $derived(Boolean(mask && (!target || props.disabledInteraction)));
+  const titleId = `tour-title-${generatedId}`;
+  const descriptionId = `tour-description-${generatedId}`;
   let maskStyle = $derived(typeof mask === 'object' ? mask.style : undefined);
   let maskColor = $derived(
     typeof mask === 'object' ? mask.color ?? 'rgba(0,0,0,0.5)' : 'rgba(0,0,0,0.5)'
@@ -105,7 +110,6 @@
   let highlight = $state.raw<TourHighlight | null>(null);
   let position = $state.raw<TourAlignment>();
   let layout = $state<ReturnType<typeof connectTourLayout>>();
-  const generatedId = $props.id();
   let maskId = $derived(`${prefixCls}-mask-${generatedId}`);
   let maskSize = $state('100vw');
   let maskHeight = $state('100vh');
@@ -144,6 +148,10 @@
     ...step,
     closable
   });
+  const labelled = $derived(panel.renderPanel === standardPanel && hasTourContent(panel.title));
+  const described = $derived(panel.renderPanel === standardPanel && hasTourContent(panel.description));
+  const fallbackLabel = $derived(typeof panel.title === 'string' && panel.title
+    || `${current + 1} / ${steps.length}`);
   let snippetInfo = $derived(getTourPanelSnippetInfo(panel));
 
   $effect.pre(() => {
@@ -260,6 +268,25 @@
     };
   });
 
+  const ready = $derived(Boolean(position && visible && modal));
+  $effect(() => {
+    if (ready && popup) {
+      return connectTourFocus(popup);
+    }
+  });
+
+  $effect(() => {
+    if (!ready || !popup) return;
+
+    // Previous disappears on the first step. Recover lost focus without replacing the opener
+    // or interrupting a control that survived the change.
+    void current;
+    const document = popup.ownerDocument;
+    if (document.activeElement === document.body) {
+      popup.focus({ preventScroll: true });
+    }
+  });
+
   onDestroy(() => {
     layout?.destroy();
   });
@@ -345,7 +372,7 @@
 </script>
 
 {#snippet standardPanel(info: TourPanelInfo<CSSStyle>)}
-  <TourPanel {info} type={props.type} {locale} {closeLabel}
+  <TourPanel {info} {titleId} {descriptionId} type={props.type} {locale} {closeLabel}
     indicatorsRender={props.indicatorsRender} actionsRender={props.actionsRender} />
 {/snippet}
 
@@ -389,6 +416,10 @@
       observeOwner={observePortalOwner} reference={placeholder} popup onReady={handlePopupReady}>
       <div {...prefixAttributes} bind:this={popup} class={[prefixCls, position?.placement && `${prefixCls}-placement-${position.placement}`,
         ...rootClass, step.class]}
+        role="dialog" tabindex="-1" aria-modal={modal || undefined}
+        aria-labelledby={labelled ? titleId : undefined}
+        aria-label={labelled ? undefined : fallbackLabel}
+        aria-describedby={described ? descriptionId : undefined}
         style={popupInlineStyle}>
         {#if arrow && position?.align.points}
           <div class={`${prefixCls}-arrow`} style={getTourArrowStyle(position)}></div>

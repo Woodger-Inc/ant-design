@@ -94,6 +94,15 @@
   const field = useFormField(() => controlRef);
   let innerValue = $state<number | undefined>(untrack(() => defaultValue || 0));
   let actualValue = $derived(value !== undefined ? value : innerValue);
+  // The group owns keyboard focus. Previewing a fill must never change the selected radio.
+  const groupId = $props.id();
+  const selected = $derived(actualValue && actualValue > 0
+    ? Math.min(Math.ceil(actualValue), count) : 0);
+  const activeStar = $derived(selected || 1);
+  // A custom renderer may replace the native radio entirely.
+  const hasActiveStar = $derived(!characterRender || starElements[activeStar - 1]);
+  const fractionId = $derived(selected && actualValue !== selected
+    ? `${groupId}-value` : undefined);
   let hoverValue = $state<number | null>(null);
   let cleanedValue: number | null = null;
   let focused = $state(false);
@@ -253,6 +262,10 @@
         publishValue(next, onChange);
         event.preventDefault();
       }
+      else if (keyboard && count && event.key === ' ' && event.target === root) {
+        event.preventDefault();
+        if (!selected) publishValue(1, onChange);
+      }
       notify?.(event);
     }
     native?.call(attributes, event);
@@ -342,6 +355,8 @@
 {/snippet}
 
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`rate-prefix:${componentPrefix}`} />{/if}<ul role="radiogroup" {...attributes} data-ant-rate data-ant-rate-prefix={componentPrefix} bind:this={() => root, setRoot} tabindex={blocked ? -1 : tabIndex ?? attributes.tabindex ?? 0}
+  aria-activedescendant={keyboard && count && !blocked && hasActiveStar
+    ? `${groupId}-star-${activeStar}` : undefined}
   aria-describedby={[attributes['aria-describedby'], field?.describedBy].filter(Boolean).join(' ') || undefined}
   class={[
       `${componentPrefix} ant-rate-css-var`,
@@ -359,17 +374,19 @@
   onkeydown={handleKeydown} onmouseleave={handleMouseLeave}>
   {#each stars as prepared, index (index)}
     {#snippet starNode({ style, ...nodeProps }: RateStarNodeProps)}
-      <li {...nodeProps} data-ant-rate-star bind:this={starElements[index]}
+      <li role="presentation" {...nodeProps} data-ant-rate-star bind:this={starElements[index]}
         style={typeof style === 'string' ? style : inlineStyleText(style) || undefined}>
         <button
           type="button"
           role="radio"
-          aria-checked={shownValue !== undefined && shownValue > index}
+          id={`${groupId}-star-${index + 1}`}
+          aria-checked={selected === index + 1}
+          aria-describedby={selected === index + 1 ? fractionId : undefined}
           aria-posinset={index + 1}
           aria-setsize={count}
           aria-label={String(index + 1)}
           disabled={blocked}
-          tabindex={blocked ? -1 : 0}
+          tabindex={blocked || keyboard ? -1 : 0}
           onmousemove={event => handleHover(index, event)}
           onclick={event => handleClick(index, event)}
           onkeydown={event => handleStarKeydown(index, event)}>
@@ -415,6 +432,7 @@
     {/if}
   {/each}
 </ul>
+{#if fractionId}<span id={fractionId} hidden>{actualValue}</span>{/if}
 {#each stars as prepared, index (index)}
   {#if prepared.tooltip !== undefined && !prepared.wrapperTooltip}
     <RateStarTooltip anchor={starElements[index]} options={prepared.tooltip} />

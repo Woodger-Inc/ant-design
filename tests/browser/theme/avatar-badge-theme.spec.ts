@@ -1,3 +1,4 @@
+import { badgeFill } from './contrast-expectations';
 import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-avatar-badge-metrics.json' with { type: 'json' };
 
@@ -19,7 +20,10 @@ for (const sample of reference.cases) {
       status: '#themed-status-badge .ant-badge-status-dot', multi: '#themed-multi-badge .ant-badge-count'
     };
     for (const name of Object.keys(selectors) as (keyof typeof selectors)[]) {
-      const expected = sample.metrics[name];
+      const expected = structuredClone(sample.metrics[name]);
+      if (name === 'badge' && 'backgroundColor' in expected) {
+        expected.backgroundColor = badgeFill(expected.backgroundColor);
+      }
       await expect.poll(async () => page.locator(selectors[name]).first().evaluate((element, keys) => {
         const style = getComputedStyle(element);
         return Object.fromEntries(keys.map(key => [key, style[key as keyof CSSStyleDeclaration]]));

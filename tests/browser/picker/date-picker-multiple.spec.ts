@@ -186,7 +186,7 @@ test('multiple supports a real label, keyboard entry, confirmation and tag remov
   await page.locator('label[for="multiple-editor"]').click();
   await expect(input).toBeFocused();
   await input.press('ArrowDown');
-  const selected = page.getByRole('button', { name: '2024-06-19', exact: true });
+  const selected = page.getByRole('button', { name: '19 June 2024', exact: true });
   await expect(selected).toBeFocused();
   await selected.press('Enter');
   await page.getByRole('button', { name: 'OK', exact: true }).press('Enter');

@@ -12,7 +12,7 @@ test('Button consumes its own aliases, font weight and icon gap', async ({ page 
   await expect(page.locator('#themed-icon-gap')).toHaveCSS('column-gap', '3px');
   await expect(page.locator('#outside-control-primary')).toHaveCSS(
     'background-color',
-    'rgb(22, 119, 255)'
+    'rgb(22, 104, 220)'
   );
 });
 
@@ -122,14 +122,14 @@ test('source style scopes update across algorithms and disappear with their prov
   await expect(style).toHaveCount(0);
   await expect(page.locator('#outside-control-primary')).toHaveCSS(
     'background-color',
-    'rgb(22, 119, 255)'
+    'rgb(22, 104, 220)'
   );
 });
 
 test('removing source settings restores native CSS without stale component variables', async ({ page }) => {
   await page.getByLabel('Apply source control tokens', { exact: true }).uncheck();
 
-  await expect(page.locator('#themed-primary')).toHaveCSS('background-color', 'rgb(22, 119, 255)');
+  await expect(page.locator('#themed-primary')).toHaveCSS('background-color', 'rgb(22, 104, 220)');
   await expect(page.locator('#themed-input')).toHaveCSS('font-size', '14px');
   await expect(page.locator('head style[data-ant-svelte-theme="control-source-scope"]')).toHaveCount(0);
 });

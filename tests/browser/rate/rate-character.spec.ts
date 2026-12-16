@@ -38,9 +38,13 @@ for (const { profile, frames } of reference.cases) {
       await setStylePhase(page, phase);
       if (phase === 1) await group.press(profile === 'rtl' ? 'ArrowLeft' : 'ArrowRight');
 
+      const selected = frame.marks.findLastIndex(mark => mark.selected === 'true');
+      const marks = frame.marks.map((mark, index) => ({
+        ...mark, selected: String(index === selected)
+      }));
       await expect.poll(() => readFrame(group, original), { message: 'Character phase ' + phase })
-        .toEqual(frame);
-      await expect(radio).toHaveAttribute('tabindex', '0');
+        .toEqual({ ...frame, marks });
+      await expect(radio).toHaveAttribute('tabindex', '-1');
       const mode = reference.settings.phases[phase];
       if (mode === 'boolean' || mode === 'null') {
         await expect(radio).toBeHidden();

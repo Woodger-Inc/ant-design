@@ -1,3 +1,4 @@
+import { applyLayoutColors } from './layout-colors';
 import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-layout-prefix-reference.json' with { type: 'json' };
 import { snapshotLayoutPrefix } from '../layout-prefix-metrics';
@@ -35,6 +36,7 @@ function isolatedAliasMetrics(metrics: typeof reference.cases[number]['metrics']
     }
   }
 
+  for (const { slots } of Object.values(expected)) applyLayoutColors(slots);
   return expected;
 }
 

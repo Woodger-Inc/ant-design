@@ -57,7 +57,14 @@ for (const { profile, frames, errors } of source.cases) {
         await page.locator(`${headers} .ant-picker-${frame.action}-btn`).click();
       }
 
-      await expect.poll(() => snapshot(page)).toEqual(frame.state);
+      // Keep the localized action and include the displayed period for speech input.
+      const state = structuredClone(frame.state);
+      for (const header of state.headers) {
+        for (const button of header.buttons) {
+          button.name = `${button.text} — ${button.name}`;
+        }
+      }
+      await expect.poll(() => snapshot(page)).toEqual(state);
       if ('identity' in frame && frame.identity) {
         const identity = {
           editor: await editor.evaluate((node, before) => node === before, originalEditor),

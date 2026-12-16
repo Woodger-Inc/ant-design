@@ -82,7 +82,7 @@ test('DatePicker preserves the accepted value on Escape from the calendar after 
   const editor = page.locator('#submission-input');
   const popup = page.getByRole('dialog');
   await editor.fill('');
-  await popup.getByRole('button', { name: 'Choose a month', exact: true }).focus();
+  await popup.getByRole('button', { name: 'Jun — Choose a month', exact: true }).focus();
   const output = page.locator('#submission-events');
   const beforeEscape = JSON.parse(await output.textContent() ?? '[]') as unknown[][];
   expect(beforeEscape.every(([kind]) => kind === 'key')).toBe(true);

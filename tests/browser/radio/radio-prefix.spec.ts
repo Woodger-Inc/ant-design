@@ -1,3 +1,4 @@
+import { actionFill, actionInk, applyActionFill } from '../theme/contrast-expectations';
 import type { Page } from '@playwright/test';
 import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-radio-prefix-reference.json' with { type: 'json' };
@@ -5,13 +6,37 @@ import { snapshotRadioPrefix } from '../radio-prefix-metrics';
 
 test.use({ viewport: reference.reference.viewport });
 
+// Outline buttons use blue ink. Solid buttons keep white text on a darker blue.
+function radioColors(source: typeof reference.cases[number]['matched']) {
+  const expected = structuredClone(source);
+  for (const { button, group } of Object.values<typeof expected.normal>(expected)) {
+    for (const { root, icon, classes } of [button, ...group]) {
+      if (!classes.some(name => name.endsWith('-button-wrapper'))) continue;
+
+      // The live prefix scenario leaves the pointer over the newly selected solid button.
+      if (root['background-color'] === 'rgb(64, 150, 255)') {
+        root['background-color'] = 'rgb(9, 88, 217)';
+        root['border-top-color'] = 'rgb(9, 88, 217)';
+        continue;
+      }
+      const solid = root['background-color'] === root['border-top-color'];
+      const borderColor = solid ? actionFill : actionInk;
+      root['border-top-color'] = borderColor(root['border-top-color']);
+      root.color = actionInk(root.color);
+      icon['border-top-color'] = actionInk(icon['border-top-color']);
+      applyActionFill(root);
+    }
+  }
+  return expected;
+}
+
 for (const entry of reference.cases) {
   test(`Radio prefixes match source styles and state for ${entry.sample.id}`, async ({ page }) => {
     await page.goto('/?fixture=radio-prefix');
     await page.getByRole('combobox', { name: 'Radio prefix sample', exact: true })
       .selectOption(entry.sample.id);
 
-    await expect.poll(() => page.evaluate(snapshotRadioPrefix)).toEqual(entry.matched);
+    await expect.poll(() => page.evaluate(snapshotRadioPrefix)).toEqual(radioColors(entry.matched));
   });
 }
 
@@ -43,7 +68,7 @@ test('Radio prefix changes retain selected value, nodes, refs, focus and native 
   for (const step of reference.transitions) {
     await setPrefix(page, step.prefix);
 
-    await expect.poll(() => page.evaluate(snapshotRadioPrefix)).toEqual(step.result);
+    await expect.poll(() => page.evaluate(snapshotRadioPrefix)).toEqual(radioColors(step.result));
     expect(await group.evaluate((node, old) => node === old, oldGroup)).toBe(step.sameGroup);
     for (const [index, oldInput] of oldInputs.entries()) {
       expect(await inputs.nth(index).evaluate((node, old) => node === old, oldInput))

@@ -1,4 +1,5 @@
 import { strict as assert } from 'node:assert';
+import { withPeriodNames } from './picker/header-names';
 import {
   readDateWeekPrefixSourceProducerChunks, readDateWeekPrefixSourceProducerChunk, readDateWeekPrefixSourceInitial,
   readDateWeekPrefixSourceStep, readDateWeekPrefixSourceClosed, readDateWeekPrefixSourceCleanup
@@ -398,7 +399,7 @@ function verifyPoint(
     verifyDateWeekPrefixFooterBoundary(actual, source);
     assert.deepEqual(
       visiblePanels(actual),
-      visiblePanels(source),
+      withPeriodNames(visiblePanels(source)),
       'Visible calendar/header/footer state'
     );
   }

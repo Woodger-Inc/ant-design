@@ -43,7 +43,8 @@ function snapshot(page: Page) {
     const report = document.getElementById('owner-rate-events');
 
     return { mounted: Boolean(root), full: count('.ant-rate-star-full'),
-      half: count('.ant-rate-star-half'), checked: count('[aria-checked="true"]'),
+      half: count('.ant-rate-star-half'), checked: [...(root?.querySelectorAll('[aria-checked="true"]') ?? [])]
+        .map(node => Number(node.getAttribute('aria-posinset'))),
       count: count('.ant-rate-star'), rootFocused: root === document.activeElement,
       owner: JSON.parse(owner?.textContent ?? 'null'), events: JSON.parse(report?.textContent ?? '[]') };
   });
@@ -52,7 +53,9 @@ function snapshot(page: Page) {
 for (const { scenario, initial, frames } of source.profiles) {
   test('Rate completes the originating callbacks during ' + scenario.id, async ({ page }) => {
     await page.goto('/?fixture=rate-owner&profile=' + scenario.id);
-    await expect.poll(() => snapshot(page)).toEqual(initial);
+    // React counts all visually filled stars. Only the committed rating is checked here.
+    let committed = initial.checked;
+    await expect.poll(() => snapshot(page)).toEqual({ ...initial, checked: [committed] });
 
     const events: EventLog = [...initial.events];
     const nativeEvents: EventLog = [];
@@ -74,7 +77,9 @@ for (const { scenario, initial, frames } of source.profiles) {
           }
         }
 
-        await expect.poll(() => snapshot(page)).toEqual({ ...state, events });
+        if (!action.startsWith('Hover ')) committed = state.checked;
+        const checked = committed ? [committed] : [];
+        await expect.poll(() => snapshot(page)).toEqual({ ...state, checked, events });
         await expect(page.locator('#owner-rate-native-events')).toHaveText(JSON.stringify(nativeEvents));
       });
     }

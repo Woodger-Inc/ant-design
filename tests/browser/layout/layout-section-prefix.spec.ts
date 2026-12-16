@@ -1,3 +1,4 @@
+import { applyLayoutColors } from './layout-colors';
 import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-layout-section-prefix-reference.json' with { type: 'json' };
 import { snapshotLayoutSectionPrefix } from '../layout-section-prefix-metrics';
@@ -11,7 +12,9 @@ for (const entry of reference.cases) {
     await page.getByRole('combobox', { name: 'Layout section prefix sample', exact: true })
       .selectOption(entry.sample.id);
 
-    await expect.poll(() => page.evaluate(snapshotLayoutSectionPrefix)).toEqual(entry.expectedRoles);
+    const expected = structuredClone(entry.expectedRoles);
+    for (const slots of Object.values(expected)) applyLayoutColors(slots);
+    await expect.poll(() => page.evaluate(snapshotLayoutSectionPrefix)).toEqual(expected);
     for (const part of ['header', 'content', 'footer'] as const) {
       const prefix = layoutSectionPrefix(entry.sample as LayoutSectionPrefixSample, part)
         || `ant-layout-${part}`;

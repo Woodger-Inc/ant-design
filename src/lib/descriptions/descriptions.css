@@ -2,7 +2,7 @@
 
 .ant-descriptions-css-var {
   --ant-descriptions-label-bg: var(--ant-color-fill-quaternary);
-  --ant-descriptions-label-color: var(--ant-color-text-tertiary);
+  --ant-descriptions-label-color: var(--ant-color-text-secondary);
   --ant-descriptions-title-color: var(--ant-color-text);
   --ant-descriptions-title-margin-bottom: calc(var(--ant-font-size-sm) * var(--ant-line-height-sm));
   --ant-descriptions-item-padding-bottom: var(--ant-padding);

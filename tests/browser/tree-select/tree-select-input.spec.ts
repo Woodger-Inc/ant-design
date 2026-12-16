@@ -86,7 +86,12 @@ for (const entry of reference.cases) {
         const actual = await read();
         const tree = page.locator('[role="tree"]');
         const descendant = await tree.count() ? await tree.getAttribute('aria-activedescendant') : null;
-        expect(actual).toEqual(nativeView ?? nativeTreeSelectInputView(view, sample, descendant));
+        const expected = nativeView
+          ? structuredClone(nativeView) : nativeTreeSelectInputView(view, sample, descendant);
+
+        // The canceled-paste recording predates removal of references to closed trees.
+        if (nativeView && !nativeView.open) expected.attrs['aria-controls'] = null;
+        expect(actual).toEqual(expected);
       }).toPass({ timeout: 5000 });
     }
     await verify(entry.initial.view);

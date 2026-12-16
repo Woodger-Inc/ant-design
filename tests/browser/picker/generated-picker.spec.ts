@@ -89,7 +89,7 @@ async function act(page: Page, popup: Locator, action: string, multiple: boolean
       await page.locator('#start').press('Enter');
       break;
     case 'calendar-date':
-      await popup.getByRole('button', { name: '2024-06-28', exact: true }).click();
+      await popup.getByRole('button', { name: '28 Jun 2024', exact: true }).click();
       break;
     case 'hour':
     case 'hour-original':
@@ -110,7 +110,7 @@ async function act(page: Page, popup: Locator, action: string, multiple: boolean
       await page.locator('[data-picker-selection-tag] button').first().click();
       break;
     case 'february':
-      await popup.getByRole('button', { name: '2024-02', exact: true }).click();
+      await popup.getByRole('button', { name: 'Feb 2024', exact: true }).click();
       break;
     case 'confirm':
       await popup.locator('.ant-picker-ok button').click();
@@ -386,7 +386,7 @@ test('DatePicker changes calendar and clock modes on the same editor with the ac
   await expect(input).toHaveValue('2024-06-15');
   await input.click();
   await expect(popup.locator('.ant-picker-date-panel')).toBeVisible();
-  await popup.getByRole('button', { name: '2024-06-17', exact: true }).click();
+  await popup.getByRole('button', { name: '17 Jun 2024', exact: true }).click();
   await expect(input).toHaveValue('2024-06-17');
 
   await toggle.click();

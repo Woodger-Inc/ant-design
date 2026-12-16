@@ -23,3 +23,14 @@
   padding-block: 3px;
   padding-inline: 7px;
 }
+
+a.ant-typography-css-var[href]:not([data-ant-custom-link]) {
+  --ant-color-link: var(--ant-action-ink);
+  --ant-color-link-hover: var(--ant-action-ink);
+}
+
+a.ant-typography-css-var[href] {
+  --ant-link-decoration: underline;
+  --ant-link-hover-decoration: underline;
+  --ant-link-focus-decoration: underline;
+}

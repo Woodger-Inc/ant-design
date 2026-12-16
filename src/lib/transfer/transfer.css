@@ -10,3 +10,46 @@
   --ant-transfer-item-padding-block: calc((var(--ant-control-height) - round(nearest, calc(var(--ant-font-size) * var(--ant-line-height)), 1px)) / 2);
   --ant-transfer-transfer-header-vertical-padding: round(up, calc((var(--ant-control-height-lg) - var(--ant-line-width) - round(nearest, calc(var(--ant-font-size) * var(--ant-line-height)), 1px)) / 2), 1px);
 }
+
+/* Stack the lists before the search inputs crowd out the transfer actions. */
+@media (max-width: 480px) {
+  /* Let long titles wrap as text spacing increases, including under a custom prefix. */
+  [data-ant-transfer-prefix] {
+    max-inline-size: 100%;
+  }
+
+  [data-ant-transfer-prefix] > [data-ant-transfer-section] {
+    min-inline-size: 0;
+    width: 100%;
+  }
+
+  [data-ant-transfer-prefix] [data-ant-transfer-section] [data-ant-transfer-header] {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: var(--ant-transfer-header-height);
+  }
+
+  [data-ant-transfer-prefix] [data-ant-transfer-header] [data-ant-transfer-title] {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  [data-ant-transfer-prefix].ant-transfer-css-var {
+    flex-direction: column;
+    gap: var(--ant-margin-xs);
+  }
+
+  [data-ant-transfer-prefix] > [data-ant-transfer-actions] {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  [data-ant-transfer-prefix] > [data-ant-transfer-actions] :is([data-icon="right"], [data-icon="left"]) {
+    rotate: 90deg;
+  }
+
+  [data-ant-transfer-prefix] > [data-ant-transfer-actions="rtl"] :is([data-icon="right"], [data-icon="left"]) {
+    rotate: -90deg;
+  }
+}

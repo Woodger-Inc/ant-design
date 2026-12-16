@@ -1,3 +1,4 @@
+import { withCountContrast } from './count-contrast';
 import type { Page } from '@playwright/test';
 import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-badge-count-reference.json' with { type: 'json' };
@@ -65,7 +66,8 @@ for (const sample of reference.cases) {
   test(`Badge count matches source rendering for ${sample.name}`, async ({ page }) => {
     await select(page, sample.name);
 
-    await expect.poll(() => snapshot(page)).toEqual(sample.snapshot);
+    const status = 'status' in sample ? sample.status : undefined;
+    await expect.poll(() => snapshot(page)).toEqual(withCountContrast(sample.snapshot, status));
   });
 
   if ('refresh' in sample) {
@@ -92,7 +94,8 @@ for (const sample of reference.cases) {
         ],
         count: node.parentElement!.querySelector('button')!.textContent
       }), previous)).toEqual(sample.refresh);
-      await expect.poll(() => snapshot(page)).toEqual(sample.changed);
+      const status = 'status' in sample ? sample.status : undefined;
+      await expect.poll(() => snapshot(page)).toEqual(withCountContrast(sample.changed, status));
     });
   }
 }

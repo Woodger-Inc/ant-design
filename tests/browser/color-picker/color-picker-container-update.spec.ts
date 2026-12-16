@@ -38,7 +38,8 @@ for (const sample of observation.cases) {
     });
     await page.goto('/?' + query);
 
-    const trigger = page.getByRole('button', { name: 'Выбор цвета', exact: true });
+    const trigger = page.getByRole('button', { name: /^Выбор цвета #[0-9A-F]{6}$/ });
+    await expect(trigger).toHaveAccessibleName('Выбор цвета #1358AD');
     const root = await trigger.elementHandle();
     const panel = page.locator('.ant-color-picker.ant-popover').filter({ visible: true });
     const draft = panel.getByRole('textbox', { name: 'Palette draft' });

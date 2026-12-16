@@ -344,6 +344,12 @@
 </script>
 
 <style>
+  td[data-calendar-adjacent] {
+    color: var(--ant-color-text-secondary);
+  }
+  td[data-calendar-highlight] {
+    --ant-color-primary: var(--ant-action-fill);
+  }
   [data-calendar-position]:focus-visible {
     outline: 2px solid var(--ant-color-primary);
     outline-offset: -2px;
@@ -420,6 +426,9 @@
                     <td
                       role="gridcell"
                       data-calendar-position={cell.index}
+                      data-calendar-adjacent={!cell.inView && !cell.disabled || undefined}
+                      data-calendar-highlight={cell.inView && cell.selected && !cell.disabled
+                        && !fullscreen && config.theme.components?.Calendar?.colorPrimary == null || undefined}
                       title={cell.week ? undefined : cell.title}
                       aria-label={cell.title}
                       aria-selected={cell.week ? undefined : cell.selected}

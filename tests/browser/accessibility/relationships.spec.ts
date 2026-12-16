@@ -23,6 +23,12 @@ for (const theme of ['light', 'dark']) {
         await test.step(name, async () => {
           const field = page.getByRole('combobox', { name, exact: true });
 
+          // Both ends of a range can share a panel retained after the first close.
+          const closedId = await field.getAttribute('aria-controls');
+          if (closedId) {
+            await expect(page.locator(`[id="${closedId}"]`)).toHaveCount(1);
+          }
+
           await field.click();
           await expect(field).toHaveAttribute('aria-expanded', 'true');
 

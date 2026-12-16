@@ -9,7 +9,7 @@
   --ant-tabs-card-bg: var(--ant-color-fill-quaternary);
   --ant-tabs-ink-bar-color: var(--ant-color-primary);
   --ant-tabs-item-color: var(--ant-color-text);
-  --ant-tabs-item-selected-color: var(--ant-color-primary);
+  --ant-tabs-item-selected-color: var(--ant-action-ink);
   --ant-tabs-item-hover-color: var(--ant-color-primary-hover);
   --ant-tabs-item-active-color: var(--ant-color-primary-active);
   --ant-tabs-title-font-size: var(--ant-font-size);

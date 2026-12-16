@@ -12,7 +12,7 @@ test('DatePicker retains manual time scroll when the selected minute has no row'
 
   await expect(minute.getByRole('button')).toHaveText(['00', '15', '30', '45']);
   await expect(minute.getByRole('button', { pressed: true })).toHaveCount(0);
-  await expect(minute.getByRole('button', { name: '0 minutes', exact: true })).toBeEnabled();
+  await expect(minute.getByRole('button', { name: '00 minutes', exact: true })).toBeEnabled();
 
   const wheel = minute.evaluate(node => new Promise<{ isTrusted: boolean; deltaY: number }>(resolve => {
     node.addEventListener('wheel', event => {
@@ -44,7 +44,7 @@ test('DatePicker retains manual time scroll when the selected minute has no row'
   await page.getByRole('button', { name: 'Reopen off-grid picker', exact: true })
     .evaluate(button => (button as HTMLButtonElement).click());
 
-  await expect(minute.getByRole('button', { name: '0 minutes', exact: true })).toBeDisabled();
+  await expect(minute.getByRole('button', { name: '00 minutes', exact: true })).toBeDisabled();
   await expect(minute.getByRole('button', { name: '15 minutes', exact: true })).toBeEnabled();
   await expect(minute.getByRole('button', { pressed: true })).toHaveCount(0);
   await expect.poll(() => minute.evaluate(node => node.scrollTop))

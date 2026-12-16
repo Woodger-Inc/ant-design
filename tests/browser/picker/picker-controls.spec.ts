@@ -136,7 +136,7 @@ for (const id of ['time', 'date']) {
     await expect(column.getByRole('button', { name: '23 hours' })).toBeFocused();
     await page.keyboard.press('ArrowDown');
 
-    await expect(column.getByRole('button', { name: '0 hours', exact: true })).toBeFocused();
+    await expect(column.getByRole('button', { name: '00 hours', exact: true })).toBeFocused();
     // A manual scroll selects after 300 ms. Scrolling to reveal focus must not select.
     await page.waitForTimeout(400);
     await expect(page.locator('#changes')).toHaveText('0');

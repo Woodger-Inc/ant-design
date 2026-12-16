@@ -1,8 +1,20 @@
+import { applyActionFill } from '../theme/contrast-expectations';
 import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-transfer-prefix-reference.json' with { type: 'json' };
 import { snapshotTransferPrefix } from '../transfer-prefix-metrics';
 
 test.use({ viewport: reference.reference.viewport });
+
+// Checkbox fills stay unchanged. Only the action buttons use the darker surface.
+type Panel = { button: { 'background-color': string } | null } | { sections: unknown[] };
+
+function transferColors<T extends { tree: Record<string, Panel | undefined> }>(source: T) {
+  const expected = structuredClone(source);
+  for (const panel of Object.values(expected.tree)) {
+    if (panel && 'button' in panel) applyActionFill(panel.button);
+  }
+  return expected;
+}
 
 for (const entry of reference.cases) {
   for (const scope of ['normal', 'nested', 'sibling'] as const) {
@@ -12,7 +24,7 @@ for (const entry of reference.cases) {
         .selectOption(entry.sample.id);
       await page.getByRole('combobox', { name: 'Transfer prefix scope', exact: true }).selectOption(scope);
       await page.mouse.move(1270, 890);
-      const expected = structuredClone(entry.result[scope]);
+      const expected = transferColors(entry.result[scope]);
 
       if ('one-way' in expected.tree && expected.tree['one-way']) {
         for (const section of expected.tree['one-way'].sections) {
@@ -44,7 +56,7 @@ test('Transfer prefixes retain search/editor/checkbox state, focus, refs and mov
         node.dispatchEvent(new Event('input', { bubbles: true }));
       }, step.prefix);
 
-    await expect.poll(() => page.evaluate(snapshotTransferPrefix)).toEqual(step.result);
+    await expect.poll(() => page.evaluate(snapshotTransferPrefix)).toEqual(transferColors(step.result));
     expect(await root.evaluate((node, old) => node === old, oldRoot)).toBe(step.sameRoot);
     expect(await editor.evaluate((node, old) => node === old, oldInput)).toBe(step.sameInput);
     expect(await checkbox.evaluate((node, old) => node === old, oldCheckbox)).toBe(step.sameCheckbox);

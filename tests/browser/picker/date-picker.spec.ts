@@ -45,7 +45,7 @@ test(
     await expect(popup).toBeVisible();
     await expect(popup.getByRole('grid').getByRole('row')).toHaveCount(7);
 
-    await popup.getByRole('button', { name: '2026-10-25', exact: true }).click();
+    await popup.getByRole('button', { name: '25 октября 2026', exact: true }).click();
 
     await expect(input).toHaveValue('2026-10-25');
     await expect(input).toBeFocused();
@@ -63,7 +63,7 @@ test(
 
     const popup = page.getByRole('dialog');
 
-    await popup.getByRole('button', { name: '2026-10-20', exact: true }).click();
+    await popup.getByRole('button', { name: '20 октября 2026', exact: true }).click();
     await popup.getByRole('button', { name: '45 минут', exact: true }).click();
 
     await expect(page.getByLabel('Picker datetime value', { exact: true }))
@@ -94,7 +94,7 @@ test(
     await expect(input).toHaveAttribute('readonly', '');
 
     await input.click();
-    await page.getByRole('button', { name: '2026-10-21', exact: true }).click();
+    await page.getByRole('button', { name: '21 октября 2026', exact: true }).click();
     await page.getByRole('button', { name: 'ОК', exact: true }).click();
 
     await expect(input).toHaveValue('2026-10-21 10:20:30');
@@ -212,7 +212,7 @@ test(
     const input = page.getByRole('combobox', { name: 'Calendar date', exact: true });
 
     await input.click();
-    await page.getByRole('button', { name: '2026-10-22', exact: true }).click();
+    await page.getByRole('button', { name: '22 октября 2026', exact: true }).click();
 
     await expect(input).toHaveValue('2026-10-15');
     await expect(page.getByLabel('Picker changes', { exact: true }))
@@ -227,14 +227,14 @@ test('DatePicker applies date and dependent time constraints before commit', asy
 
   await date.click();
 
-  await expect(page.getByRole('button', { name: '2026-10-09', exact: true })).toBeDisabled();
-  await expect(page.getByRole('button', { name: '2026-10-13', exact: true })).toBeDisabled();
+  await expect(page.getByRole('button', { name: '9 октября 2026', exact: true })).toBeDisabled();
+  await expect(page.getByRole('button', { name: '13 октября 2026', exact: true })).toBeDisabled();
 
-  await page.getByRole('button', { name: '2026-10-12', exact: true }).focus();
-  await page.getByRole('button', { name: '2026-10-12', exact: true })
+  await page.getByRole('button', { name: '12 октября 2026', exact: true }).focus();
+  await page.getByRole('button', { name: '12 октября 2026', exact: true })
     .press('ArrowRight');
 
-  await expect(page.getByRole('button', { name: '2026-10-14', exact: true })).toBeFocused();
+  await expect(page.getByRole('button', { name: '14 октября 2026', exact: true })).toBeFocused();
 
   await date.press('Escape');
   await page.getByRole('combobox', { name: 'Calendar datetime', exact: true }).click();
@@ -252,13 +252,13 @@ test(
     await input.focus();
     await input.press('ArrowDown');
 
-    const cell = page.getByRole('button', { name: '2026-10-15', exact: true });
+    const cell = page.getByRole('button', { name: '15 октября 2026', exact: true });
 
     await expect(cell).toBeFocused();
 
     await cell.press('ArrowRight');
 
-    const next = page.getByRole('button', { name: '2026-10-16', exact: true });
+    const next = page.getByRole('button', { name: '16 октября 2026', exact: true });
 
     await expect(next).toBeFocused();
 
@@ -277,9 +277,9 @@ test(
     const input = page.getByRole('combobox', { name: 'Uncontrolled date', exact: true });
 
     await input.click();
-    await page.getByRole('button', { name: 'Choose a month', exact: true }).click();
-    await page.getByRole('button', { name: '2026-12', exact: true }).click();
-    await page.getByRole('button', { name: '2026-12-15', exact: true }).click();
+    await page.getByRole('button', { name: 'Oct — Choose a month', exact: true }).click();
+    await page.getByRole('button', { name: 'Dec 2026', exact: true }).click();
+    await page.getByRole('button', { name: '15 December 2026', exact: true }).click();
 
     await expect(input).toHaveValue('2026-12-15');
 
@@ -298,7 +298,7 @@ test(
     const input = page.getByRole('combobox', { name: 'Calendar datetime', exact: true });
 
     await input.click();
-    await page.getByRole('button', { name: '2026-10-23', exact: true }).click();
+    await page.getByRole('button', { name: '23 октября 2026', exact: true }).click();
     await page.getByRole('button', { name: 'ОК', exact: true }).click();
 
     await expect(page.getByLabel('Picker datetime value', { exact: true }))
@@ -344,7 +344,7 @@ for (const timezoneId of ['America/New_York', 'Pacific/Kiritimati'])
         await expect(input).toHaveValue('2026-10-15 10:20:30');
 
         await input.click();
-        await page.getByRole('button', { name: '2026-10-20', exact: true }).click();
+        await page.getByRole('button', { name: '20 октября 2026', exact: true }).click();
         await page.getByRole('button', { name: 'ОК', exact: true }).click();
 
         await expect(page.getByLabel('Picker datetime value', { exact: true }))
@@ -406,7 +406,7 @@ test(
     await expect(input).toBeFocused();
 
     await input.click();
-    await page.getByRole('button', { name: '2026-10-20', exact: true }).click();
+    await page.getByRole('button', { name: '20 октября 2026', exact: true }).click();
     await page.getByRole('button', { name: 'ОК', exact: true }).click();
 
     await expect(page.getByLabel('Form Dayjs value', { exact: true })).toHaveText('Dayjs');
@@ -435,9 +435,9 @@ test(
 
     await input.focus();
     await input.press('ArrowDown');
-    await page.getByRole('button', { name: '2026-10-15', exact: true }).press('ArrowLeft');
+    await page.getByRole('button', { name: '15 октября 2026', exact: true }).press('ArrowLeft');
 
-    const next = page.getByRole('button', { name: '2026-10-16', exact: true });
+    const next = page.getByRole('button', { name: '16 октября 2026', exact: true });
 
     await expect(next).toBeFocused();
     expect(
@@ -448,7 +448,7 @@ test(
     )
       .toBe(true);
 
-    const previousMonth = page.getByRole('button', { name: '2026-09-30', exact: true });
+    const previousMonth = page.getByRole('button', { name: '30 сентября 2026', exact: true });
 
     expect(
       await previousMonth.evaluate(
@@ -487,13 +487,13 @@ test(
     await popup.locator('.ant-picker-year-btn').click();
     await popup.locator('.ant-picker-decade-btn').click();
 
-    const decade = popup.getByRole('button', { name: '2020', exact: true });
+    const decade = popup.getByRole('button', { name: '2020-2029', exact: true });
 
     await expect(decade.locator('xpath=..')).toHaveClass(/ant-picker-cell-selected/);
 
     await decade.focus();
     await decade.press('ArrowRight');
 
-    await expect(popup.getByRole('button', { name: '2030', exact: true })).toBeFocused();
+    await expect(popup.getByRole('button', { name: '2030-2039', exact: true })).toBeFocused();
   }
 );

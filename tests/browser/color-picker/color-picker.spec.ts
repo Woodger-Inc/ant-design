@@ -10,14 +10,20 @@ async function settledPalette(page: Page) {
   return popup;
 }
 
+/** The accessible name follows the visible color as the user edits the selection. */
+function colorTrigger(page: Page) {
+  return page.getByRole('button', { name: /^Выбор цвета .+$/ });
+}
+
 test.beforeEach(async ({ page }) => {
   await page.goto('/?fixture=color-picker');
 
-  await expect(page.getByRole('button', { name: 'Выбор цвета', exact: true })).toBeVisible();
+  await expect(colorTrigger(page)).toBeVisible();
+  await expect(colorTrigger(page)).toHaveAccessibleName('Выбор цвета #1677FF');
 });
 
 test('ColorPicker opens from a native button and dismisses without submitting', async ({ page }) => {
-  const trigger = page.getByRole('button', { name: 'Выбор цвета', exact: true });
+  const trigger = colorTrigger(page);
 
   await expect(trigger).toHaveClass(/configured-color/);
   await expect(trigger).toContainText('#1677FF');
@@ -34,7 +40,7 @@ test('ColorPicker opens from a native button and dismisses without submitting', 
 });
 
 test('ColorPicker sanitizes hex drafts and publishes change before complete', async ({ page }) => {
-  await page.getByRole('button', { name: 'Выбор цвета', exact: true }).click();
+  await colorTrigger(page).click();
   await page.getByLabel('Цвет в формате HEX', { exact: true }).fill('ff');
 
   await expect(page.getByLabel('Color css', { exact: true })).toHaveText('');
@@ -49,7 +55,7 @@ test('ColorPicker sanitizes hex drafts and publishes change before complete', as
 });
 
 test('ColorPicker clears once and preserves source saturation when restoring its hue', async ({ page }) => {
-  await page.getByRole('button', { name: 'Выбор цвета', exact: true }).click();
+  await colorTrigger(page).click();
   await page.getByRole('button', { name: 'Очистить цвет', exact: true }).click();
   const events = page.getByLabel('Color events', { exact: true });
 
@@ -58,14 +64,15 @@ test('ColorPicker clears once and preserves source saturation when restoring its
   await page.getByRole('button', { name: 'Очистить цвет', exact: true }).click();
 
   await expect(events).toHaveText(previous!);
-  await expect(page.getByRole('button', { name: 'Выбор цвета', exact: true })).toContainText('Прозрачный');
+  await expect(colorTrigger(page)).toContainText('Прозрачный');
+  await expect(colorTrigger(page)).toHaveAccessibleName('Выбор цвета Прозрачный');
   await page.getByRole('slider', { name: 'Цветовой тон', exact: true }).press('Home');
 
   await expect(page.getByLabel('Color css', { exact: true })).toHaveText('rgb(255,22,22)');
 });
 
 test('ColorPicker selects preset colors with native buttons and retains collapsed groups', async ({ page }) => {
-  await page.getByRole('button', { name: 'Выбор цвета', exact: true }).click();
+  await colorTrigger(page).click();
   await page.getByRole('button', { name: 'rgb(0,255,0)', exact: true }).press('Space');
 
   await expect(page.getByLabel('Color css', { exact: true })).toHaveText('rgb(0,255,0)');
@@ -87,7 +94,7 @@ test('ColorPicker selects preset colors with native buttons and retains collapse
 });
 
 test('ColorPicker switches formats and edits RGB and rounded HSB fields', async ({ page }) => {
-  await page.getByRole('button', { name: 'Выбор цвета', exact: true }).click();
+  await colorTrigger(page).click();
   await page.getByRole('combobox', { name: 'Формат цвета', exact: true }).click();
   await physicalSelectOption(page, { name: 'RGB', exact: true }).click();
   await page.getByLabel('Красный', { exact: true }).fill('255');
@@ -106,7 +113,7 @@ test('ColorPicker switches formats and edits RGB and rounded HSB fields', async 
 
 test('ColorPicker adds interpolated gradient stops and preserves identity while crossing', async ({ page }) => {
   await page.getByRole('button', { name: 'Set gradient owner', exact: true }).click();
-  await page.getByRole('button', { name: 'Выбор цвета', exact: true }).click();
+  await colorTrigger(page).click();
   const popup = await settledPalette(page);
   const gradient = popup.locator('.ant-color-picker-gradient-slider');
   const box = (await gradient.boundingBox())!;
@@ -127,7 +134,7 @@ test('ColorPicker adds interpolated gradient stops and preserves identity while 
 
 test('ColorPicker restores its cached gradient after a single-mode round trip', async ({ page }) => {
   await page.getByRole('button', { name: 'Set gradient owner', exact: true }).click();
-  await page.getByRole('button', { name: 'Выбор цвета', exact: true }).click();
+  await colorTrigger(page).click();
   await page.getByText('Один цвет', { exact: true }).click();
 
   await expect(page.getByLabel('Color css', { exact: true })).toHaveText('rgb(255,0,0)');
@@ -139,15 +146,15 @@ test('ColorPicker restores its cached gradient after a single-mode round trip', 
 
 test('ColorPicker preserves controlled owner values until completion and supports rejection', async ({ page }) => {
   await page.getByLabel('Freeze color owner', { exact: true }).check();
-  await page.getByRole('button', { name: 'Выбор цвета', exact: true }).click();
+  await colorTrigger(page).click();
   await page.getByRole('slider', { name: 'Цветовой тон', exact: true }).press('Home');
 
-  await expect(page.getByRole('button', { name: 'Выбор цвета', exact: true })).toContainText('#1677FF');
+  await expect(colorTrigger(page)).toContainText('#1677FF');
   await expect(page.getByLabel('Цвет в формате HEX', { exact: true })).toHaveValue('1677ff');
 });
 
 test('ColorPicker edits palette saturation and brightness with keyboard without form submission', async ({ page }) => {
-  await page.getByRole('button', { name: 'Выбор цвета', exact: true }).click();
+  await colorTrigger(page).click();
   await page.getByRole('button', { name: 'Насыщенность и яркость', exact: true }).press('ArrowLeft');
 
   await expect(page.getByLabel('Color css', { exact: true })).not.toHaveText('');
@@ -158,7 +165,7 @@ test('ColorPicker edits palette saturation and brightness with keyboard without 
 test('ColorPicker disables through ConfigProvider and honors custom trigger and panel snippets', async ({ page }) => {
   await page.getByLabel('Disable all components', { exact: true }).check();
 
-  await expect(page.getByRole('button', { name: 'Выбор цвета', exact: true })).toBeDisabled();
+  await expect(colorTrigger(page)).toBeDisabled();
   await page.getByLabel('Disable all components', { exact: true }).uncheck();
   await page.getByLabel('Custom color trigger', { exact: true }).check();
   await page.getByLabel('Custom color panel', { exact: true }).check();
@@ -170,7 +177,7 @@ test('ColorPicker disables through ConfigProvider and honors custom trigger and 
 
 test('ColorPicker moves its popup into a custom container and removes it on unmount', async ({ page }) => {
   await page.getByLabel('Color portal', { exact: true }).check();
-  await page.getByRole('button', { name: 'Выбор цвета', exact: true }).click();
+  await colorTrigger(page).click();
 
   await expect(page.locator('#color-portal [role=dialog]')).toBeVisible();
   await page.getByLabel('Mount color', { exact: true })
@@ -197,7 +204,7 @@ test('InputNumber formatter parses displayed percentages and preserves numeric f
 
 test('ColorPicker initializes a cleared black owner through the hue control', async ({ page }) => {
   await page.getByRole('button', { name: 'Clear color owner', exact: true }).click();
-  await page.getByRole('button', { name: 'Выбор цвета', exact: true }).click();
+  await colorTrigger(page).click();
   await page.getByRole('slider', { name: 'Цветовой тон', exact: true }).press('Home');
 
   await expect(page.getByLabel('Color css', { exact: true })).toHaveText('');
@@ -208,7 +215,7 @@ test('ColorPicker initializes a cleared black owner through the hue control', as
 
 test('ColorPicker allows its format dropdown to extend beyond a panel without presets', async ({ page }) => {
   await page.getByLabel('Color presets', { exact: true }).uncheck();
-  await page.getByRole('button', { name: 'Выбор цвета', exact: true }).click();
+  await colorTrigger(page).click();
   await page.getByRole('combobox', { name: 'Формат цвета', exact: true }).click();
   await physicalSelectOption(page, { name: 'RGB', exact: true }).click();
 
@@ -217,7 +224,7 @@ test('ColorPicker allows its format dropdown to extend beyond a panel without pr
 
 test('ColorPicker restores a controlled zero-valued RGB field after an empty draft loses focus', async ({ page }) => {
   await page.getByRole('button', { name: 'Set gradient owner', exact: true }).click();
-  await page.getByRole('button', { name: 'Выбор цвета', exact: true }).click();
+  await colorTrigger(page).click();
   await page.getByRole('combobox', { name: 'Формат цвета', exact: true }).click();
   await physicalSelectOption(page, { name: 'RGB', exact: true }).click();
   const input = page.getByLabel('Зелёный', { exact: true });
@@ -228,7 +235,7 @@ test('ColorPicker restores a controlled zero-valued RGB field after an empty dra
 });
 
 test('ColorPicker keeps palette modes and numeric editors out of the native form data', async ({ page }) => {
-  await page.getByRole('button', { name: 'Выбор цвета', exact: true }).click();
+  await colorTrigger(page).click();
   const fields = await page.locator('form').evaluate((form: HTMLFormElement) =>
     [...new FormData(form)]);
 
@@ -252,7 +259,7 @@ test('ColorPicker keeps focus when a controlled owner rejects closing its popup'
 test('ColorPicker resets a rejected popup request when its controlled prop is removed', async ({ page }) => {
   await page.getByLabel('Controlled color popup', { exact: true }).check();
   await page.getByLabel('Freeze color popup', { exact: true }).check();
-  await page.getByRole('button', { name: 'Выбор цвета', exact: true }).click();
+  await colorTrigger(page).click();
   await page.getByLabel('Controlled color popup', { exact: true }).uncheck();
 
   await expect(page.getByRole('dialog', { name: 'Выбор цвета' })).toHaveCount(0);
@@ -260,7 +267,7 @@ test('ColorPicker resets a rejected popup request when its controlled prop is re
 
 test('ColorPicker keeps format controlled and restores HEX after that prop is removed', async ({ page }) => {
   await page.getByRole('combobox', { name: 'Fixed color format', exact: true }).selectOption('rgb');
-  await page.getByRole('button', { name: 'Выбор цвета', exact: true }).click();
+  await colorTrigger(page).click();
   await page.getByRole('combobox', { name: 'Формат цвета', exact: true }).click();
   await physicalSelectOption(page, { name: 'HSB', exact: true }).click();
 
@@ -268,7 +275,7 @@ test('ColorPicker keeps format controlled and restores HEX after that prop is re
   await expect(page.getByRole('combobox', { name: 'Формат цвета', exact: true })).toHaveValue('RGB');
   await page.keyboard.press('Escape');
   await page.getByRole('combobox', { name: 'Fixed color format', exact: true }).selectOption({ label: 'Auto' });
-  await page.getByRole('button', { name: 'Выбор цвета', exact: true }).click();
+  await colorTrigger(page).click();
 
   await expect(page.getByLabel('Цвет в формате HEX', { exact: true })).toHaveValue('1677ff');
 });
@@ -276,7 +283,7 @@ test('ColorPicker keeps format controlled and restores HEX after that prop is re
 test('ColorPicker gives repeated Picker snippets independent palette geometry', async ({ page }) => {
   await page.getByLabel('Custom color panel', { exact: true }).check();
   await page.getByLabel('Repeat color pickers', { exact: true }).check();
-  await page.getByRole('button', { name: 'Выбор цвета', exact: true }).click();
+  await colorTrigger(page).click();
   const popup = await settledPalette(page);
   const palettes = popup.locator('.ant-color-picker-select');
 
@@ -288,7 +295,7 @@ test('ColorPicker gives repeated Picker snippets independent palette geometry', 
 });
 
 test('ColorPicker applies preset defaults only on creation and resets them after remount', async ({ page }) => {
-  const trigger = page.getByRole('button', { name: 'Выбор цвета', exact: true });
+  const trigger = colorTrigger(page);
   await trigger.click();
 
   await expect(page.getByRole('button', { name: 'Colors', exact: true })).toHaveAttribute(
@@ -317,7 +324,7 @@ test('ColorPicker applies preset defaults only on creation and resets them after
 test('ColorPicker restores the mode derived from a rejected controlled gradient array', async ({ page }) => {
   await page.getByRole('button', { name: 'Set gradient owner', exact: true }).click();
   await page.getByLabel('Freeze color owner', { exact: true }).check();
-  await page.getByRole('button', { name: 'Выбор цвета', exact: true }).click();
+  await colorTrigger(page).click();
   await page.getByText('Один цвет', { exact: true }).click();
 
   await expect(page.getByRole('radio', { name: 'Градиент', exact: true })).toBeChecked();
@@ -325,7 +332,7 @@ test('ColorPicker restores the mode derived from a rejected controlled gradient 
 });
 
 test('ColorPicker publishes palette movement before completing on pointer release', async ({ page }) => {
-  await page.getByRole('button', { name: 'Выбор цвета', exact: true }).click();
+  await colorTrigger(page).click();
   const popup = await settledPalette(page);
   const box = (await popup.locator('.ant-color-picker-select').boundingBox())!;
   await page.mouse.move(box.x + box.width * .25, box.y + box.height * .5);
@@ -341,7 +348,7 @@ test('ColorPicker publishes palette movement before completing on pointer releas
 
 test('ColorPicker keeps two gradient stops on Delete and Backspace', async ({ page }) => {
   await page.getByRole('button', { name: 'Set gradient owner', exact: true }).click();
-  await page.getByRole('button', { name: 'Выбор цвета', exact: true }).click();
+  await colorTrigger(page).click();
   const popup = await settledPalette(page);
   const gradient = popup.locator('.ant-color-picker-gradient-slider');
   const bounds = await gradient.boundingBox();
@@ -370,30 +377,31 @@ test('ColorPicker keeps two gradient stops on Delete and Backspace', async ({ pa
 
 test('ColorPicker keeps controlled display during drag and accepts a completion-only update', async ({ page }) => {
   await page.getByLabel('Complete color only', { exact: true }).check();
-  await page.getByRole('button', { name: 'Выбор цвета', exact: true }).click();
+  await colorTrigger(page).click();
   const popup = await settledPalette(page);
   const box = (await popup.locator('.ant-color-picker-select').boundingBox())!;
   await page.mouse.move(box.x + box.width * .25, box.y + box.height * .5);
   await page.mouse.down();
 
-  await expect(page.getByRole('button', { name: 'Выбор цвета', exact: true })).toContainText('#1677FF');
+  await expect(colorTrigger(page)).toContainText('#1677FF');
   await page.mouse.up();
 
-  await expect(page.getByRole('button', { name: 'Выбор цвета', exact: true })).toContainText('#606D80');
+  await expect(colorTrigger(page)).toContainText('#606D80');
+  await expect(colorTrigger(page)).toHaveAccessibleName('Выбор цвета #606D80');
 });
 
 test('ColorPicker preserves default/uncontrolled changes independently of the owner', async ({ page }) => {
   await page.getByLabel('Controlled color', { exact: true }).uncheck();
-  await page.getByRole('button', { name: 'Выбор цвета', exact: true }).click();
+  await colorTrigger(page).click();
   await page.getByRole('button', { name: 'rgb(255,0,0)', exact: true }).click();
 
-  await expect(page.getByRole('button', { name: 'Выбор цвета', exact: true })).toContainText('#FF0000');
+  await expect(colorTrigger(page)).toContainText('#FF0000');
 });
 
 test('ColorPicker removes alpha controls and enforces source opacity on the next change', async ({ page }) => {
   await page.getByRole('button', { name: 'Set alpha owner', exact: true }).click();
   await page.getByLabel('Disable color alpha', { exact: true }).check();
-  await page.getByRole('button', { name: 'Выбор цвета', exact: true }).click();
+  await colorTrigger(page).click();
 
   await expect(page.getByRole('slider', { name: 'Непрозрачность', exact: true })).toHaveCount(0);
   await expect(page.getByRole('spinbutton', { name: 'Непрозрачность', exact: true })).toHaveCount(0);
@@ -404,7 +412,7 @@ test('ColorPicker removes alpha controls and enforces source opacity on the next
 
 test('ColorPicker keeps hover entry and leave delays and does not open from a touch pointer', async ({ page }) => {
   await page.getByLabel('Hover color trigger', { exact: true }).check();
-  const trigger = page.getByRole('button', { name: 'Выбор цвета', exact: true });
+  const trigger = colorTrigger(page);
   await trigger.hover();
 
   await expect(page.getByRole('dialog', { name: 'Выбор цвета' })).toBeVisible();
@@ -417,7 +425,7 @@ test('ColorPicker keeps hover entry and leave delays and does not open from a to
 });
 
 test('ColorPicker keeps drafts while hidden and discards them when destroyOnHidden is enabled', async ({ page }) => {
-  const trigger = page.getByRole('button', { name: 'Выбор цвета', exact: true });
+  const trigger = colorTrigger(page);
   const popup = page.locator('.color-picker-popup');
   await trigger.click();
   await page.getByLabel('Цвет в формате HEX', { exact: true }).fill('ff');
@@ -441,7 +449,7 @@ test('ColorPicker keeps drafts while hidden and discards them when destroyOnHidd
 
 test('ColorPicker removes a focused numeric popup field without stale callbacks or an orphaned portal', async ({ page }) => {
   await page.getByLabel('Color portal', { exact: true }).check();
-  await page.getByRole('button', { name: 'Выбор цвета', exact: true }).click();
+  await colorTrigger(page).click();
   await page.getByRole('spinbutton', { name: 'Непрозрачность', exact: true }).fill('70%');
   await page.getByLabel('Mount color', { exact: true })
     .evaluate((input: HTMLInputElement) => input.click());
@@ -453,7 +461,7 @@ for (const placement of ['top', 'bottom', 'left', 'right', 'topLeft', 'topRight'
   'bottomLeft', 'bottomRight', 'leftTop', 'leftBottom', 'rightTop', 'rightBottom']) {
   test(`ColorPicker supports ${placement} placement without viewport overflow`, async ({ page }) => {
     await page.getByRole('combobox', { name: 'Color placement', exact: true }).selectOption(placement);
-    await page.getByRole('button', { name: 'Выбор цвета', exact: true }).click();
+    await colorTrigger(page).click();
 
     const popup = await settledPalette(page);
     const bounds = (await popup.boundingBox())!;
@@ -468,7 +476,7 @@ for (const placement of ['top', 'bottom', 'left', 'right', 'topLeft', 'topRight'
 test.describe('mobile ColorPicker', () => {
   test.use({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true });
   test('uses real palette touch and releases a cancelled gesture on unmount', async ({ page }) => {
-    await page.getByRole('button', { name: 'Выбор цвета', exact: true }).tap();
+    await colorTrigger(page).tap();
     const popup = await settledPalette(page);
     const box = (await popup.locator('.ant-color-picker-select').boundingBox())!;
     const cdp = await page.context().newCDPSession(page);

@@ -63,7 +63,7 @@ test('hydrates a wrapped cell and keeps its original keyboard navigation', async
   }, markup);
   const field = root.getByRole('combobox', { name: 'Produced cell picker' });
   const wrapped = page.locator('td[title="2025-02-22"]');
-  const button = wrapped.getByRole('button', { name: '2025-02-22', includeHidden: true });
+  const button = wrapped.getByRole('button', { name: '22 February 2025', includeHidden: true });
   const originals = await Promise.all([field.elementHandle(), button.elementHandle()]);
   await field.focus();
 
@@ -79,7 +79,7 @@ test('hydrates a wrapped cell and keeps its original keyboard navigation', async
 
     await button.focus();
     await button.press('ArrowRight');
-    const next = page.getByRole('button', { name: '2025-02-23' });
+    const next = page.getByRole('button', { name: '23 February 2025' });
     await expect(next).toBeFocused();
     await next.press('Enter');
     await expect(field).toHaveValue('2025-02-23');

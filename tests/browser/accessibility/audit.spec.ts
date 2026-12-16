@@ -1,6 +1,5 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '../test';
-import { openFindings } from './open-findings';
 import { scan } from './scan';
 import { groups, overlays } from './scenarios';
 
@@ -19,7 +18,7 @@ async function openExamples(page: Page, group: string, theme: Theme) {
   );
 }
 
-async function check(scenario: string, theme: Theme, report: Report) {
+async function check(report: Report) {
   await test.info().attach('axe', {
     contentType: 'application/json',
     body: JSON.stringify(report, null, 2)
@@ -32,24 +31,7 @@ async function check(scenario: string, theme: Theme, report: Report) {
     description: `${violations.length} flagged nodes, ${incomplete.length} need manual checks`
   });
 
-  if (process.env.WCAG_STRICT === '1') {
-    expect(violations).toEqual([]);
-    return;
-  }
-
-  // Compare every affected part independently. A fix must retire its recorded finding.
-  const actual: Record<string, number> = {};
-  for (const { rule, example, part } of violations) {
-    const key = `${rule} ${example} ${part}`;
-    actual[key] = (actual[key] ?? 0) + 1;
-  }
-
-  const expected: Record<string, number> = {};
-  for (const [key, counts] of Object.entries(openFindings[scenario] ?? {})) {
-    if (counts[theme]) expected[key] = counts[theme];
-  }
-  expect(actual, `${scenario} in ${theme}. See the axe attachment for the affected nodes.`)
-    .toEqual(expected);
+  expect(violations, 'See the axe attachment for affected nodes and manual checks.').toEqual([]);
 }
 
 for (const theme of ['light', 'dark'] as const) {
@@ -65,7 +47,7 @@ for (const theme of ['light', 'dark'] as const) {
       expect(rendered).toEqual(names);
 
       const report = await scan(page);
-      await check(group, theme, report);
+      await check(report);
     });
   }
 
@@ -86,7 +68,7 @@ for (const theme of ['light', 'dark'] as const) {
 
       await expect(popup).toBeVisible();
       const report = await scan(page, popup);
-      await check(`open-${name}`, theme, report);
+      await check(report);
     });
   }
 }

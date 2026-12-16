@@ -32,3 +32,8 @@
   > :is([data-ant-layout-root], [data-ant-layout-part='layout'], [data-ant-layout-part='content']) {
   width: 0;
 }
+
+[data-ant-layout-part][data-ant-layout-dark],
+[data-ant-layout-sider][data-ant-layout-dark] {
+  color: var(--ant-color-text-light-solid);
+}

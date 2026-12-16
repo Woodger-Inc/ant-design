@@ -40,6 +40,8 @@
   } = $props();
   const config = useConfig();
   const componentTheme = useComponentTheme('Typography');
+  const customLink = $derived(component === 'a' && (config.theme.token?.colorLink != null
+    || config.theme.components?.Typography?.colorLink != null));
   const runtimeStyles = useRuntimeStyles();
   const hasCustomPrefix = $derived(prefixCls !== 'ant-typography');
   let prefixCss = $derived(runtimeStyles && getTypographyPrefixCss(prefixCls));
@@ -49,6 +51,7 @@
 {#snippet content()}{@render children?.()}{/snippet}
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`typography-prefix:${prefixCls}`} />{/if}{#if controlClamp}
   <svelte:element this={component} {...attributes} bind:this={nativeElement}
+    data-ant-custom-link={customLink || undefined}
     data-ant-typography-prefix={hasCustomPrefix ? prefixCls : undefined}
     class={[prefixCls, componentTheme.className,
       direction === 'rtl' && `${prefixCls}-rtl`, className, rootClassName,
@@ -59,6 +62,7 @@
   </svelte:element>
 {:else}
   <svelte:element this={component} {...attributes} bind:this={nativeElement}
+  data-ant-custom-link={customLink || undefined}
   data-ant-typography-prefix={hasCustomPrefix ? prefixCls : undefined}
   class={[prefixCls, componentTheme.className,
     direction === 'rtl' && `${prefixCls}-rtl`, className, rootClassName,

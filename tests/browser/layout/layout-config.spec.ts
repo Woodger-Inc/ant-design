@@ -1,3 +1,4 @@
+import { applyLayoutColors } from './layout-colors';
 import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-layout-config-reference.json' with { type: 'json' };
 import { snapshotLayoutConfig } from '../layout-config-metrics';
@@ -30,6 +31,7 @@ function nativeStandaloneDefaults(
     expected.sibling.root.paddingTop = reference.observations.shorthandRemoval.fresh.paddingTop;
   }
 
+  for (const slots of Object.values(expected)) applyLayoutColors(slots);
   return expected;
 }
 

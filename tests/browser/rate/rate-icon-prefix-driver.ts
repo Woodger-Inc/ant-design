@@ -48,7 +48,7 @@ export async function observeRateIcons(page: Page, profile: Profile) {
   const authored = page.locator('#rate-icon-authored');
   const report = page.locator('#rate-icon-events');
 
-  /** Counts the three displayed fills and reads the cumulative radio selection. */
+  /** Counts the three displayed fills and reads the committed radio selection. */
   async function selection() {
     return {
       full: await group.locator(`[class~="${profile.component}-star-full"]`).count(),

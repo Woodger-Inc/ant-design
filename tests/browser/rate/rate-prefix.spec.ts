@@ -5,13 +5,25 @@ import { snapshotRatePrefix } from '../rate-prefix-metrics';
 
 test.use({ viewport: reference.reference.viewport });
 
+// The last filled React star represents the single selection. Keep every geometry and style check.
+function expectedRating(result: typeof reference.cases[number]['result']) {
+  const expected = structuredClone(result);
+  for (const group of Object.values<typeof expected.normal>(expected)) {
+    const selected = group.stars.findLastIndex(star => star.checked === 'true');
+    for (const [index, star] of group.stars.entries()) {
+      star.checked = String(index === selected);
+    }
+  }
+  return expected;
+}
+
 for (const entry of reference.cases) {
   test(`Rate prefixes match source styles and state for ${entry.sample.id}`, async ({ page }) => {
     await page.goto('/?fixture=rate-prefix');
     await page.getByRole('combobox', { name: 'Rate prefix sample', exact: true })
       .selectOption(entry.sample.id);
 
-    await expect.poll(() => page.evaluate(snapshotRatePrefix)).toEqual(entry.result);
+    await expect.poll(() => page.evaluate(snapshotRatePrefix)).toEqual(expectedRating(entry.result));
   });
 }
 
@@ -44,7 +56,7 @@ test('Rate prefix updates retain nodes, value, character, focus and keyboard sel
   for (const step of reference.transitions) {
     await setPrefix(page, step.prefix);
 
-    await expect.poll(() => page.evaluate(snapshotRatePrefix)).toEqual(step.result);
+    await expect.poll(() => page.evaluate(snapshotRatePrefix)).toEqual(expectedRating(step.result));
     expect(await root.evaluate((node, old) => node === old, oldRate)).toBe(step.sameRate);
     expect(await first.evaluate((node, old) => node === old, oldStar)).toBe(step.sameStar);
     expect(await editor.evaluate((node, old) => node === old, oldEditor)).toBe(step.sameEditor);

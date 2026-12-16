@@ -2079,7 +2079,7 @@
       role: 'combobox',
       'aria-haspopup': 'dialog',
       'aria-expanded': visible && active === index,
-      'aria-controls': popupId,
+      'aria-controls': container.rendered ? popupId : undefined,
       'aria-invalid': editorInvalid || field?.invalid || resolvedStatus === 'error'
         || attributes['aria-invalid'] || undefined,
       'aria-describedby': describedBy.join(' ') || undefined,

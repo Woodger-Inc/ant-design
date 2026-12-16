@@ -87,6 +87,10 @@
 </script>
 
 <style>
+  .ant-ribbon-css-var[data-ant-default-ribbon] {
+    color: var(--ant-action-fill);
+    background-color: var(--ant-action-fill);
+  }
   /* Upstream registers the shared reset even with a local prefixCls. */
   .ant-ribbon-wrapper-css-var {
     font-family: var(--ant-font-family);
@@ -108,7 +112,7 @@
   {#if typeof children === 'function'}{@render children()}
   {:else if Array.isArray(children)}<RenderContent value={children} />
   {:else if typeof children !== 'boolean'}{children ?? ''}{/if}
-  <div class={[
+  <div data-ant-default-ribbon={!color || undefined} class={[
       prefix,
       'ant-ribbon-css-var',
       `${prefix}-placement-${placement}`,

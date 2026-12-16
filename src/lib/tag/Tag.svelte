@@ -80,6 +80,10 @@
   let color = $derived(getTagColor(props, appearanceVariant.variant));
   const nativeDark = $derived(config.theme.mode === 'dark' && !componentTheme.className);
   const darkStatus = $derived(usesDarkStatusColors(color.color, color.variant, config.theme));
+  const defaultSuccess = $derived(color.color === 'success' && !darkStatus
+    && config.theme.token?.colorSuccess == null && config.theme.components?.Tag?.colorSuccess == null
+    && config.theme.token?.colorSuccessBg == null
+    && config.theme.components?.Tag?.colorSuccessBg == null);
   let info = $derived({ props: {
     ...props,
     color: color.color,
@@ -128,6 +132,7 @@
       : props.color === undefined ? 'default' : undefined,
     'data-ant-tag-preset': nativeDark && color.preset ? '' : undefined,
     'data-ant-tag-dark-status': darkStatus ? color.color : undefined,
+    'data-ant-tag-success': defaultSuccess || undefined,
     'data-ant-tag-variant': color.variant,
     'data-ant-tag-disabled': blocked ? '' : undefined
   });
@@ -238,6 +243,9 @@
     white-space: normal;
     vertical-align: middle;
     --ant-tag-default-color: var(--ant-color-text);
+  }
+  .ant-tag-css-var[data-ant-tag-success]:not([data-ant-tag-variant="solid"]):not([data-ant-tag-disabled]) {
+    color: var(--ant-green-8);
   }
   .ant-tag-dark { --ant-tag-default-bg: var(--ant-color-fill-tertiary); }
   .ant-tag-dark[data-ant-tag-color="default"][data-ant-tag-variant="solid"]:not([data-ant-tag-disabled]) {

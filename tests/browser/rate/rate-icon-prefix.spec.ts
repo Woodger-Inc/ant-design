@@ -16,7 +16,11 @@ for (const profile of rateIconProfiles) {
 
     const actual = await observeRateIcons(page, profile);
 
-    expect(actual).toEqual(reference.result);
+    const expected = structuredClone(reference.result);
+    expected.initial.selection.checked = 1;
+    expected.renamed.selection.checked = 1;
+    expected.afterKey.checked = 1;
+    expect(actual).toEqual(expected);
     await expect(page.getByRole('radiogroup', { name: 'Half rating', exact: true }))
       .toHaveCount(1);
   });

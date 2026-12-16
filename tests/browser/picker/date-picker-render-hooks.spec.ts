@@ -324,7 +324,7 @@ for (const owner of owners) {
     await open(page, owner);
     await control(page, 'cell-locale');
 
-    await expect(popup(page).getByRole('button', { name: '2024-06-13', exact: true }).first())
+    await expect(popup(page).getByRole('button', { name: 'D13 June 2024', exact: true }).first())
       .toHaveText('D13');
     await expect(popup(page).locator('.ant-picker-month-btn').first()).toHaveText('M06');
     if (datetime) {
@@ -357,12 +357,12 @@ test('DatePicker confirmation keeps the Today label in a date-only panel', async
 
 test('DatePicker wrapped origin retains keyboard selection and isolates nested cell controls', async ({ page }) => {
   await open(page, 'single-datetime');
-  const day = popup(page).getByRole('button', { name: '2024-06-13', exact: true });
+  const day = popup(page).getByRole('button', { name: '13 June 2024', exact: true });
   await day.focus();
   await day.press('ArrowRight');
 
-  await expect(popup(page).getByRole('button', { name: '2024-06-15', exact: true })).toBeFocused();
-  await popup(page).getByRole('button', { name: '2024-06-15', exact: true }).press('Enter');
+  await expect(popup(page).getByRole('button', { name: '15 June 2024', exact: true })).toBeFocused();
+  await popup(page).getByRole('button', { name: '15 June 2024', exact: true }).press('Enter');
   const before = (await read(page)).events.filter(row => row.name === 'calendar').length;
   const minute = popup(page).locator('ul[data-type="minute"]');
   const button = minute.getByRole('button', { name: '30 minutes', exact: true });

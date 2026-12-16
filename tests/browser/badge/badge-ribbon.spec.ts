@@ -1,3 +1,4 @@
+import { actionFill } from '../theme/contrast-expectations';
 import type { Page } from '@playwright/test';
 import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-badge-ribbon-reference.json' with { type: 'json' };
@@ -91,12 +92,26 @@ async function snapshot(page: Page, prefix = 'ant-ribbon') {
   }, prefix);
 }
 
+// The corner and outline follow the ribbon's currentColor. Explicit colors retain their palette.
+function ribbonColors(sample: typeof reference.cases[number], frame = sample.snapshot) {
+  if (('color' in sample && sample.color) || 'theme' in sample) return frame;
+
+  const result = structuredClone(frame);
+  for (const part of [result.indicator, result.corner]) {
+    part.background = actionFill(part.background);
+    part.color = actionFill(part.color);
+    part.outline = actionFill(part.outline);
+    part.borderColor = part.borderColor.map(actionFill);
+  }
+  return result;
+}
+
 for (const sample of reference.cases) {
   test(`BadgeRibbon matches source layout and semantics for ${sample.name}`, async ({ page }) => {
     await select(page, sample.name);
 
     await expect.poll(() => snapshot(page, 'prefixCls' in sample && sample.prefixCls
-      ? sample.prefixCls : 'ant-ribbon')).toEqual(sample.snapshot);
+      ? sample.prefixCls : 'ant-ribbon')).toEqual(ribbonColors(sample));
   });
 
   if ('refresh' in sample) {
@@ -131,7 +146,7 @@ for (const sample of reference.cases) {
       await check(page, 'Change Ribbon props', false);
       await frames(page);
 
-      await expect.poll(() => snapshot(page)).toEqual(sample.restored);
+      await expect.poll(() => snapshot(page)).toEqual(ribbonColors(sample, sample.restored));
       await expect(input).toHaveValue('Owned draft');
       await expect(input).toBeFocused();
     });

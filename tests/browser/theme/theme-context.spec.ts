@@ -138,7 +138,7 @@ test('removing a source theme restores inherited defaults and removes generated 
   await expect(page.locator('.source-context-provider')).not.toHaveAttribute('style');
   await expect(page.locator('#context-root-consumer-button')).toHaveCSS('height', '32px');
   await expect(page.locator('#context-root-consumer-button'))
-    .toHaveCSS('background-color', 'rgb(22, 119, 255)');
+    .toHaveCSS('background-color', 'rgb(22, 104, 220)');
 });
 
 test('native mode and density keep their existing CSS behavior alongside source token consumers', async ({ page }) => {

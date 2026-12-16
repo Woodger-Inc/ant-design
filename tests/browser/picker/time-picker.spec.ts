@@ -115,7 +115,7 @@ test('TimePicker starts empty without selecting the current time and uses midnig
   await expect(input(page)).toHaveValue('');
   await expect(popup(page).locator('.ant-picker-time-panel-cell-selected')).toHaveCount(0);
   await expect(unit(page, 'ОК')).toBeDisabled();
-  await unit(page, '1 час').click();
+  await unit(page, '01 час').click();
   await unit(page, 'ОК').click();
 
   await expect(owner(page)).toHaveText('2024-09-15T01:00:00.000Z');
@@ -222,8 +222,8 @@ test('TimePicker localizes 12-hour labels and changes meridiem without changing 
 
   await expect(input(page)).toHaveValue('10:23:44 утра');
   await input(page).click();
-  await expect(unit(page, 'pm')).toHaveText('дня');
-  await unit(page, 'pm').click();
+  await expect(unit(page, 'дня')).toHaveText('дня');
+  await unit(page, 'дня').click();
   await unit(page, 'ОК').click();
 
   await expect(owner(page)).toHaveText('2024-09-15T22:23:44.500Z');
@@ -235,7 +235,7 @@ test('TimePicker localizes 12-hour labels and changes meridiem without changing 
   await expect(input(page)).toHaveAttribute('placeholder', 'Select time');
   await input(page).click();
 
-  await expect(unit(page, 'pm')).toHaveAttribute('aria-pressed', 'true');
+  await expect(unit(page, 'PM')).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('TimePicker retains full millisecond precision when the step is one', async ({ page }) => {

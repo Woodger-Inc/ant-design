@@ -5,13 +5,24 @@ import { snapshotTypographyPrefix } from '../typography-prefix-metrics';
 
 test.use({ viewport: reference.reference.viewport });
 
+// Links remain distinguishable from surrounding text without relying on color.
+type LinkScope = { link: { style: { 'text-decoration-line': string } } };
+
+function underlinedLinks(source: Record<string, LinkScope>) {
+  const expected = structuredClone(source);
+  for (const scope of Object.values(expected)) {
+    scope.link.style['text-decoration-line'] = 'underline';
+  }
+  return expected;
+}
+
 for (const entry of reference.cases) {
   test(`Typography prefix matches source styles for ${entry.sample.id}`, async ({ page }) => {
     await page.goto('/?fixture=typography-prefix');
     await page.getByRole('combobox', { name: 'Typography prefix sample', exact: true })
       .selectOption(entry.sample.id);
 
-    await expect.poll(() => page.evaluate(snapshotTypographyPrefix)).toEqual(entry.result);
+    await expect.poll(() => page.evaluate(snapshotTypographyPrefix)).toEqual(underlinedLinks(entry.result));
   });
 }
 
@@ -41,7 +52,7 @@ test(
     for (const step of reference.transitions) {
       await setPrefix(page, step.prefix);
 
-      await expect.poll(() => page.evaluate(snapshotTypographyPrefix)).toEqual(step.freshResult);
+      await expect.poll(() => page.evaluate(snapshotTypographyPrefix)).toEqual(underlinedLinks(step.freshResult));
       expect(await editor.evaluate((node, old) => node === old, oldEditor)).toBe(step.sameEditor);
       expect(await link.evaluate((node, old) => node === old, oldLink)).toBe(step.sameLink);
       await expect(editor).toHaveValue(step.value);

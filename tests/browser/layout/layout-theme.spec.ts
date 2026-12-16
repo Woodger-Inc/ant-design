@@ -1,3 +1,4 @@
+import { applyLayoutColors } from './layout-colors';
 import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-layout-theme-reference.json' with { type: 'json' };
 import { snapshotLayoutTheme } from '../layout-theme-metrics';
@@ -10,7 +11,14 @@ for (const sample of reference.cases) {
       await page.goto('/?fixture=layout-theme');
       await page.getByLabel('Layout theme preset', { exact: true }).selectOption(sample.name);
 
-      await expect.poll(() => page.evaluate(snapshotLayoutTheme)).toEqual(sample.metrics);
+      const expected = structuredClone(sample.metrics);
+      for (const [scope, slots] of Object.entries(expected)) {
+        // The two alias samples supply colorText inside the provider.
+        const inherited = !['reset', 'sibling', 'outside'].includes(scope);
+        if (inherited && sample.name.endsWith('-aliases')) continue;
+        applyLayoutColors(slots);
+      }
+      await expect.poll(() => page.evaluate(snapshotLayoutTheme)).toEqual(expected);
     });
 }
 

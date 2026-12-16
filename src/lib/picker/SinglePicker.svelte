@@ -1949,7 +1949,7 @@
       role: 'combobox',
       'aria-haspopup': 'dialog',
       'aria-expanded': visible,
-      'aria-controls': popupId,
+      'aria-controls': container.rendered ? popupId : undefined,
       'aria-invalid': editorInvalid || field?.invalid || resolvedStatus === 'error'
         || attributes['aria-invalid'] || undefined,
       'aria-describedby': describedBy.join(' ') || undefined,
@@ -2674,7 +2674,7 @@
       role="combobox"
       aria-haspopup="dialog"
       aria-expanded={visible}
-      aria-controls={popupId}
+      aria-controls={container.rendered ? popupId : undefined}
       aria-invalid={field?.invalid || resolvedStatus === 'error' || attributes['aria-invalid'] || undefined}
       aria-describedby={[attributes['aria-describedby'], field?.describedBy].filter(Boolean).join(' ') || undefined}
       aria-required={attributes.required ?? field?.required ?? attributes['aria-required']}

@@ -3,6 +3,7 @@
   import './layout.css';
   import { useConfig } from '../config-provider/config-context';
   import { useLayout } from './layout-context';
+  import { hasLayoutBackground } from './layout.engine';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { getLayoutPrefixCss, getLayoutSectionPrefixCss } from './layout-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
@@ -53,15 +54,22 @@
   });
   const componentTheme = useComponentTheme('Layout');
   const themeStyle = $derived(!layout || role === 'layout' ? componentTheme.style : undefined);
+  const partStyle = $derived(inlineStyleText(themeStyle, style));
 </script>
 
 {#if prefixCss}<ThemeScopeStyle css={prefixCss}
     scope={`layout${role === 'layout' ? '' : `-${role}`}-prefix:${componentPrefix}`} />{/if}<svelte:element
   this={tag} {...section.attributes} bind:this={nativeElement} dir={config.direction}
   data-ant-layout-part={role ?? ''}
+  data-ant-layout-dark={role === 'header'
+    && config.theme.token?.colorText == null
+    && config.theme.components?.Layout?.colorText == null
+    && config.theme.components?.Layout?.headerBg == null
+    && config.theme.components?.Layout?.headerColor == null
+    && (!style || !hasLayoutBackground(partStyle)) || undefined}
   data-ant-layout-prefix={needsSectionScope ? role : undefined}
   data-ant-layout-standalone={!layout ? '' : undefined}
   class={[role && 'ant-layout-css-var', componentPrefix, componentTheme.className, className, rootClassName]}
-  style={inlineStyleText(themeStyle, style)}>
+  style={partStyle}>
   {@render children?.()}
 </svelte:element>

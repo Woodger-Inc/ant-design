@@ -209,6 +209,9 @@
   // existing node and drops focus.
   let rootAttributes = $derived({
     'data-ant-button-root': true,
+    'data-ant-primary-action': appearance.color === 'primary'
+      && appearance.variant === 'solid' && !ghost
+      && config.theme.components?.Button?.colorPrimary == null || undefined,
     'data-ant-button-prefix': hasCustomPrefix ? prefixCls : undefined,
     'data-ant-button-global': hasCustomPrefix ? rootPrefixCls : undefined,
     'data-ant-button-icon-prefix': customIconPrefix,
