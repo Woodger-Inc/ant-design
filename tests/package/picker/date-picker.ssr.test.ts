@@ -1,3 +1,4 @@
+import { expectClosedPopups } from '../closed-popup';
 import dayjs from 'dayjs';
 import { render } from 'svelte/server';
 import { describe, expect, it, vi } from 'vitest';
@@ -23,7 +24,7 @@ describe('DatePicker SSR', () => {
     expect(body).toContain('name="when"');
     expect(body).toContain('aria-haspopup="dialog"');
     expect(body).toContain('aria-expanded="false"');
-    expect(body).not.toContain('role="dialog"');
+    expectClosedPopups(body, 'dialog');
     expect(body).not.toContain('[object Object]');
   });
   it('gives null priority over defaultValue and supports callback display formats', () => {

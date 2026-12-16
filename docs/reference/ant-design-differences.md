@@ -86,6 +86,27 @@ out of the hidden area. [Steps](components/steps.md) uses native buttons in a na
 list and restores focus by item key. See the [sidebar checks](../../tests/browser/layout/layout.spec.ts)
 and [keyboard guide](keyboard.md).
 
+### Combobox popup references
+
+[Select](components/select.md), [TreeSelect](components/tree-select.md) and
+[DatePicker](components/date-picker.md) expose `aria-controls` even before the
+first opening and after dismissal. This follows [WUIS 001, 8.2.1](../standards/web-user-interfaces.md#clause-8-2-1).
+For an initially closed field, the server renders an empty, hidden, inert popup.
+The listbox or tree takes over its ID inside that popup when the menu mounts.
+Date and time pickers keep the ID on the dialog. Both range fields share that dialog.
+
+An empty TreeSelect retains its `tree` role. Select and TreeSelect expose a plain
+“no results” message as a disabled row. It cannot become the active selection.
+Loading and custom renderers keep their own content, including interactive controls.
+
+When using `popupRender`, render the supplied menu to preserve the relationship.
+If a replacement omits the menu, the field cannot reference a listbox or tree
+that does not exist. Custom editors must forward the supplied accessibility attributes.
+
+Keep the field and its popup in the same document tree or the same shadow root.
+When `getPopupContainer` moves the popup into a separate shadow root, Chromium
+cannot resolve the field's `aria-controls` ID across that boundary.
+
 ### Accessibility changes in 0.2.7
 
 [Rate](components/rate.md) exposes one checked option for the committed rating.

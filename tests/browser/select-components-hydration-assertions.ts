@@ -1,3 +1,4 @@
+import { expectedSelectListboxAttributes } from './select-listbox-attributes';
 import { strict as assert } from 'node:assert';
 import { isDeepStrictEqual } from 'node:util';
 import type { Page } from '@playwright/test';
@@ -54,6 +55,7 @@ function markerAttributes(node: ComponentsHydrationNode, allowed: boolean) {
 function editor(
   actual: ComponentsHydrationNode | null,
   source: ComponentsHydrationNode | null,
+  control: 'select' | 'autocomplete',
   timingBoundary: boolean,
   ssrMarker = false
 ) {
@@ -63,7 +65,7 @@ function editor(
   }
   assert.deepEqual(
     markerAttributes(actual, ssrMarker),
-    source.attributes,
+    expectedSelectListboxAttributes(source.attributes, control),
     'complete intrinsic attributes'
   );
   for (const field of ['identity', 'connected', 'tag', 'defaultValue', 'textContent', 'focused'] as const)
@@ -146,6 +148,7 @@ export function verifySelectComponentsHydrationPoint(
     () => editor(
       actual.editor,
       expectedEditor,
+      entry.sample.control,
       commitTiming,
       parsedSSR && source.root?.tag === 'INPUT'
     )
@@ -163,7 +166,7 @@ export function verifySelectComponentsHydrationPoint(
     markerAttributes(actual.root, parsedSSR);
     // The standard Native Select container retains its documented presentation
     // boundary. New root replacements have the complete Source intrinsic attrs.
-    if (source.root.tag === 'INPUT') editor(actual.root, source.root, false, parsedSSR);
+    if (source.root.tag === 'INPUT') editor(actual.root, source.root, entry.sample.control, false, parsedSSR);
     if (phase !== 'parsed' && phase !== 'dirty' && phase !== 'commit') {
       assert.deepEqual(
         actual.root.box,
@@ -212,7 +215,7 @@ export function verifySelectComponentsHydrationPoint(
       assert.equal(actual.parsedRoot?.tag, source.parsedRoot?.tag);
       assert.equal(actual.parsedRoot?.connected, source.parsedRoot?.connected);
     });
-    check('retained-editor', () => editor(actual.parsedEditor, source.parsedEditor, false));
+    check('retained-editor', () => editor(actual.parsedEditor, source.parsedEditor, entry.sample.control, false));
   }
   return { failures, boundaries: [
     ...(parsedSSR ? ['private-SSR-component-marker-on-owner-only'] : []),

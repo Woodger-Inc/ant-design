@@ -1,3 +1,4 @@
+import { expectClosedPopups } from '../closed-popup';
 import dayjs from 'dayjs';
 import { render } from 'svelte/server';
 import { expect, expectTypeOf, it } from 'vitest';
@@ -29,7 +30,8 @@ for (const profile of ['string', 'object', 'mask'] as const) {
     expect(single).toContain('value="2020-12-31"');
     expect(range).toContain('value="2020-12-31"');
     expect(range).toContain('value="2021-01-15"');
-    expect(single + range).not.toContain('role="dialog"');
+    expectClosedPopups(single, 'dialog');
+    expectClosedPopups(range, 'dialog');
     expect(start.format('YYYY-MM-DD HH:mm:ss.SSS')).toBe('2020-12-31 16:37:59.456');
     expect(end.format('YYYY-MM-DD HH:mm:ss.SSS')).toBe('2021-01-15 19:41:23.789');
   });
@@ -49,7 +51,9 @@ for (const profile of ['string', 'object', 'mask'] as const) {
     expect(time).toContain('value="16:37:59.456"');
     expect(range).toContain('value="16:37:59.456"');
     expect(range).toContain('value="19:41:23.789"');
-    expect(datetime + time + range).not.toContain('role="dialog"');
+    expectClosedPopups(datetime, 'dialog');
+    expectClosedPopups(time, 'dialog');
+    expectClosedPopups(range, 'dialog');
     expect(start.millisecond()).toBe(456);
     expect(end.millisecond()).toBe(789);
   });

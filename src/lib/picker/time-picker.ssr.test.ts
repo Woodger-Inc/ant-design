@@ -67,7 +67,10 @@ describe('TimePicker SSR', () => {
     expect(body).toContain('value="Time 22:23:44.567"');
     expect(body).toContain('placeholder="At what time?"');
     expect(body).toContain('readonly');
-    expect(body).not.toContain('role="dialog"');
+    const target = body.match(/aria-controls="([^"]+)"/)?.[1];
+    expect(target).toBeTruthy();
+    expect(body).toContain(`id="${target}" role="dialog" hidden="" inert=""`);
+    expect(body).not.toContain('data-picker-popup');
   });
 
   it('preserves raw semantic props, style precedence and renderable empty clear icons', () => {

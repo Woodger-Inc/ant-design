@@ -1,3 +1,4 @@
+import { expectedSelectEditorSSR } from './select-listbox-attributes';
 import { strict as assert } from 'node:assert';
 import { verifySelectComponentsResponsiveSSRLayout } from './select-components-responsive-ssr-assertions';
 import { readSelectComponentsSSRFields } from './select-components-ssr-metrics';
@@ -22,7 +23,7 @@ export function verifyResponsiveTagPrefixSSR(
     label + ' full content subtree',
     { responsiveCustomTag: true }
   );
-  const currentFields = readSelectComponentsSSRFields(body), originalFields = readSelectComponentsSSRFields(source.rawHtml);
+  const currentFields = readSelectComponentsSSRFields(body), originalFields = expectedSelectEditorSSR(source.rawHtml);
   assert.deepEqual(
     currentFields,
     originalFields,

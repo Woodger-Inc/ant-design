@@ -96,7 +96,8 @@ for (const owner of entries) for (const source of owner.states) it(`matches full
       actual.componentObservations as ComponentsObservation[],
       source.state.calls,
       owner.id + '/SSR all component contexts',
-      true
+      true,
+      sample.control
     );
     expect(actual.events).toEqual(source.state.events);
     expect(actual.rawEvents).toEqual(source.state.rawEvents);
@@ -128,7 +129,8 @@ for (const owner of entries) for (const source of owner.states) it(`matches full
       verifySelectComponentsAttributes(
         observation,
         call,
-        owner.id + '/SSR incoming component attrs'
+        owner.id + '/SSR incoming component attrs',
+        sample.control
       );
     }
     expect(resource).not.toHaveBeenCalled();

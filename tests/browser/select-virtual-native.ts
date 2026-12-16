@@ -89,6 +89,22 @@ export function selectVirtualNativeView(
   phase: 'initial' | 'step' | 'hydrated-initial' = 'step',
   action?: SelectVirtualAction
 ): SelectVirtualView {
+  if (view.family === 'select' && view.editor?.expanded === 'false') {
+    if (view.editor.controls !== null) throw Error('The closed React listbox reference changed');
+    view = { ...view, editor: { ...view.editor, controls: 'virtual-field_list' } };
+  }
+  // The fixture uses the enUS empty message, exposed as a disabled row without a data ID.
+  const viewport = view.popup?.viewport;
+  if ((id === 'select-empty' || id === 'select-search-shrink') && view.popup
+    && viewport && !viewport.holder) {
+    const [list] = viewport.aria;
+    if (viewport.aria.length !== 1 || list.options.length || viewport.rows.length) {
+      throw Error('The recorded empty listbox changed');
+    }
+    const message = { id: '', text: 'No options', label: null, selected: null, disabled: 'true' };
+    const aria = [{ ...list, options: [message] }];
+    view = { ...view, popup: { ...view.popup, viewport: { ...viewport, aria } } };
+  }
   if (phase === 'step') {
     const events = connectedBlurEvents(view, id, action);
     if (events) {

@@ -76,7 +76,15 @@ it.each([
   try {
     const sample = treeSelectNodesSamples.find(item => item.id === id)!;
     const { body } = render(TreeSelectNodesCase, { props: { sample } });
-    expect([...body.matchAll(/role="treeitem"/g)]).toHaveLength(count);
+    const message = '<span role="treeitem" aria-disabled="true">';
+    if (id === 'empty-data-wins') {
+      expect(body).toContain(message);
+      expect(body).not.toContain('aria-activedescendant=');
+    }
+    else {
+      expect(body).not.toContain(message);
+    }
+    expect([...body.replace(message, '').matchAll(/role="treeitem"/g)]).toHaveLength(count);
     if (sample.override) {
       expect(body).not.toContain('data-ant-tree-select-declarations');
     }

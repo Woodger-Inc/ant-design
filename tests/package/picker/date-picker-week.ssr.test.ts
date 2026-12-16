@@ -1,3 +1,4 @@
+import { expectClosedPopups } from '../closed-popup';
 import dayjs from 'dayjs';
 import 'dayjs/locale/en-gb.js';
 import { render } from 'svelte/server';
@@ -23,7 +24,7 @@ for (const [index, profile] of profiles.entries()) {
 
     expect(body).toContain(`value="${profile.start}"`);
     expect(body).toContain(`placeholder="${profile.placeholder}"`);
-    expect(body).not.toContain('role="dialog"');
+    expectClosedPopups(body, 'dialog');
     expect(start.toISOString()).toBe('2020-12-31T16:37:59.456Z');
   });
 
@@ -35,7 +36,7 @@ for (const [index, profile] of profiles.entries()) {
     expect(body).toContain(`value="${profile.end}"`);
     for (const placeholder of profile.rangePlaceholder)
       expect(body).toContain(`placeholder="${placeholder}"`);
-    expect(body).not.toContain('role="dialog"');
+    expectClosedPopups(body, 'dialog');
   });
 }
 

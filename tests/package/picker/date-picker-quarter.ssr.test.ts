@@ -1,3 +1,4 @@
+import { expectClosedPopups } from '../closed-popup';
 import dayjs from 'dayjs';
 import { render } from 'svelte/server';
 import { expect, it } from 'vitest';
@@ -14,7 +15,7 @@ it('renders a closed quarter field with its default format and placeholder', () 
   expect(body).toContain('placeholder="Select quarter"');
   expect(body).toContain('name="quarter"');
   expect(body).toContain('aria-expanded="false"');
-  expect(body).not.toContain('role="dialog"');
+  expectClosedPopups(body, 'dialog');
   expect(start.format('YYYY-MM-DD HH:mm:ss.SSS')).toBe('2024-01-31 16:37:59.456');
 });
 
@@ -26,7 +27,7 @@ it('renders a closed quarter range with both period placeholders', () => {
   expect(body).toContain('value="2026-Q4"');
   expect(body).toContain('placeholder="Start quarter"');
   expect(body).toContain('placeholder="End quarter"');
-  expect(body).not.toContain('role="dialog"');
+  expectClosedPopups(body, 'dialog');
 });
 
 it('keeps an initially open four-cell quarter panel hidden and ignores showTime', () => {

@@ -1,3 +1,4 @@
+import { expectedSelectListboxAttributes, type EditorTarget } from './select-listbox-attributes';
 import { strict as assert } from 'node:assert';
 import type { Page } from '@playwright/test';
 import { readSelectIcons, type SelectIconNode, type SelectIconsDOM } from './select-icons-metrics.mjs';
@@ -79,8 +80,10 @@ export function verifySelectComponentsDOMAttributes(
   source: Pick<SelectIconNode, 'tag'>,
   current: string[][],
   original: string[][],
-  label: string
+  label: string,
+  target: EditorTarget = 'select'
 ) {
+  original = expectedSelectListboxAttributes(original, target);
   let expected = currentSelectIconAttributes(original);
   // Locate the style value used in the source comparison.
   const get = (values: string[][], key: string) => values.find(([name]) => name === key)?.[1];
@@ -123,14 +126,15 @@ export function verifySelectComponentsDOMAttributes(
 export function verifySelectComponentsNode(
   actual: SelectIconNode | null,
   source: SelectIconNode | null,
-  label: string
+  label: string,
+  target: EditorTarget = 'select'
 ) {
   assert.equal(Boolean(actual), Boolean(source), label + ' physical presence');
   if (!actual || !source) {
     return;
   }
   assert.equal(actual.tag, source.tag, label + ' tag');
-  verifySelectComponentsDOMAttributes(actual, source, attrs(actual), attrs(source), label);
+  verifySelectComponentsDOMAttributes(actual, source, attrs(actual), attrs(source), label, target);
   for (const key of ['connected', 'text', 'css', 'box', 'geometryBoundary', 'value', 'caret', 'focused',
     'styleAttribute', 'cssText', 'inlineProperties'] as const) {
     assert.deepEqual(
@@ -202,17 +206,29 @@ function cssObject(value: unknown) {
 export function verifySelectComponentsAttributes(
   observation: ComponentsObservation,
   sourceCall: ComponentsCase['producerCalls'][number],
-  label: string
+  label: string,
+  control: SelectComponentsSample['control'] = 'select'
 ) {
   const actualAttrs = decodeSelectSurface(observation.attributes) as Record<string, unknown>;
   const actual = Object.fromEntries(Object.entries(actualAttrs).map(([key, value]) => [alias[key] ?? key, value]));
   const source = (decodeSelectSurface(sourceCall.argument) as { props: Record<string, unknown> }).props;
+  const persistentList = control === 'select' && sourceCall.kind === 'components.input'
+    && source.role === 'combobox' && source['aria-expanded'] === false;
+  if (persistentList) {
+    assert.equal(source['aria-controls'], undefined);
+    assert.equal(typeof source.id, 'string');
+  }
+
   assert.deepEqual(
     Object.keys(actual),
     Object.keys(source),
     label + ' all mapped incoming keys and order'
   );
   for (const [key, value] of Object.entries(source)) {
+    if (persistentList && key === 'aria-controls') {
+      assert.equal(actual[key], source.id + '_list', label + ' closed listbox ID');
+      continue;
+    }
     if (fn(value)) {
       assert(fn(actual[key]), label + '/' + key + ' callable internal callback');
       continue;
@@ -256,7 +272,8 @@ export function verifySelectComponentsAttributes(
     ...(p.key === 'style' ? { valueType: 'object' } : {}) }));
   assert.deepEqual(
     descriptors,
-    originalProps.ownProperties,
+    originalProps.ownProperties.map(property => persistentList && property.key === 'aria-controls'
+      ? { ...property, valueType: 'string' } : property),
     label + ' all incoming own descriptors/order with native style representation'
   );
 }
@@ -265,7 +282,8 @@ export function verifySelectComponentsObservations(
   actual: readonly ComponentsObservation[],
   source: readonly SelectSurfaceProducerCall[],
   label: string,
-  ssr = false
+  ssr = false,
+  control: SelectComponentsSample['control'] = 'select'
 ) {
   // Locate the recorded custom component within the source observation.
   const sourceComponent = (call: SelectSurfaceProducerCall) => /^components\.(root|input)$/.test(call.kind);
@@ -276,7 +294,7 @@ export function verifySelectComponentsObservations(
       return false;
     }
     try {
-      verifySelectComponentsAttributes(observation, call, label);
+      verifySelectComponentsAttributes(observation, call, label, control);
       return true;
     }
     catch {
@@ -310,10 +328,11 @@ export function verifySelectComponentsPoint(
   actual: NativeComponentsPoint,
   source: ComponentsPoint,
   owner: ComponentsCase,
-  _sample: SelectComponentsSample,
+  sample: SelectComponentsSample,
   label: string,
   editorLayout?: SelectComponentsEditorLayout
 ): string[] {
+  const { control } = sample;
   const failures: string[] = [];
   // Retain the comparison label with each failure so independent mismatches remain visible.
   const check = (name: string, work: () => void) => {
@@ -367,7 +386,7 @@ export function verifySelectComponentsPoint(
   check('all-pure-producers', () => verifySelectComponentsProducers(actual.owner.calls,
     owner.producerCalls.slice(0, source.owner.producerCount), label, actual.owner.nodeSpecifications));
   check('all-component-contexts', () => verifySelectComponentsObservations(actual.owner.componentObservations,
-    owner.producerCalls.slice(0, source.owner.producerCount), label));
+    owner.producerCalls.slice(0, source.owner.producerCount), label, false, control));
   check('events', () => {
     assert.deepEqual(
       actual.owner.events.map(focusEvent),
@@ -394,7 +413,7 @@ export function verifySelectComponentsPoint(
       }
       : editor;
 
-    verifySelectComponentsNode(actual.icons.current.editor, expected, label + '/editor');
+    verifySelectComponentsNode(actual.icons.current.editor, expected, label + '/editor', control);
   });
   const settings = decodeSelectSurface(source.owner.settings) as { components: {
     slot: string;
@@ -425,7 +444,7 @@ export function verifySelectComponentsPoint(
       assert(call, label + ' actual Original component call exists');
       const observation = actual.owner.componentObservations.findLast(o => o.slot === settings.components.slot && o.kind === settings.components.kind);
       assert(observation, label + ' actual Native Snippet context exists');
-      verifySelectComponentsAttributes(observation, call, label);
+      verifySelectComponentsAttributes(observation, call, label, control);
     });
   }
   check('root-editor-identity', () => {

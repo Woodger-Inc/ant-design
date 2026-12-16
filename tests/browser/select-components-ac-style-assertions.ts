@@ -113,7 +113,7 @@ function verifyLayoutNode(
     );
   }
   else {
-    verifySelectComponentsDOMAttributes(actual, source, current, original, label);
+    verifySelectComponentsDOMAttributes(actual, source, current, original, label, 'autocomplete');
   }
   assert.deepEqual(
     comparableSelectComponentCSS(actual.css),

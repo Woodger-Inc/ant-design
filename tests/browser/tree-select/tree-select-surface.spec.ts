@@ -64,7 +64,20 @@ for (const entry of reference.cases) {
     await mount(page, entry.id);
     const read = () => page.evaluate(readTreeSelectSurface);
 
-    await expect.poll(read).toEqual({ ...entry.initial, ...treeSelectAffixSlots(entry.id) });
+    const initial = { ...entry.initial, ...treeSelectAffixSlots(entry.id) };
+    if (entry.id === 'popup-empty-data') {
+      // An empty result keeps the role advertised by aria-haspopup.
+      expect(initial.popup).toMatchObject({ tree: false, empty: true });
+      const tree = page.getByRole('tree', { name: 'Surface selection' });
+      await expect(tree).toBeVisible();
+      await expect(tree.getByRole('treeitem', { name: 'No nodes' })).toBeDisabled();
+      await expect(editor(page)).not.toHaveAttribute('aria-activedescendant');
+      await expect(editor(page)).toHaveAttribute('aria-controls', await tree.evaluate(node => node.id));
+      await expect.poll(read).toEqual({ ...initial, popup: { ...initial.popup, tree: true } });
+    }
+    else {
+      await expect.poll(read).toEqual(initial);
+    }
     for (const { action, view } of entry.steps) {
       await act(page, action as TreeSelectSurfaceAction);
       if (entry.id === 'popup-empty' && action === 'escape') {

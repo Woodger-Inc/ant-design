@@ -1,3 +1,4 @@
+import { expectClosedPopups } from '../closed-popup';
 import dayjs from 'dayjs';
 import { render } from 'svelte/server';
 import { expect, it } from 'vitest';
@@ -16,7 +17,7 @@ for (const picker of ['month', 'year'] as const) {
     expect(body).toContain(`placeholder="Select ${picker}"`);
     expect(body).toContain('name="period"');
     expect(body).toContain('aria-expanded="false"');
-    expect(body).not.toContain('role="dialog"');
+    expectClosedPopups(body, 'dialog');
     expect(start.format('YYYY-MM-DD HH:mm:ss.SSS')).toBe('2024-01-31 16:37:59.456');
   });
 
@@ -28,7 +29,7 @@ for (const picker of ['month', 'year'] as const) {
     expect(body).toContain(`value="${end.format(format)}"`);
     expect(body).toContain(`placeholder="Start ${picker}"`);
     expect(body).toContain(`placeholder="End ${picker}"`);
-    expect(body).not.toContain('role="dialog"');
+    expectClosedPopups(body, 'dialog');
   });
 
   it(`keeps an initially open ${picker} panel hidden and ignores showTime`, () => {

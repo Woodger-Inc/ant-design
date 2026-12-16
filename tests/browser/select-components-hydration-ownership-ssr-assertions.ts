@@ -1,3 +1,4 @@
+import { expectedSelectEditorSSR } from './select-listbox-attributes';
 import { strict as assert } from 'node:assert';
 import { readSelectComponentsSSRFields } from './select-components-ssr-metrics';
 import { verifyOwnStyleSSRLayout } from './select-components-own-style-init-ssr-assertions';
@@ -15,7 +16,7 @@ export function verifyHydrationOwnershipSSR(
   assert.equal(actual.domFree, true);
   assert(actual.body.length > 0);
   const current = readSelectComponentsSSRFields(actual.body);
-  const original = readSelectComponentsSSRFields(source.rawHtml);
+  const original = expectedSelectEditorSSR(source.rawHtml, source.sample.control);
   assert.equal(original.fields.length, 1);
   assert.deepEqual(
     current.fields,

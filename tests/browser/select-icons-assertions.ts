@@ -9,6 +9,7 @@ import { nativeSelectPopupUnmounted, normalizedSelectSurfaceAuthoredProps, readN
 import type { SelectSurfaceProducerCall } from './select-surface-producers.mjs';
 import type { SelectIconSample } from './select-icons-cases.mjs';
 import { readSelectIcons, type SelectIconNode } from './select-icons-metrics.mjs';
+import { assertClosedSelectPopup } from './select-listbox-attributes';
 import type { IconOwner, IconPoint, IconCase } from './select-icons-reference';
 import type { readSelectIconsSSR } from './select-icons-ssr-metrics';
 
@@ -1110,7 +1111,15 @@ export function verifySelectIconPoint(
       for (const key of ['popup', 'list'] as const) {
         const first = actual.icons.original[key], current = actual.icons.current[key];
         original[key] = first ? current?.identity === first.identity : null;
-        if (first && first.identity !== current?.identity) {
+        if (key === 'popup' && first && source.icons.sameAsOriginal.root) {
+          if (unmountedPopup) {
+            assertClosedSelectPopup(first, actual.icons.current.editor);
+          }
+          else {
+            assert.equal(current?.identity, first.identity, label + ' retained popup');
+          }
+        }
+        else if (first && first.identity !== current?.identity) {
           assert.equal(
             first.connected,
             false,

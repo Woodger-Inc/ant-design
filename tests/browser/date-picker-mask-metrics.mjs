@@ -32,7 +32,8 @@ export function readNativeMask() {
   if (!observation.initialOwner && refs.owner) observation.initialOwner = refs.owner;
   if (!observation.initialRoot && refs.root) observation.initialRoot = refs.root;
   if (!observation.initialInputs && inputs.length) observation.initialInputs = inputs;
-  const popups = [...document.querySelectorAll('[data-picker-popup]')].map(popup => {
+  // The dialog exists before the first panel is built and keeps its ID across activation.
+  const popups = [...document.querySelectorAll('[role="dialog"], [data-picker-popup]')].map(popup => {
     const surface = describe(popup);
     const visible = surface.box.width > 0 && surface.box.height > 0
       && surface.css.display !== 'none' && surface.css.visibility !== 'hidden';

@@ -2079,7 +2079,7 @@
       role: 'combobox',
       'aria-haspopup': 'dialog',
       'aria-expanded': visible && active === index,
-      'aria-controls': container.rendered ? popupId : undefined,
+      'aria-controls': popupId,
       'aria-invalid': editorInvalid || field?.invalid || resolvedStatus === 'error'
         || attributes['aria-invalid'] || undefined,
       'aria-describedby': describedBy.join(' ') || undefined,
@@ -3033,71 +3033,89 @@
     {:else if clearContent !== undefined}<RenderContent value={clearContent} />
     {:else}<FeedbackIcon name="close-circle-filled" />{/if}</button>
   {/if}
-</div><NoCompactStyle>{#key container.key}{#if container.rendered}
-    {@const initialPopupStyle = untrack(() => container.style)}
-    {@const panelContainerSlots = readPanelContainer()}
-    {@const panelPicker = renderedPanel.clockEditor ? 'time' : renderedPanel.picker}
+</div><NoCompactStyle>{#key container.key}
+    {@const ready = container.rendered}
     {@const panelHidden = !shown || !container.present}
-    <div bind:this={popup} data-picker-popup data-ant-picker-prefix={prefix} data-ant-picker-root-prefix={rootPrefix} id={popupId} popover="manual" role="dialog" tabindex="-1" aria-label={attributes['aria-label'] ?? (time ? lang.timeSelect : lang.placeholder)} hidden={panelHidden} inert={!visible} onfocusout={handleBlurWithin}
-      class={[
-          `${prefix}-dropdown ant-picker-css-var`,
-          panelHidden && `${prefix}-dropdown-hidden`,
-          componentTheme.className,
-          `${prefix}-dropdown-range`,
-          config.direction === 'rtl' && `${prefix}-dropdown-rtl`,
-          popupPlacement && `${prefix}-dropdown-placement-${popupPlacement}`,
-          container.frame.className,
-          semantic?.classes.popup.root,
-          time && rootClassName
-        ]}
-      style={initialPopupStyle}
-      {@attach container.attachStyle}
-      {@attach container.attachMotion}
-      {@attach container.portal}
-      {@attach container.attachFormBoundary}
+    {@const dialogLabel = ready
+      ? attributes['aria-label'] ?? (time ? lang.timeSelect : lang.placeholder)
+      : undefined}
+    <!-- Keep the dialog addressable without creating its panels or attaching a portal before use. -->
+    <div
+      bind:this={popup}
+      id={popupId}
+      role="dialog"
+      aria-label={dialogLabel}
+      tabindex={ready ? -1 : undefined}
+      data-picker-popup={ready ? '' : undefined}
+      data-ant-picker-prefix={ready ? prefix : undefined}
+      data-ant-picker-root-prefix={ready ? rootPrefix : undefined}
+      popover={ready ? 'manual' : undefined}
+      hidden={panelHidden}
+      inert={!visible}
+      class={ready ? [
+        `${prefix}-dropdown ant-picker-css-var`,
+        panelHidden && `${prefix}-dropdown-hidden`,
+        componentTheme.className,
+        `${prefix}-dropdown-range`,
+        config.direction === 'rtl' && `${prefix}-dropdown-rtl`,
+        popupPlacement && `${prefix}-dropdown-placement-${popupPlacement}`,
+        container.frame.className,
+        semantic?.classes.popup.root,
+        time && rootClassName
+      ] : undefined}
+      style={ready ? untrack(() => container.style) : undefined}
+      {@attach ready ? container.attachStyle : undefined}
+      {@attach ready ? container.attachMotion : undefined}
+      {@attach ready ? container.portal : undefined}
+      {@attach ready ? container.attachFormBoundary : undefined}
+      onfocusout={handleBlurWithin}
       onclick={handlePopupClick}
       onkeydown={event => {
-          if (visible && event.key === 'Escape') {
-            event.preventDefault();
-            event.stopPropagation();
-            send(active, 'esc');
-            requestOpen(false);
-            inputs()[active]?.focus();
-          }
-        }}>
-      <div
-        bind:this={popupWrapper}
-        class={`${prefix}-range-wrapper ${prefix}-${panelPicker}-range-wrapper`}
-      >
-        <div bind:this={rangeArrow} data-picker-range-arrow class={`${prefix}-range-arrow`}
-          style={`left:${rangePosition.arrow}px`}></div>
+        if (visible && event.key === 'Escape') {
+          event.preventDefault();
+          event.stopPropagation();
+          send(active, 'esc');
+          requestOpen(false);
+          inputs()[active]?.focus();
+        }
+      }}>
+      {#if ready}
+        {@const panelContainerSlots = readPanelContainer()}
+        {@const panelPicker = renderedPanel.clockEditor ? 'time' : renderedPanel.picker}
         <div
-          bind:this={panelContainer}
-          class={[
-            `${prefix}-panel-container`,
-            (renderedPanel.clockEditor || renderedPanel.panelReplacement)
-              && `${prefix}-${renderedPanel.replacementMode}-panel-container`,
-            panelContainerSlots.className
-          ]}
-          style={[
-            renderedPanel.direction === 'rtl'
-              ? `margin-right:${rangePosition.offset}px;margin-left:auto`
-              : `margin-left:${rangePosition.offset}px;margin-right:auto`,
-            panelContainerSlots.style
-          ].filter(Boolean).join(';')}
-          tabindex="-1"
-          data-picker-authored-content={renderedPanel.panelRender ? true : undefined}
-          onfocusin={handlePanelFocusIn}
-          onfocusout={handlePanelFocusOut}
+          bind:this={popupWrapper}
+          class={`${prefix}-range-wrapper ${prefix}-${panelPicker}-range-wrapper`}
         >
-          {#if renderedPanel.clockEditor}
-            {#if typeof renderedPanel.panelRender === 'function'}{@render renderedPanel.panelRender(timePanelLayout)}
+          <div bind:this={rangeArrow} data-picker-range-arrow class={`${prefix}-range-arrow`}
+            style={`left:${rangePosition.arrow}px`}></div>
+          <div
+            bind:this={panelContainer}
+            class={[
+              `${prefix}-panel-container`,
+              (renderedPanel.clockEditor || renderedPanel.panelReplacement)
+                && `${prefix}-${renderedPanel.replacementMode}-panel-container`,
+              panelContainerSlots.className
+            ]}
+            style={[
+              renderedPanel.direction === 'rtl'
+                ? `margin-right:${rangePosition.offset}px;margin-left:auto`
+                : `margin-left:${rangePosition.offset}px;margin-right:auto`,
+              panelContainerSlots.style
+            ].filter(Boolean).join(';')}
+            tabindex="-1"
+            data-picker-authored-content={renderedPanel.panelRender ? true : undefined}
+            onfocusin={handlePanelFocusIn}
+            onfocusout={handlePanelFocusOut}
+          >
+            {#if renderedPanel.clockEditor}
+              {#if typeof renderedPanel.panelRender === 'function'}{@render renderedPanel.panelRender(timePanelLayout)}
+              {:else if renderedPanel.panelRender}<RenderContent value={authoredPanel.panel} />
+              {:else}{@render timePanelLayout()}{/if}
+            {:else if typeof renderedPanel.panelRender === 'function'}{@render renderedPanel.panelRender(datePanelLayout)}
             {:else if renderedPanel.panelRender}<RenderContent value={authoredPanel.panel} />
-            {:else}{@render timePanelLayout()}{/if}
-          {:else if typeof renderedPanel.panelRender === 'function'}{@render renderedPanel.panelRender(datePanelLayout)}
-          {:else if renderedPanel.panelRender}<RenderContent value={authoredPanel.panel} />
-          {:else}{@render datePanelLayout()}{/if}
+            {:else}{@render datePanelLayout()}{/if}
+          </div>
         </div>
-      </div>
+      {/if}
     </div>
-{/if}{/key}</NoCompactStyle>
+{/key}</NoCompactStyle>
