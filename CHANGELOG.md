@@ -7,6 +7,8 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+## [0.2.7]
+
 ### Added
 
 - A [WCAG 2.2 AA audit](docs/reference/accessibility.md) with browser checks for the

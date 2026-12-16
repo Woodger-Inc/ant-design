@@ -89,7 +89,7 @@ Several instances can share a cause, for example the individual buttons in a tim
 | `list` | 3 | 3 | [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships) |
 | **Total** | **101** | **90** | **191 node and rule pairs across 48 scans** |
 
-After the fixes, the same 48 scans returned **zero violations**.
+In `@woodger/antd` 0.2.7, the same 48 scans returned **zero violations**.
 The number of inconclusive results fell from 82 to 32 across 14 scans.
 All 32 concern contrast, with 16 in each theme.
 

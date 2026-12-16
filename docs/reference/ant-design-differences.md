@@ -1,6 +1,6 @@
 # Intentional differences from Ant Design React
 
-This guide compares `@woodger/antd` 0.2.6 with [Ant Design React 6.7.4](ant-design-porting/upstream.md).
+This guide compares `@woodger/antd` 0.2.7 with [Ant Design React 6.7.4](ant-design-porting/upstream.md).
 It explains the choices that affect application code, rendering and interaction.
 The [component catalog](components/readme.md) covers individual props and edge cases.
 The [coverage report](ant-design-porting/status.md) tracks missing features and partial matches
@@ -86,7 +86,7 @@ out of the hidden area. [Steps](components/steps.md) uses native buttons in a na
 list and restores focus by item key. See the [sidebar checks](../../tests/browser/layout/layout.spec.ts)
 and [keyboard guide](keyboard.md).
 
-### Accessibility changes after 0.2.6
+### Accessibility changes in 0.2.7
 
 [Rate](components/rate.md) exposes one checked option for the committed rating.
 [InputOTP](components/input-otp.md) lets Tab pass an unfinished code. A
