@@ -43,6 +43,16 @@ direct examinations of popup relationships and panel resizing. The scope of each
 observation is limited to the stated conditions. An implementation may satisfy
 a provision by any mechanism producing the required result.
 
+Figures are numbered consecutively through the annexes. Each ASCII figure
+occupies at most 80 columns. Arrows indicate the direction of a transition,
+reference or transfer. In sequence diagrams, time progresses down the vertical
+lines representing the participants. Horizontal timelines indicate the
+direction of time with a labelled arrow.
+
+Each figure has a caption and a text description with a link to the relevant
+provision. In readers that support collapsible figures, activating the caption
+hides or reveals the diagram while the description remains available.
+
 ## Contents
 
 | Clause | Subject |
@@ -167,6 +177,9 @@ technical review before a positive determination is issued.
 [The comparison in C.4](#c4-boundaries-of-selected-provisions) illustrates
 the distinction between an external criterion and an additional obligation.
 
+<details open>
+<summary>Figure 1. Separate findings for the same task</summary>
+
 ```text
                   +------------------------------------+
                   | Defined task, host and environment |
@@ -186,8 +199,12 @@ the distinction between an external criterion and an additional obligation.
                      Bounded assessment statement
 ```
 
-Figure 1. Both sets of findings enter the assessment. Evidence supporting one
-set does not discharge the other.
+</details>
+
+For a defined task, host and environment, the evaluator records external
+and supplementary findings separately. Both sets enter the assessment
+statement. Evidence supporting one set does not discharge the other.
+See [2.3](#23-conflicts-and-omissions).
 
 ## 3 Terms and conventions
 
@@ -308,6 +325,37 @@ positive determination. The report shall preserve the individual results,
 including unresolved matters in a failed unit. No numerical average or
 percentage shall override a failed requirement.
 
+<details open>
+<summary>Figure 2. Determination for an assessed unit</summary>
+
+```text
+  Individual determinations
+            |
+            v
+  Any applicable requirement failed? -------- Yes --> Fail
+            |
+            No
+            v
+  Any applicable requirement unresolved
+  or any exclusion unsubstantiated? --------- Yes --> Unresolved
+            |
+            No
+            v
+  At least one applicable requirement? ------ No ---> No basis for a pass
+            |
+            Yes
+            v
+           Pass
+```
+
+</details>
+
+A failure takes precedence over an unresolved finding. Otherwise, a missing
+determination or an unsupported exclusion prevents a pass. A pass requires
+at least one applicable requirement, all applicable requirements satisfied
+and all exclusions substantiated. Individual findings remain on record.
+See [4.4](#44-aggregation).
+
 ## 5 Semantics and input
 
 Applicable references include HTML, HTML-ARIA, ARIA, ACCNAME and WCAG
@@ -413,6 +461,9 @@ including any effect of blur, outside activation, confirmation and cancellation.
 While a decision is pending the distinction between an unconfirmed choice and
 an accepted choice shall remain available to the user.
 
+<details open>
+<summary>Figure 3. Draft, preview and commitment</summary>
+
 ```text
   Accepted value A --------------------------+-------------------+
          |                                   |                   |
@@ -433,8 +484,12 @@ an accepted choice shall remain available to the user.
    Accepted value A'
 ```
 
-Figure 2. The branches on the right leave A unchanged. A new draft initiates
-a new validation decision. A preview can coexist with a draft.
+</details>
+
+The accepted value A survives a cancelled preview, an invalid draft and
+a rejected proposal. Editing an invalid draft initiates a new validation
+decision. Only acceptance of a current proposal replaces A. A preview
+can coexist with a draft. See [6.2](#62-draft-preview-and-commitment).
 
 ### 6.3 Event delivery and re-entry
 
@@ -450,6 +505,32 @@ only to an instance and revision still authorised to receive them. A new
 authoritative value shall not be overwritten by the resumption of an earlier
 handler. A commitment already delivered shall not be repeated by a subsequent
 blur or exit handler for the same transition.
+
+<details open>
+<summary>Figure 4. Re-entry during notification of an accepted change</summary>
+
+```text
+  Control                                      Host
+     |                                            |
+     |---- notify acceptance of B --------------->|
+     |                                            |
+     |<--- close editor within callback ----------|
+     |     blur for the same edit                 |
+     |     no second notification                 |
+     |                                            |
+     |<--- supply new value C --------------------|
+     |<--- return from callback ------------------|
+     |                                            |
+     |     recheck authority of original handler  |
+     |     retain C                               |
+```
+
+</details>
+
+The host receives one notification for B. Before returning, it closes
+the editor and supplies C. The resulting blur does not commit B a second
+time. On resumption, the original handler finds that C has displaced B
+and leaves C in effect. See [6.3](#63-event-delivery-and-re-entry).
 
 ### 6.4 Identity of items and representations
 
@@ -483,6 +564,30 @@ completion. Where composition is active, replacement should be deferred until
 composition completes or the platform permits preservation of the active
 composition. A real departure from the control shall remain distinguishable
 from an internal transfer of focus.
+
+<details open>
+<summary>Figure 5. Continuity of an edit across equivalent editors</summary>
+
+```text
+  One logical field, committed value "York"
+
+  +-----------------------+             +-----------------------+
+  | Input A               |             | Text area B           |
+  | Draft      "New York" |-- replace ->| Draft      "New York" |
+  | Selection  "New"      |             | Selection  "New"      |
+  | Focus      A          |             | Focus      B          |
+  +-----------------------+             +-----------------------+
+              ^                                     ^
+              |                                     |
+  Public focus operation before         Public focus operation after
+```
+
+</details>
+
+The focused input contains the draft “New York” with “New” selected.
+The replacement text area receives the same draft, selection and focus.
+The public focus operation now addresses B. The accepted value remains
+“York” until the user commits an edit. See [6.5](#65-replacement-during-interaction).
 
 ## 7 Keyboard interaction
 
@@ -520,6 +625,9 @@ that element remains available and meaningful. A change affecting an unrelated
 region shall not take focus from the user's current task. On re-expansion, a
 region configured to retain its contents shall retain the corresponding draft.
 
+<details open>
+<summary>Figure 6. Focus when a retained panel collapses</summary>
+
 ```text
   Expanded region                         Collapsed region
   +----------+---------+---------+        +----------+---------+
@@ -533,8 +641,12 @@ region configured to retain its contents shall retain the corresponding draft.
    focus outside A ----------------> existing focus preserved
 ```
 
-Figure 3. Retaining an editor and allowing it to receive input are separate
-decisions. A divider is a suitable destination only if it is operable.
+</details>
+
+When panel A collapses with focus inside, focus moves to an available
+control. The divider is a suitable destination only if it is operable.
+The retained editor leaves the interaction order. Focus outside A remains
+undisturbed. See [7.2](#72-concealment-and-removal).
 
 ### 7.3 Disclosure, tabs and trees
 
@@ -550,6 +662,30 @@ should use this mode only where presenting its panel does not introduce a
 noticeable delay. A control shall disclose its activation mode. Within a
 right-to-left presentation the relationship between physical keys and the
 displayed order shall be specified and verified.
+
+<details open>
+<summary>Figure 7. Focus and selection in a tab set with manual activation</summary>
+
+```text
+  Horizontal order, left to right
+
+  Initial state           After ArrowRight        After Enter
+  +-----+-----+-----+     +-----+-----+-----+     +-----+-----+-----+
+  |  A  |  B  |  C  |     |  A  |  B  |  C  |     |  A  |  B  |  C  |
+  +-----+-----+-----+     +-----+-----+-----+     +-----+-----+-----+
+     ^                             ^                       ^
+   Focus                         Focus                   Focus
+
+  Selected tab A          Selected tab A          Selected tab B
+  Visible panel A         Visible panel A         Visible panel B
+```
+
+</details>
+
+Initially, tab A has focus and its panel is visible. ArrowRight moves
+focus to B while A remains selected. When the owner accepts activation
+by Enter, B becomes selected and panel B replaces panel A.
+See [7.3](#73-disclosure-tabs-and-trees).
 
 ### 7.4 Ratings and bounded values
 
@@ -575,6 +711,9 @@ navigating to the first empty cell shall not prevent the next forward traversal
 from leaving the editor. A later unavailable cell shall not redirect the same
 traversal back to the first gap.
 
+<details open>
+<summary>Figure 8. Traversal of a partially completed code</summary>
+
 ```text
   Code length 4, sequential entry
 
@@ -586,9 +725,12 @@ traversal back to the first gap.
                                      [ ] at 4 skipped
 ```
 
-Figure 4. After two digits, cell 3 is the next editable position. The example
-permits traversal of previously filled cells. A single native input with
-visual segmentation may provide equivalent operation without separate stops.
+</details>
+
+After two digits, cell 3 is the first empty cell. Tab from cell 3 skips
+cell 4 and reaches the next control. Shift+Tab returns to cell 3. Previously
+filled cells remain reachable. A single native input with visual segmentation
+may provide equivalent operation without separate stops. See [7.5](#75-segmented-text-entry).
 
 The editor shall preserve permitted paste and autofill operations. Where
 authentication is involved, the integrating party shall assess the complete
@@ -652,6 +794,9 @@ and create its contents upon opening. The cost of retaining a complete
 option list is therefore avoidable. Native controls with implicit semantics
 shall be assessed under HTML and HTML-ARIA before adding any attribute.
 
+<details open>
+<summary>Figure 9. Lifetime of popup and active item references</summary>
+
 ```text
   Explicit combobox C               Popup container P
   +--------------------+           +--------------------------+
@@ -671,8 +816,13 @@ shall be assessed under HTML and HTML-ARIA before adding any attribute.
   +--------------------+           +--------------------------+
 ```
 
-Figure 5. A possible implementation for the listbox case. The active item
-reference and the relationship to the popup have different lifetimes.
+</details>
+
+In this listbox example, the combobox refers to the same popup before,
+during and after expansion. While the list is open, the editor also refers
+to the active item. On closure the item reference is removed and the hidden
+popup container remains available as the target of the controls relationship.
+See [8.2](#82-explicit-comboboxes).
 
 ### 8.3 Active item and focus
 
@@ -686,6 +836,33 @@ Where operation moves DOM focus into a dialog, the implementation shall use
 the dialog's focus model. An active descendant on an editor shall not be used
 as a substitute for focus inside a modal dialog. On return to the editor,
 an obsolete item reference shall be removed or replaced with a valid one.
+
+<details open>
+<summary>Figure 10. Active descendant during virtualised list navigation</summary>
+
+```text
+  DOM focus remains on the editor throughout.
+
+  Operation                 aria-activedescendant    Row A      Row B
+  ------------------------  ---------------------    -------    -------
+  Initial window            item-41                  item-41    absent
+            |
+            v
+  Mount destination in B    item-41                  item-41    item-42
+            |
+            v
+  Activate and reveal B     item-42                  item-41    item-42
+            |
+            v
+  Reuse A for item 43       item-42                  item-43    item-42
+```
+
+</details>
+
+The editor initially refers to item 41 in row A. The list mounts item 42
+in row B before the editor refers to it. Once item 42 is active and visible,
+row A can represent item 43 without changing the active reference. DOM
+focus stays on the editor. See [8.3](#83-active-item-and-focus).
 
 ### 8.4 Modality and focus restoration
 
@@ -716,6 +893,9 @@ owns the request. A handled Escape command shall not also dismiss its parent.
 The owner may reject dismissal where the contract permits refusal. Refusal
 shall preserve the operative surface and an accessible means of proceeding.
 
+<details open>
+<summary>Figure 11. Dismissal of a list within a modal dialog</summary>
+
 ```text
   Page control P
         |
@@ -734,8 +914,12 @@ shall preserve the operative surface and an accessible means of proceeding.
   P or documented successor
 ```
 
-Figure 6. One dismissal command has one owner. The diagram assumes that both
-owners accept dismissal and no composition operation consumes the command.
+</details>
+
+The first Escape closes the choice list and leaves the modal dialog active.
+The second closes the dialog and returns focus to the invoker or its
+documented successor. Both owners accept dismissal in this example and
+no composition operation consumes either command. See [8.5](#85-nested-dismissal).
 
 ### 8.6 Placement and reachability
 
@@ -781,6 +965,9 @@ popup shall not by itself constitute correction. If the policy restores a
 valid accepted value, the obsolete error belonging solely to the discarded
 draft shall cease to apply. Independent validation errors shall remain intact.
 
+<details open>
+<summary>Figure 12. Preservation and reversion of an invalid draft</summary>
+
 ```text
   Accepted 15.10.2026                 Accepted 15.10.2026
             |                                   |
@@ -794,8 +981,12 @@ draft shall cease to apply. Independent validation errors shall remain intact.
    accepted value unchanged             accepted value unchanged
 ```
 
-Figure 7. Both policies preserve the accepted value. They have different
-consequences for the text and the associated error.
+</details>
+
+Both policies retain the accepted date of 15 October 2026. Preservation
+leaves the invalid draft and its error visible after dismissal. Reversion
+restores the accepted text and removes the error specific to the draft.
+See [9.1](#91-separation-of-representations).
 
 ### 9.2 Validation and submission
 
@@ -838,6 +1029,9 @@ shall identify how a user can distinguish a rejected reversal, an accepted
 reversal and automatic ordering. The opposite endpoint shall not acquire
 the edited endpoint's date as an incidental effect of parsing.
 
+<details open>
+<summary>Figure 13. Reconstruction of a range endpoint</summary>
+
 ```text
   Endpoint key ----> accepted date, time zone, calendar
        |                         |
@@ -856,8 +1050,13 @@ the edited endpoint's date as an incidental effect of parsing.
                            propose to owner
 ```
 
-Figure 8. Selecting today's date before applying the saved date may reject
-a time which exists on the intended date. Validation follows reconstruction.
+</details>
+
+The editor combines the entered fields with the saved date, time zone and
+calendar of the identified endpoint before validation. A valid candidate
+proceeds to ordering and proposal. An invalid draft is retained or reverted.
+Using today's date first may reject a time that exists on the intended date.
+See [9.4](#94-partial-edits-and-range-endpoints).
 
 ### 9.5 Calendar and clock boundaries
 
@@ -970,6 +1169,9 @@ its own horizontal position to expose its active link. Explicit navigation,
 user-initiated focus transfer and the reveal of an item being operated may
 justify movement of the affected ancestors.
 
+<details open>
+<summary>Figure 14. Local scrolling of an off-screen navigation strip</summary>
+
 ```text
   Document viewport                         Navigation strip
   +---------------------------+             +------------------------+
@@ -984,8 +1186,11 @@ justify movement of the affected ancestors.
              +-- no implicit document navigation
 ```
 
-Figure 9. Updating the active link in an off-screen strip leaves the reader's
-position unchanged. Activating a link is a separate navigation request.
+</details>
+
+The strip scrolls horizontally to reveal its active link while the reader's
+document position remains unchanged. Activating a link is a separate
+navigation request. See [10.4](#104-authority-to-scroll).
 
 ### 10.5 Pointer targets and clearance
 
@@ -1001,11 +1206,42 @@ other targets and with the corresponding circles of other undersized targets
 under the criterion. The visible dimensions of a glyph alone do not establish
 the dimensions of the operative target.
 
+<details open>
+<summary>Figure 15. Spacing between two undersized pointer targets</summary>
+
+```text
+  Two 16 by 16 CSS pixel targets on a common horizontal centre line
+  Each interval below is a diameter of a 24 CSS pixel spacing circle.
+  The plus sign marks the centre. All coordinates are in CSS pixels.
+
+  Centres 20 apart                         Horizontal extent
+  A   |-----+-----|                         -12 to 12
+  B             |-----+-----|                 8 to 32
+                |-|                        Overlap of 4
+
+  Centres 28 apart
+  A   |-----+-----|                         -12 to 12
+  B                 |-----+-----|            16 to 40
+                  |-|                      Gap of 4
+```
+
+</details>
+
+The two targets are separate in both arrangements. At a centre distance
+of 20 CSS pixels, the spacing circles overlap by 4 CSS pixels along the
+centre line. At 28 CSS pixels there is a gap of 4 CSS pixels. Only the
+second pair satisfies the spacing test in isolation. Other targets and
+any applicable exceptions require separate examination.
+See [10.5](#105-pointer-targets-and-clearance).
+
 Padding assigned to an action shall actuate that action. A neighbouring
 button, a decorative overlay or an invisible trigger shall not take the
 action's intended pointer events. Where a clear action replaces a suffix in
 the same space, the replacement shall occupy the intended visual position,
 and the displaced icon shall cease to obscure or intercept it.
+
+<details open>
+<summary>Figure 16. Replacement of a suffix by a clear action</summary>
 
 ```text
   Unoccupied field end           Clear action available
@@ -1017,8 +1253,11 @@ and the displaced icon shall cease to obscure or intercept it.
                     suffix centre                 action centre
 ```
 
-Figure 10. A shared position can have successive purposes. Alignment of the
-centres, target size, focusability and hit testing require separate observations.
+</details>
+
+The clear action occupies the former centre of the suffix. Alignment of
+the centres, target size, focusability and the action receiving a pointer
+event require separate observations. See [10.5](#105-pointer-targets-and-clearance).
 
 ### 10.6 Changes in geometry
 
@@ -1053,6 +1292,9 @@ after any suspension or callback which can change those facts. The same rule
 applies to success, failure, progress, suggestions, validation errors and
 status announcements.
 
+<details open>
+<summary>Figure 17. Completion of superseded work</summary>
+
 ```text
   Time ------------------------------------------------------------>
 
@@ -1065,8 +1307,12 @@ status announcements.
                                   B remains visible
 ```
 
-Figure 11. A late error for A has the same lack of authority as a late
-success for A. An independent request for another item is unaffected.
+</details>
+
+Input B supersedes input A. B completes first and its result remains
+visible when A subsequently completes. A late error for A has the same
+lack of authority as a late success. An independent request for another
+item is unaffected. See [11.1](#111-authority-to-publish).
 
 ### 11.2 Cancellation and release
 
@@ -1088,6 +1334,9 @@ The implementation shall account for this interval. If disposal occurs
 before the handle becomes available, the implementation shall distinguish
 an outstanding operation from one which has actually completed.
 
+<details open>
+<summary>Figure 18. Disposal before a cancellation handle is returned</summary>
+
 ```text
   Control                    Provider                 Host
      |---- begin --------------->|                      |
@@ -1101,8 +1350,13 @@ an outstanding operation from one which has actually completed.
      |  no publication           |                      |
 ```
 
-Figure 12. A completed operation requires no cancellation. A separate
-imperative update of a displayed status need not complete its transport.
+</details>
+
+The host disposes of the control during the provider's callback. The
+control revokes publication authority, cancels outstanding work once the
+handle arrives and ignores the resulting late error. Completed work needs
+no cancellation. A separate imperative status update need not complete
+the transport. See [11.3](#113-synchronous-disposal-during-initiation).
 
 ### 11.4 Batches, retries and preview generation
 
@@ -1146,6 +1400,31 @@ accepted by the server or host. Reconciliation shall not duplicate public
 identifiers. An implementation claiming preservation of node identity shall
 additionally demonstrate identity of the relevant nodes.
 
+<details open>
+<summary>Figure 19. Preservation of a supported edit during hydration</summary>
+
+```text
+  Server rendering        Before hydration        After hydration
+  +------------------+    +------------------+    +------------------+
+  | Label for city   |    | Label for city   |    | Label for city   |
+  | Input id city    |--->| Input id city    |--->| Input id city    |
+  | Value "York"     |    | Draft "New York" |    | Draft "New York" |
+  +------------------+    +------------------+    +------------------+
+                                   ^                       ^
+                                   |                       |
+                            User focuses and        Focus retained
+                            edits the input         No action replayed
+```
+
+</details>
+
+The server supplies a labelled field containing “York”. The user focuses
+the field and enters “New York” before the client takes over. Hydration
+preserves the draft, the logical focus destination and the label's unique
+target. It causes no second submission. The example makes no assumption
+about the identity of the underlying DOM node.
+See [12.1](#121-initial-rendering-and-activation).
+
 ### 12.2 Configuration and context
 
 The author shall state the order of precedence for explicit values, inherited
@@ -1158,6 +1437,9 @@ can affect the result changes. In particular, ordered transformation lists
 shall distinguish their members, their order and their length when those
 properties affect the output. A list and its proper prefix shall not share
 a result merely because their common members are equal.
+
+<details open>
+<summary>Figure 20. Configuration of a detached popup</summary>
 
 ```text
   Configuration                Affected output
@@ -1177,8 +1459,12 @@ a result merely because their common members are equal.
                                +--------------------------+
 ```
 
-Figure 13. Moving the popup to another DOM container does not, of itself,
-change the effective theme of the invoking task.
+</details>
+
+The parent control uses the parent theme. A local override supplies the
+effective theme to both the child control and its popup. Moving the popup
+to another DOM container does not, of itself, change that theme.
+See [12.2](#122-configuration-and-context).
 
 ### 12.3 Language, direction and alternate renderers
 
@@ -1715,6 +2001,9 @@ with one root and six subsequent levels. Every record matches four active
 filters. Each filter has one selected value. Pagination is disabled and the
 tree is collapsed. The expected visible key sequence contains only the root.
 
+<details open>
+<summary>Figure 21. Predicate calls for a collapsed binary tree</summary>
+
 ```text
   Level                 0    1    2    3    4    5    6
   Records               1    2    4    8   16   32   64
@@ -1724,8 +2013,12 @@ tree is collapsed. The expected visible key sequence contains only the root.
   127 + 127 + 127 + 127 = 508 predicate calls
 ```
 
-Figure 14. A single visible row can conceal repeated evaluation of a large
-subtree. Counting output rows alone does not measure the work performed.
+</details>
+
+Seven levels contain 1, 2, 4, 8, 16, 32 and 64 records respectively.
+Four passes over all 127 records produce 508 predicate calls even though
+only the root is visible. Counting output rows alone does not measure the
+work performed. See [12.4](#124-collections-and-repeated-evaluation).
 
 | Product in the [comparison record][upgrade] | Predicate calls |
 | --- | ---: |
@@ -1883,6 +2176,9 @@ established WCAG failure.
 The following fields may be used for each observation. A report may refer
 to a common environment record rather than duplicating that information.
 
+<details open>
+<summary>Figure 22. Record of an individual observation</summary>
+
 ```text
   ASSESSMENT RECORD
   Document and edition       ______________________________________
@@ -1912,9 +2208,14 @@ to a common environment record rather than duplicating that information.
   Reassessment reference     ______________________________________
 ```
 
-Figure 15. In this form, N/A denotes Not applicable and Open denotes
-Unresolved. The two rows allow separate determinations. Where several
-external provisions are involved, each receives its own entry.
+</details>
+
+The form identifies the assessed unit, evaluator, environment and task.
+It records applicability, exceptions, initial state, stimulus, observation
+boundary, expected and actual results, evidence, limitations and follow-up.
+External and supplementary determinations are separate. N/A denotes Not
+applicable and Open denotes Unresolved. Each external provision receives
+its own entry. See [13.4](#134-assessment-statement).
 
 ### C.3 Review of a proposed departure
 
