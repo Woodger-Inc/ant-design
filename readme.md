@@ -64,7 +64,7 @@ Upgrading from 0.1.x? [Update component imports and Table controls](https://gith
 - Setting `renderEmpty` in ConfigProvider. [Empty states](https://github.com/Woodger-Inc/ant-design/blob/refs/heads/main/docs/reference/render-empty.md)
 - Popup containers, placement, and list width. [Popup settings](https://github.com/Woodger-Inc/ant-design/blob/refs/heads/main/docs/reference/popup-settings.md)
 - Configuring the press effect. [Wave effect](https://github.com/Woodger-Inc/ant-design/blob/refs/heads/main/docs/reference/wave.md)
-- Keyboard interaction and accessibility. [Keyboard and focus](https://github.com/Woodger-Inc/ant-design/blob/refs/heads/main/docs/reference/keyboard.md)
+- Keyboard interaction and accessibility. [Keyboard and focus](https://github.com/Woodger-Inc/ant-design/blob/refs/heads/main/docs/reference/keyboard.md) · [WCAG 2.2 AA audit and known issues](https://github.com/Woodger-Inc/ant-design/blob/refs/heads/main/docs/reference/accessibility.md)
 - [Intentional differences from Ant Design React](https://github.com/Woodger-Inc/ant-design/blob/refs/heads/main/docs/reference/ant-design-differences.md) · [Porting coverage and known gaps](https://github.com/Woodger-Inc/ant-design/blob/refs/heads/main/docs/reference/ant-design-porting/status.md)
 
 ## Developer guide

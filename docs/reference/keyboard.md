@@ -1,5 +1,7 @@
 # Keyboard and focus
 
+See the [accessibility audit](accessibility.md) for WCAG 2.2 AA coverage and known limitations.
+
 ## Form controls and value selection
 
 Checkbox uses a native input. Clicking its label or pressing Space toggles it.
