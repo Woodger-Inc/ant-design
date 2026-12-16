@@ -10053,6 +10053,7 @@
         "src/lib/picker/range-picker.engine.test.ts",
         "tests/package/picker/date-picker.ssr.test.ts",
         "tests/browser/picker/date-picker.spec.ts",
+        "tests/browser/picker/date-picker-clear.spec.ts",
         "tests/package/picker/range-picker.ssr.test.ts",
         "tests/browser/picker/range-picker.spec.ts",
         "integration:date-picker",
@@ -10172,7 +10173,8 @@
           "evidence": [
             "src/lib/picker/date-picker.engine.test.ts",
             "tests/package/picker/date-picker.ssr.test.ts",
-            "tests/browser/picker/date-picker.spec.ts"
+            "tests/browser/picker/date-picker.spec.ts",
+            "tests/browser/picker/date-picker-clear.spec.ts"
           ],
           "note": "Dayjs|null, строгий формат/массив форматов, defaultValue, open, pickerValue, onChange(value,dateString), date/month/year/decade навигация панели, min/max/disabledDate, native name. Picker выбора только date; дополнительные picker modes отдельно."
         },

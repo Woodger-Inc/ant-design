@@ -12,6 +12,11 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 - The GitHub repository is now [Woodger-Inc/ant-design](https://github.com/Woodger-Inc/ant-design).
   The npm package name remains `@woodger/antd`.
 
+### Fixed
+
+- DatePicker now shows the clear button in place of the calendar icon
+  without overlapping it or shifting toward the edge of the field.
+
 ## [0.2.5]
 
 ### Fixed
