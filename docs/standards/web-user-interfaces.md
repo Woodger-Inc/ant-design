@@ -1,10 +1,20 @@
-# Woodger Web User Interface Standard
+**WOODGER**
 
-**Interaction, state and accessibility of reusable controls**
+# WUIS 001 — Woodger User Interface Standard
+
+**Web User Interfaces**
+
+*Interaction, State Management and Accessibility of Reusable Controls*
+
+**Working Draft 0.1** · December 2026
+
+Woodger Inc.
+
+---
 
 | Document control | Particulars |
 | --- | --- |
-| Designation | Woodger Web User Interface Standard, Working Draft 0.1 |
+| Designation | WUIS 001, Working Draft 0.1 |
 | Date of issue of the draft | 16 December 2026 |
 | Status | Proposal for technical review |
 | Language | English |
@@ -1266,7 +1276,8 @@ requirements shall be distinguishable. A result concerning one operation
 shall not be presented as an assessment of a complete component.
 
 For this working draft the appropriate designation is an evaluation against
-the stated clauses of Working Draft 0.1. No mark of certification is defined.
+the stated clauses of WUIS 001, Working Draft 0.1. No mark of certification
+is defined.
 
 ### 13.5 Change control
 
@@ -1849,7 +1860,7 @@ an open surface and fail a provision covering the complete relationship.
 
 | Record field | Entry |
 | --- | --- |
-| Document | Woodger Web User Interface Standard, Working Draft 0.1 |
+| Document | WUIS 001, Working Draft 0.1 |
 | Subject | @woodger/antd 0.2.7, DatePicker, `Invoice date` in the editors fixture |
 | Boundary | Explicit combobox and its dialog, from initial rendering through first dismissal |
 | Reference | ARIA 1.2, combobox role and required properties. APG combobox guidance considered under 2.3. |

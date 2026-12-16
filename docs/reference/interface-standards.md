@@ -5,9 +5,22 @@ design system and targets [WCAG 2.2 level AA](../development.md#accessibility).
 When upstream behavior creates an accessibility barrier, preserve access and
 record the [difference from Ant Design React](ant-design-differences.md).
 
-The [Woodger Web User Interface Standard, Working Draft 0.1](../standards/web-user-interfaces.md)
-proposes additional requirements for interaction and state management.
-It includes verification procedures, comparative measurements and open findings.
+## Woodger User Interface Standard (WUIS)
+
+[WUIS 001 — Web User Interfaces](../standards/web-user-interfaces.md) is available
+as Working Draft 0.1. It proposes additional requirements for interaction and
+state management and includes verification procedures, comparative measurements
+and open findings.
+
+The following subjects and numbers are proposals for future documents.
+
+| Proposed designation | Subject |
+| --- | --- |
+| WUIS 002 | Design Tokens and Theming |
+| WUIS 003 | Forms and Data Validation |
+| WUIS 004 | Internationalization and Localization |
+| WUIS 005 | Interaction and Navigation |
+| WUIS 006 | Conformance Testing |
 
 ## Web components and accessibility
 
