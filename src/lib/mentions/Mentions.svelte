@@ -907,22 +907,10 @@
     overflow: auto;
   }
   [data-ant-mentions-clear] {
-    position: absolute;
-    inset-inline-end: var(--ant-padding-xs);
-    top: 50%;
-    transform: translateY(-50%);
-    display: flex;
-    padding: 0;
-    border: 0;
+    /* The suffix positions the button. Keep the native padding as part of the hit target. */
     color: var(--ant-color-text-quaternary);
-    background: transparent;
-    cursor: pointer;
   }
   [data-ant-mentions-clear]:focus-visible { outline: 2px solid var(--ant-color-primary); }
-  [data-ant-mentions-feedback-suffix] > [data-ant-mentions-clear] {
-    position: static;
-    transform: none;
-  }
 </style>
 
 {#snippet clearControl()}

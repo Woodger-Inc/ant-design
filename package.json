@@ -1,11 +1,11 @@
 {
   "name": "@woodger/antd",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "description": "Ant Design components for Svelte 5 with TypeScript and API compatibility",
   "homepage": "https://woodger.org/ant-design",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Woodger-Inc/antd.git"
+    "url": "git+https://github.com/Woodger-Inc/ant-design.git"
   },
   "author": {
     "name": "Stanislav Potemkin",

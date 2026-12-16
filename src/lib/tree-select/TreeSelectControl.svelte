@@ -1980,17 +1980,12 @@
     min-width:0;
   }
   [data-ant-tree-choice-source-theme][data-ant-tree-choice-multiple] [data-ant-tree-choice-selection-item] { max-width:calc(100% - var(--ant-select-internal_fixed_item_margin) * 2); }
-  [data-ant-tree-choice-selection-item-remove],.clear {
+  [data-ant-tree-choice-selection-item-remove] {
     padding:0;
     border:0;
     background:transparent;
     cursor:pointer;
     flex:none;
-  }
-  .clear {
-    margin-inline-end:4px;
-    color:var(--ant-color-text-tertiary);
-    display:flex;
   }
   .suffix {
     display:flex;
@@ -1998,15 +1993,6 @@
     color:var(--ant-color-text-quaternary);
   }
   .default-suffix { pointer-events:none; }
-  [data-ant-tree-choice-control]:not([data-ant-tree-choice-source-theme]) > .suffix { order:1; }
-  [data-ant-tree-choice-source-theme] .clear {
-    display:inline-block;
-    margin-inline-end:0;
-    color:var(--ant-color-text-quaternary);
-  }
-  [data-ant-tree-choice-source-theme] .clear:hover { color:var(--ant-color-icon); }
-  .clear:focus-visible { opacity:1; }
-  [data-ant-tree-choice-source-theme]:has(.clear):hover .suffix,[data-ant-tree-choice-source-theme]:has(.clear:focus-visible) .suffix { opacity:0; }
   .single-snippet {
     position:absolute;
     pointer-events:none;
@@ -2058,9 +2044,6 @@
   [data-ant-tree-choice-selection-item-disabled] { color:var(--ant-select-multiple-item-color-disabled); }
   [data-ant-tree-choice-source-theme] [data-ant-tree-choice-selection-item-disabled] { color:inherit; }
   [data-ant-tree-choice-selection-item-remove]:focus-visible,.clear:focus-visible { outline:2px solid var(--ant-color-primary); }
-  @media (hover:none) {
-    [data-ant-tree-choice-source-theme]:has(.clear) .suffix { opacity:0; }
-  }
 </style>
 {#snippet clearGlyph()}<Icon name="close-circle-filled" iconName="close-circle" />{/snippet}
 {#snippet removeGlyph()}<Icon name="close" iconName="close" />{/snippet}
@@ -2293,7 +2276,7 @@
     {/if}
   </div>
   {#if showSuffix}
-    <div class={['suffix', defaultSuffix && 'default-suffix', (selectTheme.className || !defaultSuffix) && `${prefix}-suffix`,
+    <div class={['suffix', defaultSuffix && 'default-suffix', `${prefix}-suffix`,
         loading && `${prefix}-suffix-loading`, classes.suffix]} style={css.suffix} aria-hidden={defaultSuffix && !feedback.hasFeedback || undefined}>
       {#if authoredSuffix?.snippet}{@render authoredSuffix.snippet(readSuffixInfo(visible, editorFocused))}
       {:else if authoredSuffix}<RenderContent value={authoredSuffix.content} />
@@ -2304,7 +2287,7 @@
     </div>
   {/if}
   {#if canClear}
-    <button type="button" data-ant-tree-choice-clear class={['clear', (selectTheme.className || typeof allowClear === 'object') && `${prefix}-clear`, classes.clear]}
+    <button type="button" data-ant-tree-choice-clear class={['clear', `${prefix}-clear`, classes.clear]}
       style={css.clear}
       aria-label={clearIcon.label} tabindex={clearIcon.tabIndex}
       onkeydown={event => {

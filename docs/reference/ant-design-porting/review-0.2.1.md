@@ -1,7 +1,7 @@
 # Review of open migration entries in 0.2.1
 
 This snapshot covers all **202** open feature entries in the 62 affected target families
-of [@woodger/antd 0.2.1](https://github.com/woodger/antd/tree/0.2.1).
+of [@woodger/antd 0.2.1](https://github.com/Woodger-Inc/ant-design/tree/0.2.1).
 The baseline is [Ant Design React 6.6.8](https://github.com/ant-design/ant-design/tree/984592267de88fbf9cdaecc96a56629e721c709d).
 The [registry](./registry.json) records 197 partial and five missing entries in scope.
 All are outside the required v1 subset. The excluded Icon and List families are omitted.
@@ -17,7 +17,7 @@ All are outside the required v1 subset. The excluded Icon and List families are 
 ## How to read the review
 
 Each family and feature ID occurs once. The ID links to a relevant test, measurement,
-guide or implementation. Use the same pair in the [release registry](https://github.com/woodger/antd/blob/0.2.1/docs/reference/ant-design-porting/registry.json)
+guide or implementation. Use the same pair in the [release registry](https://github.com/Woodger-Inc/ant-design/blob/0.2.1/docs/reference/ant-design-porting/registry.json)
 to find the full note and any additional evidence. The [live coverage report](./status.md)
 tracks implementation status independently. This review changes no feature state.
 

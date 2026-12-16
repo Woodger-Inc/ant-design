@@ -161,7 +161,15 @@
     localStyles,
     { root: props.style }
   ));
-  const affixed = $derived(mode === 'input' && controls && props.prefix !== undefined && hasSuffix);
+  const affixed = $derived.by(() => {
+    if (mode !== 'input' || !controls) {
+      return false;
+    }
+
+    // The clear button takes up space even when the editor is empty.
+    const hasPrefix = props.prefix !== undefined;
+    return clear ? hasPrefix || hasSuffix : hasPrefix && hasSuffix;
+  });
   const sizeToAffixes = $derived.by(() => {
     if (!affixed) return false;
 
@@ -676,9 +684,20 @@
     white-space: nowrap;
   }
   .input-number-root.input-number-affixed.ant-input-number-css-var > .input-number-suffix {
-    /* The absolutely positioned stepper already occupies the trailing padding. */
+    /* The stepper can use the trailing padding next to a text-only suffix. */
     margin-inline-end: max(0px,
       var(--ant-input-number-handle-width) - var(--ant-input-number-input-padding-inline));
+  }
+  .input-number-root.input-number-affixed.ant-input-number-css-var > .input-number-suffix.clearable {
+    /* Keep the full gap between the two independent pointer targets. */
+    margin-inline-end: var(--ant-input-number-handle-width);
+  }
+  .input-number-affixed .input-number-suffix.clearable {
+    min-width: var(--ant-font-size-icon);
+  }
+  .input-number-affixed .input-number-suffix.clearable.with-content {
+    /* The clear icon has a leading margin when followed by an affix or feedback. */
+    min-width: calc(var(--ant-font-size-icon) + var(--ant-padding-xxs));
   }
   @media (prefers-reduced-motion: reduce) {
     .input-number-root, .input-number-input, .input-number-actions { transition: none; }
@@ -773,6 +792,7 @@
     }} />
   {#if clear || hasSuffix}
     <div class={[`${prefixCls}-suffix`, 'input-number-suffix', classes.suffix]}
+      class:clearable={Boolean(clear)} class:with-content={clear && hasSuffix}
       style={styles.suffix}>{#if clear}<button
         type="button"
         aria-label={clear.label ?? config.locale.clearText}

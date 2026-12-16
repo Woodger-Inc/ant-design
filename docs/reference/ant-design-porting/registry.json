@@ -6973,7 +6973,8 @@
         "docs/reference/ant-design-porting/upgrade-6.7.3.md",
         "docs/reference/components/auto-complete.md",
         "tests/browser/fixtures/ant-design-select-icons-6.7.3.json.gz",
-        "tests/browser/select/select-controls.spec.ts"
+        "tests/browser/select/select-controls.spec.ts",
+        "tests/browser/style/clear-controls.spec.ts"
       ],
       "features": [
         {
@@ -8032,7 +8033,8 @@
           "evidence": [
             "docs/reference/components/auto-complete.md",
             "tests/browser/fixtures/ant-design-select-icons-6.7.3.json.gz",
-            "tests/browser/select/select-controls.spec.ts"
+            "tests/browser/select/select-controls.spec.ts",
+            "tests/browser/style/clear-controls.spec.ts"
           ],
           "note": "The suffix prop takes priority over the earlier suffixIcon spelling. Clear supports a tab index, localized labels and disabled state. The 6.7.3 captures distinguish the controls from decorative icons."
         }
@@ -8198,7 +8200,8 @@
         "docs/reference/ant-design-porting/upgrade-6.7.3.md",
         "tests/reference/ant-design-cascader-suffix-icons-6.7.3.json",
         "tests/browser/select/select-controls.spec.ts",
-        "tests/reference/ant-design-cascader-clear-6.7.3.json"
+        "tests/reference/ant-design-cascader-clear-6.7.3.json",
+        "tests/browser/style/clear-controls.spec.ts"
       ],
       "features": [
         {
@@ -9082,7 +9085,8 @@
             "tests/browser/select/select-controls.spec.ts",
             "tests/browser/cascader/cascader.spec.ts",
             "tests/browser/fixtures/CascaderFixtures.svelte",
-            "tests/reference/ant-design-cascader-clear-6.7.3.json"
+            "tests/reference/ant-design-cascader-clear-6.7.3.json",
+            "tests/browser/style/clear-controls.spec.ts"
           ],
           "note": "The suffix prop takes priority over the earlier suffixIcon spelling. Clear supports a tab index, localized labels and disabled state. The 6.7.3 captures distinguish the controls from decorative icons. An empty allowClear object inherits the provider icon or the default in 6.7.3. Eight cases cover omitted, false, zero, null and empty-string overrides."
         },
@@ -10053,6 +10057,7 @@
         "src/lib/picker/range-picker.engine.test.ts",
         "tests/package/picker/date-picker.ssr.test.ts",
         "tests/browser/picker/date-picker.spec.ts",
+        "tests/browser/picker/date-picker-clear.spec.ts",
         "tests/package/picker/range-picker.ssr.test.ts",
         "tests/browser/picker/range-picker.spec.ts",
         "integration:date-picker",
@@ -10172,7 +10177,8 @@
           "evidence": [
             "src/lib/picker/date-picker.engine.test.ts",
             "tests/package/picker/date-picker.ssr.test.ts",
-            "tests/browser/picker/date-picker.spec.ts"
+            "tests/browser/picker/date-picker.spec.ts",
+            "tests/browser/picker/date-picker-clear.spec.ts"
           ],
           "note": "Dayjs|null, строгий формат/массив форматов, defaultValue, open, pickerValue, onChange(value,dateString), date/month/year/decade навигация панели, min/max/disabledDate, native name. Picker выбора только date; дополнительные picker modes отдельно."
         },
@@ -14646,7 +14652,8 @@
         "tests/browser/fixtures/PrefixTextBoundariesFixtures.svelte",
         "tests/browser/config-provider/prefix-text-boundaries.spec.ts",
         "docs/reference/ant-design-porting/upgrade-6.7.3.md",
-        "tests/browser/config-provider/upgrade-controls.spec.ts"
+        "tests/browser/config-provider/upgrade-controls.spec.ts",
+        "tests/browser/style/clear-controls.spec.ts"
       ],
       "features": [
         {
@@ -14946,7 +14953,8 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/input-number/InputNumber.svelte",
-            "tests/browser/config-provider/upgrade-controls.spec.ts"
+            "tests/browser/config-provider/upgrade-controls.spec.ts",
+            "tests/browser/style/clear-controls.spec.ts"
           ],
           "note": "A clear action proposes null before onClear and returns focus to the editor. Clear accepts an icon, tab index, label and disabled state."
         }
@@ -15070,7 +15078,8 @@
         "tests/browser/mentions-prefix-metrics.ts",
         "tests/browser/mentions/mentions-prefix.spec.ts",
         "tests/package/mentions/mentions-prefix.ssr.test.ts",
-        "docs/reference/ant-design-porting/upgrade-6.7.3.md"
+        "docs/reference/ant-design-porting/upgrade-6.7.3.md",
+        "tests/browser/style/clear-controls.spec.ts"
       ],
       "features": [
         {
@@ -15515,7 +15524,8 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/mentions/mentions.engine.test.ts",
-            "tests/browser/mentions/mentions.spec.ts"
+            "tests/browser/mentions/mentions.spec.ts",
+            "tests/browser/style/clear-controls.spec.ts"
           ],
           "note": "The default separator recognizes line breaks. A disabled clear action stays hidden."
         }
@@ -16446,7 +16456,8 @@
         "tests/package/select/select-surface-omission.ssr.test.ts",
         "docs/reference/ant-design-porting/upgrade-6.7.3.md",
         "tests/browser/fixtures/ant-design-select-icons-6.7.3.json.gz",
-        "tests/browser/select/select-controls.spec.ts"
+        "tests/browser/select/select-controls.spec.ts",
+        "tests/browser/style/clear-controls.spec.ts"
       ],
       "features": [
         {
@@ -18061,7 +18072,8 @@
           "evidence": [
             "docs/reference/components/select.md",
             "tests/browser/fixtures/ant-design-select-icons-6.7.3.json.gz",
-            "tests/browser/select/select-controls.spec.ts"
+            "tests/browser/select/select-controls.spec.ts",
+            "tests/browser/style/clear-controls.spec.ts"
           ],
           "note": "The suffix prop takes priority over the earlier suffixIcon spelling. Clear supports a tab index, localized labels and disabled state. The 6.7.3 captures distinguish the controls from decorative icons."
         },
@@ -21107,7 +21119,8 @@
         "docs/reference/ant-design-porting/upgrade-6.7.3.md",
         "tests/reference/ant-design-tree-select-6.7.3.json",
         "tests/browser/select/select-controls.spec.ts",
-        "docs/reference/ant-design-porting/upgrade-6.7.4.md"
+        "docs/reference/ant-design-porting/upgrade-6.7.4.md",
+        "tests/browser/style/clear-controls.spec.ts"
       ],
       "features": [
         {
@@ -22696,7 +22709,8 @@
           "evidence": [
             "docs/reference/components/tree-select.md",
             "tests/reference/ant-design-tree-select-6.7.3.json",
-            "tests/browser/select/select-controls.spec.ts"
+            "tests/browser/select/select-controls.spec.ts",
+            "tests/browser/style/clear-controls.spec.ts"
           ],
           "note": "The suffix prop takes priority over the earlier suffixIcon spelling. Clear supports a tab index, localized labels and disabled state. The 6.7.3 captures distinguish the controls from decorative icons."
         }

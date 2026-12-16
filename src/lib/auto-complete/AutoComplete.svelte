@@ -1689,15 +1689,6 @@
     /* A filled field hides ::before, and the absolutely positioned editor contributes no height. */
     min-height: 1lh;
   }
-  .clear {
-    display: flex;
-    flex: none;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--ant-color-text-tertiary);
-    cursor: pointer;
-  }
   .clear:focus-visible { outline: 2px solid var(--ant-color-primary); }
   .feedback-suffix {
     display: block;
@@ -1708,13 +1699,6 @@
     opacity: 1;
     pointer-events: auto;
   }
-  [data-ant-auto-complete-source-theme] .clear {
-    display: inline-block;
-    flex: 0 1 auto;
-    color: var(--ant-color-text-quaternary);
-  }
-  [data-ant-auto-complete-source-theme] .clear:hover { color: var(--ant-color-icon); }
-  [data-ant-auto-complete-source-theme] .clear:focus-visible { opacity: 1; }
   .popup {
     position: fixed;
     margin: 0;
@@ -1875,7 +1859,7 @@
       `auto-complete ${prefix} ant-select-css-var ${prefix}-single ${prefix}-auto-complete ${prefix}-show-search`,
       componentTheme.className,
       componentTheme.className && `${prefix}-source-theme`,
-      componentTheme.className && showClear && `${prefix}-allow-clear`,
+      showClear && `${prefix}-allow-clear`,
       componentTheme.className && direction === 'rtl' && `${prefix}-rtl`,
       `${prefix}-${appearance}`,
       resolvedSize === 'large' && `${prefix}-lg`,
@@ -1912,7 +1896,7 @@
       {/if}<input {...nativeAttributes} {...input.attributes} use:register data-ant-auto-complete-input
         class={[`${prefix}-input`, semantics.classes.input]} type="text" />
     {/if}
-  </div>{#if resolvedSuffix.visible}{@const suffixStyle = createSelectStyle(() => semantics.styles.suffix)}{@const initialSuffixStyle = untrack(suffixStyle.initialStyle)}<div class={[`${prefix}-suffix`, 'feedback-suffix', loading && `${prefix}-suffix-loading`, semantics.classes.suffix]} {...selectStyleAttributes(semantics.styles.suffix)} style={initialSuffixStyle} {@attach suffixStyle.attach} {...{ onmousedown: suffixMouseDown }}><RenderContent value={resolvedSuffix.content} />{#if resolvedSuffix.appendFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}</div>{/if}{#if showClear}{@const clearStyle = createSelectStyle(() => semantics.styles.clear)}{@const initialClearStyle = untrack(clearStyle.initialStyle)}<button type="button" class={['clear', componentTheme.className && `${prefix}-clear`, semantics.classes.clear]} {...selectStyleAttributes(semantics.styles.clear)} style={initialClearStyle} {@attach clearStyle.attach} aria-label={clearIcon.label} tabindex={clearIcon.tabIndex} onmousedown={handleClearMouseDown} onkeydown={handleClearKeyDown} onclick={handleClear}>
+  </div>{#if resolvedSuffix.visible}{@const suffixStyle = createSelectStyle(() => semantics.styles.suffix)}{@const initialSuffixStyle = untrack(suffixStyle.initialStyle)}<div class={[`${prefix}-suffix`, 'feedback-suffix', loading && `${prefix}-suffix-loading`, semantics.classes.suffix]} {...selectStyleAttributes(semantics.styles.suffix)} style={initialSuffixStyle} {@attach suffixStyle.attach} {...{ onmousedown: suffixMouseDown }}><RenderContent value={resolvedSuffix.content} />{#if resolvedSuffix.appendFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}</div>{/if}{#if showClear}{@const clearStyle = createSelectStyle(() => semantics.styles.clear)}{@const initialClearStyle = untrack(clearStyle.initialStyle)}<button type="button" class={['clear', `${prefix}-clear`, semantics.classes.clear]} {...selectStyleAttributes(semantics.styles.clear)} style={initialClearStyle} {@attach clearStyle.attach} aria-label={clearIcon.label} tabindex={clearIcon.tabIndex} onmousedown={handleClearMouseDown} onkeydown={handleClearKeyDown} onclick={handleClear}>
     <RenderContent value={clearIcon.content} />
   </button>{/if}{@render componentPopup(view)}
 </div>{/if}

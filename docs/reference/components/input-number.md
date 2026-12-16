@@ -166,9 +166,11 @@ zero as text. An icon set to `0`, `false`, or an empty string uses the
 standard icon. An empty array keeps the action without a visible icon.
 [Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-input-number-content-reference.json)
 
-In input mode with both affixes, the control reserves room for the stepper
-before focus. This keeps the editor visible even with a prefix such as
-`USD` and a suffix such as `kg`. Give the field more width for longer labels.
+In input mode, the control reserves room for the stepper before focus
+when both affixes are present or when `allowClear` accompanies a prefix
+or suffix. Without an explicit width, the field can grow to fit the
+controls and at least two digits. In a narrow field, longer affixes such
+as `USD` or `kg` may be clipped. Give the field more width to show them in full.
 
 `upHandler` and `downHandler` replace the corresponding step icons in both modes.
 An explicitly supplied falsy value, including `undefined`, leaves an empty

@@ -2598,7 +2598,7 @@
     {:else if clearContent !== undefined}<RenderContent value={clearContent} />
     {:else}<FeedbackIcon name="close-circle-filled" />{/if}</button>
   {/if}
-{/snippet}{#snippet pickerSuffix()}
+{/snippet}{#snippet pickerSuffixAndClear()}
   {#if suffixContent !== false && suffixContent !== null && suffixContent !== ''}
     <span
       class={[`${prefix}-suffix`, semantic?.classes.suffix]}
@@ -2610,6 +2610,7 @@
       {:else}<RenderContent value={suffixContent} />{/if}
     </span>
   {/if}
+  {@render clearButton()}
 {/snippet}{#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`picker-prefix:${prefix}:${rootPrefix}`} />{/if}<div
   bind:this={rootElement} {@attach container.preparePortal}
   data-ant-picker-prefix={prefix} data-ant-picker-root-prefix={rootPrefix}
@@ -2692,20 +2693,18 @@
       }}
       onblur={handleNotifyEditorBlur}
     />
-    {@render pickerSuffix()}
+    {@render pickerSuffixAndClear()}
   {:else}
-  <div class={[`${prefix}-input`, hoverValue && `${prefix}-input-placeholder`]}>
-    {#if components?.input}
-      <PickerEditor editor={components.input} attributes={editorAttributes()}
-        register={customInput.register} size={resolvedSize} />
-    {:else}
-      <input {...editorAttributes()} bind:this={nativeInput} {@attach maskInput.attach} />
-    {/if}
-    {@render pickerSuffix()}
-    {#if time}{@render clearButton()}{/if}
-  </div>
+    <div class={[`${prefix}-input`, hoverValue && `${prefix}-input-placeholder`]}>
+      {#if components?.input}
+        <PickerEditor editor={components.input} attributes={editorAttributes()}
+          register={customInput.register} size={resolvedSize} />
+      {:else}
+        <input {...editorAttributes()} bind:this={nativeInput} {@attach maskInput.attach} />
+      {/if}
+      {@render pickerSuffixAndClear()}
+    </div>
   {/if}
-  {#if !time || multipleOptions}{@render clearButton()}{/if}
 </div><NoCompactStyle>{#key container.key}{#if container.rendered}
     {@const initialPopupStyle = untrack(() => container.style)}
     {@const panelContainer = readPanelContainer()}

@@ -1971,6 +1971,11 @@
     "kind": "fixed"
   },
   {
+    "id": "clear-controls",
+    "module": "./ClearControlsFixtures.svelte",
+    "root": "clear-controls-fixture"
+  },
+  {
     "id": "input-number-features",
     "module": "./InputNumberFeaturesFixtures.svelte",
     "root": "input-number-features-fixture"
