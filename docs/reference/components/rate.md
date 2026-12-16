@@ -130,8 +130,12 @@ variable registration, leaving no transform on hover or focus.
 updates. The methods have no effect while disabled. `bind:nativeElement` exposes
 the list and clears it on unmount. AutoFocus runs after mount. SSR leaves the DOM
 and callbacks alone. Native buttons with type=button supply Space activation.
-The root ul has radiogroup and visible focus. The upstream cumulative aria-checked,
-aria-posinset and aria-setsize, and separate Tab stops are preserved. Decorative
+With the built-in stars and keyboard controls, the radiogroup has one Tab
+stop and visible focus. `aria-activedescendant` follows the committed rating or
+the first star when empty. Only one radio is checked for a nonzero rating.
+Its description gives the exact value for half steps. Hover changes only
+the visual fill. If `characterRender` replaces a star, provide the accessible
+name and keyboard behavior of the replacement. Decorative
 copies of characters stay out of the accessibility tree. The button name is its
 one-based number. The React icon capture records `null` for the labelled list's
 role.

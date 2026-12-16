@@ -50,7 +50,8 @@ DefaultValue is captured at creation and runs through formatter. External value
 skips formatter. As upstream does, SSR uses defaultValue and applies value after
 mount. Supply both for an initial code in SSR.
 
-Focus cannot skip earlier empty cells. ArrowLeft and ArrowRight move between
+Tab visits filled cells and the first empty cell, then leaves the group.
+Pointer and programmatic focus cannot skip earlier empty cells. ArrowLeft and ArrowRight move between
 physical indexes, including in RTL. Backspace in an empty cell returns to the
 previous cell. Ctrl or Meta+z is blocked as in upstream. Focus, mouse, and keyboard
 actions restore selection through an animation frame. Unmount cancels pending

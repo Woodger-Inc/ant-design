@@ -1,20 +1,9 @@
 # Accessibility audit
 
-The [development target](../development.md#accessibility) is WCAG 2.2 AA. The audit
-of `@woodger/antd` 0.2.6 found barriers in the default components. The findings below
-remain open. Assess complete pages and workflows before making a
-[conformance claim](https://www.w3.org/TR/WCAG22/#conformance-reqs).
-
-## Where to start
-
-1. **Keyboard access.** Users who leave an OTP empty or partially filled cannot
-   advance past it with Tab. Check the rating group and the masked tour at the same time.
-2. **Readability.** The light preset renders plain text in the default LayoutHeader
-   and LayoutSider at 1.12:1. Shared primary colors affect text in several controls.
-3. **Names and structure.** Compare the displayed labels with speech input and
-   screen reader output, especially in the pickers. Correct the rating and time list semantics.
-4. **Touch and narrow screens.** Check the space between adjacent actions, including
-   clear buttons. Verify the two lists in Transfer at 320 CSS pixels.
+The [development target](../development.md#accessibility) is WCAG 2.2 AA.
+The browser suite checks the default components in both themes. The results apply
+to these examples and states. Assess complete pages and workflows with assistive
+technologies before making a [conformance claim](https://www.w3.org/TR/WCAG22/#conformance-reqs).
 
 ## Reproduce the audit
 
@@ -25,20 +14,9 @@ It builds the current package first.
 npm run cli -- test browser -- --workers=1 tests/browser/accessibility
 ```
 
-The default check compares findings by scenario, theme, rule, example, element and count
-against the [open findings](../../tests/browser/accessibility/open-findings.ts).
-It fails on additions, removals and changes in those counts. A green run means that the
-observations match. It does not establish accessibility. Review the `axe` attachment for
-selectors, messages, HTML and results requiring manual review. After a fix, remove the
-corresponding observation and add a test of the user interaction. Do not regenerate
-the list automatically.
-
-For a check that fails on **any** axe violation, including the open findings, run
-the following command in a POSIX shell.
-
-```sh
-WCAG_STRICT=1 npm run cli -- test browser -- --workers=1 tests/browser/accessibility
-```
+Every axe violation fails the test. The `axe` attachment contains the affected
+markup, selectors, messages and inconclusive results. Review those results even
+after a successful run. Add interaction tests for issues that static scans miss.
 
 For manual checks, run `npm run build` and then
 `npm exec -- vite --config tests/browser/vite.config.ts`. Open
@@ -74,66 +52,33 @@ each example renders and that requested overlays open. Wrappers, column declarat
 providers and holders are exercised through their owners. This is representative coverage.
 It does not exhaust props, consumer snippets, errors, all locales or every interaction.
 
-## Keyboard and layout observations
+## Interaction checks
 
-These checks used Chromium, the library's English locale and the light theme.
-The [keyboard guide](keyboard.md) describes the intended interactions.
+The [keyboard tests](../../tests/browser/accessibility/keyboard.spec.ts) cover the English
+examples and a multi-step Tour with Russian controls in Chromium. See the [keyboard guide](keyboard.md) for application behavior.
 
-### InputOTP blocks forward navigation
+- **InputOTP.** With zero, two or four digits in four cells, Tab moves from the first
+  empty cell or the last filled cell to Amount. Shift+Tab returns to the same cell.
+- **Rate.** With keyboard support enabled, Tab visits the group once. The selected
+  radio follows the committed rating. Hover updates only the visible fill. The
+  selected radio describes fractional ratings.
+- **Tour.** A step that masks the entire page receives focus as a named dialog.
+  Tab and Shift+Tab wrap inside it. Escape and Finish return focus to the opener.
+  A step that allows interaction with a highlighted target leaves that target available.
+- **Transfer.** At 320 CSS pixels the lists stack. With
+  [increased text spacing](https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html),
+  both titles fit and the action moves the selected row without horizontal page scrolling.
 
-In `editors`, focus the first of four empty cells. Press Tab six times. Each
-attempt returns to the first cell. Repeat after entering two and then four digits.
+## Browser results
 
-| Value | Forward Tab | Shift+Tab from Amount |
-| --- | --- | --- |
-| Empty | Remains on cell 1 | Reaches cell 1 and then Search |
-| `12` | Stops advancing at cell 3 | Reaches cell 3, then 2, 1 and Search |
-| `1234` | Reaches Amount after cell 4 | Reaches cell 4 and traverses the group backwards |
-
-The [focus guard](../../src/lib/input/InputOTP.svelte) redirects focus to the first
-empty cell. Users should be able to continue to the next field without entering a code.
-The backward route matters when assessing [No Keyboard Trap](https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap.html).
-Also test [focus order](https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html).
-
-### Rate exposes several checked radios
-
-In `choices`, the initial value 3 exposes radios 1, 2 and 3 as checked. ArrowRight
-adds a fourth. Tab visits the group and all five radios. [Rate](components/rate.md)
-currently preserves the upstream cumulative checked state.
-
-Separate the visual fill from the [programmatic value](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html).
-The [radio pattern](https://www.w3.org/WAI/ARIA/apg/patterns/radio/) calls for at most one
-checked option and one Tab stop. Review half steps separately.
-
-### Focus leaves the masked Tour
-
-In `feedback`, press Enter on Start tour. Focus stays on the trigger.
-Tab reaches Close, Finish and then the underlying page while the mask is present.
-The accessibility snapshot exposes the two buttons without a named dialog.
-Review whether this step should be modal. Check background access, announcement
-and return focus against the [dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/).
-
-### Transfer overflows at 320 CSS pixels
-
-Open `choices` at 320 CSS px. The document grows to 416 px. Removing the
-flex styling and page padding still leaves 352 px of content in 320 px.
-With [increased text spacing](https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html)
-the Destination title needs 94 px in a 60 px slot. Check loss of text and operation
-in a responsive layout. Evaluate the scope of the [reflow exception](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html)
-for the two lists.
-
-The other five pages fit the 320 CSS px viewport horizontally. This does not rule
-out clipping within a control. Increasing word and letter spacing also flagged hidden
-status text and a carousel track. Inspect those visually before treating intentional
-offscreen content as lost text.
-
-## Automated observations
-
-The axe baseline used Chromium 159, a 1280 × 720 viewport, UTC and a fixed date of
+Both runs used Chromium 159, a 1280 × 720 viewport, UTC and a fixed date of
 15 March 2025. [The scanner](../../tests/browser/accessibility/scan.ts) uses axe-core 4.14.1
 and enables all 70 rules tagged for WCAG 2.0 through 2.2 at levels A or AA, including
 rules off by default such as `target-size`. Which rules apply depends on the page
 and whether the context is a document or a subtree.
+
+The initial audit of `@woodger/antd` 0.2.6 reported the following node and rule pairs.
+Several instances can share a cause, for example the individual buttons in a time column.
 
 | axe rule | Light | Dark | Review against WCAG 2.2 |
 | --- | ---: | ---: | --- |
@@ -144,81 +89,32 @@ and whether the context is a document or a subtree.
 | `list` | 3 | 3 | [1.3.1 Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships) |
 | **Total** | **101** | **90** | **191 node and rule pairs across 48 scans** |
 
-Axe flagged 29 scenarios. Four others returned only inconclusive results.
-The remaining 15 had no flagged or inconclusive results in the scanned scope.
-One underlying issue can affect many nodes. A single TimePicker accounts for
-30 name comparisons per theme. Some comparisons need human judgment.
+After the fixes, the same 48 scans returned **zero violations**.
+The number of inconclusive results fell from 82 to 32 across 14 scans.
+All 32 concern contrast, with 16 in each theme.
 
-### Names, roles and values
+- **Names and structure.** Date and time controls expose the visible label with
+  its date or unit. Time labels keep leading zeros and follow the displayed
+  clock, including 12-hour mode. The built-in ColorPicker text is part of the trigger name.
+  The time columns expose list items and Rate exposes radios in a group.
+- **Relationships.** The [panel tests](../../tests/browser/accessibility/relationships.spec.ts)
+  check that closed picker and TreeSelect controls have no dangling references.
+  All 11 fields in both themes reference one visible dialog or tree when expanded.
+  Escape clears the expanded state. Select names its listbox directly.
+- **Pointer targets.** The editor actions, palette controls and calendar navigation
+  provide more room for pointer input. Check nearby controls as well as the icon
+  when overriding sizes or spacing.
+- **Contrast.** The default styles use separate colors for filled actions and text.
+  Enabled dates outside the current month, secondary labels, dark layout regions,
+  status indicators and the image counter have their own surfaces to consider.
+  Typography links use an underline as an additional cue.
 
-- ColorPicker shows `#1677FF` while its button is named “Color picker”. Check whether
-  the value is announced and whether the visible text can be used for voice control.
-- In DatePicker the buttons showing “Mar” and “2025” are named “Choose a month”
-  and “Choose a year”. Review these separately from the 14 single-digit days whose
-  names contain full ISO dates. For example, the visible `1` occurs inside `2025-03-01`.
-- TimePicker displays `00` through `09` in each column while the names use unpadded
-  numbers with units. Review the spoken equivalents before counting these as failures.
-  The three [time lists](../../src/lib/picker/PickerTimeColumn.svelte) contain
-  presentational list items. Check the exposed list structure independently of the names.
-- The five Rate list items have a parent with the radiogroup role. The checked state
-  and Tab sequence also need the separate keyboard check above.
-
-### Text contrast
-
-Ratios below are the values reported by axe for ordinary text. The applicable
-minimum is 4.5:1. Do not round a result up to the threshold.
-
-| Text | Light | Dark |
-| --- | --- | --- |
-| LayoutHeader and LayoutSider with plain text | 1.12:1 | No flag |
-| Calendar dates outside the current month | 1.83:1 | 2.24:1 |
-| DatePicker dates outside the current month | 1.83:1 | 2.28:1 |
-| Success Tag | 2.20:1 | No flag |
-| Image preview counter over the sample image | 2.33:1 | No flag |
-| Breadcrumb link, waiting step, CardMeta description, Descriptions label, Empty and Statistic labels | 3.36:1 | No flag |
-| Primary Button, BadgeRibbon, selected Calendar date and primary actions in Modal, ModalHolder, Popconfirm, TableFilter and Tour | 4.10:1 | 4.10:1 |
-| Active tab and Spin description | 4.10:1 | 4.48:1 |
-| DatePicker Today and TimePicker Now | 4.10:1 | 4.01:1 |
-
-The image counter depends on its backdrop. Recheck it over varied images.
-Check enabled days from neighboring months separately from disabled dates.
-Verify shared token changes in both themes and in hover, focus and selected states.
-
-### Pointer targets
-
-The default Input clear button measures 12 × 12 CSS px, and the InputPassword
-visibility button measures 14 × 14. Their centers sit 10 and 11 px respectively
-from the neighboring editor. In the InputNumber example with `prefix="USD"` and
-`allowClear`, the editor is about 16 px wide and the clear button is 12 px wide.
-Check the step controls while hovering. ColorPicker also flags its clear button
-and the saturation and brightness handle.
-
-A target under 24 × 24 CSS px can still meet 2.5.8 through spacing or another
-documented exception. Check the full clickable area and nearby targets. A correctly
-centered icon alone gives no evidence of sufficient spacing.
-
-### Inconclusive results
-
-Axe returned 82 additional node and rule pairs for manual review across both themes.
-The follow-up checks below are separate from the 191 automated flags.
-
-- 48 contrast checks involve overlapping layers, transparent inputs or short text.
-- 22 ARIA value checks concern references to lazy picker panels and the TreeSelect popup.
-  [Opening all 11 fields in both themes](../../tests/browser/accessibility/relationships.spec.ts)
-  resolved every reference to one visible dialog or tree. Escape cleared the expanded state.
-  This verifies the open state. Review whether to omit the ID reference while its target
-  is absent from the closed DOM.
-- 8 target checks concern DatePicker navigation buttons. Adjacent buttons are about
-  22.39 px wide and accept pointer input despite `tabindex="-1"`.
-- 2 checks concern an ARIA label on the generic Select popup container.
-  The listbox inside it already exposes the field name.
-- 2 checks concern the distinction between a Typography link and surrounding text.
-
-Direct checks of computed colors found more text below 4.5:1. The Typography link,
-active Pagination page, selected RadioButton and selected Calendar mode use
-`#1677ff` on white or `#141414` (about 4.10:1 and 4.49:1). The Badge count uses
-white text on `#ff4d4f` or `#dc4446` (about 3.27:1 and 4.24:1).
-Check these pairs again when changing the shared tokens.
+The [contrast tests](../../tests/browser/accessibility/contrast.spec.ts) check the
+computed colors of the visible text and its background against 4.5:1 without rounding.
+They cover short labels, selected days, labels under transparent Select editors and
+overlays where axe cannot infer the painted background. Review these combinations
+visually over real content, especially translucent overlays and watermarks.
+Repeat the checks for custom colors, snippets, locales and interaction states.
 
 ## Further verification
 

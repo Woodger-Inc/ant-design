@@ -33,7 +33,7 @@ For a new or changed control, check the following.
   and exercise behavior that a static scan cannot observe. Document any labels or other
   information that the application must supply.
 
-The [component audit](reference/accessibility.md) records coverage, open findings and
+The [component audit](reference/accessibility.md) records coverage, results and
 manual checks. Applications must evaluate [complete pages and processes](https://www.w3.org/TR/WCAG22/#conformance-reqs)
 with their actual content, overrides and assistive technologies.
 

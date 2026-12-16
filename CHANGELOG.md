@@ -7,6 +7,20 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+### Added
+
+- A [WCAG 2.2 AA audit](docs/reference/accessibility.md) with browser checks for the
+  public components, including open popups in the light and dark themes.
+
+### Fixed
+
+- Tab can leave an incomplete InputOTP. Rate exposes one selected value and keeps
+  hover previews separate. Masked Tour steps manage focus and announce their content.
+- Picker controls include the visible date, time or color in their accessible names.
+  Lazy panels expose their relationships when mounted.
+- Improved contrast for default controls, labels, calendar dates and preview counters.
+  Enlarged small editor and palette targets. Transfer fits narrow screens.
+
 ## [0.2.6]
 
 ### Changed
