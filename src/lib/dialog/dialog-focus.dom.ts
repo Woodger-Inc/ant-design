@@ -28,14 +28,15 @@ export function getDialogActiveElement(document: Document): Element | null {
 }
 
 /** Preserves Tab order, including positive tabindex values, and skips hidden controls. */
-function tabStops(dialog: HTMLDialogElement): HTMLElement[] {
+export function dialogTabStops(dialog: HTMLElement): HTMLElement[] {
   const view = dialog.ownerDocument.defaultView;
   if (!view) return [];
 
+  const container = dialog.closest('dialog');
   const candidates = [...dialog.querySelectorAll<HTMLElement>(tabbableSelector)];
   return candidates.filter(node => {
     const owner = node.closest('dialog');
-    return owner === dialog && node.tabIndex >= 0
+    return owner === container && node.tabIndex >= 0
       && !node.matches(':disabled, input[type="hidden"]')
       && !node.closest('[inert]')
       && node.getClientRects().length > 0
@@ -92,14 +93,14 @@ export function connectDialogFocus(
       return;
     }
 
-    const targets = tabStops(dialog);
+    const targets = dialogTabStops(dialog);
     const previous = lastFocused && targets.includes(lastFocused) ? lastFocused : undefined;
     (previous ?? targets[0] ?? dialog).focus({ preventScroll: true });
   }
 
   /** Keeps normal Tab order within the panel and wraps it at either end. */
   function moveTab(event: KeyboardEvent, focused: Element | null) {
-    const targets = tabStops(dialog);
+    const targets = dialogTabStops(dialog);
     const first = targets[0] ?? dialog;
     const last = targets.at(-1) ?? dialog;
     const boundary = event.shiftKey ? first : last;
@@ -156,7 +157,7 @@ export function connectDialogFocus(
     const interaction = getInteraction();
     present(interaction.native);
     if (!interaction.native && interaction.autoFocus) {
-      const target = getInitialFocus?.(tabStops(dialog)) ?? dialog;
+      const target = getInitialFocus?.(dialogTabStops(dialog)) ?? dialog;
       target.focus({ preventScroll: true });
     }
     keepFocus();

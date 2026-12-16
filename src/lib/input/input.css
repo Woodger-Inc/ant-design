@@ -11,3 +11,15 @@
   --ant-input-input-font-size-sm: var(--ant-font-size);
   --ant-input-input-font-size-lg: var(--ant-font-size-lg);
 }
+
+/* Enlarge the native controls while keeping the glyphs centered in the existing 24px field. */
+button[type="button"][data-ant-input-clear],
+button[type="button"][data-ant-input-password-icon] {
+  min-inline-size: 24px;
+  min-block-size: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* A compact field has 20px of content height. Leave the control's hit area intact. */
+  margin-block: -2px;
+}

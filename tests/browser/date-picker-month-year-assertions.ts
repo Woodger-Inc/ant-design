@@ -1,4 +1,5 @@
 import { strict as assert } from 'node:assert';
+import { withPeriodNames } from './picker/header-names';
 import type { MonthYearSample, MonthYearAuthoredDateName } from './date-picker-month-year-cases.mjs';
 import type {
   MonthYearSourcePoint, MonthYearSourceOwner, MonthYearSourceDate,
@@ -307,7 +308,7 @@ function verifyPoint(
   if (settled) {
     assert.deepEqual(
       visiblePanels(actual),
-      visiblePanels(source),
+      withPeriodNames(visiblePanels(source)),
       'Visible calendar/header/footer state'
     );
   }

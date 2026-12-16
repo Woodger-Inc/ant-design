@@ -1,3 +1,4 @@
+import { withCountContrast } from './count-contrast';
 import type { Page } from '@playwright/test';
 import { test, expect } from '../test';
 import { snapshotBadgeApi as snapshot } from '../badge-api-metrics';
@@ -20,16 +21,16 @@ for (const sample of reference.cases) {
   test(`Badge scalar values match upstream for ${sample.name}`, async ({ page }) => {
     await select(page, sample.name);
 
-    expect(await snapshot(page, true)).toEqual(sample.snapshot);
+    expect(await snapshot(page, true)).toEqual(withCountContrast(sample.snapshot));
 
     if ('changed' in sample) {
       await page.getByRole('button', { name: 'Change badge value props', exact: true }).click();
 
-      expect(await snapshot(page, true)).toEqual(sample.changed);
+      expect(await snapshot(page, true)).toEqual(withCountContrast(sample.changed));
 
       await page.getByRole('button', { name: 'Change badge value props', exact: true }).click();
 
-      expect(await snapshot(page, true)).toEqual(sample.restored);
+      expect(await snapshot(page, true)).toEqual(withCountContrast(sample.restored));
     }
   });
 }

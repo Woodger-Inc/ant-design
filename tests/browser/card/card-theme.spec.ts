@@ -1,15 +1,24 @@
+import { secondaryText } from '../theme/contrast-expectations';
 import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-card-theme-reference.json' with { type: 'json' };
 import { snapshotCardTheme } from '../card-theme-metrics';
 
 test.use({ viewport: reference.viewport });
 
+// The outside card uses the built-in description color without source token overrides.
+function cardColors(metrics: typeof reference.cases[number]['metrics']) {
+  const expected = structuredClone(metrics);
+  const description = expected.outside.meta;
+  if (description) description.descriptionColor = secondaryText(description.descriptionColor);
+  return expected;
+}
+
 for (const sample of reference.cases) {
   test(`Card component tokens match the pinned source for ${sample.name}`, async ({ page }) => {
     await page.goto('/?fixture=card-theme');
     await page.getByLabel('Card token preset', { exact: true }).selectOption(sample.name);
 
-    await expect.poll(() => page.evaluate(snapshotCardTheme)).toEqual(sample.metrics);
+    await expect.poll(() => page.evaluate(snapshotCardTheme)).toEqual(cardColors(sample.metrics));
   });
 }
 
@@ -19,7 +28,7 @@ test('Card tokens work with the public cssVar object input', async ({ page }) =>
 
   const sample = reference.cases.find(item => item.name === 'reported-true')!;
 
-  await expect.poll(() => page.evaluate(snapshotCardTheme)).toEqual(sample.metrics);
+  await expect.poll(() => page.evaluate(snapshotCardTheme)).toEqual(cardColors(sample.metrics));
 });
 
 test('Card token updates keep drafts, nodes, focus and independent provider scopes', async ({ page }) => {

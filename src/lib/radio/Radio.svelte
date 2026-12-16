@@ -87,8 +87,15 @@
     ? config.radio.styles(info) : config.radio?.styles);
   let localStyles = $derived(typeof props.styles === 'function'
     ? props.styles(info) : props.styles);
+  // Generated CSS variables also contain the unmodified seed. Preserve explicit solid colors.
+  const radioTokens = $derived(config.theme.components?.Radio);
+  const defaultButton = $derived(button && componentTheme.style && radioTokens?.colorPrimary == null);
   let rootStyle = $derived(inlineStyleText(
     componentTheme.style,
+    defaultButton && radioTokens?.buttonSolidCheckedBg == null
+      ? '--ant-radio-button-solid-checked-bg:var(--ant-action-fill)' : undefined,
+    defaultButton && radioTokens?.buttonSolidCheckedHoverBg == null
+      ? '--ant-radio-button-solid-checked-hover-bg:var(--ant-action-hover)' : undefined,
     contextStyles?.root,
     config.radio?.style,
     semanticGroup?.styles?.item,

@@ -9,6 +9,7 @@ export function nativeTreeSelectInputView(
   treeDescendant: string | null
 ) {
   const ownAria = sample.own === 'attrs';
+  const treeId = view.open ? 'tree-select-input-control-list' : null;
   // React SyntheticEvent marks preventDefault even at noncancelable input, focus and blur. DOM
   // preserves false; cancelable keyboard/composition/paste raw.
   const events = sample.preventOwn ? view.events.map((event: unknown[]) => {
@@ -19,7 +20,7 @@ export function nativeTreeSelectInputView(
   }) : view.events;
   return { ...view, events, attrs: { ...view.attrs,
     'aria-haspopup': ownAria ? view.attrs['aria-haspopup'] : 'tree',
-    'aria-controls': ownAria ? view.attrs['aria-controls'] : 'tree-select-input-control-list',
+    'aria-controls': ownAria ? view.attrs['aria-controls'] : treeId,
     'aria-owns': ownAria ? view.attrs['aria-owns'] : null,
     'aria-autocomplete': ownAria ? view.attrs['aria-autocomplete'] : view.readonly ? 'none' : 'list',
     'aria-activedescendant': view.open ? treeDescendant : null

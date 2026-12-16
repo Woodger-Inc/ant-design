@@ -29,8 +29,14 @@ for (const profile of rateTooltipProfiles) {
         : ['SPAN', 'LI', 'LI'];
       // The native direct body keeps the ID that React removes with the default container.
       const directBody = profile === 'body' && frame.popups.length !== 0;
+      // Hovering or opening the context menu changes only the visual preview.
+      let selection = frame.checked.lastIndexOf('true');
+      if (frame.step === 'add-tooltips' || frame.step === 'update-title') selection = 0;
+      if (frame.step === 'context-menu') selection = 1;
+
       return {
         ...frame,
+        checked: frame.checked.map((_, index) => String(index === selection)),
         direct: styled ? styledChildren : frame.direct,
         portalTrigger: styled && frame.portalTrigger ? 'LI:' : frame.portalTrigger,
         described: directBody ? [0] : frame.described,

@@ -1,3 +1,4 @@
+import { statisticColors } from './statistic-colors';
 import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-statistic-config-reference.json' with { type: 'json' };
 import { snapshotStatisticConfig } from '../statistic-config-metrics';
@@ -11,7 +12,7 @@ for (const entry of reference.cases) {
     const expected = Object.fromEntries(Object.entries(entry.metrics).map(([key, value]) =>
       [key, { ...value, direction: entry.sample.direction }]));
 
-    await expect.poll(() => page.evaluate(snapshotStatisticConfig)).toEqual(expected);
+    await expect.poll(() => page.evaluate(snapshotStatisticConfig)).toEqual(statisticColors(expected));
   });
 }
 
@@ -24,7 +25,7 @@ test('Statistic config and callback props update without replacing roots or affe
   for (const entry of reference.transitions) {
     await select.selectOption(entry.step);
 
-    await expect.poll(() => page.evaluate(snapshotStatisticConfig)).toEqual(entry.metrics);
+    await expect.poll(() => page.evaluate(snapshotStatisticConfig)).toEqual(statisticColors(entry.metrics));
     expect(entry.sameRoot).toBe(true);
     await expect(page.locator('[data-statistic-config="normal"]')).toHaveCount(1);
     expect(await page.evaluate(node => node === document.querySelector(

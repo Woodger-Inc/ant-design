@@ -43,7 +43,7 @@ test('Datetime inferred meridiem changes the draft and preserves UTC and source 
     await page.getByLabel('Datetime config preset', { exact: true }).selectOption('input-12-hours');
     await page.getByLabel('UTC datetime values', { exact: true }).check();
     const popup = page.getByRole('dialog');
-    await popup.getByRole('button', { name: 'am', exact: true }).click();
+    await popup.getByRole('button', { name: 'AM', exact: true }).click();
 
     await expect(page.getByLabel('Datetime config events', { exact: true })).toHaveText('[]');
 
@@ -64,7 +64,7 @@ test('Datetime range applies inferred meridiem to the active boundary and retain
     const inputs = page.locator('.ant-picker-input input');
     await inputs.nth(1).click();
     const popup = page.getByRole('dialog');
-    await popup.getByRole('button', { name: 'am', exact: true }).click();
+    await popup.getByRole('button', { name: 'AM', exact: true }).click();
 
     await expect(page.getByLabel('Datetime config events', { exact: true })).toHaveText('[]');
 

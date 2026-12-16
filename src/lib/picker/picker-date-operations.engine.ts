@@ -30,6 +30,7 @@ export interface PickerDateOperations<DateType extends object> {
   ) => boolean;
   compare: (value: DateType, reference: DateType) => number;
   key: (value: DateType) => number | string;
+  formatDayName?: (value: DateType, locale: string, dayFormat: string) => string;
   formatKey: (value: DateType, format?: string, locale?: string) => string;
 }
 
@@ -194,6 +195,9 @@ export const dayjsPickerDates: PickerDateOperations<Dayjs> = {
   compare: (value, reference) => value.valueOf() - reference.valueOf(),
   // Dayjs tags use the original timestamp as part of the key.
   key: value => value.valueOf(),
+  // Format the whole date so inflected month names agree with the preceding day.
+  formatDayName: (value, locale, dayFormat) =>
+    dayjsGenerateConfig.locale.format(locale, value, `${dayFormat} MMMM YYYY`),
   // Dayjs service labels retain the locale of the instance itself.
   formatKey: (value, format) => value.format(format)
 };

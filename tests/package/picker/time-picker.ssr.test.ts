@@ -34,6 +34,15 @@ describe('TimePicker public package SSR', () => {
     expect(body).not.toContain('ant-picker-date-panel');
   });
 
+  it('keeps the visible digits when the localized dual unit omits the number', () => {
+    const body = render(TimePicker, { props: {
+      defaultOpen: true,
+      locale: { lang: { locale: 'ar_EG' } }
+    } }).body;
+
+    expect(body).toContain('aria-label="02 — ساعتان"');
+  });
+
   it('renders nested component config, snippets and form integration without timers', () => {
     vi.useFakeTimers();
     try {

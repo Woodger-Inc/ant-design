@@ -1,6 +1,6 @@
 # Intentional differences from Ant Design React
 
-This guide compares `@woodger/antd` 0.2.6 with [Ant Design React 6.7.4](ant-design-porting/upstream.md).
+This guide compares `@woodger/antd` 0.2.7 with [Ant Design React 6.7.4](ant-design-porting/upstream.md).
 It explains the choices that affect application code, rendering and interaction.
 The [component catalog](components/readme.md) covers individual props and edge cases.
 The [coverage report](ant-design-porting/status.md) tracks missing features and partial matches
@@ -85,6 +85,19 @@ access. A sidebar collapsed to zero width makes its contents inert and moves foc
 out of the hidden area. [Steps](components/steps.md) uses native buttons in a named
 list and restores focus by item key. See the [sidebar checks](../../tests/browser/layout/layout.spec.ts)
 and [keyboard guide](keyboard.md).
+
+### Accessibility changes in 0.2.7
+
+[Rate](components/rate.md) exposes one checked option for the committed rating.
+[InputOTP](components/input-otp.md) lets Tab pass an unfinished code. A
+[Tour](components/tour.md) step that masks the entire page contains focus and
+returns it to the opener.
+
+Default styles use darker fills with white text and separate shades for blue
+labels on light and dark surfaces. Calendar and time buttons include their visible
+text in the accessible name. [Transfer](components/transfer.md) stacks its lists
+on narrow screens. The [accessibility audit](accessibility.md) covers the
+scenarios and the limits of these checks.
 
 ## Corrections to observed upstream behavior
 

@@ -4,7 +4,7 @@ import { expect, test } from '../test';
 const dark = {
   surface: 'rgb(31, 31, 31)',
   text: 'rgba(255, 255, 255, 0.85)',
-  primary: 'rgb(22, 119, 255)'
+  primary: 'rgb(22, 104, 220)'
 };
 const accent = { ...dark, primary: 'rgb(211, 32, 41)' };
 

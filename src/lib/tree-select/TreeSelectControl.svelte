@@ -1212,7 +1212,7 @@
       autofocus: attributes.autofocus ?? undefined, ...selectEditorAutofocusAttributes(editorAutoFocus),
       autocomplete: attributes.autocomplete || 'new-password',
       disabled: blocked, readonly: !canSearch, value: editorQuery,
-      'aria-haspopup': 'tree', 'aria-controls': !popupRender || menuElement ? `${controlId}-list` : undefined,
+      'aria-haspopup': 'tree', 'aria-controls': visible && (!popupRender || menuElement) ? `${controlId}-list` : undefined,
       'aria-expanded': visible, 'aria-autocomplete': canSearch ? 'list' : 'none',
       'aria-activedescendant': visible && shown && treeElement ? activeDescendant : undefined,
       'aria-invalid': field?.invalid || resolvedStatus === 'error' || attributes['aria-invalid'] || undefined,
@@ -2256,7 +2256,7 @@
     {:else}<TreeSelectComponentScope>{@render renderInput(inputContext)}</TreeSelectComponentScope>{/if}{:else}
     <input {...attributes} bind:this={defaultEditor} id={controlId} data-ant-tree-choice-input class={[`${prefix}-input`, classes.input]} style={css.input} type="text" role="combobox" tabindex={attributes.tabindex ?? tabIndex}
       {...selectEditorAutofocusAttributes(editorAutoFocus)}
-      aria-haspopup="tree" aria-controls={!popupRender || menuElement ? `${controlId}-list` : undefined} aria-expanded={visible} aria-autocomplete={canSearch ? 'list' : 'none'} aria-activedescendant={visible && shown && treeElement ? activeDescendant : undefined} aria-invalid={field?.invalid || resolvedStatus === 'error'
+      aria-haspopup="tree" aria-controls={visible && (!popupRender || menuElement) ? `${controlId}-list` : undefined} aria-expanded={visible} aria-autocomplete={canSearch ? 'list' : 'none'} aria-activedescendant={visible && shown && treeElement ? activeDescendant : undefined} aria-invalid={field?.invalid || resolvedStatus === 'error'
         || attributes['aria-invalid']
         || undefined} aria-describedby={[attributes['aria-describedby'], field?.describedBy].filter(
             Boolean

@@ -1,3 +1,4 @@
+import { tourColors } from './tour-colors';
 import type { Page } from '@playwright/test';
 import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-tour-prefix-reference.json' with { type: 'json' };
@@ -15,8 +16,9 @@ for (const entry of reference.cases) {
       await page.getByRole('combobox', { name: 'Tour prefix scope', exact: true }).selectOption(scope);
       const expected = scope === 'nested' && 'freshNested' in entry
         ? entry.freshNested : entry.scopes[scope];
+      if (!expected) throw new Error(`Missing Tour measurement for ${entry.sample.id}/${scope}`);
 
-      await expect.poll(() => page.evaluate(snapshotTourPrefix)).toEqual(expected);
+      await expect.poll(() => page.evaluate(snapshotTourPrefix)).toEqual(tourColors(expected));
     }
   });
 }
@@ -80,7 +82,7 @@ test('Tour prefix updates retain the open step, popup, draft, focus and selectio
   for (const step of reference.transitions) {
     await setPrefix(page, step.prefix);
 
-    await expect.poll(() => page.evaluate(snapshotTourPrefix)).toEqual(step.result);
+    await expect.poll(() => page.evaluate(snapshotTourPrefix)).toEqual(tourColors(step.result));
     expect(await root.evaluate((node, old) => node === old, oldPopup)).toBe(step.samePopup);
     expect(await editor.evaluate((node, old) => node === old, oldEditor)).toBe(step.sameEditor);
     await expect(editor).toHaveValue(step.value);

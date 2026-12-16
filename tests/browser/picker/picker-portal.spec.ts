@@ -179,7 +179,7 @@ test('a projected calendar fits the viewport without moving focus from its activ
       node.style.transform = 'rotate(-17deg) scale(.75,1.1)';
     });
     const input = editor(page, { name: 'date-scale' });
-    const day = page.getByRole('button', { name: '2026-05-14', exact: true });
+    const day = page.getByRole('button', { name: '14 May 2026', exact: true });
     await input.focus();
     await input.press('ArrowDown');
 

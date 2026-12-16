@@ -14266,9 +14266,10 @@
             "src/lib/form/FormItem.svelte",
             "src/lib/form/form-context.ts",
             "tests/browser/form/form-rich-labels.spec.ts",
+            "tests/browser/accessibility/keyboard.spec.ts",
             "tests/browser/fixtures/FormRichLabelControls.svelte"
           ],
-          "note": "InputOTP сохраняет UTF-16 cells, sparse onInput перед onChange только полного изменившегося кода, formatter до ограничения length, paste/focus guard, arrows/backspace/undo, mask/type/autocomplete, semantic/otp config и Input fallback. Value синхронизируется при изменении prop после mount; локальный draft не отклоняется неизменённым prop, SSR использует defaultValue как upstream. Bind:value не добавлен; refs дают группу и focus/blur. FormItem association относится к группе, не к отдельным ячейкам; reset учитывает form.resetKey. Local/shared prefixCls и Input token engine подключены; React dev diagnostics остаются за пределами этого объёма. Rich FormItem label передаёт доступное имя через стабильный aria-labelledby; caption updates, переход к строковой label и explicit ARIA priorities подтверждены Form rich-labels browser fixture. Прежние native roles/controls сохранены."
+          "note": "InputOTP сохраняет UTF-16 cells, sparse onInput перед onChange только полного изменившегося кода, formatter до ограничения length, paste/focus guard, arrows/backspace/undo, mask/type/autocomplete, semantic/otp config и Input fallback. Value синхронизируется при изменении prop после mount; локальный draft не отклоняется неизменённым prop, SSR использует defaultValue как upstream. Bind:value не добавлен; refs дают группу и focus/blur. FormItem association относится к группе, не к отдельным ячейкам; reset учитывает form.resetKey. Local/shared prefixCls и Input token engine подключены; React dev diagnostics остаются за пределами этого объёма. Rich FormItem label передаёт доступное имя через стабильный aria-labelledby; caption updates, переход к строковой label и explicit ARIA priorities подтверждены Form rich-labels browser fixture. Прежние native roles/controls сохранены. Tab visits the filled cells and first gap, then leaves the group."
         },
         {
           "id": "input-otp-separator-content",
@@ -16013,9 +16014,10 @@
           "evidence": [
             "src/lib/rate/rate.engine.test.ts",
             "tests/package/rate/rate.ssr.test.ts",
+            "tests/browser/accessibility/keyboard.spec.ts",
             "tests/browser/rate/rate.spec.ts"
           ],
-          "note": "Стрелки изменяют значение без перемещения фокуса, Enter выбирает полный star и работает при keyboard=false. Нативная кнопка добавляет Space; корневая ul получает radiogroup и видимый focus. Как rc-rate, aria-checked кумулятивный. Ручной focus/blur игнорируются при disabled; autoFocus только при mount."
+          "note": "Стрелки изменяют значение без перемещения фокуса, Enter выбирает полный star и работает при keyboard=false. Нативная кнопка добавляет Space; корневая ul получает radiogroup и видимый focus. The group uses one Tab stop and only the committed value is checked, including half steps. Ручной focus/blur игнорируются при disabled; autoFocus только при mount."
         },
         {
           "id": "interaction-callback-owner",
@@ -20756,9 +20758,10 @@
             "tests/reference/ant-design-transfer-tokens-reference.json",
             "tests/package/transfer/transfer-theme.ssr.test.ts",
             "tests/browser/transfer/transfer-theme.spec.ts",
+            "tests/browser/accessibility/keyboard.spec.ts",
             "tests/browser/fixtures/ant-design-transfer-theme-reference.json"
           ],
-          "note": "ListWidth/ListWidthLG/ListHeight/ItemHeight/ItemPaddingBlock/HeaderHeight, внутренний transferHeaderVerticalPadding, alias overrides, global/component algorithms и custom cssVar prefix подключены к общему bridge. Source fontHeight рассчитывается через Math.round(fontSize * lineHeight), header padding — через Math.ceil; одноимённый global fontHeight override не заменяет расчёт. Сохраняются string/zero/undefined metrics и config/semantic/local priorities. 17 официальных UMD-тем / 136 наборов сверяют basic списки во всех normal/RTL/local-variable/priority/nested/reset/sibling/outside scopes; oneWay/pagination/empty/custom lists дополнительно проверяются в normal/RTL/priority. Checkbox/Pagination получили собственные component scopes, внутренней пагинации возвращён ant-pagination-css-var, Input/Button сохраняют свои темы. Theme updates сохраняют native input draft/selection/focus, checked keys, page и keyed rows; controlled move публикует прежний порядок callbacks. SSR не запускает browser effects."
+          "note": "ListWidth/ListWidthLG/ListHeight/ItemHeight/ItemPaddingBlock/HeaderHeight, внутренний transferHeaderVerticalPadding, alias overrides, global/component algorithms и custom cssVar prefix подключены к общему bridge. Source fontHeight рассчитывается через Math.round(fontSize * lineHeight), header padding — через Math.ceil; одноимённый global fontHeight override не заменяет расчёт. Сохраняются string/zero/undefined metrics и config/semantic/local priorities. 17 официальных UMD-тем / 136 наборов сверяют basic списки во всех normal/RTL/local-variable/priority/nested/reset/sibling/outside scopes; oneWay/pagination/empty/custom lists дополнительно проверяются в normal/RTL/priority. Checkbox/Pagination получили собственные component scopes, внутренней пагинации возвращён ant-pagination-css-var, Input/Button сохраняют свои темы. Theme updates сохраняют native input draft/selection/focus, checked keys, page и keyed rows; controlled move публикует прежний порядок callbacks. SSR не запускает browser effects. At narrow viewports the two lists stack and the default action icons point along the new axis."
         },
         {
           "id": "native-remove-font",
@@ -32203,7 +32206,7 @@
             "src/lib/tour/tour.engine.test.ts",
             "tests/browser/tour/tour.spec.ts"
           ],
-          "note": "Null/undefined target даёт центр по умолчанию без стрелки. SVG hole, independent gap X/Y/radius, custom mask color/style и disabledInteraction только для pointer. Mask не закрывается по внешнему click; без маски целевая страница интерактивна, body lock сохраняется. Raw open управляет автопрокруткой; step scroll default предшествует root fallback, false передаётся native scrollIntoView."
+          "note": "Null/undefined target даёт центр по умолчанию без стрелки. SVG hole, independent gap X/Y/radius, custom mask color/style и disabledInteraction для pointer и фокуса при активной маске. Mask не закрывается по внешнему click; без маски целевая страница интерактивна, body lock сохраняется. Raw open управляет автопрокруткой; step scroll default предшествует root fallback, false передаётся native scrollIntoView."
         },
         {
           "id": "placements",
@@ -32258,9 +32261,10 @@
             "tests/browser/tour/tour-csp.spec.ts",
             "tests/browser/tour/tour-container-update.spec.ts",
             "tests/browser/fixtures/ant-design-tour-container-update-capture.mjs",
+            "tests/browser/accessibility/keyboard.spec.ts",
             "tests/reference/ant-design-tour-container-update-observation.json"
           ],
-          "note": "SSR не рендерит слои и не вызывает DOM getters/snippets. Physical Left/Right игнорируют editable targets; Escape учитывает closable/keyboard и 200ms IME tail. Исходно нет focus trap/autofocus. Portals переносят живые CSS variables; внутри native Modal/Drawer стандартный container остаётся в dialog top layer. Body lock получает действующий nonce ConfigProvider для стандартного портала и явного document.body. Listeners, observers, queued work, locks и portal DOM очищаются. Шесть сценариев UMD 6.6.8 в двух совпавших прогонах покрывают смену getter, текущего шага и добавление host в том же обновлении. Каждый слой пересоздаётся при смене своего контейнера. При прежнем контейнере панели сохраняются DOM, черновик, выделение и фокус, даже если маска и placeholder переехали. При смене getter исходный снимок содержит transient shadow-root warning для двух host в одном document. Step content mounts in the resolved popup host. The capture covers default body placement, inline form ownership, a ready host, and a host mounted with opening."
+          "note": "SSR не рендерит слои и не вызывает DOM getters/snippets. Physical Left/Right игнорируют editable targets; Escape учитывает closable/keyboard и 200ms IME tail. Fully masked steps contain Tab and restore focus on close. Interactive targets stay reachable. Portals переносят живые CSS variables; внутри native Modal/Drawer стандартный container остаётся в dialog top layer. Body lock получает действующий nonce ConfigProvider для стандартного портала и явного document.body. Listeners, observers, queued work, locks и portal DOM очищаются. Шесть сценариев UMD 6.6.8 в двух совпавших прогонах покрывают смену getter, текущего шага и добавление host в том же обновлении. Каждый слой пересоздаётся при смене своего контейнера. При прежнем контейнере панели сохраняются DOM, черновик, выделение и фокус, даже если маска и placeholder переехали. При смене getter исходный снимок содержит transient shadow-root warning для двух host в одном document. Step content mounts in the resolved popup host. The capture covers default body placement, inline form ownership, a ready host, and a host mounted with opening."
         },
         {
           "id": "request-container",

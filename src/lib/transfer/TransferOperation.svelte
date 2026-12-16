@@ -22,7 +22,8 @@
   let extraActions = $derived(actions.slice(oneWay ? 1 : 2));
 </script>
 
-<div class={className} style={style == null ? undefined : inlineStyleText(style)}>
+<div data-ant-transfer-actions={rtl ? 'rtl' : 'ltr'}
+  class={className} style={style == null ? undefined : inlineStyleText(style)}>
   <TransferAction
     action={actions[0]}
     direction="right"

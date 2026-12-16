@@ -7,6 +7,7 @@ import { parse } from 'svelte/compiler';
 import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
 import { registryFile } from './ant-design-common.mjs';
+import { componentExportNames } from './ant-design-registry-core.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const testsRoot = join(root, 'tests');
@@ -57,26 +58,55 @@ function componentScripts(source) {
 }
 
 // Reads static imports and exports from the AST without evaluating the files.
-function imports(file) {
+function* moduleReferences(file) {
   const source = readFileSync(file, 'utf8');
   const scripts = file.endsWith('.svelte') ? componentScripts(source) : [source];
-  const dependencies = [];
   for (const script of scripts) {
     const ast = ts.createSourceFile(file, script, ts.ScriptTarget.Latest, true);
     for (const node of ast.statements) {
       if ((ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) && node.moduleSpecifier) {
-        dependencies.push(node.moduleSpecifier.text);
+        yield node;
       }
     }
   }
-  return dependencies;
+}
+
+// Preserve the original public name when an example uses a local alias.
+function* exampleImports(file) {
+  for (const node of moduleReferences(file)) {
+    if (!ts.isImportDeclaration(node) || node.moduleSpecifier.text !== metadata.name) continue;
+
+    const bindings = node.importClause?.namedBindings;
+    if (node.importClause?.isTypeOnly || !bindings || !ts.isNamedImports(bindings)) continue;
+
+    for (const item of bindings.elements) {
+      if (!item.isTypeOnly) yield item.propertyName?.text ?? item.name.text;
+    }
+  }
 }
 
 describe('Package test import boundaries', () => {
+  it('includes every public Svelte component in the accessibility example imports', () => {
+    const entry = readFileSync(join(root, 'src/lib/index.ts'), 'utf8');
+    const missing = new Set(componentExportNames(entry));
+    const examples = join(testsRoot, 'browser/fixtures/accessibility');
+
+    for (const file of sourceFiles(examples)) {
+      if (!file.endsWith('.svelte')) continue;
+
+      for (const name of exampleImports(file)) {
+        missing.delete(name);
+      }
+    }
+
+    expect([...missing]).toEqual([]);
+  });
+
   it('uses owned fixtures, public package entries and declared development dependencies', () => {
     const violations = [];
     for (const file of sourceFiles(testsRoot)) {
-      for (const dependency of imports(file)) {
+      for (const node of moduleReferences(file)) {
+        const dependency = node.moduleSpecifier.text;
         let allowed;
         if (dependency.startsWith('.')) {
           const destination = resolve(dirname(file), dependency);

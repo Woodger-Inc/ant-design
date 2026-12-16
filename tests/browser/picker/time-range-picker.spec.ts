@@ -131,7 +131,7 @@ test('TimeRangePicker empty panels stay unselected and use separate defaultOpenV
   await start(page).click();
 
   await expect(start(page)).toHaveValue('');
-  await expect(unit(page, '8 часов')).toHaveAttribute('aria-pressed', 'true');
+  await expect(unit(page, '08 часов')).toHaveAttribute('aria-pressed', 'true');
   await unit(page, 'ОК').click();
 
   await expect(start(page)).toHaveValue('08:09:10');
@@ -322,7 +322,7 @@ test('TimeRangePicker keeps an empty panel unselected and uses midnight for newl
 
   await expect(popup(page).locator('.ant-picker-time-panel-cell-selected')).toHaveCount(0);
   await expect(unit(page, 'ОК')).toBeDisabled();
-  await unit(page, '8 часов').click();
+  await unit(page, '08 часов').click();
   await unit(page, 'ОК').click();
   await unit(page, '18 часов').click();
   await unit(page, 'ОК').click();
@@ -442,7 +442,8 @@ test('TimeRangePicker localizes 12-hour labels and keeps full precision with mil
   await control(page, 'English locale').check();
   await end(page).click();
 
-  await expect(unit(page, 'pm')).toHaveAttribute('aria-pressed', 'true');
+  await expect(unit(page, '05 hours')).toHaveAttribute('aria-pressed', 'true');
+  await expect(unit(page, 'PM')).toHaveAttribute('aria-pressed', 'true');
   await unit(page, '123 milliseconds').click();
   await unit(page, 'OK').click();
   await unit(page, 'OK').click();
@@ -739,12 +740,12 @@ test('TimeRangePicker controlled pickerValue supplies empty panel templates and 
 
   // The entrance transform moves time cells before they reach their click positions.
   await expect(popup(page)).not.toHaveClass(/\bant-slide-up-appear\b/);
-  await unit(page, '9 часов').click();
+  await unit(page, '09 часов').click();
   // Scrolling the selected row can bring a different preview value under the pointer.
   await page.mouse.move(1, 1);
 
   await expect(start(page)).toHaveValue('09:07:08');
-  await expect(unit(page, '9 часов')).toHaveAttribute('aria-pressed', 'true');
+  await expect(unit(page, '09 часов')).toHaveAttribute('aria-pressed', 'true');
   await expect(owner(page)).toHaveText('null');
   await expect(control(page, 'Interval panels')).toContainText(
     'panel:start:2024-09-15T09:07:08.100Z,2024-09-15T18:19:20.456Z:["time","time"]'
@@ -775,7 +776,7 @@ test('TimeRangePicker resets defaultPickerValue on each opening without filling 
 
   await expect(start(page)).toHaveValue('');
   await expect(popup(page).locator('.ant-picker-time-panel-cell-selected')).toHaveCount(0);
-  await unit(page, '9 часов').click();
+  await unit(page, '09 часов').click();
   await start(page).press('Escape');
   await start(page).click();
 

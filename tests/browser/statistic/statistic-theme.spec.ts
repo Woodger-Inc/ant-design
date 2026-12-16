@@ -1,3 +1,4 @@
+import { secondaryText } from '../theme/contrast-expectations';
 import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-statistic-theme-reference.json' with { type: 'json' };
 import { snapshotStatisticTheme } from '../statistic-theme-metrics';
@@ -11,6 +12,8 @@ for (const sample of reference.cases) {
 
     const expected = Object.fromEntries(Object.entries(sample.metrics).map(([id, metrics]) => [id, {
       ...metrics,
+      title: id === 'outside' && metrics.title
+        ? { ...metrics.title, color: secondaryText(metrics.title.color) } : metrics.title,
       // Native dir=rtl is saved; the original -rtl class in 6.6.8 does not set the direction.
       direction: 'rtl' in sample && sample.rtl && id !== 'outside' && id !== 'sibling'
         ? 'rtl' : metrics.direction

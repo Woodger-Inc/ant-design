@@ -1,6 +1,6 @@
 {
   "name": "@woodger/antd",
-  "version": "0.2.6",
+  "version": "0.2.7",
   "description": "Ant Design components for Svelte 5 with TypeScript and API compatibility",
   "homepage": "https://woodger.org/ant-design",
   "repository": {
@@ -66,6 +66,7 @@
     "@sveltejs/vite-plugin-svelte": "^6.2.4",
     "@types/node": "^25.9.13",
     "@typescript/native": "npm:typescript@^7.0.2",
+    "axe-core": "4.14.1",
     "dayjs": "1.11.23",
     "icore": "4.0.0",
     "oxlint": "1.97.0",

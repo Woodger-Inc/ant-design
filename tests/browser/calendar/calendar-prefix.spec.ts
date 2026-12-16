@@ -1,3 +1,4 @@
+import { applyCalendarColors } from './calendar-colors';
 import type { Page } from '@playwright/test';
 import { test, expect } from '../test';
 import { physicalSelectOption, physicalSelectPopup } from '../select-physical';
@@ -25,7 +26,9 @@ for (const entry of reference.cases) {
         .selectOption(scope);
       await page.mouse.move(10, 890);
 
-      await expect.poll(() => page.evaluate(snapshotCalendarPrefix)).toEqual(entry.result[scope]);
+      const expected = structuredClone(entry.result[scope]);
+      applyCalendarColors(expected);
+      await expect.poll(() => page.evaluate(snapshotCalendarPrefix)).toEqual(expected);
     });
   }
 }
@@ -192,7 +195,7 @@ test('Calendar keeps scoped styles with special characters in the local prefix',
 
     await expect(root).toHaveAttribute('data-ant-calendar-prefix', prefix);
     await expect(header).toHaveCSS('display', 'flex');
-    await expect(selectedInner).toHaveCSS('background-color', 'rgb(22, 119, 255)');
+    await expect(selectedInner).toHaveCSS('background-color', 'rgb(22, 104, 220)');
     await expect(selected).toHaveAttribute('aria-selected', 'true');
   }
 });

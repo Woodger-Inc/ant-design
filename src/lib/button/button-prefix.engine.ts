@@ -17,6 +17,14 @@ export function getButtonPrefixCss(prefix: string, rootPrefix = 'ant', iconPrefi
     : '[data-ant-button-root]';
   const namespace = rootPrefix.replaceAll('.', '');
   let css = customComponent ? renderRules(template, prefix, namespace, `:where(${owner})`) : '';
+  if (customComponent) {
+    // A custom root prefix renames the private button variables used by the solid variant.
+    css += `${owner}[data-ant-primary-action] {
+      --${namespace}-btn-solid-bg-color: var(--ant-action-fill);
+      --${namespace}-btn-solid-bg-color-hover: var(--ant-action-hover);
+    }`;
+  }
+
   if (customIcons) {
     iconRules ??= (template.match(/[^{}]* \.anticon(?![-\w])[^{}]*\{[^{}]*\}/g)?.join('') ?? '')
       .replaceAll(':where(.ant-btn-css-var)', '');

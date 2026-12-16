@@ -5,8 +5,8 @@
 [data-ant-pagination]:not([data-ant-pagination-source-theme]) {
   --ant-pagination-item-bg: var(--ant-color-bg-container);
   --ant-pagination-item-active-bg: var(--ant-color-bg-container);
-  --ant-pagination-item-active-color: var(--ant-color-primary);
-  --ant-pagination-item-active-color-hover: var(--ant-color-primary-hover);
+  --ant-pagination-item-active-color: var(--ant-action-ink);
+  --ant-pagination-item-active-color-hover: var(--ant-action-ink);
   --ant-pagination-item-link-bg: var(--ant-color-bg-container);
   --ant-pagination-item-input-bg: var(--ant-color-bg-container);
   --ant-pagination-item-active-color-disabled: var(--ant-color-text-disabled);

@@ -1,9 +1,19 @@
+import { applyActionFill } from '../theme/contrast-expectations';
 import type { Page } from '@playwright/test';
 import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-button-prefix-reference.json' with { type: 'json' };
 import { snapshotButtonPrefix } from '../button-prefix-metrics';
 
 test.use({ viewport: reference.reference.viewport });
+
+// Custom prefixes use the same fill as the built-in solid primary button.
+function buttonColors(source: Record<string, { root: { 'background-color': string } }[]>) {
+  const expected = structuredClone(source);
+  for (const group of Object.values(expected)) {
+    for (const button of group) applyActionFill(button.root);
+  }
+  return expected;
+}
 
 for (const entry of reference.cases) {
   test(`Button prefixes match source styles for ${entry.sample.id}`, async ({ page }) => {
@@ -12,8 +22,9 @@ for (const entry of reference.cases) {
       .selectOption(entry.sample.id);
 
     const expected = 'expectedNative' in entry ? entry.expectedNative : entry.result;
+    if (!expected) throw new Error(`Missing Button measurement for ${entry.sample.id}`);
 
-    await expect.poll(() => page.evaluate(snapshotButtonPrefix)).toEqual(expected);
+    await expect.poll(() => page.evaluate(snapshotButtonPrefix)).toEqual(buttonColors(expected));
   });
 
   for (const [state, expected] of Object.entries(entry.states)) {
@@ -28,7 +39,7 @@ for (const entry of reference.cases) {
       await button.hover({ force: true });
       if (state === 'active') await page.mouse.down();
 
-      await expect.poll(() => page.evaluate(snapshotButtonPrefix)).toEqual(expected);
+      await expect.poll(() => page.evaluate(snapshotButtonPrefix)).toEqual(buttonColors(expected));
       if (state === 'active') {
         await page.mouse.move(850, 950);
         await page.mouse.up();

@@ -516,6 +516,13 @@
 
 <style>
   :global(html:has(dialog.image-preview-dialog[open])) { overflow: hidden; }
+  /* The image under the page count can be any color. */
+  .image-preview-dialog bdi {
+    background: rgb(0 0 0 / 70%);
+    color: white;
+    border-radius: var(--ant-border-radius-sm);
+    padding-inline: var(--ant-padding-xs);
+  }
   .image-preview-dialog {
     position: fixed;
     inset: 0;

@@ -9,6 +9,8 @@
 
   let {
     info,
+    titleId,
+    descriptionId,
     type,
     locale,
     closeLabel,
@@ -16,6 +18,8 @@
     actionsRender
   }: {
     info: TourPanelInfo<CSSStyle>;
+    titleId: string;
+    descriptionId: string;
     type: TourProps['type'];
     locale: TourLocale;
     closeLabel: string;
@@ -91,13 +95,13 @@
     {/if}
     {#if hasTourContent(title)}
       <div class={[`${prefixCls}-header`, classNames.header]} style={tourStyleText(styles.header)}>
-        <div class={[`${prefixCls}-title`, classNames.title]} style={tourStyleText(styles.title)}>
+        <div id={titleId} class={[`${prefixCls}-title`, classNames.title]} style={tourStyleText(styles.title)}>
           <TourContent value={title} />
         </div>
       </div>
     {/if}
     {#if hasTourContent(description)}
-      <div class={[`${prefixCls}-description`, classNames.description]} style={tourStyleText(styles.description)}>
+      <div id={descriptionId} class={[`${prefixCls}-description`, classNames.description]} style={tourStyleText(styles.description)}>
         <TourContent value={description} />
       </div>
     {/if}

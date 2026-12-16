@@ -13,7 +13,7 @@
   import type { PickerLocale } from './picker-locale.types';
   import { createDatePickerEngine, timeColumns } from './date-picker.engine';
   import { createTimePickerEngine, timeFormat, timePickerOptions } from './time-picker.engine';
-  import { timeUnitFormatter } from './picker-locale.engine';
+  import { timeCellName, timeUnitFormatter } from './picker-locale.engine';
   import { createTimeColumnKeyboard } from './time-picker-keyboard.model.svelte';
   import { createTimeColumnScrollSelection } from './time-picker-column.dom';
   import type { TimePickerColumnType } from './time-picker.types';
@@ -342,7 +342,7 @@
                   disabled={unavailable}
                   tabindex={keyboard.tabIndex(column.unit, item, dates.getTimeUnit(activeValue, column.unit) === item)}
                   onkeydown={cellRender ? undefined : keyboard.keydown}
-                  aria-label={formatter.format(item)}
+                  aria-label={timeCellName(formatter, label)}
                   aria-pressed={(selectedValue && dates.getTimeUnit(selectedValue, column.unit)) === item}
                   onclick={cellRender ? undefined : () => onSelect(dates.setTimeUnit(value, column.unit, item))}>{label}</button>
               {/snippet}
@@ -383,7 +383,6 @@
                 data-picker-time-control={meridiem}
                 disabled={unavailable}
                 tabindex={keyboard.tabIndex('meridiem', meridiem, (fields.getHour(activeValue) < 12) === (hour === 0))}
-                aria-label={meridiem}
                 onkeydown={cellRender ? undefined : keyboard.keydown}
                 aria-pressed={!!selectedValue && (fields.getHour(selectedValue) < 12) === (hour === 0)}
                 onclick={cellRender ? undefined : () => onSelect(fields.setHour(value, fields.getHour(value) % 12 + hour))}>{meridiemLabel(hour)}</button>

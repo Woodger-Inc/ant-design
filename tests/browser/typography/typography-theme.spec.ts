@@ -1,3 +1,4 @@
+import { actionInk, usesDefaultPalette } from '../theme/contrast-expectations';
 import { test, expect } from '../test';
 import type { Page } from '@playwright/test';
 import reference from '../fixtures/ant-design-typography-theme-reference.json' with { type: 'json' };
@@ -10,13 +11,24 @@ async function openTypographyFixture(page: Page) {
   await page.getByLabel('Typography theme preset', { exact: true }).waitFor();
 }
 
+// The archived theme retains its custom links. Only the default blue changes.
+function linkColors(sample: typeof reference.cases[number]) {
+  const expected = structuredClone(sample.metrics);
+  for (const [id, scope] of Object.entries<typeof expected.normal>(expected)) {
+    if (!usesDefaultPalette(sample.config, id)) continue;
+
+    scope.link.root.color = actionInk(scope.link.root.color);
+  }
+  return expected;
+}
+
 for (const sample of reference.cases) {
   test(`Typography themes match source text, headings, links and editors for ${sample.name}`,
     async ({ page }) => {
       await openTypographyFixture(page);
       await page.getByLabel('Typography theme preset', { exact: true }).selectOption(sample.name);
 
-      await expect.poll(() => page.evaluate(snapshotTypographyTheme)).toEqual(sample.metrics);
+      await expect.poll(() => page.evaluate(snapshotTypographyTheme)).toEqual(linkColors(sample));
     });
 }
 
@@ -41,7 +53,7 @@ for (const part of ['edit-text', 'edit-title']) {
 
       const updated = reference.cases.find(sample => sample.name === 'updated-aliases')!;
 
-      await expect.poll(() => page.evaluate(snapshotTypographyTheme)).toEqual(updated.metrics);
+      await expect.poll(() => page.evaluate(snapshotTypographyTheme)).toEqual(linkColors(updated));
       expect(await editor.evaluate((node, old) => node === old, original)).toBe(true);
       await expect(editor).toBeFocused();
       await expect(editor).toHaveValue('Retained typography draft');
@@ -121,7 +133,7 @@ test('Typography resets inherited tokens while preserving its nested editor', as
   const defaults = reference.cases.find(sample => sample.name === 'default')!;
 
   await expect.poll(() => page.evaluate(snapshotTypographyTheme).then(metrics => metrics.nested))
-    .toEqual(defaults.metrics.nested);
+    .toEqual(linkColors(defaults).nested);
   expect(await editor.evaluate((node, old) => node === old, original)).toBe(true);
   await expect(editor).toBeFocused();
   await expect(editor).toHaveValue('Nested typography draft');

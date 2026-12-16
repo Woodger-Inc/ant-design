@@ -11,7 +11,7 @@ for (const sample of ['control-small', 'default', 'control-large', 'rtl-small', 
     const calendar = picker.locator('.ant-picker-suffix');
 
     await input.click();
-    await page.getByRole('dialog').getByRole('button', { name: '2025-03-05' }).click();
+    await page.getByRole('dialog').getByRole('button', { name: '5 марта 2025', exact: true }).click();
     await expect(input).toHaveValue('2025-03-05');
 
     await input.hover();

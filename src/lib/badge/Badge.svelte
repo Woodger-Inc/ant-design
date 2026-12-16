@@ -142,6 +142,8 @@
   });
   let cached = $state.raw(untrack(() => current));
   let displayed = $derived(badgeState.hidden ? cached : current);
+  const defaultCountColor = $derived(!color && !status && !displayed.dot
+    && config.theme.token?.colorError == null && config.theme.components?.Badge?.colorError == null);
   let wanted = $derived(!badgeState.hidden && !badgeState.statusStandalone);
   let renderCounter = $derived(wanted || zoom.rendered);
 
@@ -207,6 +209,9 @@
 </script>
 
 <style>
+  sup[data-ant-badge-count] {
+    background-color: var(--ant-color-error-active);
+  }
   .ant-badge {
     max-width: 100%;
     min-width: 0;
@@ -290,7 +295,8 @@
         isPreset && `${prefix}-color-${color}`
       ]} aria-hidden="true" data-ant-badge-visual style={untrack(() => indicatorStyle)} {@attach connectIndicatorStyle}></span>{:else if typeof displayed.custom === 'function'}{@render displayed.custom(countContext)}
     {:else if displayed.custom}<RenderContent value={displayed.custom} />
-    {:else}<sup data-ant-badge-native-indicator={nativeIndicator ? '' : undefined} data-ant-badge-visual bind:this={indicator} data-show={wanted} class={[
+    {:else}<sup data-ant-badge-count={defaultCountColor || undefined}
+        data-ant-badge-native-indicator={nativeIndicator ? '' : undefined} data-ant-badge-visual bind:this={indicator} data-show={wanted} class={[
           nativeIndicator && 'ant-badge-indicator',
           numberPrefix,
           contextClasses.indicator,

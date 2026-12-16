@@ -14,14 +14,17 @@ test.beforeEach(async ({ page }) => {
 });
 
 test(
-  'Rate renders source stars, cumulative checked state and independent defaults',
+  'Rate renders source stars, a single checked radio and independent defaults',
   async ({ page }) => {
     const root = page.getByRole('radiogroup', { name: 'Rating', exact: true });
 
     await expect(root.getByRole('radio')).toHaveCount(5);
     await expect(root.locator('.ant-rate-star-full')).toHaveCount(2);
     await expect(root.locator('.ant-rate-star-half')).toHaveCount(1);
-    await expect(root.locator('[aria-checked="true"]')).toHaveCount(3);
+    const selected = root.getByRole('radio', { checked: true });
+    await expect(selected).toHaveCount(1);
+    await expect(selected).toHaveAccessibleName('3');
+    await expect(selected).toHaveAccessibleDescription('2.5');
     await expect(page.locator('#independent-rate .ant-rate-star-full')).toHaveCount(3);
     await expect(page.getByLabel('Rate native element', { exact: true })).toHaveText('UL');
   }
@@ -306,6 +309,8 @@ test(
     await page.getByLabel('Custom Rate render', { exact: true }).check();
 
     await expect(root.locator('.custom-rate-render')).toHaveCount(5);
+    const selected = root.getByRole('radio', { checked: true });
+    await expect(root).toHaveAttribute('aria-activedescendant', await selected.evaluate(el => el.id));
 
     await root.getByRole('radio', { name: '4', exact: true }).focus();
     await page.keyboard.press('Enter');
@@ -343,6 +348,7 @@ test(
   async ({ page }) => {
     await page.getByLabel('Allow half Rate', { exact: true }).uncheck();
     await page.getByLabel('Replace Rate render', { exact: true }).check();
+    await expect(page.locator('#fixture-rate')).not.toHaveAttribute('aria-activedescendant');
     await page.getByRole('button', { name: 'Custom rating 4', exact: true }).click();
 
     await expect(page.getByLabel('Rate value', { exact: true })).toHaveText('4');

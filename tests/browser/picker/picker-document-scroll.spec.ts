@@ -126,7 +126,7 @@ test('DatePicker commits a bottom-row date after viewport resize', async ({ page
   await exposeBottom(page, confirm, 240);
   expect(await popup.evaluate((node, previous) => node === previous, original)).toBe(true);
 
-  const date = popup.getByRole('button', { name: '2026-05-29', exact: true });
+  const date = popup.getByRole('button', { name: '29 May 2026', exact: true });
   await expect(date).toBeInViewport({ ratio: 1 });
   await date.click();
   await confirm.click();

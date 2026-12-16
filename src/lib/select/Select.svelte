@@ -3233,7 +3233,6 @@
       {@attach portal}
       aria-busy={loading || undefined}
       onfocusout={handleListFocusOut}
-      aria-label={listLabel}
     >
       <SelectPopupContent value={popupView.content} origin={originMenu} active={expanded} isolate={Boolean(popupRender)} />
     </div>

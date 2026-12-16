@@ -1,4 +1,5 @@
 import { expect, test } from '../test';
+import { contrast } from './contrast';
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/?fixture=status-theme');
@@ -27,39 +28,6 @@ test('the dark preset exposes the same status colors as the dark algorithm', asy
   expect(native).toEqual(algorithm);
   expect(variables).toEqual(algorithm);
 });
-
-// Computed color-mix() values use normalized sRGB channels, unlike rgb() and rgba().
-function channels(color: string) {
-  const values = color.match(/[\d.]+/g)?.map(Number);
-  if (!values || !/^(rgba?\(|color\(srgb )/.test(color)) {
-    throw new Error(`Unexpected computed color: ${color}`);
-  }
-
-  const scale = color.startsWith('rgb') ? 255 : 1;
-  return { rgb: values.slice(0, 3).map(value => value / scale), alpha: values[3] ?? 1 };
-}
-
-// WCAG 2.2 relative luminance uses linear sRGB.
-function luminance(rgb: number[]) {
-  const [red, green, blue] = rgb.map(value =>
-    value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4
-  );
-
-  return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
-}
-
-// Blend translucent text with its actual surface before computing the contrast ratio.
-function contrast(text: string, background: string) {
-  const ink = channels(text);
-  const surface = channels(background);
-  expect(surface.alpha).toBe(1);
-
-  const visible = ink.rgb.map((value, i) => value * ink.alpha + surface.rgb[i] * (1 - ink.alpha));
-  const foreground = luminance(visible);
-  const backdrop = luminance(surface.rgb);
-
-  return (Math.max(foreground, backdrop) + 0.05) / (Math.min(foreground, backdrop) + 0.05);
-}
 
 for (const profile of ['native', 'variables', 'algorithm']) {
   test(`dark Alert titles and descriptions meet AA contrast with ${profile}`, async ({ page }) => {

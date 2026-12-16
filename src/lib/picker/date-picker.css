@@ -29,3 +29,7 @@
   --ant-date-picker-without-time-cell-height: calc(var(--ant-control-height-lg) * 1.65);
   --ant-date-picker-z-index-popup: calc(var(--ant-z-index-popup-base) + 50);
 }
+
+[data-picker-popup] button[data-picker-navigation] {
+  min-inline-size: 24px;
+}

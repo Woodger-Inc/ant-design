@@ -175,15 +175,15 @@ for (const isRange of [false, true]) {
     await start.click();
     await surface.locator('.ant-picker-month-btn').first().click();
     await start.press('ArrowDown');
-    const june = surface.getByRole('button', { name: '2024-06', exact: true });
+    const june = surface.getByRole('button', { name: 'Jun 2024', exact: true });
     await expect(june).toBeFocused();
 
     await june.press('ArrowRight');
-    const july = surface.getByRole('button', { name: '2024-07', exact: true });
+    const july = surface.getByRole('button', { name: 'Jul 2024', exact: true });
     await expect(july).toBeFocused();
     await july.press('Enter');
 
-    const day = surface.getByRole('button', { name: '2024-07-19', exact: true }).first();
+    const day = surface.getByRole('button', { name: '19 July 2024', exact: true }).first();
     await expect(day).toBeFocused();
     await expect(start).toHaveValue('2024-07-19');
 

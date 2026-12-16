@@ -1,3 +1,5 @@
+import { usesDefaultPalette } from '../theme/contrast-expectations';
+import { tourColors } from './tour-colors';
 import current from '../../reference/ant-design-browser-6.7.4.json' with { type: 'json' };
 import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-tour-theme-reference.json' with { type: 'json' };
@@ -16,7 +18,8 @@ for (const sample of reference.cases) {
 
         await expect(page.locator('.ant-tour')).toBeVisible();
 
-        await expect.poll(() => page.evaluate(snapshotTourTheme)).toEqual(expected);
+        const colors = usesDefaultPalette(sample.config, scope) ? tourColors(expected) : expected;
+        await expect.poll(() => page.evaluate(snapshotTourTheme)).toEqual(colors);
       });
   }
 
@@ -36,7 +39,8 @@ for (const sample of reference.cases) {
         if (mode === 'previousHover') await page.locator('.ant-tour-prev-btn').hover();
         if (mode === 'nextHover') await page.locator('.ant-tour-next-btn').hover();
 
-        await expect.poll(() => page.evaluate(snapshotTourTheme)).toEqual(expected);
+        const colors = 'algorithm' in sample.config ? expected : tourColors(expected);
+        await expect.poll(() => page.evaluate(snapshotTourTheme)).toEqual(colors);
       });
   }
 }

@@ -563,7 +563,7 @@
             ]}
           style={inlineStyleText(contextStyles?.suffix, localStyles?.suffix)}>
           {#if clear}<button
-            bind:this={clearButton}
+            bind:this={clearButton} data-ant-input-clear
             type="button"
             aria-label={clear.label ?? config.locale.clearText} tabindex={clear.tabIndex}
             class={[

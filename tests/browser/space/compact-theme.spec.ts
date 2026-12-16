@@ -64,12 +64,12 @@ for (const mode of ['native', 'source', 'native-token', 'source-parent']) {
   });
 }
 
-test('native metrics retain legacy colors and keep source styles disabled', async ({ page }) => {
+test('native compact metrics preserve the primary fill without enabling source styles', async ({ page }) => {
   await page.getByLabel('Compact theme preset', { exact: true }).selectOption('dark-compact');
 
   await expect(page.locator('#compact-metrics-button')).toHaveCSS(
     'background-color',
-    'rgb(22, 119, 255)'
+    'rgb(22, 104, 220)'
   );
   await expect(page.locator('#compact-metrics-input')).toHaveCSS(
     'background-color',

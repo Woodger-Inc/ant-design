@@ -198,6 +198,7 @@
     text-align: center;
   }
   [data-ant-spin-part="description"] {
+    color: var(--ant-action-ink);
     min-width: 0;
     max-width: 100%;
     overflow-wrap: anywhere;

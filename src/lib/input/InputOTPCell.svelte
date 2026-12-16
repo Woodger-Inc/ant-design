@@ -9,6 +9,7 @@
     'aria-label' | 'aria-invalid' | 'size' | 'variant' | 'disabled' | 'status' | 'autoFocus' | 'autoComplete' | 'class' | 'style'
   > {
     index: number;
+    tabindex?: number;
     otpPrefix: string;
     value: string;
     type?: InputOTPProps['type'];

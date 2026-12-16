@@ -1,4 +1,5 @@
 import { strict as assert } from 'node:assert';
+import { withPeriodNames } from './picker/header-names';
 import { readMaskSourceInitial, readMaskSourceStep, readMaskSourceSubstep,
   readMaskSourceClosed, readMaskSourceCleanup, readMaskSourceProducerChunks,
   readMaskSourceProducerChunk } from './date-picker-mask-reference.mjs';
@@ -603,11 +604,17 @@ export function verifyMaskNativeAccessibility(point: NativeMaskPoint) {
   const visible = point.popups.filter(popup => popup.visible);
   assert.equal(visible.length, point.owner.open ? 1 : 0, 'Real Native controlled dialog visibility');
   const controls = point.inputs.map(input => attr(input, 'aria-controls'));
-  assert(controls.every(value => typeof value === 'string' && value.length > 0));
   assert.equal(new Set(controls).size, 1, 'Range inputs control the same actual popup');
-  if (visible.length) {
-    assert.equal(attr(visible[0].surface, 'role'), 'dialog');
-    assert.equal(attr(visible[0].surface, 'id'), controls[0]);
+  if (point.popups.length) {
+    assert.equal(point.popups.length, 1);
+    const { surface } = point.popups[0];
+    const popupId = attr(surface, 'id');
+    assert(popupId, 'A mounted popup must have an id');
+    assert.equal(attr(surface, 'role'), 'dialog');
+    assert.equal(controls[0], popupId);
+  }
+  else {
+    assert.equal(controls[0], null, 'No reference before the popup is mounted');
   }
   let active = point.inputs.findIndex(input => input.focused);
   if (active < 0) {
@@ -999,7 +1006,7 @@ export function compareMaskPoint(
   check('physical focus', () => assert.deepEqual(focusKind(actual), focusKind(source)));
   check(
     'visible popup/calendar/time state',
-    () => assert.deepEqual(visibleState(actual), visibleState(source))
+    () => assert.deepEqual(visibleState(actual), withPeriodNames(visibleState(source)))
   );
   check('footer label/availability/accessibility', () => verifyMaskFooterBoundary(actual, source));
   proof.points++;

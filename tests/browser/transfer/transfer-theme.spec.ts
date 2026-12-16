@@ -1,3 +1,4 @@
+import { applyActionFill, usesDefaultPalette } from '../theme/contrast-expectations';
 import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-transfer-theme-reference.json' with { type: 'json' };
 import { snapshotTransferTheme } from '../transfer-theme-metrics';
@@ -11,6 +12,13 @@ for (const sample of reference.cases) {
       await page.getByLabel('Transfer theme preset', { exact: true }).selectOption(sample.name);
 
       const expected = structuredClone(sample.metrics);
+      for (const [id, scope] of Object.entries(expected)) {
+        if (!usesDefaultPalette(sample.config, id)) continue;
+        for (const panel of Object.values(scope)) {
+          if ('button' in panel) applyActionFill(panel.button);
+        }
+      }
+
       // Native remove button preserves font:inherit; Source leaves the browser-sized button.
       for (const id of ['normal', 'rtl', 'priority'] as const) {
         for (const section of expected[id]['one-way'].sections) {

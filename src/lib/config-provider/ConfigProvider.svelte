@@ -720,6 +720,8 @@
   ]}
   data-ant-theme={config.theme.mode}
   data-ant-primary={config.theme.primary}
+  data-ant-custom-primary={config.theme.token?.colorPrimary != null
+    || config.theme.algorithm != null || undefined}
   data-ant-compact={config.theme.compact || undefined}
   dir={config.direction}
   style={[designTokens.style, style].filter(Boolean).join(';') || undefined}

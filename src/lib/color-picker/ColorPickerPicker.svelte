@@ -206,16 +206,35 @@
 
 <style>
   .color-picker-palette { touch-action: none; }
-  .color-picker-point {
-    padding: 0;
+  /* Keep the ring at its original diameter inside a larger, transparent hit area. */
+  .color-picker-palette button.color-picker-point {
+    width: 24px;
+    height: 24px;
+    padding: 4px;
     color: inherit;
     font: inherit;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .color-picker-point::before {
+    content: '';
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: var(--ant-line-width-bold) solid var(--ant-color-bg-elevated);
+    background-color: var(--point-color);
+    box-shadow: inset 0 0 1px var(--ant-color-text-quaternary), 0 0 0 1px var(--ant-color-fill-secondary);
   }
   .color-picker-point:focus-visible {
     outline: 2px solid var(--ant-color-primary);
     outline-offset: 2px;
   }
   .color-picker-clear {
+    /* Leave room for the handle when saturation and brightness are both at maximum. */
+    inset-block-start: -4px;
     padding: 0;
     background: transparent;
   }
@@ -253,7 +272,7 @@
           + `transform:translate(-50%,-50%)`}>
           <button bind:this={handler} type="button" aria-label={locale.saturationAndBrightness}
             class={[`${prefixCls}-handler`, 'color-picker-point']}
-            style={`background-color:${picker.toRgbString()}`} onkeydown={handlePaletteKey}></button>
+            style={`--point-color:${picker.toRgbString()}`} onkeydown={handlePaletteKey}></button>
         </div>
         <div class={`${prefixCls}-saturation`}
           style={`background-color:hsl(${picker.toHsb().h},100%,50%);`

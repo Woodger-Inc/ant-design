@@ -1,6 +1,16 @@
 # Keyboard and focus
 
+See the [accessibility audit](accessibility.md) for WCAG 2.2 AA coverage and known limitations.
+
 ## Form controls and value selection
+
+InputOTP lets Tab and Shift+Tab visit the filled cells and the first empty cell.
+You can leave an incomplete code in either direction. Backspace and the arrow
+keys still move between cells.
+
+Rate has one Tab stop with the default keyboard settings. ArrowLeft and ArrowRight
+change the rating. Space selects the first value when the rating is empty. Visual
+previews leave the checked option unchanged. The active radio describes half steps.
 
 Checkbox uses a native input. Clicking its label or pressing Space toggles it.
 The mixed state is exposed through `aria-checked="mixed"`. FormItem passes id,
@@ -71,6 +81,10 @@ are skipped. If a focused navigation button disappears, focus returns to the
 current page. Set the navigation name with `aria-label`.
 
 ## Dialogs and popups
+
+Tour moves focus into a masked step when the target is absent or interaction
+with it is disabled. Tab and Shift+Tab cycle through the dialog controls.
+Closing the step restores focus to the opener if it is still mounted.
 
 Tooltip uses role=tooltip and aria-describedby on the main child control.
 Focus stays on the current control, including when Escape dismisses the tooltip.

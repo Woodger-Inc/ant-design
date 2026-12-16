@@ -1,6 +1,9 @@
 // Tours in a window share one Escape scope. Registrations release their listeners with the last
 // owner.
 
+import { dialogTabStops, getDialogActiveElement } from '../dialog/dialog-focus.dom';
+import { isPopupFocusWithin } from '../popup/popup.dom';
+
 export { connectPopupPortal as connectTourPortal } from '../popup/popup-portal.dom';
 
 interface EscapeScope {
@@ -46,6 +49,46 @@ export function connectTourEscape(view: Window, callback: (event: KeyboardEvent)
     if (!scope.callbacks.length) {
       view.removeEventListener('keydown', scope.keydown);
       view.removeEventListener('compositionend', scope.compositionend);
+    }
+  };
+}
+
+/** Contain Tab in a masked step while the rest of the document is unavailable. */
+export function connectTourFocus(panel: HTMLElement) {
+  const document = panel.ownerDocument;
+  const opener = getDialogActiveElement(document);
+  const view = document.defaultView;
+  if (!view) return;
+
+  // Re-read actions after every step. Custom actions can add, remove or disable controls.
+  function cycle(event: KeyboardEvent) {
+    if (event.key !== 'Tab' || event.defaultPrevented) return;
+
+    const controls = dialogTabStops(panel);
+    const first = controls[0];
+    const last = controls.at(-1);
+    const focused = getDialogActiveElement(document);
+    const boundary = event.shiftKey ? first : last;
+
+    if (!first || focused === boundary || focused === panel) {
+      event.preventDefault();
+      const destination = event.shiftKey ? last : first;
+      (destination ?? panel).focus({ preventScroll: true });
+    }
+  }
+
+  panel.addEventListener('keydown', cycle);
+  if (!isPopupFocusWithin(panel, opener)) {
+    panel.focus({ preventScroll: true });
+  }
+
+  return () => {
+    panel.removeEventListener('keydown', cycle);
+    const focused = getDialogActiveElement(document);
+    if (focused !== document.body && !isPopupFocusWithin(panel, focused)) return;
+
+    if (opener instanceof view.HTMLElement && opener.isConnected && !panel.contains(opener)) {
+      opener.focus({ preventScroll: true });
     }
   };
 }

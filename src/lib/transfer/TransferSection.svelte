@@ -192,10 +192,10 @@
   }
 </style>
 
-<div class={[`${section.prefixCls}-section`, section.classNames.section,
+<div data-ant-transfer-section class={[`${section.prefixCls}-section`, section.classNames.section,
     section.pagination && `${section.prefixCls}-section-with-pagination`,
     hasFooter && `${section.prefixCls}-section-with-footer`]} style={sectionStyle}>
-  <div class={[`${section.prefixCls}-list-header`, section.classNames.header]}
+  <div data-ant-transfer-header class={[`${section.prefixCls}-list-header`, section.classNames.header]}
     style={styles.header}>
     {#if section.showSelectAll !== false}
       {#if !section.showRemove && !section.pagination}
@@ -218,7 +218,7 @@
       {:else}{selectedCount > 0 ? `${selectedCount}/` : ''}{filtered.length} {filtered.length > 1
           ? section.itemsUnit : section.itemUnit}{/if}
     </span>
-    <span class={[`${section.prefixCls}-list-header-title`, section.classNames.title]}
+    <span data-ant-transfer-title class={[`${section.prefixCls}-list-header-title`, section.classNames.title]}
       style={styles.title}><RenderContent value={section.titleText} /></span>
   </div>
   <div class={[`${section.prefixCls}-list-body`,

@@ -47,7 +47,7 @@ for (const sample of reference.cases) {
       await expect(page.locator('.theme-picker-popup')).toBeVisible();
 
       await expect.poll(() => page.evaluate(snapshotPickerThemePopup))
-        .toEqual(withCenteredTimeCells(expected));
+        .toEqual(withCenteredTimeCells(expected, !('algorithm' in sample.config)));
     });
   }
 }

@@ -1,7 +1,7 @@
 <script lang="ts" generics="DateType extends object">
   import { untrack, type Snippet } from 'svelte';
   import RenderContent from '../RenderContent.svelte';
-  import { timeUnitFormatter } from './picker-locale.engine';
+  import { timeCellName, timeUnitFormatter } from './picker-locale.engine';
   import { createTimeColumnKeyboard } from './time-picker-keyboard.model.svelte';
   import { connectTimePickerColumn } from './time-picker-column.dom';
   import type { TimePickerOption } from './time-picker.engine';
@@ -53,6 +53,15 @@
 
   let element = $state<HTMLUListElement>();
   let firstClickEnabled = false;
+
+  function selectOption(event: MouseEvent, option: TimePickerOption) {
+    // Auto-scroll after the first click can put another cell under the second click.
+    if (event.detail >= 2) return;
+
+    firstClickEnabled = !option.disabled;
+    if (firstClickEnabled) onChange(option.value);
+  }
+
   let formatter = $derived(type === 'meridiem' ? undefined : timeUnitFormatter(locale.locale, type));
   let keepFocusedRow: (() => void) | undefined;
   const keyboard = createTimeColumnKeyboard(() => value, () => keepFocusedRow?.());
@@ -166,7 +175,7 @@
   aria-label={locale[`${type}Select`]} bind:this={element} onfocusout={keyboard.leave}>
   {#each options as option (option.value)}
     <li
-      role="presentation"
+      role={cellRender ? 'presentation' : undefined}
       data-value={option.value}
       data-picker-authored-content={cellRender ? true : undefined}
       data-picker-time-cell-selected={value === option.value || undefined}
@@ -177,18 +186,11 @@
         className
       ]}
       {style}
-      onclick={event => {
-        // Auto-scroll after the first click can put another cell under the second click.
-        if (event.detail >= 2) return;
-        firstClickEnabled = !option.disabled;
-        if (firstClickEnabled) onChange(option.value);
-      }}
-      ondblclick={() => {
-        if (!option.disabled) onDblClick?.();
-      }}
+      onclick={cellRender ? event => selectOption(event, option) : undefined}
+      ondblclick={cellRender && !option.disabled ? () => onDblClick?.() : undefined}
       onmouseenter={() => onHover?.(option.value)}
       onmouseleave={() => onHover?.(null)}
-      onkeydown={keyboard.keydown}
+      onkeydown={cellRender ? keyboard.keydown : undefined}
     >
       {#snippet originNode()}
         <button
@@ -196,9 +198,11 @@
           class={`${prefixCls}-time-panel-cell-inner`}
           data-picker-time-control={option.value}
           disabled={option.disabled}
+          onclick={cellRender ? undefined : event => selectOption(event, option)}
+          ondblclick={cellRender || option.disabled ? undefined : () => onDblClick?.()}
+          onkeydown={cellRender ? undefined : keyboard.keydown}
           tabindex={keyboard.tabIndex(type, option.value, (value ?? optionalValue) === option.value)}
-          aria-label={typeof option.value === 'number'
-            ? formatter?.format(option.value) : option.value}
+          aria-label={formatter ? timeCellName(formatter, option.label) : undefined}
           aria-pressed={value === option.value}
         >{option.label}</button>
       {/snippet}

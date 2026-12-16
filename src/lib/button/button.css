@@ -21,3 +21,8 @@
   --ant-button-content-font-size-sm: var(--ant-font-size);
   --ant-button-content-font-size-lg: var(--ant-font-size-lg);
 }
+
+[data-ant-button-root][data-ant-primary-action] {
+  --ant-btn-solid-bg-color: var(--ant-action-fill);
+  --ant-btn-solid-bg-color-hover: var(--ant-action-hover);
+}

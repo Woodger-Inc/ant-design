@@ -1,4 +1,5 @@
 import { strict as assert } from 'node:assert';
+import { withPeriodNames } from './picker/header-names';
 import {
   readQuarterSourceProducerChunks, readQuarterSourceProducerChunk
 } from './date-picker-quarter-reference.mjs';
@@ -314,7 +315,7 @@ function verifyPoint(
   if (settled) {
     assert.deepEqual(
       visiblePanels(actual),
-      visiblePanels(source),
+      withPeriodNames(visiblePanels(source)),
       'Visible calendar/header/footer state'
     );
   }

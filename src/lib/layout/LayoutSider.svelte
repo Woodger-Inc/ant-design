@@ -5,7 +5,7 @@
   import { useConfig } from '../config-provider/config-context';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { provideSider, useLayout } from './layout-context';
-  import { layoutSiderWidth } from './layout.engine';
+  import { hasLayoutBackground, layoutSiderWidth } from './layout.engine';
   import { connectSiderBreakpoint } from './layout.dom';
   import { getLayoutPrefixCss } from './layout-prefix.engine';
   import { useRuntimeStyles } from '../theme/theme-context.svelte';
@@ -230,6 +230,11 @@
 </style>
 
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`layout-sider-prefix:${componentPrefix}`} />{/if}<aside {...rest} bind:this={nativeElement} dir={config.direction} data-ant-layout-sider=""
+  data-ant-layout-dark={theme === 'dark'
+    && config.theme.token?.colorText == null
+    && config.theme.components?.Layout?.colorText == null
+    && config.theme.components?.Layout?.siderBg == null
+    && (!(style || slots.root) || !hasLayoutBackground(siderStyle)) || undefined}
   data-ant-layout-prefix={hasCustomPrefix ? 'sider' : undefined}
   data-ant-layout-compact={config.theme.compact ? '' : undefined}
   class={[

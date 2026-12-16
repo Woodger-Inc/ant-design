@@ -125,7 +125,9 @@ omits the nonce on these styles, so a nonce-based `style-src-elem` policy blocks
 the scroll lock. [React measurements](../../../tests/reference/ant-design-tour-csp-scroll-reference.json) ·
 [Chromium checks](../../../tests/browser/tour/tour-csp.spec.ts)
 
-Tour leaves autofocus, focus trapping, and focus restoration to its owner.
+A masked step with no target or with `disabledInteraction` moves focus into its
+dialog, cycles Tab and Shift+Tab, and restores the opener on dismissal. Steps
+that expose an interactive target or omit the mask keep background access.
 Physical Left and Right move between steps, excluding events from editable
 controls. Escape accounts for keyboard, closable, and 200ms after IME
 compositionend. All open Tours respond to Escape, as in rc-tour. SSR omits

@@ -4,6 +4,7 @@
   import type { PickerDateOperations } from './picker-date-operations.engine';
   import { tick, untrack, type Snippet } from 'svelte';
   import RenderContent from '../RenderContent.svelte';
+  import { useConfig } from '../config-provider/config-context';
   import { createDatePickerEngine } from './date-picker.engine';
   import type {
     DatePickerCalendarMode, DatePickerPicker, DatePickerProps,
@@ -73,6 +74,7 @@
     onNavigate: (value: DateType, fromHeader: boolean) => void;
     onModeChange: (mode: DatePickerCalendarMode, viewDate?: DateType) => void;
   } = $props();
+  const config = useConfig();
   const dates = untrack(() => dateOperations);
   const { generateConfig: adapter, fields } = dates;
   const {
@@ -131,6 +133,26 @@
       ? adapter.locale.format(locale.locale, date, format)
       : dates.formatKey(date, datePanel ? 'YYYY-MM-DD' : mode === 'month' ? 'YYYY-MM' : 'YYYY', locale.locale);
   }
+
+  // A cell key can be numeric even when the button shows a month or a whole decade.
+  function cellName(date: DateType, text: string, key: string) {
+    if (!datePanel) {
+      if (mode === 'decade') return text;
+      if (!text || key.includes(text)) return key;
+      if (mode === 'year') return text;
+
+      return `${text} ${fields.getYear(date)}`;
+    }
+
+    if (dates.formatDayName) {
+      return dates.formatDayName(date, locale.locale, locale.cellDateFormat ?? 'D');
+    }
+
+    // Generated adapters may only support numeric month tokens. Use their own header data.
+    const month = fields.getMonth(date);
+    return `${text} ${months[month] ?? month + 1} ${fields.getYear(date)}`;
+  }
+
   function cellText(date: DateType) {
     if (mode === 'month' && !locale.monthFormat) {
       return months[fields.getMonth(date)];
@@ -323,6 +345,12 @@
   }
 </script>
 <style>
+  table[data-picker-default-fill] td[aria-selected="true"]:not([aria-disabled="true"]) {
+    --ant-color-primary: var(--ant-action-fill);
+  }
+  td[data-picker-adjacent] {
+    color: var(--ant-color-text-secondary);
+  }
   .date-cell {
     color:inherit;
     border:0;
@@ -350,7 +378,7 @@
   {@const large = part.startsWith('super-')}
   {@const disabled = headerDisabled(amount, large)}
   {@const className = `${prefixCls}-header-${part}-btn`}
-  <button type="button" tabindex="-1" class={[className, disabled && `${className}-disabled`]}
+  <button type="button" tabindex="-1" data-picker-navigation class={[className, disabled && `${className}-disabled`]}
     {disabled} style:visibility={visible ? undefined : 'hidden'} aria-label={label}
     onclick={disabled ? undefined : () => move(amount, large)}>{@render navigationIcon(icon, part)}</button>
 {/snippet}
@@ -359,13 +387,13 @@
   {@const text = format
     ? adapter.locale.format(locale.locale, cellPanel, format) : months[fields.getMonth(cellPanel)]}
   <button type="button" tabindex="-1" class={`${prefixCls}-month-btn`}
-    aria-label={locale.monthSelect} onclick={() => onModeChange('month', cellPanel)}>{text}</button>
+    aria-label={`${text} — ${locale.monthSelect}`} onclick={() => onModeChange('month', cellPanel)}>{text}</button>
 {/snippet}
 {#snippet yearHeader()}
   {@const part = mode === 'year' && (picker !== 'date' || periodNavigation) ? 'decade' : 'year'}
   {@const nextMode = mode === 'year' || mode === 'decade' ? 'decade' : 'year'}
   <button type="button" tabindex="-1" class={`${prefixCls}-${part}-btn`}
-    aria-label={nextMode === 'decade' ? locale.decadeSelect : locale.yearSelect}
+    aria-label={`${yearHeading} — ${nextMode === 'decade' ? locale.decadeSelect : locale.yearSelect}`}
     onclick={() => onModeChange(nextMode, cellPanel)}>{yearHeading}</button>
 {/snippet}
 <div bind:this={root} class={[`${prefixCls}-${mode}-panel`, datePanel && showWeek && `${prefixCls}-${mode}-panel-show-week`]}>
@@ -387,7 +415,8 @@
     {@render navigationButton('super-next', showNext, locale.nextYear, superNextIcon)}
   </div>
   <div class={[`${prefixCls}-body`, classNames?.body]} style={styles?.body}>
-    <table class={[`${prefixCls}-content`, classNames?.content]} style={styles?.content}
+    <table data-picker-default-fill={config.theme.components?.DatePicker?.colorPrimary == null || undefined}
+      class={[`${prefixCls}-content`, classNames?.content]} style={styles?.content}
       role="grid" aria-label={dates.formatKey(panel, 'YYYY-MM', locale.locale)}>
       {#if datePanel}<thead><tr>{#if weekPrefix}<th scope="col"><span style={'width:0;'
         + 'height:0;'
@@ -432,7 +461,8 @@
                   onHover?.(date);
               }} onpointerleave={() => {
                 if (!preserveDisabledHover || !disabled) onHover?.(null);
-              }} aria-selected={!weekPanel && selectedCell(date)} aria-disabled={disabled || undefined} title={picker !== 'date' && mode === 'decade' ? undefined : label(date)} class={[
+              }} data-picker-adjacent={!inView && !disabled || undefined}
+                aria-selected={!weekPanel && selectedCell(date)} aria-disabled={disabled || undefined} title={picker !== 'date' && mode === 'decade' ? undefined : label(date)} class={[
                   `${prefixCls}-cell`,
                   inView && `${prefixCls}-cell-in-view`,
                   disabled && `${prefixCls}-cell-disabled`,
@@ -445,7 +475,16 @@
                   classNames?.item
                 ]} style={styles?.item}>
               {#snippet originNode()}
-              <button type="button" data-picker-date={label(date)} aria-label={label(date)} disabled={disabled} tabindex={(mode === 'quarter' ? samePickerQuarter(date, panel) : dates.samePeriod(date, panel, unit)) ? 0 : -1} class={`${prefixCls}-cell-inner date-cell`} onclick={cellRender ? undefined : () => onSelect(date)} onkeydown={cellRender ? undefined : event => key(event, date)}>{cellText(date)}</button>
+              {@const text = cellText(date)}
+              {@const keyLabel = label(date)}
+              <button type="button" data-picker-date={keyLabel}
+                aria-label={cellName(date, text, keyLabel)}
+                {disabled}
+                tabindex={(mode === 'quarter'
+                  ? samePickerQuarter(date, panel) : dates.samePeriod(date, panel, unit)) ? 0 : -1}
+                class={`${prefixCls}-cell-inner date-cell`}
+                onclick={cellRender ? undefined : () => onSelect(date)}
+                onkeydown={cellRender ? undefined : event => key(event, date)}>{text}</button>
               {/snippet}
               {#if typeof cellRender === 'function'}{@render cellRender(date, cellInfo(originNode))}
               {:else if cellRender}<RenderContent value={cellRender.render(date, cellInfo(originNode))} />

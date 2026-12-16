@@ -63,7 +63,12 @@ export function fillPickerLocale(locale: PickerLocale, timeFormat = 'HH:mm:ss'):
 
 /** Builds one formatter per column, including columns with a thousand millisecond rows. */
 export function timeUnitFormatter(locale: string, unit: TimePickerUnit) {
-  const options = { style: 'unit', unit, unitDisplay: 'long' } as const;
+  const options = {
+    style: 'unit',
+    unit,
+    unitDisplay: 'long',
+    minimumIntegerDigits: unit === 'millisecond' ? 3 : 2
+  } as const;
   try {
     const formatter = new Intl.NumberFormat(locale.replaceAll('_', '-'), options);
     return formatter;
@@ -76,4 +81,10 @@ export function timeUnitFormatter(locale: string, unit: TimePickerUnit) {
     const fallback = new Intl.NumberFormat('en-US', options);
     return fallback;
   }
+}
+
+// Some languages spell out dual units or use different digits. Keep the visible number in the name.
+export function timeCellName(formatter: Intl.NumberFormat, label: string) {
+  const localized = formatter.format(Number(label));
+  return localized.includes(label) ? localized : `${label} — ${localized}`;
 }

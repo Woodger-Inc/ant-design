@@ -9,6 +9,34 @@
 - Shared development rules. [Development policies](https://woodger.org/development)
 - [Changelog](../CHANGELOG.md)
 
+## Accessibility
+
+The library targets **WCAG 2.2 level AA**. Apply the [level A and AA criteria](https://www.w3.org/TR/WCAG22/)
+that the component controls, including its default styles, public states and interactions.
+Preserve access when matching upstream behavior would reproduce a barrier. Record the
+observable difference and add a regression test.
+
+Prefer native HTML controls. Use [WAI-ARIA](https://www.w3.org/TR/wai-aria-1.2/) for roles,
+names, relationships and state. Consult the [ARIA Authoring Practices Guide](https://www.w3.org/WAI/ARIA/apg/patterns/)
+for keyboard and focus patterns. These examples guide design. Evaluate conformance against WCAG.
+
+For a new or changed control, check the following.
+
+- Supply a visible label and verify the computed accessible name, state, instructions and errors.
+  Test both the default control and any replacement that the public API allows.
+- Use the keyboard to enter, operate and leave the control. Check focus visibility, clipping,
+  disabled and hidden content, popup dismissal and where focus returns.
+- Check light and dark themes, text and control contrast, zoom, reflow and pointer targets.
+  Evaluate spacing and other [target size exceptions](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)
+  before classifying small targets. Provide alternatives to dragging and color cues.
+- Include an example in the [browser audit](../tests/browser/fixtures/accessibility/)
+  and exercise behavior that a static scan cannot observe. Document any labels or other
+  information that the application must supply.
+
+The [component audit](reference/accessibility.md) records coverage, results and
+manual checks. Applications must evaluate [complete pages and processes](https://www.w3.org/TR/WCAG22/#conformance-reqs)
+with their actual content, overrides and assistive technologies.
+
 ## Local development
 
 ### Installation, build, and checks

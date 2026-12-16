@@ -185,6 +185,10 @@ without separate styles. Omit `status` to inherit FormItem. An empty
 string clears the visual status class.
 [CSS object measurements](../../../tests/browser/fixtures/ant-design-transfer-css-object-reference.json)
 
+At viewport widths up to 480 CSS pixels, the lists stack vertically. The
+move buttons sit between the lists, and their arrows point toward the
+destination. Header titles can wrap as text spacing increases.
+
 The built-in search, selection menu, move, and removal glyphs follow
 `ConfigProvider.iconPrefixCls` independently of the Transfer `prefixCls`.
 An authored glyph in an action Button receives the Transfer icon size
