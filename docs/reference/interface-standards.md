@@ -7,20 +7,17 @@ record the [difference from Ant Design React](ant-design-differences.md).
 
 ## Woodger User Interface Standard (WUIS)
 
-[WUIS 001 — Web User Interfaces](../standards/web-user-interfaces.md) is available
-as Working Draft 0.1. It proposes additional requirements for interaction and
-state management and includes verification procedures, comparative measurements
-and open findings.
+The [WUIS series register](../standards/readme.md) identifies the working
+drafts, proposed subjects and the boundaries between them.
 
-The following subjects and numbers are proposals for future documents.
-
-| Proposed designation | Subject |
-| --- | --- |
-| WUIS 002 | Design Tokens and Theming |
-| WUIS 003 | Forms and Data Validation |
-| WUIS 004 | Internationalization and Localization |
-| WUIS 005 | Interaction and Navigation |
-| WUIS 006 | Conformance Testing |
+- [WUIS 001 — Web User Interfaces](../standards/web-user-interfaces.md)
+  covers observable control behaviour. The [pilot](wuis-001-pilot.md)
+  tests keyboard commands and the lifetime of accessible relationships
+  in W3C APG examples and Ant Design React.
+- [WUIS 002 — Design Tokens and Theming](../standards/design-tokens-and-theming.md)
+  traces a design decision from its source through resolution and delivery
+  to the control. Its [measurements](../standards/design-tokens-and-theming.md#annex-b)
+  include nested themes, detached dialogs and contrast in a dark theme.
 
 ## Web components and accessibility
 
