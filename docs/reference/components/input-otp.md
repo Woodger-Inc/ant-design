@@ -26,9 +26,9 @@ the tail. Formatter receives the full string with spaces for empty positions
 before truncation to length. Empty positions in the middle are preserved, and
 the empty tail is removed.
 
-The default cells are square. The standard theme uses 24, 32 and 40 px for
-small, medium and large cells. The width follows the themed control height
-and leaves room for the line of text, padding and borders in compact themes.
+Cell width follows the text size and the horizontal padding tokens of
+`Input`. Changing the typeface at the same text size, entering a code or
+adjusting vertical padding leaves the preferred width unchanged.
 Cells can shrink when the row has limited space. An unmasked `type="number"`
 field reserves space for the native stepper on devices with a fine pointer.
 Use `inputMode="numeric"` for a numeric keyboard without a stepper. Cells that

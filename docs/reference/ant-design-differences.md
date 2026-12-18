@@ -139,9 +139,10 @@ the rendered colors with both the dark preset and the dark algorithm.
 
 React 6.7.4 lets the browser size `Input.OTP` cells from the font and the native
 `size="1"` attribute. With Noto Sans in Chromium a default cell measured 58 × 32 px.
-[InputOTP](components/input-otp.md) uses the themed control height for its preferred
-width. The [browser tests](../../tests/browser/input/input-otp.spec.ts) check font
-changes and code entry on a 390 px screen.
+[InputOTP](components/input-otp.md) derives its preferred width from text size
+and horizontal spacing. The [browser tests](../../tests/browser/input/input-otp.spec.ts)
+check that changing the typeface, entering a code and adjusting vertical padding
+preserve the width.
 
 | Case | Observed in React 6.6.8 or its dependencies | Svelte behavior |
 | --- | --- | --- |

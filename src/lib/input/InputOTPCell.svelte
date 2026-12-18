@@ -119,30 +119,27 @@
     min-width: 0;
   }
 
-  /* Native size="1" varies with the font. In compact themes the line box and
-     borders can exceed the nominal control height. */
+  /* Reserve one em and the usual Input insets. The two-em minimum leaves
+     room for a wide character even when the theme reduces those insets. */
   span[role="presentation"] > :global(input) {
-    --otp-height: var(--ant-control-height);
-    --otp-padding: var(--ant-input-padding-block);
-    --otp-side: max(var(--otp-height), 1lh + 2 * (var(--otp-padding) + var(--ant-line-width)));
-    width: var(--otp-side);
+    --otp-inset: var(--ant-input-padding-inline);
+    --otp-width: max(2em, 1em + 2 * var(--otp-inset));
+    width: var(--otp-width);
     max-width: 100%;
   }
 
   span[data-ant-otp-size="small"] > :global(input) {
-    --otp-height: var(--ant-control-height-sm);
-    --otp-padding: var(--ant-input-padding-block-sm);
+    --otp-inset: var(--ant-input-padding-inline-sm);
   }
 
   span[data-ant-otp-size="large"] > :global(input) {
-    --otp-height: var(--ant-control-height-lg);
-    --otp-padding: var(--ant-input-padding-block-lg);
+    --otp-inset: var(--ant-input-padding-inline-lg);
   }
 
   /* Desktop number inputs reserve part of the text area for the native stepper. */
   @media (pointer: fine) {
     span[data-ant-otp-stepper] > :global(input) {
-      width: calc(var(--otp-side) + 1em);
+      width: calc(var(--otp-width) + 1em);
     }
   }
 </style>

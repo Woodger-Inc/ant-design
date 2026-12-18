@@ -5,20 +5,33 @@ import { snapshotInputOTPPrefix } from '../input-otp-prefix-metrics';
 
 test.use({ viewport: reference.reference.viewport });
 
-type PrefixSnapshot = (typeof reference.cases)[number]['expectedNative']
+type PrefixCase = (typeof reference.cases)[number];
+type PrefixSnapshot = PrefixCase['expectedNative']
   | (typeof reference.transitions)[number]['result'];
 
+// The sibling is outside the provider that sets custom Input tokens.
+function expectedCellWidth(scope: string, sample?: PrefixCase['sample']) {
+  if (sample?.aliases && scope !== 'sibling') {
+    return sample.size === 'small' ? 32 : 50;
+  }
+
+  if (sample?.size === 'small') return 28;
+  if (sample?.size === 'large') return 38;
+  return 36;
+}
+
 // Keep the recorded gaps, separators and vertical metrics when replacing native input widths.
-function withSquareCells(snapshot: PrefixSnapshot) {
+function withStableWidths(snapshot: PrefixSnapshot, sample?: PrefixCase['sample']) {
   const expected = structuredClone(snapshot);
 
-  for (const { root, inputs } of Object.values(expected)) {
+  for (const [scope, { root, inputs }] of Object.entries(expected)) {
+    const width = expectedCellWidth(scope, sample);
     let rowWidth = Number.parseFloat(root.width);
     for (const { style, wrapper, mask } of inputs) {
-      rowWidth += Number.parseFloat(wrapper.height) - Number.parseFloat(wrapper.width);
-      style.width = style.height;
-      wrapper.width = wrapper.height;
-      if (mask) mask.right = mask.top;
+      rowWidth += width - Number.parseFloat(wrapper.width);
+      style.width = `${width}px`;
+      wrapper.width = style.width;
+      if (mask) mask.right = `${width / 2}px`;
     }
 
     root.width = `${Number(rowWidth.toFixed(3))}px`;
@@ -28,12 +41,12 @@ function withSquareCells(snapshot: PrefixSnapshot) {
 }
 
 for (const entry of reference.cases) {
-  test(`OTP prefixes keep source styles and square cells for ${entry.sample.id}`, async ({ page }) => {
+  test(`OTP prefixes keep styles and stable cell widths for ${entry.sample.id}`, async ({ page }) => {
     await page.goto('/?fixture=input-otp-prefix');
     await page.getByRole('combobox', { name: 'OTP prefix sample', exact: true })
       .selectOption(entry.sample.id);
 
-    const expected = withSquareCells(entry.expectedNative);
+    const expected = withStableWidths(entry.expectedNative, entry.sample);
     await expect.poll(() => page.evaluate(snapshotInputOTPPrefix)).toEqual(expected);
   });
 }
@@ -64,7 +77,7 @@ test('OTP prefix changes preserve cells, refs, code, focused index and keyboard 
   for (const step of reference.transitions) {
     await setPrefix(page, step.prefix);
 
-    const expected = withSquareCells(step.result);
+    const expected = withStableWidths(step.result);
     await expect.poll(() => page.evaluate(snapshotInputOTPPrefix)).toEqual(expected);
     expect(await root.evaluate((node, old) => node === old, oldRoot)).toBe(step.sameRoot);
     for (const [index, old] of oldInputs.entries()) {
