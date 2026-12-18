@@ -126,6 +126,12 @@ for (const mode of ['date', 'datetime', 'range', 'datetime-range', 'time', 'time
 
       await expect(control.locator('.ant-picker')).toHaveCSS('padding-top', '10px');
       await expect(popup).toBeVisible();
+      await expect(popup).toHaveCSS('position', 'absolute');
+      const height = await page.evaluate(() => document.documentElement.scrollHeight);
+      expect(height).toBeGreaterThan(reference.viewport.height);
+
+      // Removing document scroll must switch planes without replacing the open panel.
+      await page.setViewportSize({ width: reference.viewport.width, height });
       await expect(popup).toHaveCSS('position', 'fixed');
       expect(await popup.evaluate(node => [
         (node as HTMLElement).style.left, (node as HTMLElement).style.top

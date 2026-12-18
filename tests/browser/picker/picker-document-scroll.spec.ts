@@ -7,7 +7,13 @@ const { width, locale, timeZone: timezoneId } = reference.reference;
 const panel = '[data-picker-popup]';
 test.use({ locale, timezoneId });
 
-type FixtureProfile = (typeof reference.cases)[number]['profile'] & { anchorTop?: number };
+interface FixtureProfile {
+  kind: string;
+  height: number;
+  anchorTop?: number;
+  pageHeight?: number;
+  container?: string;
+}
 
 /** Mounts the matching picker in a document with the measured pre-existing scroll behavior. */
 async function openFixture(page: Page, profile: FixtureProfile) {
@@ -107,8 +113,95 @@ for (const sample of reference.cases) {
   });
 }
 
+for (const kind of ['date', 'range', 'time', 'time-range']) {
+  test(`Picker ${kind} moves with the field in the same scroll step`, async ({ page }) => {
+    await openFixture(page, {
+      kind,
+      height: 900,
+      anchorTop: 460,
+      pageHeight: 1800,
+      container: kind === 'range' ? 'body' : undefined
+    });
+    await page.evaluate(() => scrollTo(0, 100));
+    const input = page.locator('#picker-scroll-field');
+    await input.click();
+    const popup = page.locator(panel);
+    await expect(popup).toBeVisible();
+
+    // Waiting for another animation frame would hide a panel lagging behind the field.
+    const gaps = await popup.evaluate(node => {
+      const field = document.querySelector('.ant-picker');
+      if (!field) throw new Error('Missing picker field');
+
+      return [0, 35, -70, 35].map(delta => {
+        window.scrollBy(0, delta);
+        const gap = node.getBoundingClientRect().top - field.getBoundingClientRect().bottom;
+        return { scrollY, gap };
+      });
+    });
+
+    expect(gaps.map(frame => frame.scrollY)).toEqual([100, 135, 65, 100]);
+    expect(gaps.map(frame => frame.gap)).toEqual([4, 4, 4, 4]);
+    await expect(input).toBeFocused();
+    await closePicker(page);
+  });
+}
+
+test('DatePicker changes sides when scrolling takes the calendar past the viewport edge',
+  async ({ page }) => {
+    await openFixture(page, { kind: 'date', height: 900, anchorTop: 680, pageHeight: 1800 });
+    const range = await scrollRange(page);
+    const input = page.locator('#picker-scroll-field');
+    const popup = page.locator(panel);
+    await input.click();
+    await expect(popup).toHaveClass(/placement-topLeft/);
+
+    await page.mouse.move(100, 300);
+    await page.mouse.wheel(0, 460);
+
+    await expect(popup).toHaveClass(/placement-bottomLeft/);
+    await expect(popup).toBeInViewport({ ratio: 1 });
+    expect(await scrollRange(page)).toBe(range);
+    await expect(input).toBeFocused();
+
+    await page.mouse.wheel(0, -460);
+    await expect(popup).toHaveClass(/placement-topLeft/);
+    await expect(popup).toBeInViewport({ ratio: 1 });
+    await closePicker(page);
+  });
+
+for (const position of ['fixed', 'sticky']) {
+  test(`DatePicker stays with a ${position} field during document scroll`, async ({ page }) => {
+    await openFixture(page, { kind: 'date', height: 900, anchorTop: 280, pageHeight: 1800 });
+    await page.locator('#picker-document-scroll-fixture').evaluate((node, value) => {
+      node.style.position = value;
+      if (node.parentElement) node.parentElement.style.minHeight = '1800px';
+    }, position);
+    await page.locator('#picker-scroll-field').click();
+    const popup = page.locator(panel);
+    await expect(popup).toBeVisible();
+
+    const movement = await popup.evaluate(node => {
+      const field = document.querySelector('.ant-picker');
+      if (!field) throw new Error('Missing picker field');
+      const top = field.getBoundingClientRect().top;
+      const panelTop = node.getBoundingClientRect().top;
+
+      window.scrollBy(0, 120);
+      return {
+        scrollY,
+        field: field.getBoundingClientRect().top - top,
+        panel: node.getBoundingClientRect().top - panelTop
+      };
+    });
+
+    expect(movement).toEqual({ scrollY: 120, field: 0, panel: 0 });
+    await closePicker(page);
+  });
+}
+
 test('DatePicker commits a bottom-row date after viewport resize', async ({ page }) => {
-  await openFixture(page, { id: 'resize', kind: 'date', height: 720 });
+  await openFixture(page, { kind: 'date', height: 720 });
   const input = page.locator('#picker-scroll-field');
   await input.click();
   const popup = page.locator(panel);

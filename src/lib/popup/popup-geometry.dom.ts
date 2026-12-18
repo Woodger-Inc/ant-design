@@ -72,6 +72,15 @@ function getPortalParent(element: Element, view: BrowserWindow) {
   return root instanceof view.ShadowRoot ? root.host : null;
 }
 
+/** Fixed and sticky ancestors can keep a field still while the document scrolls. */
+export function followsDocumentScroll(element: Element, view: BrowserWindow) {
+  for (let node: Element | null = element; node; node = getPortalParent(node, view)) {
+    const { position } = view.getComputedStyle(node);
+    if (position === 'fixed' || position === 'sticky') return false;
+  }
+  return true;
+}
+
 /** Reads a CSS scale factor, including percentages in individual scale and zoom properties. */
 function scaleFactor(value: string) {
   const number = Number.parseFloat(value);
