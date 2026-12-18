@@ -20,11 +20,21 @@ Each cell receives `aria-invalid` when the group reports an error.
 
 There are six cells by default, with type=text and arbitrary text content.
 Each cell holds one UTF-16 code unit, as in upstream split(''). Filtering digits
-requires a formatter. Native size=1 sets the width. There is no maxlength=1,
+requires a formatter. There is no maxlength=1,
 so pasting several characters distributes them across the cells and replaces
 the tail. Formatter receives the full string with spaces for empty positions
 before truncation to length. Empty positions in the middle are preserved, and
 the empty tail is removed.
+
+The default cells are square. The standard theme uses 24, 32 and 40 px for
+small, medium and large cells. The width follows the themed control height
+and leaves room for the line of text, padding and borders in compact themes.
+Cells can shrink when the row has limited space. An unmasked `type="number"`
+field reserves space for the native stepper on devices with a fine pointer.
+Use `inputMode="numeric"` for a numeric keyboard without a stepper. Cells that
+inherit a clear button from `ConfigProvider.input` keep room for that button. Set
+`styles.input.width` to override the preferred width.
+[Layout tests](../../../tests/browser/input/input-otp.spec.ts)
 
 `onInput` reports the array of cells after each committed edit. OnChange follows only
 for a full code that changed. Clearing, partial codes, and repeated events with

@@ -5,13 +5,36 @@ import { snapshotInputOTPPrefix } from '../input-otp-prefix-metrics';
 
 test.use({ viewport: reference.reference.viewport });
 
+type PrefixSnapshot = (typeof reference.cases)[number]['expectedNative']
+  | (typeof reference.transitions)[number]['result'];
+
+// Keep the recorded gaps, separators and vertical metrics when replacing native input widths.
+function withSquareCells(snapshot: PrefixSnapshot) {
+  const expected = structuredClone(snapshot);
+
+  for (const { root, inputs } of Object.values(expected)) {
+    let rowWidth = Number.parseFloat(root.width);
+    for (const { style, wrapper, mask } of inputs) {
+      rowWidth += Number.parseFloat(wrapper.height) - Number.parseFloat(wrapper.width);
+      style.width = style.height;
+      wrapper.width = wrapper.height;
+      if (mask) mask.right = mask.top;
+    }
+
+    root.width = `${Number(rowWidth.toFixed(3))}px`;
+  }
+
+  return expected;
+}
+
 for (const entry of reference.cases) {
-  test(`OTP prefixes preserve source styles for ${entry.sample.id}`, async ({ page }) => {
+  test(`OTP prefixes keep source styles and square cells for ${entry.sample.id}`, async ({ page }) => {
     await page.goto('/?fixture=input-otp-prefix');
     await page.getByRole('combobox', { name: 'OTP prefix sample', exact: true })
       .selectOption(entry.sample.id);
 
-    await expect.poll(() => page.evaluate(snapshotInputOTPPrefix)).toEqual(entry.expectedNative);
+    const expected = withSquareCells(entry.expectedNative);
+    await expect.poll(() => page.evaluate(snapshotInputOTPPrefix)).toEqual(expected);
   });
 }
 
@@ -41,7 +64,8 @@ test('OTP prefix changes preserve cells, refs, code, focused index and keyboard 
   for (const step of reference.transitions) {
     await setPrefix(page, step.prefix);
 
-    await expect.poll(() => page.evaluate(snapshotInputOTPPrefix)).toEqual(step.result);
+    const expected = withSquareCells(step.result);
+    await expect.poll(() => page.evaluate(snapshotInputOTPPrefix)).toEqual(expected);
     expect(await root.evaluate((node, old) => node === old, oldRoot)).toBe(step.sameRoot);
     for (const [index, old] of oldInputs.entries()) {
       expect(await inputs.nth(index).evaluate((node, old) => node === old, old))

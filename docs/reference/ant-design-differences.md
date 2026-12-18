@@ -137,6 +137,12 @@ labels at 3.35:1 and 4.01:1 on tinted backgrounds. White labels on solid
 The [browser tests](../../tests/browser/theme/status-theme.spec.ts) check
 the rendered colors with both the dark preset and the dark algorithm.
 
+React 6.7.4 lets the browser size `Input.OTP` cells from the font and the native
+`size="1"` attribute. With Noto Sans in Chromium a default cell measured 58 × 32 px.
+[InputOTP](components/input-otp.md) uses the themed control height for its preferred
+width. The [browser tests](../../tests/browser/input/input-otp.spec.ts) check font
+changes and code entry on a 390 px screen.
+
 | Case | Observed in React 6.6.8 or its dependencies | Svelte behavior |
 | --- | --- | --- |
 | [Anchor after a padding change](anchor-indicator-observation.md) | The active link grows from 30 to 62 px while the indicator stays at 30 px. | Recalculate the indicator after semantic style or class changes. |

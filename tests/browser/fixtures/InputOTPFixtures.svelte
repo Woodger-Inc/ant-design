@@ -139,7 +139,11 @@
         input: 'local-cell',
         separator: 'local-separator'
       }) : undefined}
-      styles={semantic ? { root: 'color:lime', input: 'color:cyan', separator: 'color:blue' } : undefined}
+      styles={semantic ? {
+        root: 'color:lime',
+        input: { color: 'cyan', width: '42px' },
+        separator: 'color:blue'
+      } : undefined}
       style={semantic ? 'color:purple' : undefined}
       onInput={cells => { events.push(`input:${JSON.stringify(cells)}`); }}
       onChange={code => {

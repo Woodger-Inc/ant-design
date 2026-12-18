@@ -14257,10 +14257,13 @@
           "requiredForV1": false,
           "evidence": [
             "src/lib/input/InputOTP.svelte",
+            "src/lib/input/InputOTPCell.svelte",
+            "docs/reference/components/input-otp.md",
             "src/lib/input/input-otp.types.ts",
             "src/lib/input/input-otp.engine.test.ts",
             "src/lib/input/input-otp.ssr.test.ts",
             "tests/browser/input/input-otp.spec.ts",
+            "tests/browser/input/input-otp-prefix.spec.ts",
             "tests/package/input/input-otp.ssr.test.ts",
             "src/lib/vendor/otp.css",
             "src/lib/form/FormItem.svelte",
@@ -14269,7 +14272,7 @@
             "tests/browser/accessibility/keyboard.spec.ts",
             "tests/browser/fixtures/FormRichLabelControls.svelte"
           ],
-          "note": "InputOTP сохраняет UTF-16 cells, sparse onInput перед onChange только полного изменившегося кода, formatter до ограничения length, paste/focus guard, arrows/backspace/undo, mask/type/autocomplete, semantic/otp config и Input fallback. Value синхронизируется при изменении prop после mount; локальный draft не отклоняется неизменённым prop, SSR использует defaultValue как upstream. Bind:value не добавлен; refs дают группу и focus/blur. FormItem association относится к группе, не к отдельным ячейкам; reset учитывает form.resetKey. Local/shared prefixCls и Input token engine подключены; React dev diagnostics остаются за пределами этого объёма. Rich FormItem label передаёт доступное имя через стабильный aria-labelledby; caption updates, переход к строковой label и explicit ARIA priorities подтверждены Form rich-labels browser fixture. Прежние native roles/controls сохранены. Tab visits the filled cells and first gap, then leaves the group."
+          "note": "InputOTP сохраняет UTF-16 cells, sparse onInput перед onChange только полного изменившегося кода, formatter до ограничения length, paste/focus guard, arrows/backspace/undo, mask/type/autocomplete, semantic/otp config и Input fallback. Value синхронизируется при изменении prop после mount; локальный draft не отклоняется неизменённым prop, SSR использует defaultValue как upstream. Bind:value не добавлен; refs дают группу и focus/blur. FormItem association относится к группе, не к отдельным ячейкам; reset учитывает form.resetKey. Local/shared prefixCls и Input token engine подключены; React dev diagnostics остаются за пределами этого объёма. Rich FormItem label передаёт доступное имя через стабильный aria-labelledby; caption updates, переход к строковой label и explicit ARIA priorities подтверждены Form rich-labels browser fixture. Прежние native roles/controls сохранены. Tab visits the filled cells and first gap, then leaves the group. React 6.7.4 lets the font determine the native cell width. Svelte sizes cells to the themed control height to keep them square when space permits."
         },
         {
           "id": "input-otp-separator-content",

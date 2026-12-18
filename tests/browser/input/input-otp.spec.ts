@@ -6,6 +6,54 @@ test.beforeEach(async ({ page }) => {
   await expect(page.getByRole('group', { name: 'Verification code', exact: true })).toBeVisible();
 });
 
+test('InputOTP keeps square cells across fonts and entry on a narrow screen', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByLabel('OTP length', { exact: true }).fill('4');
+  await page.getByRole('combobox', { name: 'OTP variant', exact: true }).selectOption('outlined');
+  const group = page.locator('.otp-field');
+  const inputs = group.locator('input');
+  const sizes = () => inputs.evaluateAll(cells => cells.map(cell => {
+    const { width, height } = cell.getBoundingClientRect();
+    return [width, height];
+  }));
+  const squares = Array(4).fill([32, 32]);
+
+  await expect.poll(sizes).toEqual(squares);
+  await expect(group).toHaveCSS('width', '152px');
+
+  await group.evaluate(node => node.style.setProperty('--ant-font-family', 'monospace'));
+  await expect(inputs.first()).toHaveCSS('font-family', 'monospace');
+  await inputs.first().focus();
+  await page.keyboard.type('2048');
+
+  await expect(inputs.last()).toBeFocused();
+  await expect.poll(sizes).toEqual(squares);
+  await expect(page.getByLabel('OTP events', { exact: true })).toHaveText(/change:2048$/);
+});
+
+test('InputOTP shares limited row space between all six cells', async ({ page }) => {
+  const group = page.locator('.otp-field');
+  await group.evaluate(node => { node.style.width = '190px'; });
+
+  await expect.poll(() => group.locator('input').evaluateAll(cells =>
+    cells.map(cell => cell.getBoundingClientRect().width)
+  )).toEqual([25, 25, 25, 25, 25, 25]);
+  expect(await group.evaluate(node => node.scrollWidth)).toBe(190);
+});
+
+test('InputOTP leaves room for digits next to the native number stepper', async ({ page }) => {
+  const first = page.locator('.otp-field input').first();
+  await page.getByRole('combobox', { name: 'OTP type', exact: true }).selectOption('number');
+  await page.getByRole('combobox', { name: 'OTP size', exact: true }).selectOption('small');
+
+  await first.fill('8');
+  await first.hover();
+
+  await expect(first).toHaveValue('8');
+  await expect(first).toHaveCSS('height', '24px');
+  await expect.poll(() => first.evaluate(cell => cell.scrollWidth - cell.clientWidth)).toBe(0);
+});
+
 test(
   'InputOTP renders source cells and keeps root attributes outside the inputs',
   async ({ page }) => {
@@ -341,6 +389,7 @@ test(
     await expect(first).toHaveClass(/ant-input-outlined/);
     await expect(root).toHaveCSS('color', 'rgb(128, 0, 128)');
     await expect(first).toHaveCSS('color', 'rgb(0, 255, 255)');
+    await expect(first).toHaveCSS('width', '42px');
     await expect(root.locator('.ant-otp-separator').first()).toHaveCSS('color', 'rgb(0, 0, 255)');
 
     await page.getByLabel('OTP autocomplete', { exact: true }).uncheck();
@@ -464,11 +513,17 @@ test(
 
     await expect(compactGroup).not.toHaveClass(/ant-otp-sm/);
     await expect(compactGroup.locator('input').first()).toHaveClass(/ant-input-sm/);
+    await expect(compactGroup.locator('input').first()).toHaveCSS('width', '24px');
 
-    for (const [size, padding] of [['small', '2px'], ['medium', '4px'], ['large', '8px']]) {
-      await page.getByRole('combobox', { name: 'OTP size', exact: true }).selectOption(size);
+    const sizeControl = page.getByRole('combobox', { name: 'OTP size', exact: true });
+    for (const [size, padding, side] of [
+      ['small', '2px', '24px'], ['medium', '4px', '32px'], ['large', '8px', '40px']
+    ]) {
+      await sizeControl.selectOption(size);
 
       await expect(first).toHaveCSS('padding-inline-start', padding);
+      await expect(first).toHaveCSS('height', side);
+      await expect(first).toHaveCSS('width', side);
     }
 
     await page
@@ -477,6 +532,7 @@ test(
 
     await expect(compactGroup).toHaveClass(/ant-otp-lg/);
     await expect(compactGroup.locator('input').first()).toHaveClass(/ant-input-lg/);
+    await expect(compactGroup.locator('input').first()).toHaveCSS('width', '40px');
 
     await page.getByLabel('Dark OTP theme', { exact: true }).check();
     await page.getByLabel('Compact OTP theme', { exact: true }).check();
@@ -486,5 +542,12 @@ test(
     await expect(root).toHaveCSS('direction', 'rtl');
     await expect(first).toHaveCSS('font-size', '14px');
     await expect(first).not.toHaveCSS('color', 'rgb(0, 0, 0)');
+
+    for (const [size, side] of [['small', '22px'], ['medium', '28px'], ['large', '35px']]) {
+      await sizeControl.selectOption(size);
+
+      await expect(first).toHaveCSS('height', side);
+      await expect(first).toHaveCSS('width', side);
+    }
   }
 );
