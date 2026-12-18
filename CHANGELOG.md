@@ -7,6 +7,17 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+## [0.2.9]
+
+### Fixed
+
+- DatePicker, RangePicker, TimePicker and TimeRangePicker now scroll with
+  their fields on long pages. The default panel can still switch sides
+  near the edge of the viewport.
+- Pickers remove the previous dialog when a custom popup container becomes
+  available during mounting. The field's `aria-controls` now points to a
+  single dialog.
+
 ## [0.2.8]
 
 ### Added
