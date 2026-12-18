@@ -8,18 +8,18 @@ DRAFT ORGANIZATIONAL STANDARD
 
 **Web user interfaces — Interaction, state management and accessibility of reusable controls**
 
-**Working Draft 0.1**
+**Working Draft 0.2**
 
 | Item | Specification |
 | --- | --- |
 | Series | Woodger User Interface Standard |
-| Draft date | 2026-12-16 |
+| Draft date | 2026-12-18 |
 | Review status | For technical review |
 | Approval status | Not approved |
 | Effective date | Not set |
 | Language | English |
 | Supersedes | No previous edition |
-| Reference implementation | [@woodger/antd 0.2.7][release], Svelte 5 |
+| Reference implementation | [@woodger/antd 0.2.7][release], Svelte 5. Separate [source revision][otp-revision] for [B.10](#b10-geometry-of-code-cells). |
 | Subject of assessment | An identified control in a specified host fixture or a task in a specified application |
 
 ## Foreword
@@ -32,6 +32,14 @@ controls across implementations. It is issued as a working draft. No adoption
 by a standards body, industry consensus, approval by an external organisation
 or certification of a product is asserted. The designation and edition are
 provisional. The draft has no effect on the published API of any product.
+
+**Technical change from [Working Draft 0.1][previous-draft].** The earlier
+draft left the proportions of single-character code cells unspecified.
+Following the font-dependent variation recorded in [B.10](#b10-geometry-of-code-cells),
+[10.7](#107-geometry-of-code-cells) requires square cells by default and
+defines the permitted exceptions. [A.7](#a7-presentation-scrolling-and-hit-testing)
+specifies the additional measurements. Earlier assessments retain their
+original scope and revision.
 
 The proposal addresses failures which may occur even when two implementations
 produce visually identical output. A control may display a selected item while
@@ -106,7 +114,8 @@ hides or reveals the diagram while the description remains available.
 - [Table B.5 — Observations on drafts, identity and calendar context](#table-b-5)
 - [Table B.6 — Predicate calls when filtering a collapsed tree of 127 records](#table-b-6)
 - [Table B.7 — Automated accessibility findings by release](#table-b-7)
-- [Table B.8 — Regression test selections and results for this draft](#table-b-8)
+- [Table B.8 — Regression test selections and results for Working Draft 0.1](#table-b-8)
+- [Table B.9 — Dimensions of a single code cell by size and typeface](#table-b-9)
 - [Table C.1 — Assessment of the DatePicker popup relationship](#table-c-1)
 - [Table C.2 — Review of passive scrolling in a horizontal navigation strip](#table-c-2)
 - [Table C.3 — External criteria, supplementary provisions and verification procedures](#table-c-3)
@@ -139,7 +148,8 @@ hides or reveals the diagram while the description remains available.
 - [Figure 19 — Preservation of a supported edit during hydration](#figure-19)
 - [Figure 20 — Configuration of a detached popup](#figure-20)
 - [Figure 21 — Predicate calls for a collapsed binary tree](#figure-21)
-- [Figure 22 — Record of an individual observation](#figure-22)
+- [Figure 22 — Width occupied by four code cells and their gaps](#figure-22)
+- [Figure 23 — Record of an individual observation](#figure-23)
 
 </details>
 
@@ -1080,7 +1090,8 @@ displayed values coincide.
 <a name="clause-7-5-1"></a>
 
 **7.5.1** A segmented editor for a single code shall identify the group and the position
-of each separately exposed cell.
+of each separately exposed cell. See [10.7](#107-geometry-of-code-cells)
+for the geometry of single-character cells.
 
 <a name="clause-7-5-2"></a>
 
@@ -1903,6 +1914,48 @@ measurement.
 changes to externally supplied content. A result established for one cause shall not
 imply coverage of all causes.
 
+### 10.7 Geometry of code cells
+
+<a name="clause-10-7-1"></a>
+
+**10.7.1** Where a segmented editor under [7.5](#75-segmented-text-entry)
+presents a code as individually bounded cells for one character each, the
+default presentation shall give each cell a square border box. Its width and
+height shall equal the rendered control height for the selected size and
+theme, subject to [10.7.3](#clause-10-7-3). Gaps, separators and external
+focus indicators are excluded from the cell dimensions.
+
+<a name="clause-10-7-2"></a>
+
+**10.7.2** For a fixed control height, available width and set of internal
+actions, cell dimensions shall remain unchanged when the user enters,
+replaces or clears a character, when masking changes or when the typeface
+changes within the supported set. Where a change of theme, density or text size
+changes the control height, the width shall follow the new height under
+[10.7.1](#clause-10-7-1).
+
+<a name="clause-10-7-3"></a>
+
+**10.7.3** The default presentation may depart from the square proportion
+only under the following conditions.
+
+- Where the available row width cannot accommodate the square cells and
+  intervening gaps and separators, cells may narrow uniformly to fit.
+- Where an additional control occupies space inside a cell, the cell may
+  widen to accommodate the control and its clearance.
+
+The evaluator shall record the limiting dimension or the additional control.
+The default proportion shall be restored when the condition ceases to apply.
+An explicit host override of cell dimensions shall be assessed separately
+from the default presentation.
+
+<a name="clause-10-7-4"></a>
+
+**10.7.4** The character or its mask shall remain visible without clipping.
+The requirements for reflow, focus exposure and pointer targets continue to
+apply. The square proportion is an additional WUIS requirement. A finding
+under [10.5](#105-pointer-targets-and-clearance) shall be recorded separately.
+
 ## 11 Asynchronous operations
 
 This clause establishes additional requirements for the integrity of
@@ -2342,7 +2395,7 @@ a complete component.
 <a name="clause-13-4-3"></a>
 
 **13.4.3** For this working draft the appropriate designation is an evaluation against
-the stated clauses of WUIS 001, Working Draft 0.1. No mark of certification
+the stated clauses of WUIS 001, Working Draft 0.2. No mark of certification
 is defined.
 
 ### 13.5 Change control
@@ -2546,7 +2599,7 @@ zone data of the test environment.
 **Applicable provisions** — [5.5](#55-concurrent-input-methods),
 [7.6](#76-resizing-and-movement), [8.6](#86-placement-and-reachability),
 [9.3](#93-clear-and-auxiliary-actions) and [10.1](#101-contrast-in-the-rendered-context)
-to [10.6](#106-changes-in-geometry).
+to [10.7](#107-geometry-of-code-cells).
 
 1. Record foreground, underlying surfaces and interaction state. Inspect
    default, hover, focus, selected, invalid and unavailable states where
@@ -2571,10 +2624,24 @@ to [10.6](#106-changes-in-geometry).
 6. Change a supported style affecting a measured indicator while retaining
    the active item. Compare the indicator's new position and extent with
    the new geometry of that item. Check for accidental activation.
+7. In a segmented code editor, measure each cell's border box in CSS pixels
+   before rounding. Record the control height, available row width, gaps and
+   separators. With sufficient space, compare empty, partially filled,
+   complete, replaced, masked and cleared states where supported. Change
+   the typeface at fixed text size. Wait for the selected fonts to load
+   and finite transitions to complete under [3.3](#33-observation-boundaries).
+   Repeat for the declared control sizes and densities.
+8. Reduce the available width below the sum required for the square cells
+   and their spacing, then restore it. Separately introduce and remove an
+   internal action where supported. Record each departure under
+   [10.7.3](#clause-10-7-3). Check character visibility, focus and pointer
+   operation in each state.
 
 **Acceptance criterion** — Content and controls remain usable under the applicable
 conditions. A change in placement, scroll range or pixel coordinates is permissible
-where the required operation and presentation are preserved.
+where the required operation and presentation are preserved. For code cells,
+verify equality of width and height, stability and restoration under
+[10.7](#107-geometry-of-code-cells).
 
 ### A.8 Completion order and disposal
 
@@ -2972,7 +3039,9 @@ establish coverage of every text adjustment under
 assistive technology sessions or complete application workflows. Those
 determinations remain outside the reported evidence.
 
-### B.9 Reproduction record for this draft
+<a name="b9-reproduction-record-for-this-draft"></a>
+
+### B.9 Reproduction record for Working Draft 0.1
 
 Targeted regression runs on 16 December 2026 used the source revision in
 [B.1](#b1-provenance-and-interpretation),
@@ -2986,7 +3055,7 @@ excluded from the counts.
 
 <a name="table-b-8"></a>
 
-*Table B.8 — Regression test selections and results for this draft*
+*Table B.8 — Regression test selections and results for Working Draft 0.1*
 
 | Selection | Cases passed | Evidence covered |
 | --- | ---: | --- |
@@ -3033,6 +3102,69 @@ npm run cli -- test browser -- --workers=1 --forbid-only \
 A passing regression records the result of the named assertions. The draft
 contains additional requirements for which these tests supply no determination.
 
+### B.10 Geometry of code cells
+
+**Direct observation, 18 December 2026.** Two isolated pages used Ant Design
+6.7.4 `Input.OTP` with React 18.3.1 and `InputOTP` at
+[revision `83c9fc20`][otp-revision] with Svelte 5.60.2. The latter observation applies
+only to that source revision. Chromium 159.0.8154.58 on Linux emulated a
+390 by 844 CSS pixel viewport with touch input and a device scale factor
+of 2. Both pages used four unmasked text cells, numeric input mode and the
+standard theme with Noto Sans.
+
+The evaluator measured the border box of each input with
+`getBoundingClientRect()` after font loading and completion of transitions.
+The dimensions were identical for the empty row and the code `2048`.
+With the code still present, the evaluator changed only the input font
+family to the CSS generic family `monospace`. [Table B.9](#table-b-9)
+gives width by height in CSS pixels. All four cells agreed in each case.
+
+<a name="table-b-9"></a>
+
+*Table B.9 — Dimensions of a single code cell by size and typeface*
+
+| Size | React, Noto Sans | React, monospace | Svelte, Noto Sans | Svelte, monospace |
+| --- | --- | --- | --- | --- |
+| Small | 54 × 24 | 40 × 24 | 24 × 24 | 24 × 24 |
+| Default | 58 × 32 | 44 × 32 | 32 × 32 | 32 × 32 |
+| Large | 73 × 40 | 56 × 40 | 40 × 40 | 40 × 40 |
+
+The React inputs used the browser's intrinsic width for `size="1"`.
+The [Svelte implementation][otp-cell] derives the preferred width from
+the themed control height and allows for the line box, padding and borders.
+The numerical sizes in this observation are specific to the tested theme.
+
+<a name="figure-22"></a>
+
+<details open>
+<summary>Figure 22 — Width occupied by four code cells and their gaps</summary>
+
+```text
+  Default size, Noto Sans, height 32, gap 8 (CSS pixels)
+
+  React     [    2    ]  [    0    ]  [    4    ]  [    8    ]
+            4 x 58 + 3 x 8 = 256
+
+  Svelte    [  2  ]  [  0  ]  [  4  ]  [  8  ]
+            4 x 32 + 3 x 8 = 152
+```
+
+</details>
+
+Both rows fitted the viewport. The three gaps occupied 24 CSS pixels in
+each row. The difference of 104 CSS pixels arose entirely from the cell
+widths. The Svelte cells retained the square proportion when the typeface
+changed. See [10.7.1](#clause-10-7-1) and [10.7.2](#clause-10-7-2).
+
+**Constrained row.** A separate Svelte row contained six cells and five
+gaps of 8 CSS pixels. At a row width of 190 CSS pixels the remaining
+150 CSS pixels accommodated six cells of 25 by 32. At 232 CSS pixels each
+cell returned to 32 by 32. Repeating the change preserved the code
+`204816`. This illustrates the space exception under
+[10.7.3](#clause-10-7-3). The [browser cases][otp-tests] cover the default
+and compact sizes, font substitution, entry and constrained width. The
+measurements alone establish no finding on pointer targets or other devices.
+
 <a name="annex-c-application-of-the-assessment-model"></a>
 <a name="annex-c"></a>
 
@@ -3073,10 +3205,10 @@ established WCAG failure.
 The following fields may be used for each observation. A report may refer
 to a common environment record rather than duplicating that information.
 
-<a name="figure-22"></a>
+<a name="figure-23"></a>
 
 <details open>
-<summary>Figure 22 — Record of an individual observation</summary>
+<summary>Figure 23 — Record of an individual observation</summary>
 
 ```text
   ASSESSMENT RECORD
@@ -3321,6 +3453,10 @@ identifies the software revisions, fixtures and observations used in this draft.
 [fluent]: https://fluent2.microsoft.design/
 [carbon]: https://carbondesignsystem.com/
 [release]: https://github.com/Woodger-Inc/ant-design/tree/b691d62ea8969ee63b64bd775a6a705af3143edc
+[previous-draft]: https://github.com/Woodger-Inc/ant-design/blob/7ab955bf1053fc973c1c87abc00a7b28bb5d888d/docs/standards/web-user-interfaces.md
+[otp-revision]: https://github.com/Woodger-Inc/ant-design/tree/83c9fc20602b37d83e3d235f9377da571a146efd
+[otp-cell]: https://github.com/Woodger-Inc/ant-design/blob/83c9fc20602b37d83e3d235f9377da571a146efd/src/lib/input/InputOTPCell.svelte
+[otp-tests]: https://github.com/Woodger-Inc/ant-design/blob/83c9fc20602b37d83e3d235f9377da571a146efd/tests/browser/input/input-otp.spec.ts
 [upstream]: https://github.com/Woodger-Inc/ant-design/blob/b691d62ea8969ee63b64bd775a6a705af3143edc/docs/reference/ant-design-porting/upstream.md
 [review]: https://github.com/Woodger-Inc/ant-design/blob/b691d62ea8969ee63b64bd775a6a705af3143edc/docs/reference/ant-design-porting/review-0.2.1.md
 [verification]: https://github.com/Woodger-Inc/ant-design/blob/b691d62ea8969ee63b64bd775a6a705af3143edc/docs/reference/ant-design-porting/verification-0.2.1.md
