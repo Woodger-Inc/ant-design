@@ -12,7 +12,7 @@ four entries are proposed subjects and designations only.
 
 | Designation | Subject | Status | Scope |
 | --- | --- | --- | --- |
-| [WUIS 001](web-user-interfaces.md) | Web User Interfaces | Working Draft 0.2 | Observable behaviour of reusable controls and tasks, including semantics, state, input, focus, presentation and accessibility. Common assessment model. |
+| [WUIS 001](web-user-interfaces.md) | Web User Interfaces | Working Draft 0.3 | Observable behaviour of reusable controls and tasks, including semantics, state, input, focus, presentation and accessibility. Common assessment model. |
 | [WUIS 002](design-tokens-and-theming.md) | Design Tokens and Theming | Working Draft 0.1 | Token identity, resolution, exchange, delivery to consumers and changes over time. Verification from a source value to the rendered result. |
 | WUIS 003 | Forms and Data Validation | Proposed | Relationships among fields, validation across a form, submission, recovery and correction of dependent values. |
 | WUIS 004 | Internationalization and Localization | Proposed | Locale selection and fallback, translation coverage, formatting, parsing and changes of language or direction during a task. |
