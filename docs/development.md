@@ -123,6 +123,26 @@ npm run cli -- test package -- --maxWorkers=1
 npm run cli -- test browser -- --workers=1 tests/browser/typography/typography.spec.ts
 ```
 
+### Continuous integration
+
+The [CI workflow](../.github/workflows/ci.yml) runs on pull requests and pushes to
+`develop` and `main`. It checks lint, the build, library and test types, the local
+porting registry, unit tests and the package suite. The Chromium selection covers
+accessibility, hydration, form submission and responsive layout.
+
+On Sundays at 03:17 UTC, GitHub runs the full suite on `main`. For a release
+candidate, open **Actions → CI → Run workflow** and select the candidate branch.
+Both runs include `npm audit` and all Chromium tests in 16 shards, with up to
+four shards running concurrently and one worker per shard. A manual run does
+not create a tag or publish a package.
+
+The jobs run only for public repositories on standard Ubuntu runners. The
+workflow uses the job logs for diagnostics and saves no Actions caches or
+artifacts. To block paid usage for this repository, an organisation owner
+or billing manager can set a repository-level Actions budget of $0 and enable
+**Stop usage when budget limit is reached** in
+[Budgets and alerts](https://docs.github.com/en/billing/how-tos/set-up-budgets).
+
 ### Packaging
 
 After installing dependencies, run this command from the repository root.

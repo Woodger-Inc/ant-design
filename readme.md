@@ -1,6 +1,7 @@
 # Ant Design for Svelte 5
 
 [![npm version](https://img.shields.io/npm/v/@woodger/antd?logo=npm&logoColor=white&color=CB3837)](https://www.npmjs.com/package/@woodger/antd)
+[![CI](https://github.com/Woodger-Inc/ant-design/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Woodger-Inc/ant-design/actions/workflows/ci.yml)
 [![Svelte 5](https://img.shields.io/badge/Svelte-5-FF3E00?logo=svelte&logoColor=white)](https://svelte.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-types-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Follow Ant Design on X](https://img.shields.io/twitter/follow/AntDesignUI.svg?label=Ant%20Design)](https://x.com/AntDesignUI)
