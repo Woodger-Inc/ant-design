@@ -1068,6 +1068,11 @@ text selection in authored content.
 [React measurements](../../../tests/reference/ant-design-picker-document-plane-reference.json) ·
 [Browser tests](../../../tests/browser/picker/picker-document-plane.spec.ts)
 
+When the default panel fits in the viewport, it scrolls with the field
+and can switch sides near a viewport edge. If the field or one of its
+ancestors uses `position: fixed` or `position: sticky`, the panel keeps
+viewport positioning.
+
 When a panel is taller than the viewport, the default portal or a container
 of `body` or `documentElement` uses document positioning. The page can scroll
 to its lower controls by wheel or keyboard focus, even on a scaled page

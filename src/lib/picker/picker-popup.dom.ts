@@ -5,7 +5,9 @@ import type { DatePickerPopupAlign, DatePickerProps } from './date-picker.types'
 import type { InlineStyleLayer } from '../style/inline-style.engine';
 import { connectPopup, isNativeOutsidePress, isPopupFocusWithin } from '../popup/popup.dom';
 import type { PopupCssMotionState } from '../popup/popup-css-motion.dom';
-import { clipPopupArea, getPopupScrollers, readPopupCSSZoom } from '../popup/popup-geometry.dom';
+import {
+  clipPopupArea, followsDocumentScroll, getPopupScrollers, readPopupCSSZoom
+} from '../popup/popup-geometry.dom';
 import { getPopupPlacement, getPopupPosition, type PopupSurfaceGeometry } from '../popup/popup-position.engine';
 import {
   getTooltipPosition, getTooltipViewportInsets, type TooltipPosition, type TooltipRect
@@ -36,6 +38,7 @@ type ConnectionOptions = Pick<Parameters<typeof connectPopup>[2],
 type Projection = Exclude<InlineStyleLayer, string | undefined>;
 type ProjectedPopup = NonNullable<ReturnType<ReturnType<typeof createPickerPopupPortal>>>;
 type AlignmentResult = ReturnType<typeof getPopupPosition>;
+type ScrollMode = 'viewport' | 'follow' | 'extend';
 
 // rc-picker 1.12.2 PickerTrigger, MIT, vendor/LICENSE.rc-picker.
 const defaultPlacements: Record<Placement, DatePickerPopupAlign> = {
@@ -223,7 +226,8 @@ export function connectPickerPopup(
   let alignment: PickerAlignment | undefined;
   let position: TooltipPosition | undefined;
   let projection: Projection | undefined;
-  let scrollInDocument = false;
+  let scrollMode: ScrollMode = 'viewport';
+  let fieldScrolls = false;
   const measurePortal = createPickerPopupPortal(
     popup, options.getTarget, options.getAuthoredStyle, options.canProject
   );
@@ -239,6 +243,7 @@ export function connectPickerPopup(
     const target = options.getTarget() ?? body;
     popupScrollers = getPopupScrollers(popup, 'host' in target ? null : target);
     scrollTargets = new Set([...getPopupScrollers(anchor), ...popupScrollers]);
+    fieldScrolls = Boolean(defaultView && followsDocumentScroll(anchor, defaultView));
     if (defaultView) scrollTargets.add(defaultView);
     for (const target of scrollTargets) {
       target.addEventListener('scroll', invalidateAlignment, { passive: true });
@@ -247,20 +252,25 @@ export function connectPickerPopup(
     invalidateAlignment();
   }
 
-  /** A body portal can extend the page when the panel exceeds the window height. */
-  function usesDocumentPortal() {
+  /** Let the browser scroll the panel with its field before the next alignment frame. */
+  function getScrollMode(height: number, viewport: TooltipRect): ScrollMode {
     const target = options.getTarget();
-    return !target || target === body || target === documentElement;
+    if (target && target !== body && target !== documentElement) return 'viewport';
+    if (height > viewport.height) return 'extend';
+
+    const scrollable = documentElement.scrollHeight > documentElement.clientHeight
+      || documentElement.scrollWidth > documentElement.clientWidth;
+    return fieldScrolls && scrollable ? 'follow' : 'viewport';
   }
 
-  /** A fixed popover adds no scrollable area. Use the document only if the surface can. */
-  function setDocumentScroll(enabled: boolean, fixed?: boolean) {
-    const previous = scrollInDocument;
-    popup.toggleAttribute(pickerPopupDocumentScroll, enabled);
-    scrollInDocument = enabled && (fixed === undefined
+  /** An authored fixed position still uses viewport coordinates. */
+  function setScrollMode(mode: ScrollMode, fixed?: boolean) {
+    const previous = scrollMode;
+    popup.toggleAttribute(pickerPopupDocumentScroll, mode !== 'viewport');
+    const absolute = mode !== 'viewport' && (fixed === undefined
       ? defaultView?.getComputedStyle(popup).position === 'absolute' : !fixed);
-
-    return previous !== scrollInDocument;
+    scrollMode = absolute ? mode : 'viewport';
+    return previous !== scrollMode;
   }
 
   /** Resolves the active plane and preserves its last measured geometry during CSS motion. */
@@ -277,13 +287,14 @@ export function connectPickerPopup(
     if (!position || releaseProjection || !paintedMotion && options.interactive !== false) {
       let projected = measurePortal(reference.width, alignInPortal);
       if (projected) {
-        const tall = usesDocumentPortal() && (projected.plane?.bounds.height ?? 0) > viewport.height;
-        if (popup.hasAttribute(pickerPopupDocumentScroll) !== tall) {
-          popup.toggleAttribute(pickerPopupDocumentScroll, tall);
+        const mode = getScrollMode(projected.plane?.bounds.height ?? 0, viewport);
+        const absolute = mode !== 'viewport';
+        if (popup.hasAttribute(pickerPopupDocumentScroll) !== absolute) {
+          popup.toggleAttribute(pickerPopupDocumentScroll, absolute);
           // The probe reads the native fixed or absolute mode from the same attribute.
           projected = measurePortal(reference.width, alignInPortal) ?? projected;
         }
-        const changedMode = setDocumentScroll(tall, projected.plane?.fixed);
+        const changedMode = setScrollMode(mode, projected.plane?.fixed);
         measureProjected(reference, viewport, current.placement, projected, changedMode);
       }
       else {
@@ -325,7 +336,7 @@ export function connectPickerPopup(
     }
 
     const { bounds, alignment: result } = plane;
-    if (scrollInDocument) {
+    if (scrollMode === 'extend') {
       const { scrollX = 0, scrollY = 0 } = defaultView ?? {};
       const originKey = documentPositionKey(reference, viewport, measured, scrollX, scrollY);
       if (!changedMode && position && projection && previousOriginKey === originKey) {
@@ -430,7 +441,7 @@ export function connectPickerPopup(
       ? readPopupCSSZoom(popup, defaultView.getComputedStyle(popup), defaultView) : 1;
     const widthChanged = setViewportWidth(reference.width, viewport.width, zoom);
     const viewportBox = hadProjection || widthChanged ? popup.getBoundingClientRect() : bounds;
-    const modeChanged = setDocumentScroll(usesDocumentPortal() && viewportBox.height > viewport.height);
+    const modeChanged = setScrollMode(getScrollMode(viewportBox.height, viewport));
     const box = modeChanged ? popup.getBoundingClientRect() : viewportBox;
     const geometry = {
       popup: { left: 0, top: 0, width: box.width, height: box.height },
@@ -441,14 +452,14 @@ export function connectPickerPopup(
     const { measured, refresh } = readMeasuredAlignment(reference, geometry, viewport, current, placements);
     const { scrollX = 0, scrollY = 0 } = defaultView ?? {};
     // Scrolling to reach the panel must keep its chosen side and document position.
-    const originKey = scrollInDocument
+    const originKey = scrollMode === 'extend'
       ? documentPositionKey(reference, viewport, measured, scrollX, scrollY)
       : [reference.x, reference.y, viewport.x, viewport.y].join(':');
-    const refreshViewport = refresh && !scrollInDocument;
+    const refreshViewport = refresh && scrollMode !== 'extend';
     if (!position || refreshViewport || modeChanged || originKey !== previousOriginKey) {
       const result = solve(reference, geometry, viewport, measured);
       const insets = getTooltipViewportInsets(result, geometry);
-      if (scrollInDocument) {
+      if (scrollMode === 'extend') {
         const top = fitPickerDocumentTop(insets.top + scrollY, measured);
         position = positionedPicker(result, {
           left: (insets.left + scrollX) / zoom, top: top / zoom
@@ -460,6 +471,11 @@ export function connectPickerPopup(
           : positionedPicker(result, {
             left: insets.left / zoom, top: insets.top / zoom
           }, measured.placement);
+        // Keep viewport flips and fitting, then convert the final point to document coordinates.
+        if (scrollMode === 'follow') {
+          position.left += scrollX / zoom;
+          position.top += scrollY / zoom;
+        }
       }
     }
     previousOriginKey = originKey;
@@ -504,7 +520,7 @@ export function connectPickerPopup(
     ...options,
     get interactive() { return options.interactive; },
     // The reader can scroll past the field to reach the rest of a document panel.
-    get allowOffscreenAnchor() { return scrollInDocument; },
+    get allowOffscreenAnchor() { return scrollMode === 'extend'; },
     placement: 'bottom',
     // rc-trigger waits for the mouse event after a touch gesture.
     outsideEvents: 'mouse',
@@ -530,7 +546,7 @@ export function connectPickerPopup(
     defaultView?.removeEventListener('resize', invalidateAlignment);
     if (projection && position) options.applyPosition(position);
     disconnect();
-    setDocumentScroll(false);
+    setScrollMode('viewport');
   }
 
   /** Marks the next visible measurement dirty after prepare or completion. */

@@ -314,6 +314,8 @@ export function createPickerPopup(
       ...options,
       open: motionOptions.open,
       rendered,
+      // A host change replaces the keyed dialog. Restoring the old node would duplicate its ID.
+      restoreOnDestroy: false,
       getPopupContainer: options.getPopupContainer ? resolve : undefined,
       preserveVariables: [pickerPopupAnchorWidth, pickerPopupViewportWidth]
     };

@@ -89,12 +89,20 @@ for (const { sample, initial, updated, resized } of reference.cases) {
     const first = frameExpectation(sample, initial);
     await expect.poll(() => readFrame(page, first.weight)).toEqual(first.expected);
     await expect(page.locator('[popupalign],[builtinplacements]')).toHaveCount(0);
-    if (sample.container) await expect(page.locator('#clip').locator(surface)).toBeVisible();
+    const editor = page.locator('#start');
+    if (sample.container) {
+      // An initially open picker can move from body when the owner's container mounts.
+      const dialogId = await editor.getAttribute('aria-controls');
+      if (!dialogId) throw new Error('Missing picker dialog reference');
+
+      await expect(page.locator(`[id="${dialogId}"]`)).toHaveCount(1);
+      await expect(page.locator('#clip').locator(surface)).toBeVisible();
+      await expect(popup).toHaveId(dialogId);
+    }
     if (!updated || !resized) {
       return;
     }
 
-    const editor = page.locator('#start');
     const node = await popup.elementHandle();
     await editor.focus();
     await page.getByRole('button', { name: 'Update picker alignment' })

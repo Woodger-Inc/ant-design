@@ -139,12 +139,11 @@ export function verifyTimeScrollPoint(actual, source, sample, proof, label) {
         assert.equal(row.button.tag, 'BUTTON');
         assert.equal(attr(row.button, 'aria-pressed'), String(expectedRow.selectedClass));
         if (column.type !== 'meridiem') {
-          assert.equal(
-            attr(row.button, 'aria-label'),
-            Number(expectedRow.valueAttribute).toLocaleString('en-US', {
-              style: 'unit', unit: column.type, unitDisplay: 'long'
-            })
-          );
+          // The 12-hour label can show 01 while the underlying value is 13.
+          assert.equal(attr(row.surface, 'data-picker-time-value'), expectedRow.valueAttribute);
+          const digits = expectedRow.surface.text;
+          const unit = Number(digits) === 1 ? column.type : column.type + 's';
+          assert.equal(attr(row.button, 'aria-label'), `${digits} ${unit}`);
         }
       }
     }

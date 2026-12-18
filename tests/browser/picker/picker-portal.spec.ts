@@ -136,7 +136,7 @@ test('skips the degenerate portal and recovers when it becomes drawable', async 
 });
 
 for (const [name, first, next, key] of [
-  ['date-scale', '2026-05-14', '2026-05-15', 'ArrowRight'],
+  ['date-scale', '14 May 2026', '15 May 2026', 'ArrowRight'],
   ['time-scale', '10 hours', '11 hours', 'ArrowDown']
 ] as const) {
   test(`keyboard navigation and focus survive the projected ${name} panel`, async ({ page }) => {
