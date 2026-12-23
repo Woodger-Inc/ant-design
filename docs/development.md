@@ -42,8 +42,8 @@ with their actual content, overrides and assistive technologies.
 
 ### Installation, build, and checks
 
-Run these commands from the repository root to install dependencies, check the source
-and tests, and build the package.
+Use Node.js 24.22 or later in the 24.x line, or Node.js 26.9 or later, to run
+`@sveltejs/package`. Run these commands from the repository root.
 
 ```sh
 npm ci
@@ -59,18 +59,18 @@ npm run cli -- test package
 - `npm run lint` lints source code, tests, and tools.
 - `npm run build` builds the package into `dist`.
 - `npm run check` checks types and Svelte components. Build first because some source tests
-  import fixtures that resolve `@woodger/antd` through `dist/index.d.ts`.
+  import fixtures that resolve `@woodger/antd` through `dist/types/index.d.ts`.
 - `npm run cli -- check tests` builds the package and checks the types of tests and browser fixtures.
 - `npm test` runs tests for the source code and tools.
 - `npm run cli -- test package` builds the package and runs its SSR tests.
 
-`npm run build` uses the official `@sveltejs/package` to produce Svelte components,
-JavaScript modules, `.d.ts` declarations, CSS, and licenses for vendored code in `dist`.
-`npm run dev` updates that directory in watch mode. The npm archive excludes tests.
+`npm run build` uses `@sveltejs/package` to write Svelte components, JavaScript
+modules, CSS and licenses to `dist/src` and TypeScript declarations to `dist/types`.
+`npm run dev` updates both directories in watch mode. The npm archive excludes tests.
 
-`cli -- check tests` uses the standard TypeScript engine in `svelte-check`. The optional
-`--tsgo` mode resolves some package self-references incorrectly in this setup. The standard
-check keeps the same strict settings and covers the same files.
+Both type checks use TypeScript 7.1 through `svelte-check`. The content mapper in
+`tsconfig.json` covers Svelte files in `src` and `tests`. Imports of the public
+package resolve to its built declarations.
 
 ### Consumer bundle sizes
 
@@ -122,6 +122,26 @@ Pass test runner options after the `--` separator in the CLI command.
 npm run cli -- test package -- --maxWorkers=1
 npm run cli -- test browser -- --workers=1 tests/browser/typography/typography.spec.ts
 ```
+
+### Continuous integration
+
+The [CI workflow](../.github/workflows/ci.yml) runs on pull requests and pushes to
+`develop` and `main`. It checks lint, the build, library and test types, the local
+porting registry, unit tests and the package suite. The Chromium selection covers
+accessibility, hydration, form submission and responsive layout.
+
+On Sundays at 03:17 UTC, GitHub runs the full suite on `main`. For a release
+candidate, open **Actions → CI → Run workflow** and select the candidate branch.
+Both runs include `npm audit` and all Chromium tests in 16 shards, with up to
+four shards running concurrently and one worker per shard. A manual run does
+not create a tag or publish a package.
+
+The jobs run only for public repositories on standard Ubuntu runners. The
+workflow uses the job logs for diagnostics and saves no Actions caches or
+artifacts. To block paid usage for this repository, an organisation owner
+or billing manager can set a repository-level Actions budget of $0 and enable
+**Stop usage when budget limit is reached** in
+[Budgets and alerts](https://docs.github.com/en/billing/how-tos/set-up-budgets).
 
 ### Packaging
 

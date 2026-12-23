@@ -162,6 +162,9 @@ With upstream theme tokens, the built-in size selector fits its selected
 label or the supplied `showSizeChanger.style.width`. A label update while
 the popup is open keeps focus and the search draft. With
 `popupMatchSelectWidth={true}`, the popup follows the updated width.
+When the selector inherits a numeric `popupMatchSelectWidth` from
+`ConfigProvider`, it uses that width to choose the popup position on
+first open, even if an option label is wider.
 The legacy theme uses a 90px minimum width.
 [Size selector measurements](../../../tests/reference/ant-design-pagination-size-layout-reference.json)
 

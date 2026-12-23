@@ -4,7 +4,8 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'svelte/compiler';
-import ts from 'typescript';
+import * as ts from 'typescript/ast/is';
+import { API } from 'typescript/sync';
 import { describe, expect, it } from 'vitest';
 import { registryFile } from './ant-design-common.mjs';
 import { componentExportNames } from './ant-design-registry-core.mjs';
@@ -58,12 +59,12 @@ function componentScripts(source) {
 }
 
 // Reads static imports and exports from the AST without evaluating the files.
-function* moduleReferences(file) {
+function* moduleReferences(api, file) {
   const source = readFileSync(file, 'utf8');
   const scripts = file.endsWith('.svelte') ? componentScripts(source) : [source];
   for (const script of scripts) {
-    const ast = ts.createSourceFile(file, script, ts.ScriptTarget.Latest, true);
-    for (const node of ast.statements) {
+    using ast = api.createSourceFile(file, script);
+    for (const node of ast.sourceFile.statements) {
       if ((ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) && node.moduleSpecifier) {
         yield node;
       }
@@ -72,8 +73,8 @@ function* moduleReferences(file) {
 }
 
 // Preserve the original public name when an example uses a local alias.
-function* exampleImports(file) {
-  for (const node of moduleReferences(file)) {
+function* exampleImports(api, file) {
+  for (const node of moduleReferences(api, file)) {
     if (!ts.isImportDeclaration(node) || node.moduleSpecifier.text !== metadata.name) continue;
 
     const bindings = node.importClause?.namedBindings;
@@ -87,6 +88,7 @@ function* exampleImports(file) {
 
 describe('Package test import boundaries', () => {
   it('includes every public Svelte component in the accessibility example imports', () => {
+    using api = new API();
     const entry = readFileSync(join(root, 'src/lib/index.ts'), 'utf8');
     const missing = new Set(componentExportNames(entry));
     const examples = join(testsRoot, 'browser/fixtures/accessibility');
@@ -94,7 +96,7 @@ describe('Package test import boundaries', () => {
     for (const file of sourceFiles(examples)) {
       if (!file.endsWith('.svelte')) continue;
 
-      for (const name of exampleImports(file)) {
+      for (const name of exampleImports(api, file)) {
         missing.delete(name);
       }
     }
@@ -102,10 +104,14 @@ describe('Package test import boundaries', () => {
     expect([...missing]).toEqual([]);
   });
 
-  it('uses owned fixtures, public package entries and declared development dependencies', () => {
+  const groups = Map.groupBy(sourceFiles(testsRoot), file =>
+    file.endsWith('.svelte') ? 'Svelte fixtures' : 'test scripts'
+  );
+  it.each([...groups])('keeps %s within the allowed import boundaries', (_kind, files) => {
+    using api = new API();
     const violations = [];
-    for (const file of sourceFiles(testsRoot)) {
-      for (const node of moduleReferences(file)) {
+    for (const file of files) {
+      for (const node of moduleReferences(api, file)) {
         const dependency = node.moduleSpecifier.text;
         let allowed;
         if (dependency.startsWith('.')) {

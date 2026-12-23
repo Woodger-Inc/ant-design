@@ -64,7 +64,7 @@ function verify(
   const sourcePopup = source.raw.popups.filter(node => node.visible);
   expect(actualPopup, `${label}/one visible nested popup`).toHaveLength(1);
   expect(sourcePopup).toHaveLength(1);
-  expect(actualPopup[0].css.position, `${label}/Native fixed top-layer surface`).toBe('fixed');
+  expect(actualPopup[0].css.position, `${label}/Native top-layer surface`).toBe('absolute');
   expect(actualPopup[0].offsetParent).toBeNull();
   expect(actualPopup[0].parent?.kind, `${label}/Source effective container kind`).toBe(sourcePopup[0].parent?.kind);
   if (sample.family === 'pagination' || sample.family === 'calendar') {
@@ -87,6 +87,11 @@ function verify(
         expect(actualWidth, `${label}/wide natural content grows beyond the actual anchor`).toBeGreaterThan(actualAnchor);
     }
     if (sample.family === 'pagination') {
+      // Compare the aligned edge without assuming the same page size label width.
+      if (source.view.popup.box?.x === source.view.anchor?.x) {
+        expect(projection.view.popup.box?.x, `${label}/page size list left edge`)
+          .toBe(projection.view.anchor?.x);
+      }
       expect(projection.raw.itemContents.map(node => node.text))
         .toEqual(source.raw.itemContents.map(node => node.text));
     }

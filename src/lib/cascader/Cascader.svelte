@@ -12,7 +12,8 @@
     inputElement = $bindable(),
     ...props
   }: CascaderProps<OptionType, Multiple, ValueField, EditorElement> = $props();
-  let core = $state<InstanceType<typeof CascaderCore>>();
+  type Core = typeof CascaderCore<OptionType, Multiple, ValueField, EditorElement>;
+  let core = $state<InstanceType<Core>>();
 
   export function focus(options?: FocusOptions) {
     core?.focus(options);

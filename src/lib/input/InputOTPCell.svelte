@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onDestroy, onMount, untrack } from 'svelte';
+  import { useCompact } from '../space/space-compact-context';
   import Input from './Input.svelte';
   import type { InputProps } from './input.types';
   import type { InputOTPProps } from './input-otp.types';
@@ -38,6 +39,7 @@
     ...attributes
   }: CellProps = $props();
 
+  const compact = useCompact();
   let text = $state(untrack(() => value));
   let alive = true;
   let composing = false;
@@ -112,7 +114,42 @@
   }
 </script>
 
-<span class={`${otpPrefix}-input-wrapper`} role="presentation">
+<style>
+  span[role="presentation"] {
+    min-width: 0;
+  }
+
+  /* Reserve one em and the usual Input insets. The two-em minimum leaves
+     room for a wide character even when the theme reduces those insets. */
+  span[role="presentation"] > :global(input) {
+    --otp-inset: var(--ant-input-padding-inline);
+    --otp-width: max(2em, 1em + 2 * var(--otp-inset));
+    width: var(--otp-width);
+    max-width: 100%;
+  }
+
+  span[data-ant-otp-size="small"] > :global(input) {
+    --otp-inset: var(--ant-input-padding-inline-sm);
+  }
+
+  span[data-ant-otp-size="large"] > :global(input) {
+    --otp-inset: var(--ant-input-padding-inline-lg);
+  }
+
+  /* Desktop number inputs reserve part of the text area for the native stepper. */
+  @media (pointer: fine) {
+    span[data-ant-otp-stepper] > :global(input) {
+      width: calc(var(--otp-width) + 1em);
+    }
+  }
+</style>
+
+<span
+  class={`${otpPrefix}-input-wrapper`}
+  role="presentation"
+  data-ant-otp-size={attributes.size ?? compact?.size}
+  data-ant-otp-stepper={type === 'number' && !mask ? true : undefined}
+>
   {#if mask && value !== ''}
     <span class={`${otpPrefix}-mask-icon`} aria-hidden="true">{typeof mask === 'string' ? mask : '•'}</span>
   {/if}

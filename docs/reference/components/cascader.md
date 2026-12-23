@@ -544,7 +544,8 @@ With `theme.token.motion=false` before opening, the panel prepares its alignment
 and opens without an active animation. Closing when the trigger has no layout
 settles the hidden panel. Restoring the trigger keeps it closed.
 
-The fixed popover projects the measured CSS position onto the top layer. A
+The popover follows the [shared scrolling rules](select.md#popup-alignment)
+and projects the measured CSS position onto the top layer. A
 transform transition on an axis owned by that projection uses a Web Animations
 API `Animation` on the same node. Initially open SSR renders a hidden shell for
 strict hydration. The React server capture records `aria-expanded=false` and

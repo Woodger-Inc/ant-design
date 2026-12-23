@@ -196,6 +196,17 @@ function applyReplacements(text, replacements) {
   return replacements.reduce((result, entry) => result.replace(entry.pattern, entry.replacement), text);
 }
 
+// Keep the last identical rule so that intervening declarations retain their cascade order.
+// Each at-rule has its own list of children and stays at its original position.
+function keepLastRules(rules) {
+  const lastIndex = new Map();
+  for (const [index, rule] of rules.entries()) {
+    if (!rule.startsWith('@')) lastIndex.set(rule, index);
+  }
+
+  return rules.filter((rule, index) => rule.startsWith('@') || lastIndex.get(rule) === index);
+}
+
 // Validates a recipe and returns CSS or a module containing the same CSS, along with rule counts.
 export function extractCss(css, recipe) {
   if (recipe.format !== undefined && !['css', 'module', 'grid'].includes(recipe.format)) {
@@ -265,7 +276,7 @@ export function extractCss(css, recipe) {
         output.push(`${selectorText}{${declarations}}`);
       }
     }
-    return output;
+    return recipe.deduplicateRules ? keepLastRules(output) : output;
   }
   const rules = [...select(css, true), ...appended];
   for (const name of recipe.keyframes)

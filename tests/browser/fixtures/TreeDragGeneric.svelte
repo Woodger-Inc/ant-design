@@ -5,54 +5,54 @@
     type TreeDropInfo
   } from '@woodger/antd';
 
-  interface Record {
+  interface DragRecord {
     id: string | number | bigint;
     key: string;
     caption: string;
     payload: { value: number; };
     expanded: 'payload';
     dragOver: 'payload';
-    nodes?: Record[];
+    nodes?: DragRecord[];
   }
-  const child: Record = { id: 2n, key: 'payload-child', caption: 'Alias child',
+  const child: DragRecord = { id: 2n, key: 'payload-child', caption: 'Alias child',
     payload: { value: 2 }, expanded: 'payload', dragOver: 'payload' };
-  const parent: Record = { id: 0, key: 'payload-parent', caption: 'Alias parent',
+  const parent: DragRecord = { id: 0, key: 'payload-parent', caption: 'Alias parent',
     payload: { value: 0 }, expanded: 'payload', dragOver: 'payload', nodes: [child] };
-  const moving: Record = { id: 'moving', key: 'payload-moving', caption: 'Alias moving',
+  const moving: DragRecord = { id: 'moving', key: 'payload-moving', caption: 'Alias moving',
     payload: { value: 3 }, expanded: 'payload', dragOver: 'payload' };
   const records = [parent, moving];
   const originals = new Map([parent, child, moving].map(node => [String(node.id), node]));
   let valid = $state(true);
   let events = $state.raw<unknown[]>([]);
-  function checkRaw(node: Record) {
+  function checkRaw(node: DragRecord) {
     if (node !== originals.get(String(node.id)) || node.expanded !== 'payload'
       || node.dragOver !== 'payload' || !node.key.startsWith('payload-')) {
       valid = false;
     }
   }
-  function snapshot(node: TreeEventNode<Record>) {
+  function snapshot(node: TreeEventNode<DragRecord>) {
     const original = originals.get(String(node.id))!;
     if (node.payload !== original.payload) valid = false;
     return { key: String(node.key), keyType: typeof node.key, id: String(node.id),
       payload: node.payload.value, expanded: node.expanded, over: node.dragOver,
       top: node.dragOverGapTop, bottom: node.dragOverGapBottom };
   }
-  function notify(type: string, info: TreeDragInfo<Record>) {
+  function notify(type: string, info: TreeDragInfo<DragRecord>) {
     if (!(info.event instanceof DragEvent)) valid = false;
     events = [...events, { type, node: snapshot(info.node) }];
   }
-  const draggable: TreeDraggableConfig<Record> = {
+  const draggable: TreeDraggableConfig<DragRecord> = {
     nodeDraggable: node => {
       checkRaw(node);
       return true;
     }
   };
-  const allowDrop: TreeAllowDrop<Record> = info => {
+  const allowDrop: TreeAllowDrop<DragRecord> = info => {
     checkRaw(info.dragNode);
     checkRaw(info.dropNode);
     return true;
   };
-  function drop(info: TreeDropInfo<Record>) {
+  function drop(info: TreeDropInfo<DragRecord>) {
     events = [...events, { type: 'drop', node: snapshot(info.node),
       dragNode: snapshot(info.dragNode),
       keys: info.dragNodesKeys.map(key => `${typeof key}:${String(key)}`),
@@ -60,7 +60,7 @@
   }
 </script>
 
-{#snippet title(node: Record)}
+{#snippet title(node: DragRecord)}
   <span data-tree-drag-key={String(node.id)}>{node.caption}</span>
 {/snippet}
 

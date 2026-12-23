@@ -1,6 +1,6 @@
 # Intentional differences from Ant Design React
 
-This guide compares `@woodger/antd` 0.2.9 with [Ant Design React 6.7.4](ant-design-porting/upstream.md).
+This guide compares `@woodger/antd` 0.2.10 with [Ant Design React 6.7.4](ant-design-porting/upstream.md).
 It explains the choices that affect application code, rendering and interaction.
 The [component catalog](components/readme.md) covers individual props and edge cases.
 The [coverage report](ant-design-porting/status.md) tracks missing features and partial matches
@@ -136,6 +136,13 @@ labels at 3.35:1 and 4.01:1 on tinted backgrounds. White labels on solid
 [adjusts the label colors](components/tag.md) for these pairs.
 The [browser tests](../../tests/browser/theme/status-theme.spec.ts) check
 the rendered colors with both the dark preset and the dark algorithm.
+
+React 6.7.4 lets the browser size `Input.OTP` cells from the font and the native
+`size="1"` attribute. With Noto Sans in Chromium a default cell measured 58 × 32 px.
+[InputOTP](components/input-otp.md) derives its preferred width from text size
+and horizontal spacing. The [browser tests](../../tests/browser/input/input-otp.spec.ts)
+check that changing the typeface, entering a code and adjusting vertical padding
+preserve the width.
 
 | Case | Observed in React 6.6.8 or its dependencies | Svelte behavior |
 | --- | --- | --- |

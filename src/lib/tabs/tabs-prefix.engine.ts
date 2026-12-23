@@ -1,12 +1,12 @@
 // Scopes the extracted Tabs selectors without changing token variables or shared keyframes.
-import { defaultIconPrefix, iconClassSelector } from '../icon/icon-prefix.engine';
+import { collectIconRules, defaultIconPrefix, iconClassSelector } from '../icon/icon-prefix.engine';
 import template from '../vendor/tabs-prefix.css.js';
 
 const rootStates = new Set([
   '-top', '-bottom', '-left', '-right', '-small', '-large', '-card', '-editable',
   '-editable-card', '-centered', '-rtl', '-mobile'
 ]);
-const iconRules = template.match(/[^{}]*\.anticon(?![-\w])[^{}]*\{[^{}]*\}/g)?.join('') ?? '';
+const iconRules = collectIconRules(template, /[^{}]*\.anticon(?![-\w])[^{}]*\{[^{}]*\}/g);
 
 /** Resolves separate Tabs, slide motion, and icon namespaces for this owner. */
 export function getTabsPrefixCss(prefix: string, rootPrefix = 'ant', iconPrefix = defaultIconPrefix) {

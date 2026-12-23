@@ -38,7 +38,8 @@ describe('Tree fieldNames SSR', () => {
       const titles = [...body.matchAll(/<span[^>]*class="[^"]*-title"[^>]*>([\s\S]*?)<\/span>/g)]
         .map(match => match[1].replace(/<!--[\s\S]*?-->/g, ''));
 
-      expect(titles).toEqual(entry.initial.nodes.map(node => node.title));
+      const expectedTitles = entry.initial.nodes.map((node: { title: string }) => node.title);
+      expect(titles).toEqual(expectedTitles);
       const events = /<pre[^>]*data-tree-fields-events[^>]*>([\s\S]*?)<\/pre>/.exec(body);
       expect(events?.[1].replace(/<!--[\s\S]*?-->/g, '')).toBe('[]');
       expect(vi.getTimerCount()).toBe(0);

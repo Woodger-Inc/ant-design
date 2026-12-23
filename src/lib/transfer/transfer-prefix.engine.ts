@@ -1,8 +1,8 @@
-import { defaultIconPrefix, iconClassSelector } from '../icon/icon-prefix.engine';
+import { collectIconRules, defaultIconPrefix, iconClassSelector } from '../icon/icon-prefix.engine';
 import template from '../vendor/transfer-prefix.css.js';
 
 const iconRulePattern = /[^{}]*\.anticon(?!\w)[^{}]*\{[^{}]*\}/g;
-const iconRules = template.match(iconRulePattern)?.join('') ?? '';
+const iconRules = collectIconRules(template, iconRulePattern);
 const componentRules = template.replace(iconRulePattern, '');
 const roots = new Set(['', '-customize-list', '-status-error', '-status-warning', '-rtl']);
 

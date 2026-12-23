@@ -121,9 +121,8 @@ for (const sample of reference.cases) {
       retained: sample.retained
     };
     if (sample.name === 'deadline') {
-      const byPane = <T extends { phase: string; visible?: boolean; key?: string | null; }>(
-        trace: readonly T[]
-      ) => ['alpha', 'beta'].map(key =>
+      type PaneEvent = { phase: string; visible?: boolean; key?: string | null; };
+      const byPane = (trace: readonly PaneEvent[]) => ['alpha', 'beta'].map(key =>
         trace.filter(event => event.phase === 'visible'
           ? event.visible === (key === 'beta') : event.key === key));
       // In the upstream, two independent deadline timers also do not guarantee an inter-panel order.

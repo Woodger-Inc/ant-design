@@ -9,8 +9,7 @@ import { treeSelectBuiltinPlacements } from './tree-select-align.engine';
 import {
   createTreeSelectAlignSurface, type TreeSelectAlignBorderBox
 } from './tree-select-align-surface.dom';
-import { getPopupScrollers } from '../popup/popup-geometry.dom';
-import type { InlineStyleLayer } from '../style/inline-style.engine';
+import { followsDocumentScroll, getPopupScrollers } from '../popup/popup-geometry.dom';
 import type { TooltipPlacement } from '../tooltip/tooltip.types';
 import type { TooltipPosition, TooltipRect } from '../tooltip/tooltip.engine';
 import type { PopupOverflow } from '../types';
@@ -76,7 +75,7 @@ export function createTreeSelectAlign(
   let targetWidth = anchor.getBoundingClientRect().width;
   let latestPlacement = getOptions().placement;
   let latestAlign = JSON.stringify(getOptions().popupAlign);
-  let presentation: { left: number; top: number; style: InlineStyleLayer } | undefined;
+  let presentation: ReturnType<typeof surface.present> | undefined;
   let presentationSignature = '';
   let scrollTargets = new Set<EventTarget>();
   const sizes = new Map<HTMLElement, string>();
@@ -210,6 +209,17 @@ export function createTreeSelectAlign(
     }
   }
 
+  /** Let the browser move the list in the same scroll step as a document-bound field. */
+  function followsPage() {
+    const root = document.documentElement;
+    const scrollable = root.scrollHeight > root.clientHeight || root.scrollWidth > root.clientWidth;
+    if (!scrollable || !followsDocumentScroll(anchor, view)) return false;
+
+    // A local portal may live in a separate fixed or sticky subtree.
+    const host = parent instanceof view.ShadowRoot ? parent.host : parent;
+    return host.contains(anchor) || followsDocumentScroll(host, view);
+  }
+
   // Publishes coordinates only after the appearance of measured geometry.
   function position(_rect: DOMRect, _bounds: DOMRect, _viewport: TooltipRect): TooltipPosition {
     const options = getOptions();
@@ -222,9 +232,10 @@ export function createTreeSelectAlign(
     // CSSMotion can be completed while the popup still draws frame ACTIVE. Publish fresh geometry,
     // when it can apply popup contents.
     if (options.renderReady !== false) presentationAlignment = cache;
-    const signature = surface.signature();
+    const followDocument = followsPage();
+    const signature = surface.signature(followDocument);
     if (!presentation || presentationSignature !== signature) {
-      presentation = surface.present(presentationAlignment ?? cache);
+      presentation = surface.present(presentationAlignment ?? cache, followDocument);
       presentationSignature = signature;
     }
     const alignedPlacement = getPopupPlacement(placements, cache.align);
@@ -244,6 +255,8 @@ export function createTreeSelectAlign(
     position,
     // Returns the style of the last published frame.
     get style() { return presentation?.style; },
+    // The unprojected TreeSelect layout uses the same origin as the measured surface.
+    get documentPlane() { return presentation?.documentPlane; },
     commitFrame: surface.commit,
     // Reads the directions accumulated during the measurements of the current discovery.
     get flips() { return cache?.flips; },

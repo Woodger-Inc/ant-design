@@ -67,13 +67,15 @@ for (const caseName of ['select-default', 'auto-complete-default']) {
       });
       await page.evaluate(advanceTreeSelectMotionFrames, 4);
 
-      const retained = caseName === 'auto-complete-default';
-      await expect(popup).toHaveCount(retained ? 1 : 0);
+      const retainsMenu = caseName === 'auto-complete-default';
+      await expect(popup).toHaveCount(retainsMenu ? 1 : 0);
       await expect(popup).toBeHidden();
+      expect(await firstPopup.evaluate(node => node.isConnected)).toBe(true);
+
       await actSelectPopupMotion(page, 'select', { type: 'open' });
       await page.evaluate(advanceTreeSelectMotionFrames, 6);
       await expect(popup).toHaveClass(/ant-slide-up-enter-active/);
-      expect(await popup.evaluate((node, before) => node === before, firstPopup)).toBe(retained);
+      expect(await popup.evaluate((node, before) => node === before, firstPopup)).toBe(true);
       await expect(editor).toBeFocused();
     }
     finally {

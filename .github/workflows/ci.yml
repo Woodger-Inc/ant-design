@@ -1,0 +1,105 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+  schedule:
+    - cron: '17 3 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'push' || github.event_name == 'pull_request' }}
+
+env:
+  NODE_OPTIONS: --max-old-space-size=10240
+
+jobs:
+  checks:
+    name: Build, types and unit tests
+    # Standard hosted runners are free for public repositories.
+    if: github.event.repository.visibility == 'public'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - &node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - &install
+        run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - run: npm run check
+      - run: npm run cli -- check tests
+      - run: npm run cli -- registry check
+      - run: npm test -- --maxWorkers=1
+      - name: Audit dependencies
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: npm audit
+
+  package:
+    name: Package and SSR
+    if: github.event.repository.visibility == 'public'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - *checkout
+      - *node
+      - *install
+      - run: npm run cli -- test package -- --maxWorkers=1
+
+  smoke:
+    name: Chromium smoke tests
+    if: >-
+      github.event.repository.visibility == 'public' &&
+      (github.event_name == 'pull_request' || github.event_name == 'push')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - *checkout
+      - *node
+      - *install
+      - &chromium
+        run: npm exec -- playwright install --with-deps chromium
+      - &fixtures
+        name: Prepare temporary workspace for SSR and hydration fixtures
+        run: mkdir -p .upstream/artifacts
+      - name: Check accessibility, hydration, form submission and responsive layout
+        run: >-
+          npm run cli -- test browser -- --workers=1 --reporter=dot
+          tests/browser/accessibility/
+          tests/browser/button/button-hydration.spec.ts
+          tests/browser/form/form-submit-finish.spec.ts
+          tests/browser/grid/grid-breakpoints-ssr.spec.ts
+
+  regression:
+    name: Chromium shard ${{ matrix.shard }}
+    if: >-
+      github.event.repository.visibility == 'public' &&
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    steps:
+      - *checkout
+      - *node
+      - *install
+      - *chromium
+      - *fixtures
+      - run: >-
+          npm run cli -- test browser -- --workers=1 --reporter=dot
+          --shard=${{ matrix.shard }}/${{ strategy.job-total }}

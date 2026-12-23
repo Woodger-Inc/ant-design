@@ -9,6 +9,7 @@ import { popupOverflowAllSamples } from '../fixtures/popup-overflow-placement-ca
 import { actPopupOverflow, drainPopupOverflow, preparePopupOverflow } from '../popup-overflow-driver';
 import { readPopupOverflow } from '../popup-overflow-metrics';
 import { popupOverflowNativeView } from '../popup-overflow-native';
+import { assertClosedSelectHandle } from '../select-listbox-attributes';
 
 const entries = [...reference.cases, ...placements.cases];
 
@@ -94,7 +95,7 @@ for (const entry of entries) {
         expect(await bindings()).toEqual(stableBindings);
         if (actual.view.popup) {
           expect(actual.raw.popups.filter(node => node.visible)).toHaveLength(1);
-          expect(actual.raw.popups.find(node => node.visible)!.css?.position).toBe('fixed');
+          expect(actual.raw.popups.find(node => node.visible)!.css?.position).toBe('absolute');
           expect(actual.raw.popups.find(node => node.visible)!.offsetParent).toBeNull();
           if (!popup) {
             popup = await page.evaluateHandle(() => {
@@ -119,11 +120,11 @@ for (const entry of entries) {
           expect(await popup.evaluate(node => node.isConnected)).toBe(true);
         }
         if (step.action.type === 'open' && 'value' in step.action && !step.action.value && popup) {
-          // Select keeps its established conditional popup; the other three retain their nodes.
-          expect(await popup.evaluate(node => node.isConnected)).toBe(sample.family !== 'select');
           if (sample.family === 'select') {
-            await popup.dispose();
-            popup = undefined;
+            await assertClosedSelectHandle(popup, 'overflow-field');
+          }
+          else {
+            expect(await popup.evaluate(node => node.isConnected)).toBe(true);
           }
         }
       }

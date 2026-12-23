@@ -927,6 +927,14 @@
         if (sourceMode()) {
           source.commitFrame(() => popupStyle.position(value, source.style));
         }
+        else if (source.documentPlane) {
+          const { scrollX, scrollY, zoom } = source.documentPlane;
+          popupStyle.position({
+            ...value,
+            left: (value.left + scrollX) / zoom,
+            top: (value.top + scrollY) / zoom
+          }, [['position', 'absolute']]);
+        }
         else {
           popupStyle.position(value);
         }

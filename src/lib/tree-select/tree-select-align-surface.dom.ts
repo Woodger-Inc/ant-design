@@ -1,7 +1,7 @@
 /** rc-trigger 3.10.1 useAlign/util; MIT, vendor/LICENSE.rc-trigger. */
 import { treeSelectAlignProjection, type TreeSelectAlignPoint } from './tree-select-align.engine';
 import type { getPopupPosition } from '../popup/popup-position.engine';
-import { clipPopupArea } from '../popup/popup-geometry.dom';
+import { clipPopupArea, readPopupCSSZoom } from '../popup/popup-geometry.dom';
 import type { InlineStyleLayer } from '../style/inline-style.engine';
 import {
   createTreeSelectMotionFrame,
@@ -160,7 +160,16 @@ export function createTreeSelectAlignSurface(
     proxy.style.bottom = dynamic && point[0] === 'b' ? `${alignment.bottom}px` : 'auto';
   }
 
-  function present(alignment: Alignment) {
+  /** An explicitly fixed portal stays in viewport coordinates even on a long page. */
+  function readDocumentPlane() {
+    if (view.getComputedStyle(proxy).position !== 'absolute') return;
+
+    const zoom = readPopupCSSZoom(popup, view.getComputedStyle(popup), view);
+    return { scrollX: view.scrollX, scrollY: view.scrollY, zoom };
+  }
+
+  /** Project the portal into the top layer without changing the viewport-based flip calculation. */
+  function present(alignment: Alignment, followDocument: boolean) {
     previous = alignment;
     return withSurface(({ width, height }) => {
       applyAlignment(alignment);
@@ -176,6 +185,16 @@ export function createTreeSelectAlignSurface(
       const frame = motion.sample(proxy);
       transitionStyle = frame.style;
       try {
+        return projectFrame();
+      } finally {
+        frame.destroy();
+      }
+    });
+
+    /** Convert each painted corner to the top layer's CSS units before solving the transform. */
+    function projectFrame() {
+      const documentPlane = followDocument ? readDocumentPlane() : undefined;
+      const { scrollX = 0, scrollY = 0, zoom = 1 } = documentPlane ?? {};
       const positions = [[0, 0], [100, 0], [100, 100], [0, 100]];
       const corners = points.map((node, index) => {
         node.style.cssText = (
@@ -193,7 +212,10 @@ export function createTreeSelectAlignSurface(
         node.style.setProperty('left', `${positions[index][0] - proxy.clientLeft}px`, 'important');
         node.style.setProperty('top', `${positions[index][1] - proxy.clientTop}px`, 'important');
         const rect = node.getBoundingClientRect();
-        return { x: rect.x, y: rect.y };
+        return {
+          x: (rect.x + scrollX) / zoom,
+          y: (rect.y + scrollY) / zoom
+        };
       }) as [TreeSelectAlignPoint, TreeSelectAlignPoint, TreeSelectAlignPoint, TreeSelectAlignPoint];
       const rect = proxy.getBoundingClientRect();
       const matrix = treeSelectAlignProjection(corners);
@@ -203,30 +225,28 @@ export function createTreeSelectAlignSurface(
         const x = viewport?.offsetLeft ?? 0;
         const width = viewport?.width ?? view.innerWidth;
         left = Math.max(x + 8, Math.min(left, x + width - 8 - rect.width));
-        const shift = left - rect.x;
+        const shift = (left - rect.x) / zoom;
         // A physical translation adds delta times the homogeneous denominator to X.
         matrix[0] += shift * matrix[3];
         matrix[4] += shift * matrix[7];
         matrix[12] += shift;
       }
-      const declarations = [['position', 'fixed'], ['left', '0px'], ['top', '0px'],
+      const position = documentPlane ? 'absolute' : 'fixed';
+      const declarations = [['position', position], ['left', '0px'], ['top', '0px'],
         ['right', 'auto'], ['bottom', 'auto'], ['margin', '0px'], ['translate', 'none'], ['rotate', 'none'],
         ['scale', 'none'], ['offset-path', 'none'], ['transform-origin', '0px 0px'],
         ['transform', `matrix3d(${matrix.join(',')})`]];
       // Keep generated matrix values out of CSSOM text serialization, which rounds them.
       const style: InlineStyleLayer = declarations.map(([name, value]) =>
         [name, value, 'important'] as const);
-      return { left, top: rect.y, style };
-      } finally {
-        frame.destroy();
-      }
-    });
+      return { left, top: rect.y, style, documentPlane };
+    }
   }
 
-  function signature() {
+  function signature(followDocument: boolean) {
     const constrainX = Boolean(getConstrainX?.());
     const values: unknown[] = [getStyle(), popup.parentNode, popup.className,
-      motion.signature(), constrainX];
+      motion.signature(), constrainX, followDocument, popup.currentCSSZoom];
     const measured = getBorderBox?.();
     if (measured) {
       values.push(measured.size.inlineSize, measured.size.blockSize,

@@ -15,7 +15,7 @@ for (const [profile, { steps }] of Object.entries(searchReleaseProfiles)) {
       version: registry.upstream.version, revision: registry.upstream.revision, repeat: 2
     });
     const frames = reference.cases[profile as SearchReleaseProfile];
-    expect(frames.map(frame => frame.step)).toEqual(steps);
+    expect(frames.map((frame: { step: string }) => frame.step)).toEqual(steps);
 
     await page.goto(`/select-components-hydration.html?profile=${profile}`);
     await page.addScriptTag({ type: 'module', url: '/select-search-release.client.ts' });

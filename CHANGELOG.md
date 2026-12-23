@@ -7,6 +7,27 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+## [0.2.10]
+
+### Changed
+
+- The npm package now ships runtime files in `dist/src` and TypeScript
+  declarations in `dist/types`. Public import paths remain unchanged.
+
+### Fixed
+
+- Open lists in Select, AutoComplete, Cascader and TreeSelect now move with
+  their fields when the page scrolls, including in local popup containers
+  that scroll with the page.
+- Pagination applies the configured page size list width before choosing
+  where to open it. Long option labels no longer shift the list to the
+  opposite edge of the field when there is enough space.
+- InputOTP sizes cells from the text size and horizontal padding. Changing
+  the typeface, entering a code or adjusting vertical padding no longer
+  changes the preferred cell width.
+- Vite builds avoid duplicate style templates for custom icon prefixes
+  and repeated popup animation rules.
+
 ## [0.2.9]
 
 ### Fixed

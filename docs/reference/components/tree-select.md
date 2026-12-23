@@ -829,7 +829,7 @@ summary history, and a `will-change: transform` container.
 
 The ordinary native responsive control keeps its existing flow
 algorithm. SSR retains hidden measuring tags where upstream
-Overflow is empty. The native popup keeps its fixed portal
+Overflow is empty. The native popup keeps its top-layer portal
 contract. Strict hydration checks query, selection, DOM identity,
 and observer and frame cleanup. [Strict hydration](../../../tests/browser/tree-select/tree-select-suffix-layout-hydration.spec.ts) ·
 [Root](../../../tests/browser/tree-select/tree-select-root.spec.ts) · [Input](../../../tests/browser/tree-select/tree-select-input.spec.ts) · [Form](../../../tests/browser/tree-select/tree-select-components-form.spec.ts)
@@ -874,8 +874,9 @@ props for the first time while open. Flip history persists
 across custom root replacement and resets on close. Semantic
 callbacks receive the original prop objects.
 
-With alignment props, the native popup retains its fixed
-top layer and DOM parent. Upstream's absolute CSS coordinate
+With alignment props, the native popup retains its DOM parent
+and follows the [shared scrolling rules](select.md#popup-alignment)
+in the browser's top layer. Upstream's absolute CSS coordinate
 frame is projected to native physical coordinates, accounting
 for border, margin, scale, transforms, and ShadowRoot.
 Container frame changes are handled separately from alignment
@@ -928,7 +929,7 @@ There is no separate JavaScript deadline or reduced-motion
 completion. A name without matching CSS can remain active
 until its own end event.
 
-Svelte keeps the fixed top layer. CSS animations use actual
+Svelte keeps the popup in the top layer. CSS animations use actual
 browser clocks. Projected transform transitions expose a
 real WAAPI Animation, distinct from the upstream CSSTransition.
 Phase completion reaches the controller without a synthetic DOM

@@ -36,7 +36,6 @@ export class FastColor {
   private hsvSaturation?: number;
   private hslSaturation?: number;
   private lightness?: number;
-  private brightnessValue?: number;
   private value?: number;
   private maximum?: number;
   private minimum?: number;
