@@ -3550,6 +3550,7 @@
     "id": "tree-select-popup-motion",
     "output": "src/lib/vendor/tree-select-popup-motion.css",
     "expectedRules": 110,
+    "deduplicateRules": true,
     "include": [
       "^\\.ant-(?:slide|move)-(?:up|down)(?![\\w])",
       "^\\.ant-select-dropdown\\.ant-(?:slide|move)-"
@@ -3583,6 +3584,7 @@
     "output": "src/lib/vendor/tree-select-popup-motion.css.js",
     "format": "module",
     "expectedRules": 110,
+    "deduplicateRules": true,
     "include": [
       "^\\.ant-(?:slide|move)-(?:up|down)(?![\\w])",
       "^\\.ant-select-dropdown\\.ant-(?:slide|move)-"

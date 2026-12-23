@@ -11,6 +11,19 @@ export function iconClassSelector(className: string): string {
   return `[class~=${JSON.stringify(className)}]`;
 }
 
+/**
+ * Collect matching icon rules in source order. Passing the stylesheet as an argument
+ * keeps Rolldown from inlining the entire template again in a fallback expression.
+ */
+export function collectIconRules(css: string, pattern: RegExp): string {
+  const matches = css.match(pattern);
+  if (!matches) {
+    return '';
+  }
+
+  return pattern.global ? matches.join('') : matches[0];
+}
+
 /** Selects the marked selector branches from flat generated rules with simple selector lists. */
 export function selectScopedIconRules(css: string, scope: string): string {
   const rules: string[] = [];
@@ -35,7 +48,7 @@ export function createStatusPrefixStyles(
   rootStates: ReadonlySet<string>
 ) {
   const baseClass = `ant-${component}`;
-  const iconRules = template.match(/[^{}]*\.anticon(?!\w)[^{}]*\{[^{}]*\}/g)?.join('') ?? '';
+  const iconRules = collectIconRules(template, /[^{}]*\.anticon(?!\w)[^{}]*\{[^{}]*\}/g);
   const selector = new RegExp(`\\.${baseClass}([-\\w]*)|\\.anticon(?!\\w)([-\\w]*)|"( ?)${baseClass}"`, 'g');
 
   /** Scopes the active rules and substitutes both namespaces in one pass. */

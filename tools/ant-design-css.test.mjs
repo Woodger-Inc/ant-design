@@ -76,7 +76,21 @@ describe('CSS extraction', () => {
 
     const module = await import(`data:text/javascript,${encodeURIComponent(exported.content)}`);
 
+    expect(plain.stylesheet.match(/content:"~~\$&"/g)).toHaveLength(options.expectedRules);
     expect(module.default).toBe(plain.content);
+  });
+
+  it('keeps the last identical rule in each scope and still counts all source rules', () => {
+    const red = '.ant-test{color:red}';
+    const blue = '.ant-test{color:blue}';
+    const media = `@media (hover:hover){${red}}`;
+    const css = red + media + blue + red;
+    const options = recipe({ replacements: [], expectedRules: 4, deduplicateRules: true });
+
+    const result = extractCss(css, options);
+
+    expect(result.rules).toBe(4);
+    expect(result.stylesheet).toBe([options.header, media, blue, red, ''].join('\n'));
   });
 
   it('only reuses Grid columns when the media block matches every declaration', async () => {

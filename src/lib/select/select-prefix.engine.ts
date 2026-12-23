@@ -1,5 +1,5 @@
 import template from '../vendor/select-prefix.css.js';
-import { defaultIconPrefix, iconClassSelector } from '../icon/icon-prefix.engine';
+import { collectIconRules, defaultIconPrefix, iconClassSelector } from '../icon/icon-prefix.engine';
 
 // Only the rules that use the icon class need the additional namespace scope.
 const iconRulePattern = /[^{}]*\.anticon(?![-\w])[^{}]*\{[^{}]*\}/g;
@@ -57,7 +57,7 @@ export function getSelectPrefixCss(prefix: string, rootPrefix: string, iconPrefi
     );
   }
 
-  iconRules ??= template.match(iconRulePattern)?.join('') ?? '';
+  iconRules ??= collectIconRules(template, iconRulePattern);
   const iconCss = renderRules(iconRules, `:where(${owner}${iconMarker})`);
   if (standardComponent) {
     return iconCss.replace(/<\/style/gi, '<\\/style');

@@ -1,9 +1,9 @@
-import { defaultIconPrefix, iconClassSelector } from '../icon/icon-prefix.engine';
+import { collectIconRules, defaultIconPrefix, iconClassSelector } from '../icon/icon-prefix.engine';
 import base from '../vendor/menu-prefix.css.js';
 import theme from '../vendor/menu-theme-prefix.css.js';
 import motion from '../vendor/menu-motion-prefix.css.js';
 
-const iconRules = base.match(/[^{}]*\.anticon(?!\w)[^{}]*\{[^{}]*\}/g)?.join('') ?? '';
+const iconRules = collectIconRules(base, /[^{}]*\.anticon(?!\w)[^{}]*\{[^{}]*\}/g);
 const roots = new Set(['', '-light', '-dark', '-inline', '-vertical', '-horizontal',
   '-inline-collapsed', '-root', '-rtl', '-submenu', '-submenu-popup']);
 

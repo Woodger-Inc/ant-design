@@ -521,10 +521,12 @@ and a shared private variable namespace. Raw omission of local tree styles
 is recorded separately from a public counterpart without the local override.
 Tree and node comparisons account for distinct classes.
 
-Tree-select-popup-motion produces 110 rules and eight keyframes for upstream
-Select slide and move transitions in the canonical styles export.
-Tree-select-popup-motion-prefix produces the same CSS module for other
-namespaces. Runtime scopes both to the TreeSelect popup and substitutes local
+Tree-select-popup-motion and tree-select-popup-motion-prefix each verify 110
+upstream rules and eight keyframes for slide and move transitions. They emit
+30 distinct rules, keeping the last occurrence of each exact duplicate to
+preserve the cascade. The first recipe builds the canonical stylesheet and
+the second builds the CSS module for custom namespaces.
+Runtime scopes both to the TreeSelect popup and substitutes local
 dropdown and shared motion prefixes independently. The native top layer
 preserves phases, CSS clocks, and alignment cache. The projected geometry
 transition exposes a real WAAPI Animation as the counterpart to upstream

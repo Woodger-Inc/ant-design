@@ -1,9 +1,12 @@
 // Isolates Dropdown rules on panel prefixes, Menu and ConfigProvider.
-import { defaultIconPrefix, iconClassSelector } from '../icon/icon-prefix.engine';
+import { collectIconRules, defaultIconPrefix, iconClassSelector } from '../icon/icon-prefix.engine';
 import template from '../vendor/dropdown-prefix.css.js';
 import motion from '../vendor/dropdown-motion.css.js';
 
-const triggerIconRule = template.match(/\.ant-dropdown-trigger\.ant-btn>\.anticon-down,[^{}]+\{[^{}]+\}/)?.[0] ?? '';
+const triggerIconRule = collectIconRules(
+  template,
+  /\.ant-dropdown-trigger\.ant-btn>\.anticon-down,[^{}]+\{[^{}]+\}/
+);
 
 /** Reaches the Button through the native trigger wrapper and retains the icon size token. */
 export function getDropdownTriggerIconCss(prefix: string, rootPrefix: string, iconPrefix: string) {
