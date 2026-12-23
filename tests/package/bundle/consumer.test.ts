@@ -50,7 +50,7 @@ async function buildConsumer(app: string) {
       },
       svelte({ configFile: false })
     ],
-    build: { write: false, rollupOptions: { input: entry } }
+    build: { write: false, rolldownOptions: { input: entry } }
   });
 
   if (!('output' in result)) {
