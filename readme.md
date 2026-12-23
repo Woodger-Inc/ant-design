@@ -2,9 +2,9 @@
 
 [![npm version](https://img.shields.io/npm/v/@woodger/antd?logo=npm&logoColor=white&color=CB3837)](https://www.npmjs.com/package/@woodger/antd)
 [![CI](https://github.com/Woodger-Inc/ant-design/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Woodger-Inc/ant-design/actions/workflows/ci.yml)
+[![Follow Ant Design on X](https://img.shields.io/badge/Ant%20Design-1677FF?logo=x&logoColor=white&labelColor=000000)](https://x.com/AntDesignUI)
 [![Svelte 5](https://img.shields.io/badge/Svelte-5-FF3E00?logo=svelte&logoColor=white)](https://svelte.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-types-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Follow Ant Design on X](https://img.shields.io/twitter/follow/AntDesignUI.svg?label=Ant%20Design)](https://x.com/AntDesignUI)
+[![TypeScript 7](https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
 An [Ant Design](https://ant.design/) component library for Svelte and TypeScript with UI components,
 form models, themes, and localization.
