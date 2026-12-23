@@ -14,7 +14,5 @@
   // @ts-expect-error A calendar endpoint must be a Dayjs value or null.
   123, null
 ]} />
-<RangePicker picker="time" value={[
-  // @ts-expect-error A time endpoint must also use Dayjs.
-  null, 456
-]} />
+<!-- @ts-expect-error A time endpoint must also use Dayjs. -->
+<RangePicker picker="time" value={[null, 456]} />

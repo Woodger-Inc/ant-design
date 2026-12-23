@@ -97,7 +97,8 @@
     return props;
   }
   function option(value: unknown) {
-    const descriptors = value && typeof value === 'object' ? Object.getOwnPropertyDescriptors(value) : {};
+    const descriptors: PropertyDescriptorMap = value && typeof value === 'object'
+      ? Object.getOwnPropertyDescriptors(value) : {};
     const token = typeof descriptors.auditToken?.value === 'string' ? descriptors.auditToken.value : null;
     const original = token ? originals.get(token) : undefined;
     const originalDescriptors = original ? Object.getOwnPropertyDescriptors(original) : {};

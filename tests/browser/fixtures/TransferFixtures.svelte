@@ -5,13 +5,13 @@
     type TransferListBodyProps, type TransferListProps, type TransferConfig
   } from '@woodger/antd';
 
-  interface Record extends TransferItem {
+  interface TransferRecord extends TransferItem {
     key: TransferKey;
     id: TransferKey;
     title: string;
     group: string;
   }
-  const initial = (): Record[] => [
+  const initial = (): TransferRecord[] => [
     { key: 'a', title: 'Alpha', group: 'first' },
     { key: 'b', title: 'Beta', group: 'first' },
     { key: 'c', title: 'Charlie', group: 'second' },
@@ -254,9 +254,9 @@
   <output aria-label="Transfer ref">{native?.tagName}</output>
 </section>
 
-{#snippet richRow(record: Record)}<strong>{record.title}</strong><small> {record.group}</small>{/snippet}
+{#snippet richRow(record: TransferRecord)}<strong>{record.title}</strong><small> {record.group}</small>{/snippet}
 
-{#snippet body(props: TransferListBodyProps<Record>)}
+{#snippet body(props: TransferListBodyProps<TransferRecord>)}
   <div class="custom-body" data-testid={`custom-${props.direction}`}>
     <p>{props.direction}:{props.filteredItems.length}/{props.selectedKeys.length}</p>
     <button type="button" disabled={props.disabled}
@@ -272,7 +272,7 @@
   </div>
 {/snippet}
 
-{#snippet footer(props: TransferListProps<Record>, info: { direction: string; })}
+{#snippet footer(props: TransferListProps<TransferRecord>, info: { direction: string; })}
   <span class="footer" data-testid={`footer-${info.direction}`}>
     {info.direction}:{props.dataSource.length}/{props.checkedKeys.length}
   </span>

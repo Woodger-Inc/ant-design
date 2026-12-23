@@ -45,7 +45,9 @@ for (const source of [false, true]) {
             if (expected.id === '<generated>') expect(expectedId).toMatch(/^ant-popover-/);
             const nativeTokenBoundary = !source && frame.props.tokenZIndex !== undefined
               && frame.props.zIndex == null;
-            const buttons = expected.buttons.map(button => ({
+            const expectedButtons: ReturnType<typeof snapshotPopoverLifecycle>['buttons'] =
+              expected.buttons;
+            const buttons = expectedButtons.map(button => ({
               ...button,
               // Native disabled also blocks forcibly mounted buttons.
               disabled: Boolean(frame.props.disabled || button.disabled)

@@ -32,8 +32,8 @@ for (const placement of ['before', 'after']) {
         '../fixtures/grid-breakpoints.server.ts', import.meta.url
       )));
       await page.goto('/');
-      const href = new URL(`/@fs${fileURLToPath(new URL('../../../dist/styles.css',
-        import.meta.url))}`, page.url()).href;
+      const stylesheet = fileURLToPath(import.meta.resolve('@woodger/antd/styles.css'));
+      const href = new URL(`/@fs${stylesheet}`, page.url()).href;
       const link = `<link rel="stylesheet" href="${href}">`;
       const samples = reference.cases.filter(sample => sample.direction === 'ltr'
         && ['shifted', 'custom-prefix'].includes(sample.name));

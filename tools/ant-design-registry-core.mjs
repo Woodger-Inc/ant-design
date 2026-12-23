@@ -2,7 +2,8 @@
 // cited by the registry are outside this check.
 import { access, readFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
-import ts from 'typescript';
+import * as ts from 'typescript/ast/is';
+import { API } from 'typescript/sync';
 import { projectPath, readJson, registryFile } from './ant-design-common.mjs';
 
 export const featureStates = ['unreviewed', 'missing', 'partial', 'supported'];
@@ -13,11 +14,12 @@ const exists = path => access(path).then(() => true, () => false);
 
 // Separates runtime and explicit TypeScript re-exports without loading components.
 function barrelExports(source) {
-  const ast = ts.createSourceFile('index.ts', source, ts.ScriptTarget.Latest, true);
+  using api = new API();
+  using ast = api.createSourceFile('index.ts', source);
   const values = new Map();
   const types = new Map();
 
-  for (const node of ast.statements) {
+  for (const node of ast.sourceFile.statements) {
     if (!ts.isExportDeclaration(node)
       || !node.exportClause
       || !ts.isNamedExports(node.exportClause)) {
@@ -39,9 +41,10 @@ export function publicExports(source) {
 
 // Counts named re-exports of default only from component modules.
 export function componentExportNames(source) {
-  const ast = ts.createSourceFile('index.ts', source, ts.ScriptTarget.Latest, true);
+  using api = new API();
+  using ast = api.createSourceFile('index.ts', source);
   const names = [];
-  for (const node of ast.statements) {
+  for (const node of ast.sourceFile.statements) {
     if (!ts.isExportDeclaration(node) || node.isTypeOnly) {
       continue;
     }
