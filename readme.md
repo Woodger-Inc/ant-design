@@ -19,8 +19,6 @@ npm install @woodger/antd
 
 Component styles load automatically, with or without `ConfigProvider`.
 
-Upgrading from 0.1.x? [Update component imports and Table controls](https://github.com/Woodger-Inc/ant-design/blob/refs/heads/main/docs/reference/components/readme.md#migrating-from-01x).
-
 ## Quick start
 
 ```svelte
