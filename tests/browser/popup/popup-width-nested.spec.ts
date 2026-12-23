@@ -87,6 +87,11 @@ function verify(
         expect(actualWidth, `${label}/wide natural content grows beyond the actual anchor`).toBeGreaterThan(actualAnchor);
     }
     if (sample.family === 'pagination') {
+      // Compare the aligned edge without assuming the same page size label width.
+      if (source.view.popup.box?.x === source.view.anchor?.x) {
+        expect(projection.view.popup.box?.x, `${label}/page size list left edge`)
+          .toBe(projection.view.anchor?.x);
+      }
       expect(projection.raw.itemContents.map(node => node.text))
         .toEqual(source.raw.itemContents.map(node => node.text));
     }

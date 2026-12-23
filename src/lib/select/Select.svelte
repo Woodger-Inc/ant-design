@@ -5,6 +5,7 @@
   // Connects selection, search, and list visibility to the Select editor and popup. The label cache
   // is separate from options, and handlers emit events.
   import { onMount, onDestroy, tick, untrack, type Snippet } from 'svelte';
+  import { createAttachmentKey } from 'svelte/attachments';
   import { useConfig } from '../config-provider/config-context';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { getSelectPrefixCss } from './select-prefix.engine';
@@ -833,14 +834,18 @@
     style: () => popupRootStyle, after: () => popupAfterLayers
   });
 
-  // The style writer saves accepted CSS declarations on detach. Clearing the
-  // attribute earlier would lose the caller's styles on the next opening.
-  function attachPopupStyle(node: HTMLDivElement) {
+  // Seed the dormant listbox before the portal populates its style attribute
+  // with theme variables. The first alignment needs the configured width.
+  function preparePopupStyle(node: HTMLDivElement) {
     if (!node.hasAttribute('style')) {
       const initial = untrack(popupStyle.initialStyle);
       if (initial) node.setAttribute('style', initial);
     }
+  }
 
+  // The style writer saves accepted CSS declarations on detach. Clearing the
+  // attribute earlier would lose the caller's styles on the next opening.
+  function attachPopupStyle(node: HTMLDivElement) {
     const detach = popupStyle.attach(node);
     return () => {
       detach();
@@ -864,7 +869,10 @@
     else if (popupPresent) void internalOpen;
     Object.values(componentProps);
   });
-  const popupPortalAttributes = portal.prepareAttributes();
+  const popupPortalAttributes = {
+    [createAttachmentKey()]: preparePopupStyle,
+    ...portal.prepareAttributes()
+  };
 
   $effect(() => {
     if (!popupVisible || !list || !reference) {
