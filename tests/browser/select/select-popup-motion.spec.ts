@@ -10,9 +10,9 @@ import { expect, test } from '../test';
 
 type MotionFrame = typeof reference.cases[number]['steps'][number];
 
-/** Applies the native popup's final disposal and fixed-surface CSS projection. */
-function nativeMotionState(state: MotionFrame['motion'], removeAfterLeave: boolean) {
-  if (removeAfterLeave && !state.visible && state.expanded === 'false') {
+/** The default Select menu disappears after leave while its node retains the listbox ID. */
+function nativeMotionState(state: MotionFrame['motion'], removeMenuAfterLeave: boolean) {
+  if (removeMenuAfterLeave && !state.visible && state.expanded === 'false') {
     return { ...state, phases: null, pointerEvents: null, draft: undefined };
   }
 
@@ -47,31 +47,25 @@ for (const sample of selectMotionCases) {
 
     const popup = page.locator('.motion-audit-popup');
     const draft = popup.locator('[data-motion-draft]');
-    const removeAfterLeave = sample.family === 'select' && !sample.draft;
+    const removeMenuAfterLeave = sample.family === 'select' && !sample.draft;
     let firstPopup: ElementHandle<HTMLElement | SVGElement> | undefined;
-    let renderedPopup: ElementHandle<HTMLElement | SVGElement> | undefined;
     let firstDraft: ElementHandle<HTMLElement | SVGElement> | undefined;
 
     /** Checks the frame together with its editor and the lifetime of the original nodes. */
     async function checkFrame(frame: MotionFrame, action: string) {
       const motion = await page.evaluate(readSelectPopupMotion, 'select' as const);
-      expect(motion, action).toEqual(nativeMotionState(frame.motion, removeAfterLeave));
+      expect(motion, action).toEqual(nativeMotionState(frame.motion, removeMenuAfterLeave));
       expect(await page.evaluate(readSelectMotionInput), action).toEqual(frame.input);
 
       if (motion.phases === null) {
-        renderedPopup = undefined;
+        if (firstPopup) {
+          expect(await firstPopup.evaluate(node => node.isConnected), action).toBe(true);
+        }
         return;
       }
 
-      if (!renderedPopup) {
-        renderedPopup = await popup.elementHandle();
-        if (firstPopup) {
-          expect(await popup.evaluate((node, first) => node === first, firstPopup), action)
-            .toBe(false);
-        }
-        else firstPopup = renderedPopup;
-      }
-      expect(await popup.evaluate((node, mounted) => node === mounted, renderedPopup), action)
+      firstPopup ??= await popup.elementHandle();
+      expect(await popup.evaluate((node, first) => node === first, firstPopup), action)
         .toBe(frame.samePopup);
       if (motion.draft) {
         firstDraft ??= await draft.elementHandle();

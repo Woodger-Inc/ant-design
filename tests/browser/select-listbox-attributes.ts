@@ -1,6 +1,7 @@
 // The React recordings are immutable. Select exposes its listbox before the first
 // open, so aria-controls is also serialized earlier than the open-only attributes.
 import { strict as assert } from 'node:assert';
+import type { JSHandle } from '@playwright/test';
 import { readSelectComponentsSSRFields } from './select-components-ssr-metrics';
 
 // Some fixture integrity checks compare two React recordings before running Svelte.
@@ -24,6 +25,29 @@ export function assertClosedSelectPopup(
   assert.equal(target.inert, '');
   assert.equal(popup.connected, true);
   assert.equal(popup.text, '');
+}
+
+/** Inspect the original popup so a reopen can also verify its identity and geometry. */
+export async function assertClosedSelectHandle(popup: JSHandle<HTMLElement>, editorId: string) {
+  const closed = await popup.evaluate((node, id) => {
+    const field = node.ownerDocument.getElementById(id);
+    if (!field) throw new Error(`Missing Select editor ${id}`);
+
+    return {
+      popup: {
+        connected: node.isConnected,
+        attributes: [...node.attributes].map(({ name, value }) => [name, value]),
+        text: node.textContent
+      },
+      editor: { attributes: [...field.attributes].map(({ name, value }) => [name, value]) },
+      children: node.childElementCount,
+      popover: node.hasAttribute('popover')
+    };
+  }, editorId);
+
+  assertClosedSelectPopup(closed.popup, closed.editor);
+  assert.equal(closed.children, 0);
+  assert.equal(closed.popover, false);
 }
 
 /** Derive the expected relationship from the recorded editor, never from the DOM under test. */

@@ -7,6 +7,7 @@ import {
 import { actPopupWidth, drainPopupWidth, preparePopupWidth } from '../popup-width-driver';
 import { readPopupWidth } from '../popup-width-metrics';
 import { popupWidthNativeView } from '../popup-width-native';
+import { assertClosedSelectHandle } from '../select-listbox-attributes';
 
 async function settle(page: Page) {
   let previous = '';
@@ -104,11 +105,11 @@ for (const entry of reference.cases) {
           })).toBe(true);
         }
         if (action.type === 'open' && !action.value && popup) {
-          // Keep the established conditional Select DOM and retained AC/TreeSelect DOM.
-          expect(await popup.evaluate(node => node.isConnected)).toBe(sample.family !== 'select');
           if (sample.family === 'select') {
-            await popup.dispose();
-            popup = undefined;
+            await assertClosedSelectHandle(popup, 'width-field');
+          }
+          else {
+            expect(await popup.evaluate(node => node.isConnected)).toBe(true);
           }
         }
       }
