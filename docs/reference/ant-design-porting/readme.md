@@ -525,7 +525,7 @@ Tree-select-popup-motion produces 110 rules and eight keyframes for upstream
 Select slide and move transitions in the canonical styles export.
 Tree-select-popup-motion-prefix produces the same CSS module for other
 namespaces. Runtime scopes both to the TreeSelect popup and substitutes local
-dropdown and shared motion prefixes independently. The native fixed top layer
+dropdown and shared motion prefixes independently. The native top layer
 preserves phases, CSS clocks, and alignment cache. The projected geometry
 transition exposes a real WAAPI Animation as the counterpart to upstream
 CSSTransition without dispatching artificial DOM end events.

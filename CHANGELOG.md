@@ -7,6 +7,12 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+### Fixed
+
+- Open lists in Select, AutoComplete, Cascader and TreeSelect now move with
+  their fields when the page scrolls, including in local popup containers
+  that scroll with the page.
+
 ## [0.2.9]
 
 ### Fixed

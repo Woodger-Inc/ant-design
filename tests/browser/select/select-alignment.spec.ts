@@ -30,8 +30,9 @@ for (const sample of selectAlignmentCases) {
       const observation = await page.evaluate(readSelectAlignment);
       const { surface, sameEditor, samePopup, ...layout } = frame;
       expect(observation, label).toMatchObject(layout);
+      // Only the scroll-region fixture adds enough page height to scroll the document.
       expect(observation?.surface, label).toMatchObject({
-        position: 'fixed',
+        position: sample.popupOverflow === 'scroll' ? 'absolute' : 'fixed',
         parent: sample.container ? surface.parent : 'fixture'
       });
       expect(await editor.evaluate((node, before) => node === before, initialEditor), label)

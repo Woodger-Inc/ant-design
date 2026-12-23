@@ -257,7 +257,7 @@ styles. `style` applies to the outer wrapper.
 `getPopupContainer` receives the inner `.ant-select` root.
 The local getter overrides `ConfigProvider.getPopupContainer`,
 and `undefined` inherits the provider. The list defaults to a
-fixed native popover with field width, position updates,
+native popover with field width, position updates,
 outside and Escape dismissal, and focus retention. Without a
 getter it keeps the existing DOM parent. `placement` accepts
 `bottomLeft`, `bottomRight`, `topLeft`, and `topRight`. The
@@ -300,6 +300,14 @@ and `listItem` style slots keep their own scopes.
 [React popup style measurements](../../../tests/reference/ant-design-choice-popup-style-reference.json)
 
 ### Popup alignment
+
+Select, AutoComplete, Cascader, and TreeSelect keep the list in the
+browser's top layer. When the document scrolls, the list moves with
+the field in the same scroll step. This also applies to a local
+`getPopupContainer` host that scrolls with the page. The list can
+still change sides at the viewport edge. A fixed or sticky field or
+host keeps viewport positioning, as does an explicitly fixed list.
+[Document scrolling tests](../../../tests/browser/popup/choice-document-scroll.spec.ts)
 
 `builtinPlacements` replaces the placement map, including when
 supplied as `{}`. `popupAlign` shallowly overrides the selected
@@ -809,7 +817,7 @@ as `leave` begins. Reopening during leave keeps the panel.
 The default Select list unmounts after leave. Once a custom
 popup has opened, Select retains it across later closes and
 when switching back to the default menu. AutoComplete retains
-its visited panel. Transform transitions on the fixed surface
+its visited panel. Transform transitions on the top-layer surface
 use an animation on that same node.
 
 Initially open Select and AutoComplete render a closed editor on

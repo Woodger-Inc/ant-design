@@ -81,7 +81,7 @@ for (const entry of reference.cases) {
         expect(await bindings()).toEqual(stableBindings);
         if (actual.view.popup) {
           expect(actual.raw.popups.filter(node => node.visible)).toHaveLength(1);
-          expect(actual.raw.popups.find(node => node.visible)!.css.position).toBe('fixed');
+          expect(actual.raw.popups.find(node => node.visible)!.css.position).toBe('absolute');
           expect(actual.raw.popups.find(node => node.visible)!.offsetParent).toBeNull();
           if (!popup) {
             popup = await page.evaluateHandle(() => {

@@ -64,7 +64,7 @@ function verify(
   const sourcePopup = source.raw.popups.filter(node => node.visible);
   expect(actualPopup, `${label}/one visible nested popup`).toHaveLength(1);
   expect(sourcePopup).toHaveLength(1);
-  expect(actualPopup[0].css.position, `${label}/Native fixed top-layer surface`).toBe('fixed');
+  expect(actualPopup[0].css.position, `${label}/Native top-layer surface`).toBe('absolute');
   expect(actualPopup[0].offsetParent).toBeNull();
   expect(actualPopup[0].parent?.kind, `${label}/Source effective container kind`).toBe(sourcePopup[0].parent?.kind);
   if (sample.family === 'pagination' || sample.family === 'calendar') {
