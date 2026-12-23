@@ -26,7 +26,7 @@ it('sorts every level before branch-sensitive filtering without altering origina
     onFilter: (_value, row) => row.items ? row.items[0]?.key === 0 : !row.hidden
   };
 
-  const result = getTableData(
+  const result = getTableData<Row>(
     [root], [byRank, filter], row => row.key, { columnKey: 'rank', order: 'ascend' },
     { keep: [true] }, 'client', 'items'
   );
@@ -56,7 +56,7 @@ it('presents the children accepted by both filters to each parent predicate', ()
       && (!row.items || (row.items.length === 1 && row.items[0].key === 0))
   };
 
-  const { rows } = getTableData(
+  const { rows } = getTableData<Row>(
     [root], [keep, rank], 'key', null, { keep: [true], rank: [2] }, 'client', 'items'
   );
 
@@ -69,7 +69,7 @@ it('presents the children accepted by both filters to each parent predicate', ()
 it('preserves server-provided branches and applies expanded keys only to the rendered rows', () => {
   const leaf = { key: 0, rank: 2 };
   const root = { key: 'branch', rank: 6, items: [leaf] };
-  const result = getTableData(
+  const result = getTableData<Row>(
     [root], [byRank], 'key', { columnKey: 'rank', order: 'ascend' }, {}, 'server', 'items'
   );
 
@@ -84,7 +84,7 @@ it('preserves server-provided branches and applies expanded keys only to the ren
 it('detects duplicate keys in branches that are not expanded', () => {
   const root = { key: 'branch', rank: 1, items: [{ key: 0, rank: 2 }] };
 
-  expect(() => getTableData(
+  expect(() => getTableData<Row>(
     [root, { key: 0, rank: 3 }], [byRank], undefined, null, {}, 'client', 'items'
   )).toThrow('Table row key "0" is not unique');
 });
