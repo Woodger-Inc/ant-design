@@ -1,8 +1,10 @@
 # InputNumber
 
-Set `allowClear` to show a clear button, or pass `{ clearIcon, tabIndex, label, disabled }`.
-Each missing field inherits `ConfigProvider.inputNumber.allowClear`.
-`disabled: true` removes the button. Clearing a number, including zero, requests
+The clear button is off by default. Set `allowClear` to show it, or pass
+`{ clearIcon, tabIndex, label, disabled }`. Each missing field inherits
+`ConfigProvider.inputNumber.allowClear`. Set `allowClear={false}` to override
+an enabled provider setting. `disabled: true` also removes the button.
+Using the button to clear a number, including zero, requests
 `null` through `onChange` and `onValueChange`, then calls `onClear`. A function
 binding can reject the request and retain the number.
 
@@ -166,11 +168,24 @@ zero as text. An icon set to `0`, `false`, or an empty string uses the
 standard icon. An empty array keeps the action without a visible icon.
 [Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-input-number-content-reference.json)
 
-In input mode, the control reserves room for the stepper before focus
-when both affixes are present or when `allowClear` accompanies a prefix
-or suffix. Without an explicit width, the field can grow to fit the
-controls and at least two digits. In a narrow field, longer affixes such
-as `USD` or `kg` may be clipped. Give the field more width to show them in full.
+In input mode with step controls, the field reserves room for the stepper
+before focus when both affixes are present or when `allowClear` accompanies
+a prefix or suffix. With automatic sizing, the editor has a minimum width of
+24 CSS pixels and the field can grow to fit the controls and at least two
+digits. An explicit width can leave too little room to show both affixes in full.
+
+For a compact price field, omit `allowClear` to leave more room for the value
+and units. Users can still delete the number with the keyboard. Both affixes
+remain compatible with an explicit `allowClear`.
+
+```svelte
+<InputNumber
+  aria-label="Price per kilogram in US dollars"
+  prefix="USD"
+  suffix="/kg"
+  defaultValue={13}
+/>
+```
 
 `upHandler` and `downHandler` replace the corresponding step icons in both modes.
 An explicitly supplied falsy value, including `undefined`, leaves an empty

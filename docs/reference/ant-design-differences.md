@@ -114,6 +114,12 @@ cannot resolve the field's `aria-controls` ID across that boundary.
 [Tour](components/tour.md) step that masks the entire page contains focus and
 returns it to the opener.
 
+With `$`, `kg` and step controls, the [React reference field](../../tests/browser/fixtures/ant-design-input-number-prefix-reference.json)
+stays 90 px wide. An automatically sized [InputNumber](components/input-number.md) in Svelte
+reserves space for the stepper before focus and keeps the editor at least
+24 px wide. The [browser tests](../../tests/browser/input-number/input-number-prefix.spec.ts)
+check how much the field needs to grow for the rendered labels.
+
 Default styles use darker fills with white text and separate shades for blue
 labels on light and dark surfaces. Calendar and time buttons include their visible
 text in the accessible name. [Transfer](components/transfer.md) stacks its lists
