@@ -19,6 +19,9 @@ callbacks, and data types are defined in the source. [Declarations](../../../src
 </Masonry>
 ```
 
+Masonry forwards native attributes and events to the root `div`. Captured
+`load` and `error` events schedule remeasurement before calling `onload` or `onerror`.
+
 Masonry accepts and ignores root `children`, as with React
 `PropsWithChildren`, and uses `items` for cells. Items appear after mount.
 SSR renders an empty zero-height `div` without calling the renderer or

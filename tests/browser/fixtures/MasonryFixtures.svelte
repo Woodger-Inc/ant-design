@@ -149,6 +149,11 @@
       <div class="holder" style={`width:${width}px`}>
         {#if mounted}
           <Masonry
+            id="gallery"
+            data-source="tiles"
+            aria-label="Gallery"
+            onload={event => events.push(event.type)}
+            onerror={event => events.push(event.type)}
             items={selected}
             itemRender={row}
             columns={responsive ? { xs: 1, sm: 2, md: 3, lg: 4, xxl: 5, xxxl: 6 } : Number(columns)}
