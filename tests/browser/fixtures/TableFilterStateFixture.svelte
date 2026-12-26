@@ -47,6 +47,17 @@
   /** Returns columns with the same keys when changing initial and controlled properties. */
   function getColumns(profile: string, step: number): readonly TableColumn<Row>[] {
     switch (profile) {
+      case 'loading-options': {
+        const statuses = [0, false, '0'];
+        const choices = [{ text: 'Zero', value: 0 }, { text: 'String', value: '0' }];
+        return [{
+          ...score,
+          filters: choices.slice(0, step),
+          filterMultiple: true,
+          defaultFilteredValue: [0, false],
+          onFilter: (value, row) => value === statuses[row.key]
+        }, name];
+      }
       case 'initial':
         return [{ ...score, defaultFilteredValue: step === 0 ? even : odd }, region, name];
       case 'controlled':

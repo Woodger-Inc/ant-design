@@ -1624,7 +1624,10 @@ External changes to `filters`, `dataSource`, or `columns`
 leave callbacks and the owner's page untouched. Duplicate
 values are removed. In client mode, the built-in filter
 ignores unknown choices, removed columns, and columns
-without an option list or predicate. Single selection uses
+without an option list or predicate. A column's `defaultFilteredValue`
+remains active while its `filters` array is empty or partially loaded.
+The initial criteria retain their types when the user adds an option.
+Single selection uses
 the first valid value. Owner state is retained, so a
 returning column can reapply its filter. Selected keys
 persist when filters hide rows. Select all affects only

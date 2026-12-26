@@ -47,7 +47,7 @@
     getControlledTableFilters,
     getInitialTableFilters,
     getNextTableSorter,
-    getTableData,
+    processTableData,
     getTableFilterOptions,
     getTableFilters
   } from './table.engine';
@@ -255,7 +255,8 @@
   });
   let childrenColumnName = $derived(expandable?.childrenColumnName || 'children');
   const tableSource = $derived({
-    dataSource, columns: resolvedColumns, rowKey, mode, childrenColumnName
+    dataSource, columns: resolvedColumns, rowKey, mode, childrenColumnName,
+    initialCriteria: usesTableFilterState || controlledFilters ? undefined : initialFilters
   });
   let tableData = $derived(readTableData(activeSorts, appliedFilters));
   const columnTitleInfo: TableColumnTitleProps<Row> = $derived({
@@ -982,10 +983,7 @@
   function readTableData(
     sorts: readonly TableSortState[], selected: TableFilters, source = tableSource
   ) {
-    return getTableData(
-      source.dataSource, source.columns, source.rowKey, sorts, selected, source.mode,
-      source.childrenColumnName
-    );
+    return processTableData(source, sorts, selected);
   }
 
   function formatTableChange(
@@ -1144,7 +1142,7 @@
   /** Separates the requested criteria from the values sent to bind:filters. */
   function getFilterRequest(columnKey: string, values: TableFilterValue[]) {
     const request = { ...appliedFilters, [columnKey]: [...values] };
-    const selected = getTableFilters(resolvedColumns, request, mode);
+    const selected = getTableFilters(resolvedColumns, request, mode, tableSource.initialCriteria);
     if (areTableFiltersEqual(selected, tableData.filters)) {
       return undefined;
     }

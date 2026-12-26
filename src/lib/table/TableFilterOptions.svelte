@@ -100,7 +100,9 @@
   function selectKeys(keys: readonly TreeKey[]) {
     const selected = new Set(keys);
     const values = orderedNodes.flatMap(node => selected.has(node.key) ? [node.option.value] : []);
-    draft = [...new Set(values)];
+    const available = new Set(allValues);
+    const pending = multiple ? draft.filter(value => !available.has(value)) : [];
+    draft = [...new Set([...pending, ...values])];
   }
 
   function selectMenu(info: MenuSelectInfo) {
