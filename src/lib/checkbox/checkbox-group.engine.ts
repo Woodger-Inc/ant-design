@@ -28,7 +28,7 @@ export function getCheckboxGroupOptions<Value extends CheckboxGroupValue>(
 export function toggleCheckboxGroupChildren<Value extends CheckboxGroupValue>(
   current: readonly Value[],
   value: Value,
-  registered: readonly Value[]
+  registered: Iterable<Value>
 ): { value: Value[]; callbackValue: Value[]; } {
   const next = [...current];
   const index = next.indexOf(value);
@@ -40,7 +40,8 @@ export function toggleCheckboxGroupChildren<Value extends CheckboxGroupValue>(
     next.splice(index, 1);
   }
 
-  return { value: next, callbackValue: next.filter(item => registered.includes(item)) };
+  const mounted = new Set(registered);
+  return { value: next, callbackValue: next.filter(item => mounted.has(item)) };
 }
 
 // Keeps selected entries in option order.

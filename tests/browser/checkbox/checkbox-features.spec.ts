@@ -35,6 +35,17 @@ test(
   }
 );
 
+test('CheckboxGroup retains a value while another child still registers it', async ({ page }) => {
+  await page.getByRole('button', { name: 'Duplicate zero value' }).click();
+  await page.getByLabel('Hide source zero child').check();
+  await expect(page.getByRole('checkbox', { name: 'Variable child' })).toBeChecked();
+
+  await page.getByRole('checkbox', { name: 'Child false' }).check();
+
+  await expect(page.getByLabel('Source checkbox events', { exact: true }))
+    .toHaveText('child:boolean:false:true|group:[0,false]|value:[0,false]');
+});
+
 test(
   'CheckboxGroup retains removed children in raw state while filtering its change callbacks',
   async ({ page }) => {

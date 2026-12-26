@@ -62,7 +62,7 @@
   const initialDefault = untrack(() => [...(defaultValue ?? [])]);
   const resets = new Set<ReturnType<typeof setTimeout>>();
   const members = new Map<HTMLInputElement, Value>();
-  let registeredValues: Value[] = [];
+  const defaultSelection = new Set(initialDefault);
   let container = $derived(nativeElement);
   let alive = true;
   const selection = createBoundValue<Value[]>({
@@ -97,10 +97,10 @@
     get classes() { return classes; },
     get styles() { return slots; },
     get value() {
-      return checkedValues;
+      return selected;
     },
     get defaultValue() {
-      return initialDefault;
+      return defaultSelection;
     },
     get name() {
       return name ?? field?.name;
@@ -116,11 +116,9 @@
     },
     register(input, optionValue) {
       members.set(input, optionValue);
-      registeredValues = [...registeredValues, optionValue];
 
       return () => {
         members.delete(input);
-        registeredValues = registeredValues.filter(item => item !== optionValue);
       };
     },
     prepareToggle
@@ -129,7 +127,6 @@
   onDestroy(() => {
     alive = false;
     members.clear();
-    registeredValues = [];
     for (const reset of resets)
       clearTimeout(reset);
   });
@@ -167,7 +164,7 @@
       const next = toggleCheckboxGroupChildren(
         checkedValues,
         optionValue,
-        registeredValues
+        members.values()
       );
       nextValue = next.value;
       values = next.callbackValue;

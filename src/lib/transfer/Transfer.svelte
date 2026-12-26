@@ -74,6 +74,7 @@
   let keyedRecords = $derived(transferRecords(props.dataSource ?? [], props.rowKey));
   let data = $derived(transferData(keyedRecords, props.targetKeys ?? []));
   let selected = $derived(props.selectedKeys ?? localSelected);
+  let selectedKeys = $derived(new Set(selected));
   let sourceSelected = $derived(transferSelection(selected, data.left));
   let targetSelected = $derived(transferSelection(selected, data.right));
   let selectionState = $derived({
@@ -111,9 +112,9 @@
   let icon = $derived(props.selectionsIcon ?? config.transfer?.selectionsIcon);
   let actions = $derived(props.actions ?? []);
   let rightActive = $derived(data.left.some(item =>
-    sourceSelected.includes(transferKey(item)) && !transferDisabled(item)));
+    selectedKeys.has(transferKey(item)) && !transferDisabled(item)));
   let leftActive = $derived(data.right.some(item =>
-    targetSelected.includes(transferKey(item)) && !transferDisabled(item)));
+    selectedKeys.has(transferKey(item)) && !transferDisabled(item)));
   let source = $derived(listProps('left'));
   let target = $derived(listProps('right'));
   let attributes = $derived(Object.fromEntries(Object.entries(props).filter(([key]) =>
