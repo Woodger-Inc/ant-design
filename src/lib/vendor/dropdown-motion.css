@@ -1,7 +1,7 @@
-/* Ant Design 6.7.4 — MIT; vendor/LICENSE.ant-design.
+/* Ant Design 6.7.5 — MIT; vendor/LICENSE.ant-design.
  * Dropdown: фазы slide по четырём сторонам и замена keyframes после flip.
  * Prebuilt rules for the canonical Dropdown in zero-runtime mode.
- * SHA-256: faabef25e55c24ebce25a0c220cf4f79e0f8a60f562f51c3b7d0e6fa97b2d7fb
+ * SHA-256: 028821f06d66d0c05714d37f6eacf178c37e8223c7945fce15d624523ca2e4ec
  */
 :where([data-ant-dropdown-static-motion][data-ant-dropdown-prefix="ant-dropdown"][data-ant-dropdown-root-prefix="ant"]).ant-slide-up-enter,:where([data-ant-dropdown-static-motion][data-ant-dropdown-prefix="ant-dropdown"][data-ant-dropdown-root-prefix="ant"]).ant-slide-up-appear{animation-duration:var(--ant-motion-duration-mid,0.2s);animation-fill-mode:both;animation-play-state:paused;}
 :where([data-ant-dropdown-static-motion][data-ant-dropdown-prefix="ant-dropdown"][data-ant-dropdown-root-prefix="ant"]).ant-slide-up-leave{animation-duration:var(--ant-motion-duration-mid,0.2s);animation-fill-mode:both;animation-play-state:paused;}

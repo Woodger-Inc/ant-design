@@ -1,3 +1,4 @@
+import react675 from '../../reference/ant-design-browser-6.7.5.json' with { type: 'json' };
 import { test, expect } from '../test';
 import { physicalSelectOption } from '../select-physical';
 import reference from '../fixtures/ant-design-config-variants-reference.json' with { type: 'json' };
@@ -11,8 +12,20 @@ for (const sample of reference.cases) {
         .selectOption(sample.name);
       await page.mouse.move(1300, 1750);
 
+      // Only the border colors changed in the 6.7.5 borderless input family.
+      const expected = structuredClone(sample.expected);
+      for (const kind of [
+        'input', 'text-area', 'password', 'search', 'otp', 'input-number', 'mentions',
+        'date-picker', 'time-picker', 'range-picker', 'time-range-picker'
+      ] as const) {
+        const { variants, styles } = expected[kind];
+        if (variants.some(variant => variant === 'borderless')) {
+          styles['border-top-color'] = react675.borderless.color;
+          styles['border-bottom-color'] = react675.borderless.color;
+        }
+      }
       await expect.poll(() => page.evaluate(snapshotConfigVariants, reference.kinds))
-        .toEqual(sample.expected);
+        .toEqual(expected);
       await expect(page.getByRole('form', { name: 'Variant controls form', exact: true }))
         .toHaveCount(1);
       await expect(page.locator('#variant-context-only')).toHaveCount(0);

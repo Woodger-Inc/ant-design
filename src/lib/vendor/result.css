@@ -1,8 +1,8 @@
-/* Ant Design 6.7.4 — MIT; см. LICENSE.ant-design.
+/* Ant Design 6.7.5 — MIT; см. LICENSE.ant-design.
  * Все 20 правил Result из официального dist/antd.css.
  * Корень .ant-result ограничен :where(.ant-result-css-var).
- * Источник: https://registry.npmjs.org/antd/-/antd-6.7.4.tgz
- * SHA-256 архива: faabef25e55c24ebce25a0c220cf4f79e0f8a60f562f51c3b7d0e6fa97b2d7fb
+ * Источник: https://registry.npmjs.org/antd/-/antd-6.7.5.tgz
+ * SHA-256 архива: 028821f06d66d0c05714d37f6eacf178c37e8223c7945fce15d624523ca2e4ec
  */
 .ant-result:where(.ant-result-css-var){font-family:var(--ant-font-family);font-size:var(--ant-font-size);box-sizing:border-box;}
 .ant-result:where(.ant-result-css-var)::before,.ant-result:where(.ant-result-css-var)::after{box-sizing:border-box;}

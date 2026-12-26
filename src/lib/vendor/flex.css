@@ -1,8 +1,8 @@
-/* Ant Design 6.7.4 — MIT; см. LICENSE.ant-design.
+/* Ant Design 6.7.5 — MIT; см. LICENSE.ant-design.
  * Flex: направления, align/justify, wrap и preset gaps; без reset типографики.
  * Корни ограничены :where(.ant-flex-css-var).
- * https://registry.npmjs.org/antd/-/antd-6.7.4.tgz
- * SHA-256: faabef25e55c24ebce25a0c220cf4f79e0f8a60f562f51c3b7d0e6fa97b2d7fb
+ * https://registry.npmjs.org/antd/-/antd-6.7.5.tgz
+ * SHA-256: 028821f06d66d0c05714d37f6eacf178c37e8223c7945fce15d624523ca2e4ec
  */
 .ant-flex:where(.ant-flex-css-var){display:flex;margin:0;padding:0;}
 .ant-flex-vertical{flex-direction:column;}

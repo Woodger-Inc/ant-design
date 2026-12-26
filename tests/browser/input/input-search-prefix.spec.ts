@@ -1,3 +1,4 @@
+import react675 from '../../reference/ant-design-browser-6.7.5.json' with { type: 'json' };
 import type { Page } from '@playwright/test';
 import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-input-search-prefix-reference.json' with {
@@ -13,7 +14,14 @@ for (const entry of reference.cases) {
     await page.getByRole('combobox', { name: 'Search prefix sample', exact: true })
       .selectOption(entry.sample.id);
 
-    await expect.poll(() => page.evaluate(snapshotInputSearchPrefix)).toEqual(entry.expectedNative);
+    const expected = structuredClone(entry.expectedNative);
+    if (entry.sample.id === 'borderless') {
+      for (const scope of Object.values(expected)) {
+        scope.field['border-top-color'] = react675.borderless.color;
+      }
+    }
+
+    await expect.poll(() => page.evaluate(snapshotInputSearchPrefix)).toEqual(expected);
   });
 }
 

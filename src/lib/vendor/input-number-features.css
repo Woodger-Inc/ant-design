@@ -1,9 +1,9 @@
-/* Ant Design 6.7.4 — MIT; см. LICENSE.ant-design.
+/* Ant Design 6.7.5 — MIT; см. LICENSE.ant-design.
  * InputNumber: variants, spinner и prefix/suffix.
  * Существующие outlined/compact rules остаются в исходных vendor-файлах.
- * https://registry.npmjs.org/antd/-/antd-6.7.4.tgz
+ * https://registry.npmjs.org/antd/-/antd-6.7.5.tgz
  * Deprecated addon selectors исключены.
- * SHA-256: faabef25e55c24ebce25a0c220cf4f79e0f8a60f562f51c3b7d0e6fa97b2d7fb
+ * SHA-256: 028821f06d66d0c05714d37f6eacf178c37e8223c7945fce15d624523ca2e4ec
  */
 .ant-input-number-outlined.ant-input-number-status-error:not(.ant-input-number-disabled) .ant-input-number-prefix,.ant-input-number-outlined.ant-input-number-status-error:not(.ant-input-number-disabled) .ant-input-number-suffix{color:var(--ant-color-error-affix);}
 .ant-input-number-outlined.ant-input-number-status-warning:not(.ant-input-number-disabled) .ant-input-number-prefix,.ant-input-number-outlined.ant-input-number-status-warning:not(.ant-input-number-disabled) .ant-input-number-suffix{color:var(--ant-color-warning-affix);}
@@ -45,7 +45,7 @@ input.ant-input-number-filled.ant-input-number-status-warning:not(.ant-input-num
 .ant-input-number-underlined.ant-input-number-status-warning.ant-input-number-disabled{border-color:transparent transparent var(--ant-color-warning) transparent;}
 .ant-input-number-underlined .ant-input-number-actions{background:var(--ant-input-number-handle-bg);}
 .ant-input-number-underlined .ant-input-number-actions .ant-input-number-action-down{border-block-start:var(--ant-line-width) var(--ant-line-type) var(--ant-input-number-handle-border-color);}
-.ant-input-number-borderless{background:transparent;border:none;padding-block:calc(var(--ant-input-number-padding-block) + var(--ant-line-width));}
+.ant-input-number-borderless{background:transparent;border:var(--ant-line-width) none transparent;padding-block:calc(var(--ant-input-number-padding-block) + var(--ant-line-width));}
 .ant-input-number-borderless.ant-input-number-sm,.ant-input-number-borderless.ant-input-number-affix-wrapper-sm{padding-block:calc(var(--ant-input-number-padding-block-sm) + var(--ant-line-width));}
 .ant-input-number-borderless.ant-input-number-lg,.ant-input-number-borderless.ant-input-number-affix-wrapper-lg{padding-block:calc(var(--ant-input-number-padding-block-lg) + var(--ant-line-width));}
 .ant-input-number-borderless:focus,.ant-input-number-borderless:focus-within{outline:none;}

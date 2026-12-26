@@ -1,3 +1,4 @@
+import react675 from '../../reference/ant-design-browser-6.7.5.json' with { type: 'json' };
 import current from '../../reference/ant-design-browser-6.7.4.json' with { type: 'json' };
 import type { Page } from '@playwright/test';
 import { test, expect } from '../test';
@@ -15,6 +16,11 @@ for (const entry of reference.cases) {
       .selectOption(entry.sample.id);
 
     const expected = structuredClone(entry.result);
+    if (entry.sample.id === 'borderless') {
+      for (const { root } of Object.values(expected)) {
+        root['border-top-color'] = react675.borderless.color;
+      }
+    }
     if (entry.sample.id === 'spinner-affix') {
       for (const { root } of Object.values(expected)) {
         root.width = current.inputNumber.affixedSpinnerWidth;

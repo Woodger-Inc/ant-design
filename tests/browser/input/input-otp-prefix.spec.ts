@@ -1,3 +1,4 @@
+import react675 from '../../reference/ant-design-browser-6.7.5.json' with { type: 'json' };
 import type { Page } from '@playwright/test';
 import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-input-otp-prefix-reference.json' with { type: 'json' };
@@ -29,6 +30,9 @@ function withStableWidths(snapshot: PrefixSnapshot, sample?: PrefixCase['sample'
     let rowWidth = Number.parseFloat(root.width);
     for (const { style, wrapper, mask } of inputs) {
       rowWidth += width - Number.parseFloat(wrapper.width);
+      if (sample?.id === 'borderless') {
+        style['border-top-color'] = react675.borderless.color;
+      }
       style.width = `${width}px`;
       wrapper.width = style.width;
       if (mask) mask.right = `${width / 2}px`;

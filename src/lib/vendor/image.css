@@ -1,6 +1,6 @@
-/* Ant Design 6.7.4 — MIT (vendor/LICENSE.ant-design).
+/* Ant Design 6.7.5 — MIT (vendor/LICENSE.ant-design).
  * Image and Preview styles, including the loading progress animation.
- * SHA-256: faabef25e55c24ebce25a0c220cf4f79e0f8a60f562f51c3b7d0e6fa97b2d7fb
+ * SHA-256: 028821f06d66d0c05714d37f6eacf178c37e8223c7945fce15d624523ca2e4ec
  */
 .ant-image-css-var{font-family:var(--ant-font-family);font-size:var(--ant-font-size);box-sizing:border-box;}
 .ant-image-css-var::before,.ant-image-css-var::after{box-sizing:border-box;}

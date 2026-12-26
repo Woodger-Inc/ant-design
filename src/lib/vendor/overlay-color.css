@@ -1,8 +1,8 @@
-/* Ant Design 6.7.4 — MIT; см. LICENSE.ant-design.
+/* Ant Design 6.7.5 — MIT; см. LICENSE.ant-design.
  * Tooltip и Popover preset colors; Popconfirm использует Popover.
  * 65 исходных CSS rules; selectors и declarations сохранены без изменений.
- * https://registry.npmjs.org/antd/-/antd-6.7.4.tgz
- * SHA-256: faabef25e55c24ebce25a0c220cf4f79e0f8a60f562f51c3b7d0e6fa97b2d7fb
+ * https://registry.npmjs.org/antd/-/antd-6.7.5.tgz
+ * SHA-256: 028821f06d66d0c05714d37f6eacf178c37e8223c7945fce15d624523ca2e4ec
  */
 .ant-popover.ant-popover-blue{--ant-tooltip-arrow-background-color:var(--ant-blue-6);}
 .ant-popover.ant-popover-blue .ant-popover-container{background-color:var(--ant-blue-6);}

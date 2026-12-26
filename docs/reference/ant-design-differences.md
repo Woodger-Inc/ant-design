@@ -1,6 +1,6 @@
 # Intentional differences from Ant Design React
 
-This guide compares `@woodger/antd` 0.2.10 with [Ant Design React 6.7.4](ant-design-porting/upstream.md).
+This guide compares the current `@woodger/antd` API with [Ant Design React 6.7.5](ant-design-porting/upstream.md).
 It explains the choices that affect application code, rendering and interaction.
 The [component catalog](components/readme.md) covers individual props and edge cases.
 The [coverage report](ant-design-porting/status.md) tracks missing features and partial matches
@@ -9,7 +9,7 @@ separately. Unresolved observations stay open until the expected behavior is est
 ## Imports and dependencies
 
 Ant Design React attaches related components to their parent, as in
-[`Input.Password`](https://github.com/ant-design/ant-design/blob/f7d669e065e0d1a4cc0f36c9afbb37a98a699812/components/input/index.tsx).
+[`Input.Password`](https://github.com/ant-design/ant-design/blob/af60454534dc4d241b7e8d1264c94a77d1eacc93/components/input/index.tsx).
 Attaching them at runtime keeps the entire family reachable when an application
 imports just the parent. We export independently usable components by name from
 `@woodger/antd` so bundlers can omit unused variants.
@@ -26,7 +26,7 @@ and [custom date adapters](components/date-picker.md#custom-date-type).
 
 ### Table controls
 
-[React Table](https://github.com/ant-design/ant-design/blob/f7d669e065e0d1a4cc0f36c9afbb37a98a699812/components/table/InternalTable.tsx)
+[React Table](https://github.com/ant-design/ant-design/blob/af60454534dc4d241b7e8d1264c94a77d1eacc93/components/table/InternalTable.tsx)
 includes pagination, column filter panels and a row selection menu. Disabling a
 control through props hides it at runtime. A bundler still has to keep the code
 available for later prop changes. In this package the application supplies each
@@ -63,7 +63,7 @@ such as `getMentions` does not require a stylesheet. Applications that explicitl
 - **Refs.** A component handle and a DOM node can expose different operations.
   For Input, `bind:this` gives the handle, `bind:inputElement` the editor and
   `bind:nativeElement` the root. [Ref types](components/readme.md#derive-component-types)
-- **Forms.** [React Form](https://github.com/ant-design/ant-design/blob/f7d669e065e0d1a4cc0f36c9afbb37a98a699812/components/form/Form.tsx)
+- **Forms.** [React Form](https://github.com/ant-design/ant-design/blob/af60454534dc4d241b7e8d1264c94a77d1eacc93/components/form/Form.tsx)
   defaults to horizontal layout. This package keeps its vertical
   default. Set `layout="horizontal"` to match React. A named FormItem can connect
   an editor through a `control` snippet, which makes prop and event forwarding explicit.
@@ -137,7 +137,7 @@ labels at 3.35:1 and 4.01:1 on tinted backgrounds. White labels on solid
 The [browser tests](../../tests/browser/theme/status-theme.spec.ts) check
 the rendered colors with both the dark preset and the dark algorithm.
 
-React 6.7.4 lets the browser size `Input.OTP` cells from the font and the native
+React 6.7.5 lets the browser size `Input.OTP` cells from the font and the native
 `size="1"` attribute. With Noto Sans in Chromium a default cell measured 58 × 32 px.
 [InputOTP](components/input-otp.md) derives its preferred width from text size
 and horizontal spacing. The [browser tests](../../tests/browser/input/input-otp.spec.ts)

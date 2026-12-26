@@ -1,3 +1,4 @@
+import react675 from '../../reference/ant-design-browser-6.7.5.json' with { type: 'json' };
 import type { Page } from '@playwright/test';
 import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-mentions-prefix-reference.json' with { type: 'json' };
@@ -15,9 +16,16 @@ for (const entry of reference.cases) {
       await editor.fill('');
       await editor.pressSequentially('@');
     }
-    const measured = 'nativeEmpty' in entry ? entry.nativeEmpty : entry.result;
-    const expected = 'freshNested' in entry
-      ? { ...measured, nested: entry.freshNested } : measured;
+    const measured = entry.nativeEmpty ?? entry.result;
+    const expected = structuredClone({
+      ...measured,
+      nested: entry.freshNested ?? measured.nested
+    });
+    if (entry.sample.id === 'borderless') {
+      for (const scope of Object.values(expected)) {
+        scope.root['border-top-color'] = react675.borderless.color;
+      }
+    }
 
     await expect.poll(() => page.evaluate(snapshotMentionsPrefix)).toEqual(expected);
   });
