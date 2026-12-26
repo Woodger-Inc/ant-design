@@ -7,13 +7,19 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+## [0.2.11]
+
 ### Changed
 
-- Align with [Ant Design React 6.7.5](docs/reference/ant-design-porting/upgrade-6.7.5.md).
-  Refresh the theme hashes, component CSS and translations for Egyptian Arabic,
-  Azerbaijani, Finnish, Hindi and Turkish. Deploy the server and client together.
+- Align component CSS and theme hashes with
+  [Ant Design React 6.7.5](docs/reference/ant-design-porting/upgrade-6.7.5.md).
+  For SSR applications, deploy the server and client builds together.
+- Update Egyptian Arabic, Hindi and Turkish translations. Azerbaijani and
+  Finnish InputOTP labels now come from Ant Design with the same wording.
 - Masonry forwards native attributes and events to its root. Cascader accepts
   `clear` in `classNames` and `styles`.
+- Update development tools to Vite 8.4.6 and `@types/node` 26.6.12.
+  The Svelte and Day.js peer dependency ranges are unchanged.
 
 ### Fixed
 
