@@ -12,8 +12,12 @@ export function usesPositionalKey(sample: TableColumnKeySample) {
   return positionalProfiles.has(sample.profile.id);
 }
 
-/** Reads an active Source filter key and takes into account two documented conflicts. */
+/** Reads the active filter key, adjusting historical positional and collision cases. */
 export function expectedColumnKey(sample: TableColumnKeySample) {
+  // 6.7.5 preserves numeric field zero across column reordering. The capture predates it.
+  if (sample.profile.dataIndex === 0) {
+    return '0';
+  }
   if (sample.profile.hiddenBefore) {
     return '2-0';
   }

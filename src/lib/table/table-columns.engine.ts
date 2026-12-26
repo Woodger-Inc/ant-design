@@ -108,7 +108,7 @@ function collectExplicitKeys<Row extends object>(
   }
 }
 
-/** Uses the path or field for the state. For dataIndex 0 and '' Source takes a position. */
+/** Zero is a field name. Only a missing or empty field falls back to its position. */
 function getInferredColumnKey(
   dataIndex: PropertyKey | readonly (string | number)[] | undefined,
   position: string
@@ -116,7 +116,7 @@ function getInferredColumnKey(
   if (Array.isArray(dataIndex)) {
     return dataIndex.join('.');
   }
-  if (dataIndex && (typeof dataIndex === 'string' || typeof dataIndex === 'number')) {
+  if (typeof dataIndex === 'number' || (typeof dataIndex === 'string' && dataIndex !== '')) {
     return String(dataIndex);
   }
 

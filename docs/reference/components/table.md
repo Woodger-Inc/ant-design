@@ -763,8 +763,9 @@ The empty string is also an explicit key.
 
 Table fills shared properties from `column` before deriving
 a key. Without a supplied `key`, it uses `dataIndex`. The path
-`['metrics', 'rank']` gives `'metrics.rank'`. For a column
-without a field or with `dataIndex: 0` or `dataIndex: ''`,
+`['metrics', 'rank']` gives `'metrics.rank'`. The numeric field
+`dataIndex: 0` gives `'0'` even after reordering. For a column
+without a field or with `dataIndex: ''`,
 the key uses its position in the full tree. For example, the
 first leaf of a group in third position has key `'2-0'`.
 Cell value lookup still uses the supplied `dataIndex`.
