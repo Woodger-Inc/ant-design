@@ -366,8 +366,10 @@ actions and `all` for header actions.
 `dataSource` changes. Reloading a row uses its current object.
 Cached branches retain their relationships. A key is passed even
 with no record, and the records array contains known records.
-Ant Design measurements include `undefined` when the matching
-record was never loaded. When nested keys or callbacks are used,
+With `checkStrictly: false`, select-all and invert keep unloaded
+keys until the user clears selection. A key without a record never adds
+an `undefined` entry to the Svelte records array.
+When nested keys or callbacks are used,
 or preservation is explicitly disabled, missing keys are dropped
 on the next action if record preservation is off. Root selection
 keeps keys from other server pages.
