@@ -124,11 +124,12 @@ describe('Upload source list and accept semantics', () => {
     expect(a).not.toHaveProperty('status');
   });
   it(
-    'replaces with the last file for maxCount one and suppresses overflow callbacks otherwise',
+    'only notifies for retained files and explicit removals at each limit',
     () => {
       const files = ['a', 'b', 'c'].map(uid => ({ uid, name: uid }));
 
-      expect(limitUploadList(files[0], files, 1)).toEqual({ list: [files[2]], notify: true });
+      expect(limitUploadList(files[0], files, 1)).toEqual({ list: [files[2]], notify: false });
+      expect(limitUploadList(files[2], files, 1)).toEqual({ list: [files[2]], notify: true });
       expect(limitUploadList(files[2], files, 2)).toEqual(
         { list: files.slice(0, 2), notify: false }
       );

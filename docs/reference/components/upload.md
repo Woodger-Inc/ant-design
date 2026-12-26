@@ -110,7 +110,8 @@ transport settings current at each dispatch.
 For upstream compatibility, a `false` result gives
 a native File with UID in `onChange.file`, while its item in
 `fileList` has `originFileObj`. The callback type reflects the
-difference. `maxCount=1` keeps the last file. Higher counts keep
+difference. `maxCount=1` keeps the last file and only reports that
+file in the batch's initial `onChange`. Higher counts keep
 the first N. `maxCount` limits the list and callbacks and
 does not cancel requests by itself.
 
@@ -135,7 +136,8 @@ a controlled list, and a separate button that sends
 `fileList`. Application endpoints, queues, and submission
 remain with the consumer.
 
-`onRemove` can return `false` or `Promise<false>` to block removal.
+`onRemove` can return `false`, resolve to `false`, or reject its
+promise to block removal without aborting the request.
 Once accepted, the request is canceled and `onChange` receives
 `status='removed'`. Preview and download use `onPreview` and
 `onDownload`. The built-in links and download action open HTTP(S)

@@ -312,6 +312,23 @@ describe('Upload lifecycle', () => {
 
     expect(h.events).toHaveLength(length);
   });
+  it('retains the upload and active request when removal is rejected', async () => {
+    const decision = Promise.withResolvers<boolean>();
+    const h = setup([], { onRemove: () => decision.promise });
+    await h.controller.upload([file()]);
+
+    const removal = h.controller.remove(h.files[0]);
+    decision.reject(new Error('Cancelled'));
+    await removal;
+
+    expect(h.aborted).toBe(0);
+    expect(h.events).toHaveLength(1);
+    expect(h.files[0].status).toBe('uploading');
+
+    h.requests[0].onSuccess?.({});
+    expect(h.files[0].status).toBe('done');
+  });
+
   it(
     'keeps transport independent of maxCount and suppresses excluded file events',
     async () => {
