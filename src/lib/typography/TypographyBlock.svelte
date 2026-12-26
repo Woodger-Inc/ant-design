@@ -315,7 +315,7 @@
             : clip.symbol === undefined ? expanded ? strings.collapse : strings.expand : clip.symbol} /></button>
       {/if}{#if showEditIcon}
         <button type="button" onclick={handleEditClick} class={[`${prefixCls}-edit`, semantic.classNames.action]}
-          style={semantic.styles.action} aria-label={typeof editTitle === 'string' ? editTitle : ''}
+          style={semantic.styles.action} aria-label={typeof editTitle === 'string' ? editTitle : strings.edit}
           tabindex={edit.tabIndex} {@attach element => {
             if (measuring) return;
             editButton = element;

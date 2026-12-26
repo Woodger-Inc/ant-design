@@ -48,8 +48,9 @@ Without `ConfigProvider.alert`, closing is disabled by default. `true`
 adds a `type=button` button with the [provider's close label](../themes.md#interface-language).
 An object also supports `disabled`, `closeIcon` as a string or Snippet,
 `aria-label`, `aria-labelledby`, `aria-describedby`,
-`onClose(MouseEvent)`, and `afterClose()`. Custom `closeIcon` text is
-decorative. Supply the accessible name through `aria-label` or the locale.
+`onClose(MouseEvent)`, and `afterClose()`. Custom `closeIcon` text supplies
+the accessible name. Set `aria-label` for a decorative custom icon.
+The default icon uses the localized close label.
 An explicit boolean `closable` takes precedence over the context, and an
 object enables the button. The content comes from a truthy local
 `closable.closeIcon`, then the context `closable.closeIcon`. A local

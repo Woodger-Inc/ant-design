@@ -164,10 +164,12 @@ test(
     await page.mouse.click(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
 
     await expect(profile(page)).toHaveAttribute('aria-expanded', 'false');
+    await expect(profile(page)).toHaveAccessibleDescription('Раскрыть');
 
     await profile(page).locator('.ant-collapse-expand-icon').click();
 
     await expect(profile(page)).toHaveAttribute('aria-expanded', 'true');
+    await expect(profile(page)).toHaveAccessibleDescription('Свернуть');
 
     await profile(page).focus();
     await page.keyboard.press('Space');
