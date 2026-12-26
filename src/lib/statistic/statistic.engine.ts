@@ -20,7 +20,7 @@ export function formatStatisticValue(
     return { text };
   }
 
-  const integer = (cells[2] || '0').replace(/\B(?=(\d{3})+(?!\d))/g, groupSeparator);
+  const integer = (cells[2] || '0').replace(/\B(?=(\d{3})+(?!\d))/g, () => groupSeparator);
   let decimal = cells[4] || '';
   // Matches upstream Number.tsx. precision pads or truncates the string without rounding.
   if (typeof precision === 'number' && !Number.isNaN(precision))

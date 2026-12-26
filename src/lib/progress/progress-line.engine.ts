@@ -54,7 +54,10 @@ export function progressLineSteps(
     width = pair[0] ?? 14;
     height = Number(pair[1] ?? 8);
   }
-  const current = rounding(count * percent / 100);
+  // Divide last for whole percentages (50 steps at 29% is exactly 14.5).
+  // Fractional values retain the source order seen by custom rounding functions.
+  const scaled = Number.isInteger(percent) ? count * percent / 100 : count * (percent / 100);
+  const current = rounding(scaled);
   // Source multiplies and divides the width into count including coercion CSS strings in NaN.
   const unitWidth = Number(width) * count / count;
   const items: boolean[] = Array.from({ length: count });

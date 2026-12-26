@@ -13,9 +13,16 @@ const script = { type: 'module', url: '/spin-content.client.ts' };
 
 /** Checks the authored slots and the focus lifecycle of the native busy container. */
 function checkSpin(observed: Awaited<ReturnType<typeof observeSpinContent>>) {
-  for (const name of ['standalone', 'empty', 'zero'] as const) {
+  for (const name of ['standalone', 'empty'] as const) {
     expect(observed[name], name).toEqual(source[name]);
   }
+
+  // Since 6.7.5 a numeric zero belongs in the description slot.
+  expect(observed.zero).toEqual({
+    content: source.zero.content,
+    description: { text: '0', fragments: [] },
+    indicatorText: ''
+  });
 
   for (const name of ['idle', 'pending', 'revised', 'visible', 'stopped'] as const) {
     const frame = observed.frames[name];
