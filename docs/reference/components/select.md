@@ -504,6 +504,11 @@ remove theirs. Selecting an option removes the hint, and clearing
 restores it. With rich content, `aria-label` can name the editor and list.
 [React placeholder measurements](../../../tests/reference/ant-design-select-placeholder.json)
 
+In an empty `multiple` or `tags` field, the first character starts where the
+placeholder was. A prefix supplies its own spacing. Removing the last tag
+restores the empty field's inset.
+[Editor spacing tests](../../../tests/browser/select/choice-editor-spacing.spec.ts)
+
 ## List visibility
 
 `defaultOpen` sets only initial visibility. `open` controls it.

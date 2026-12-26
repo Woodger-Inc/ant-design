@@ -1818,7 +1818,6 @@
   .prefix {
     display:flex;
     flex:none;
-    margin-inline-end:var(--ant-padding-xs);
   }
   [data-ant-path-choice-selection-item-disabled] { color:var(--ant-select-multiple-item-color-disabled); }
   [data-ant-path-choice-source-theme] [data-ant-path-choice-selection-item-disabled] { color:inherit; }
@@ -1830,7 +1829,7 @@
     visibility:hidden;
     pointer-events:none;
   }
-  .placeholder {
+  :where(.placeholder) {
     position:absolute;
     inset-inline-start:0;
     pointer-events:none;
@@ -1932,6 +1931,8 @@
     style:--ant-native-path-choice-height={`var(--${privateNamespace}-select-height)`}
     style:--ant-native-path-choice-color={`var(--${privateNamespace}-select-color)`}
     style:--ant-native-path-choice-multi-item-height={`var(--${privateNamespace}-select-multi-item-height)`}
+    style:--ant-native-select-empty-input-gap={isMultiple
+      ? `var(--${privateNamespace}-select-multi-item-padding-horizontal)` : undefined}
     {...rootAttributes} bind:this={root} role="presentation" dir={resolvedDirection}
     class={[
       `${cascaderPrefix} ant-cascader-css-var`,
@@ -1976,6 +1977,8 @@
       {#if isSelectContent(prefix)}<span class={[`prefix ${selectPrefix}-prefix`, classes.prefix]}
         style={css.prefix}><RenderContent value={prefix} /></span>{/if}
       <div bind:this={contentElement} data-ant-path-choice-content
+        data-select-source-empty-input={isMultiple && !display.length
+          && !isSelectContent(prefix) || undefined}
         data-ant-path-choice-content-has-search-value={showsQuery || undefined} class={[
         `${selectPrefix}-content`, hasSelectedLabel && `${selectPrefix}-content-has-value`,
         showsQuery && `${selectPrefix}-content-has-search-value`, classes.content

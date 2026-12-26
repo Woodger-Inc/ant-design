@@ -7,6 +7,13 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+### Fixed
+
+- Select in `multiple` and `tags` modes, TreeSelect with multiple selection
+  or checkboxes, and Cascader with multiple selection now align search text
+  with the placeholder even when the full stylesheet is omitted. Cascader
+  also respects the theme spacing after a prefix.
+
 ## [0.2.10]
 
 ### Changed

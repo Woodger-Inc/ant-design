@@ -1951,7 +1951,7 @@
     cursor:inherit;
   }
   [data-ant-tree-choice-input]::placeholder { color:transparent; }
-  .placeholder {
+  :where(.placeholder) {
     position:absolute;
     inset-inline-start:0;
     max-width:100%;
@@ -2155,6 +2155,8 @@
   data-ant-tree-choice-component-responsive={componentResponsive || undefined}
   style:--ant-native-tree-choice-height={`var(--${privateNamespace}-select-height)`}
   style:--ant-native-tree-choice-multi-item-height={`var(--${privateNamespace}-select-multi-item-height)`}
+  style:--ant-native-select-empty-input-gap={isMultiple
+    ? `var(--${privateNamespace}-select-multi-item-padding-horizontal)` : undefined}
   bind:this={defaultRoot} role="presentation" onmousedown={handleSelectorMouseDown}
   onclick={event => {
     if (!isPopupEvent(event)) onClick?.(event);
@@ -2190,9 +2192,16 @@
     ]}>
   {#if name??field?.name}{#each display as item(item.value)}<input type="hidden" name={name ?? field?.name} value={String(item.value)} disabled={blocked} />{/each}{/if}
   {#if isSelectContent(leading)}<div class={[`${prefix}-prefix`, classes.prefix]} style={css.prefix}><RenderContent value={leading} /></div>{/if}
-  <div data-ant-tree-choice-content class={[`${prefix}-content`,
-    inputSlot && !isMultiple && hasSelectDisplayContent(display[0]?.label) && `${prefix}-content-has-value`,
-    inputSlot && !isMultiple && canSearch && search && `${prefix}-content-has-search-value`, classes.content]}
+  <div data-ant-tree-choice-content
+    data-select-source-empty-input={isMultiple && !componentResponsive && !display.length
+      && !isSelectContent(leading) || undefined}
+    class={[
+      `${prefix}-content`,
+      inputSlot && !isMultiple && hasSelectDisplayContent(display[0]?.label)
+        && `${prefix}-content-has-value`,
+      inputSlot && !isMultiple && canSearch && search && `${prefix}-content-has-search-value`,
+      classes.content
+    ]}
     style={css.content} bind:this={tagContent}>
     {#if !display.length && (!isMultiple || !placeholderQuery)}
       {#if componentResponsive}<div data-tree-choice-overflow-prefix style:order={-1}

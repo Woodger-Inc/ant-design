@@ -1,5 +1,14 @@
 @import '../vendor/antd/select.css';
 
+/* Keep the spacer with the editor in narrow fields. Editors without the upstream
+   suffix wrapper need its margin only until the first tag or prefix appears. */
+[data-ant-select-prefix][data-ant-select-root-prefix] > [data-select-source-empty-input] {
+  flex-wrap: nowrap;
+}
+[data-select-source-empty-input]::before {
+  margin-inline-start: var(--ant-native-select-empty-input-gap);
+}
+
 /* Select retains the outer container, which owns compact geometry. */
 .ant-select-compact-item { border-radius: var(--ant-border-radius); }
 .ant-select-compact-item.ant-select-lg { border-radius: var(--ant-border-radius-lg); }
