@@ -38,14 +38,16 @@ describe('Steps component config public package', () => {
     expect(body).not.toContain('classNames=');
   });
 
-  it('does not invoke Steps semantic callbacks in Timeline composition while keeping class and plain style', () => {
+  it('isolates Timeline from plain and semantic Steps configuration', () => {
     const sample = reference.cases.find(({ sample }) => sample.id === 'timeline-callbacks-ltr')!
       .sample as StepsConfigSample;
     const body = render(StepsConfigFixtures, { props: { sample } }).body;
 
     expect(body).toContain('ant-timeline');
-    expect(body).toContain('ctx-host');
-    expect(body).toContain('padding:6px');
+    expect(body).not.toContain('ctx-host');
+    expect(body).not.toContain('padding:6px');
+    expect(body).not.toContain('inner-sibling');
+    expect(body).not.toContain('padding:13px');
     expect(body).not.toContain('ctx-state');
   });
 });

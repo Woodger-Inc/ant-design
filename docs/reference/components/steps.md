@@ -85,6 +85,7 @@ remaining missing value uses `ruRU`. The owner supplies item text.
 `ConfigProvider.steps.variant`, and the global variant. The fallback is `filled`.
 Panel is always horizontal.
 Dot and inline use vertical title placement in a horizontal list.
+A `filled` dot with a custom icon keeps a transparent background.
 Navigation retains horizontal titles. `orientation` controls list
 direction, and `titlePlacement` controls title placement. Inline
 hides content in the row and shows it in a Tooltip on hover or focus.
@@ -147,9 +148,9 @@ Callbacks receive the existing native props with calculated layout,
 `type`, `titlePlacement`, and `percent`. The current defaults, status,
 size, and `current` rules apply. `undefined` inherits the steps record.
 Any explicit object, including `{}`, replaces it. When composed in
-Timeline, as with upstream `InternalContext`, only plain `class` and
-`style` apply. The semantic `classNames` and `styles` for Steps are
-unused and their callbacks stay uncalled.
+Timeline, the shared renderer ignores the entire `ConfigProvider.steps`
+style record, including plain `class` and `style`. Its semantic callbacks
+stay uncalled. Use `ConfigProvider.timeline` to style Timeline.
 
 Local `prefixCls` changes root, layout, item, and progress classes.
 The empty string inherits `ConfigProvider.prefixCls` (`ant-steps` by

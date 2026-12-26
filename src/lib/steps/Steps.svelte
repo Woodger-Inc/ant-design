@@ -114,9 +114,8 @@
       }
     }
   );
-  // Timeline's upstream InternalContext removes Steps semantics while retaining plain root style and class.
-  let componentConfig = $derived(composition?.timeline
-    ? { style: config.steps?.style } : config.steps);
+  // Timeline supplies its own root and slot layers to the shared renderer.
+  let componentConfig = $derived(composition?.timeline ? undefined : config.steps);
   let semantic = $derived(mergeComponentSemanticLayers<keyof StepsSemanticSlots, StepsProps>(
     componentConfig,
     info.props,
@@ -224,7 +223,7 @@
       display.collapsed && `${componentPrefix}-max-count`,
       actualPercent !== undefined && `${componentPrefix}-with-progress`,
       config.direction === 'rtl' && `${componentPrefix}-rtl`,
-      config.steps?.class,
+      componentConfig?.class,
       className,
       rootClassName,
       classes.root
