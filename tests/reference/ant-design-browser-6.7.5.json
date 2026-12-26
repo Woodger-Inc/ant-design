@@ -1,0 +1,15 @@
+{
+  "reference": {
+    "version": "6.7.5",
+    "revision": "af60454534dc4d241b7e8d1264c94a77d1eacc93",
+    "archiveSha256": "028821f06d66d0c05714d37f6eacf178c37e8223c7945fce15d624523ca2e4ec",
+    "source": "package/dist/antd.min.js, React and ReactDOM 18.3.1, Chromium 159.0.8154.112",
+    "operation": "Read computed borders on borderless controls and backgrounds on custom filled dots. Preserve the other fields from the original recordings."
+  },
+  "borderless": {
+    "color": "rgba(0, 0, 0, 0)"
+  },
+  "filledCustomDot": {
+    "backgroundColor": "rgba(0, 0, 0, 0)"
+  }
+}

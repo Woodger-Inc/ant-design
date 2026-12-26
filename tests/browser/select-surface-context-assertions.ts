@@ -1,4 +1,5 @@
 import { strict as assert } from 'node:assert';
+import react675 from '../reference/ant-design-browser-6.7.5.json' with { type: 'json' };
 import type { SelectSurfaceProducerCall } from './select-surface-producers.mjs';
 import type { SelectSurfaceContextDOM, SelectSurfaceContextNode } from './select-surface-context-metrics.mjs';
 import type { SelectSurfaceContextPoint } from './select-surface-context-reference';
@@ -64,7 +65,8 @@ export function verifySelectSurfaceContextDOM(
         for (const property of ['color', 'backgroundColor', 'fontSize', 'borderTopStyle', 'borderTopWidth', 'borderTopColor']) {
           assert.equal(
             node.css[property],
-            source.css[property],
+            property === 'borderTopColor' && source.classes.includes('ant-input-borderless')
+              ? react675.borderless.color : source.css[property],
             `${label}/${slot.slot}/${index} ${property}`
           );
         }
@@ -106,7 +108,8 @@ export function verifySelectSurfaceContextPoint(actual: { dom: SelectSurfaceCont
 // Verify renderer calls made before the context reaches the browser.
 export function verifySelectSurfaceContextSSRCalls(
   actual: readonly SelectSurfaceProducerCall[],
-  original: readonly SelectSurfaceProducerCall[]
+  original: readonly SelectSurfaceProducerCall[],
+  control: 'select' | 'autocomplete'
 ) {
   assert.deepEqual(
     actual.map(call => [call.kind, call.side]),
@@ -115,9 +118,14 @@ export function verifySelectSurfaceContextSSRCalls(
   );
   for (const [index, call] of actual.entries()) {
     const source = original[index];
+    const parent = control === 'autocomplete' && call.kind === 'classNames' && call.side === 'parent';
+    // The parent reads SpaceCompact size, FormItem status and the outer Form variant.
+    const result = parent
+      ? { root: 'surface-context-parent-small-error-enabled-underlined' }
+      : decodeSelectSurface(source.result);
     assert.deepEqual(
       decodeSelectSurface(call.result),
-      decodeSelectSurface(source.result),
+      result,
       `SSR/${index} actual public result`
     );
     if (call.kind === 'classNames') {
@@ -129,7 +137,12 @@ export function verifySelectSurfaceContextSSRCalls(
       };
       assert.deepEqual(
         normalized(call),
-        normalized(source),
+        parent ? {
+          size: { own: true, value: 'small' },
+          status: { own: true, value: 'error' },
+          disabled: { own: true, value: false },
+          variant: { own: true, value: 'underlined' }
+        } : normalized(source),
         `SSR/${index} actual resolved metadata and presence`
       );
     }

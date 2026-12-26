@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { gunzipSync } from 'node:zlib';
 import { isDeepStrictEqual } from 'node:util';
+import { currentAutoCompleteClasses } from './auto-complete-semantic-reference';
 import { readReferenceBytes } from './reference-bytes';
 import { selectSurfaceSamples, selectSurfaceActions } from './fixtures/select-surface-cases';
 import type { SelectSurfaceAction } from './fixtures/select-surface-cases';
@@ -154,4 +155,21 @@ for (const entry of selectSurfaceSSRReference.cases) {
     isDeepStrictEqual(entry.state.events, []) && isDeepStrictEqual(entry.state.rawEvents, []),
     `${entry.id} no SSR gestures`
   );
+}
+
+// Apply the two measured callback profiles after checking the original ledgers and HTML.
+const inherited = new Set(['select-surface-ac-functions', 'select-surface-ac-search-config']);
+for (const entry of selectSurfaceReference.cases) {
+  if (!inherited.has(entry.id)) continue;
+
+  entry.producerCalls = currentAutoCompleteClasses(entry.producerCalls, 'provider');
+  for (const point of [entry.initial, ...entry.steps]) {
+    point.view = currentAutoCompleteClasses(point.view, 'provider');
+  }
+}
+for (const entry of selectSurfaceSSRReference.cases) {
+  if (!inherited.has(entry.id)) continue;
+
+  entry.view = currentAutoCompleteClasses(entry.view, 'provider');
+  entry.state.calls = currentAutoCompleteClasses(entry.state.calls, 'provider');
 }

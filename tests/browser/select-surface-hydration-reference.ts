@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
+import { currentAutoCompleteClasses } from './auto-complete-semantic-reference';
 import { readReferenceBytes } from './reference-bytes';
 import { selectSurfaceHydrationActions, selectSurfaceHydrationSamples } from './fixtures/select-surface-hydration-cases';
 import type { SelectSurfaceStyleHistoryPoint, SelectSurfaceStyleHistorySourceCase,
@@ -113,6 +114,12 @@ for (const entry of selectSurfaceHydrationReference.cases) {
       isDeepStrictEqual(server.state.events, []) && isDeepStrictEqual(server.state.rawEvents, []),
       `${entry.id} no server gestures`
     );
+  }
+  if (entry.control === 'autocomplete' && entry.producers) {
+    entry.producerCalls = currentAutoCompleteClasses(entry.producerCalls, 'default');
+    for (const server of Object.values(entry.server)) {
+      server.state.calls = currentAutoCompleteClasses(server.state.calls, 'default');
+    }
   }
   for (const point of [entry.initial, ...entry.steps]) {
     guard(
