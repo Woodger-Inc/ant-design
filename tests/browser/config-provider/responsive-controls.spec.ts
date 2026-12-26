@@ -2,6 +2,19 @@ import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-responsive-controls-reference.json' with { type: 'json' };
 import { snapshotResponsiveControls } from '../responsive-controls-metrics';
 
+// The original capture predates 6.7.5, when XS began using itemSizeSM and the small gap.
+function responsiveMetrics(metrics: typeof reference.live.initial, aliases = false) {
+  if (!metrics.pagination.mini) {
+    return metrics;
+  }
+
+  const size = aliases ? '18px' : '24px';
+  return {
+    ...metrics,
+    pagination: { mini: true, height: size, minWidth: size, marginEnd: '4px' }
+  };
+}
+
 for (const [index, entry] of reference.cases.entries()) {
   test(`Responsive controls match Source ${entry.sample.id}/${entry.scope}`, async ({ page }) => {
     await page.goto('/?fixture=responsive-controls');
@@ -11,7 +24,8 @@ for (const [index, entry] of reference.cases.entries()) {
     for (const frame of entry.result) {
       await page.setViewportSize({ width: frame.width, height: 1200 });
 
-      await expect.poll(() => page.evaluate(snapshotResponsiveControls)).toEqual(frame.metrics);
+      await expect.poll(() => page.evaluate(snapshotResponsiveControls))
+        .toEqual(responsiveMetrics(frame.metrics, entry.sample.aliases));
     }
   });
 }
@@ -39,7 +53,7 @@ test('Responsive tokens update Masonry and Pagination without replacing focused 
       await page.setViewportSize({ width: frame.width, height: 1200 });
 
       // Source token update leaves old queries; fresh public mount gives the current layout.
-      await expect.poll(() => page.evaluate(snapshotResponsiveControls)).toEqual(frame.metrics);
+      await expect.poll(() => page.evaluate(snapshotResponsiveControls)).toEqual(responsiveMetrics(frame.metrics));
       expect(await input.evaluate((node, old) => node === old, oldInput)).toBe(true);
       expect(await root.evaluate((node, old) => node === old, oldRoot)).toBe(true);
       expect(await pager.evaluate((node, old) => node === old, oldPager)).toBe(true);
@@ -71,7 +85,7 @@ test('Responsive Pagination retains current page, quick-jump draft and selection
       .dispatchEvent('click');
 
     await expect.poll(() => page.evaluate(snapshotResponsiveControls))
-      .toEqual(reference.live.fresh[0].metrics);
+      .toEqual(responsiveMetrics(reference.live.fresh[0].metrics));
     await expect(input).toBeFocused();
     await expect(input).toHaveValue('7');
     expect(await input.evaluate((node, old) => node === old, oldInput)).toBe(true);

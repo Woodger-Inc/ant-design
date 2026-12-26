@@ -411,7 +411,7 @@ test('Pagination reactive resources reconnect after repeated unmount', async ({ 
   await control(page, 'Mount pager').check();
 
   await expect(pager(page)).toHaveClass(/ant-pagination-mini/);
-  await expect(pager(page)).not.toHaveClass(/ant-pagination-small/);
+  await expect(pager(page)).toHaveClass(/ant-pagination-small/);
   await control(page, 'Mount pager').uncheck();
   await page.setViewportSize({ width: 1280, height: 800 });
   await control(page, 'Mount pager').check();
@@ -424,11 +424,12 @@ test('Pagination responsive size defers to explicit context and local sizes', as
   await page.setViewportSize({ width: 390, height: 844 });
 
   await expect(pager(page)).toHaveClass(/ant-pagination-mini/);
-  await expect(pager(page).locator('.ant-pagination-item-6')).toHaveCSS('height', '32px');
+  await expect(pager(page).locator('.ant-pagination-item-6')).toHaveCSS('height', '24px');
   await expect(changer(page)).toBeVisible();
   await control(page, 'Context pagination size').selectOption('medium');
 
   await expect(pager(page)).toHaveClass(/ant-pagination-medium/);
+  await expect(pager(page).locator('.ant-pagination-item-6')).toHaveCSS('height', '32px');
   await control(page, 'Pagination size').selectOption('large');
 
   await expect(pager(page)).toHaveClass(/ant-pagination-large/);

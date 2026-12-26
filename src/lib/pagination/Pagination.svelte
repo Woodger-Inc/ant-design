@@ -143,9 +143,10 @@
   let displayedCurrent = $derived(pagination.current);
   let blocked = $derived(disabled ?? config.componentDisabled);
   let explicitSize = $derived(size ?? config.explicitComponentSize);
-  let resolvedSize = $derived(size ?? config.componentSize);
-  let mini = $derived(resolvedSize === 'small'
-    || responsive && !explicitSize && Boolean(breakpoint.screens.xs));
+  let resolvedSize = $derived(
+    explicitSize ?? (responsive && breakpoint.screens.xs ? 'small' : config.componentSize)
+  );
+  let mini = $derived(resolvedSize === 'small');
   let strings = $derived.by(() => {
     const context = config.locale.pagination;
     const base = { ...ruRU.pagination, ...context, ...locale };
