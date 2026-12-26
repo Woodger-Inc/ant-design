@@ -662,7 +662,7 @@
     ['--ant-native-select-height', `var(--${privateNamespace}-select-height)`],
     ['--ant-native-select-multi-item-height', `var(--${privateNamespace}-select-multi-item-height)`],
     ['--ant-native-select-color', `var(--${privateNamespace}-select-color)`],
-    ...(semantics.sourceControlColors || inputSlot && multiple ? [['--ant-native-select-empty-input-gap',
+    ...(multiple ? [['--ant-native-select-empty-input-gap',
       `var(--${privateNamespace}-select-multi-item-padding-horizontal)`]] as const : [])
   ]]);
   const inputStyle = createSelectStyle(() => semantics.styles.input, () =>
@@ -2728,7 +2728,7 @@
   [data-ant-select-input]::placeholder { color: var(--ant-color-text-placeholder); }
   [data-ant-select-control] [data-ant-select-input][data-ant-select-semantic-color] { color: var(--ant-native-select-color, var(--ant-color-text)); }
   [data-ant-select-content]:has(> [data-ant-select-placeholder]) [data-ant-select-input]::placeholder { color: transparent; }
-  [data-ant-select-placeholder] {
+  :where([data-ant-select-placeholder]) {
     position: absolute;
     inset-inline-start: 0;
   }
@@ -2795,12 +2795,6 @@
     min-height: var(--ant-native-select-height);
   }
   [data-ant-select-control][data-ant-select-multiple] [data-ant-select-content] { gap: 0; }
-  /* The upstream suffix wrapper adds its own spacing before the empty input. */
-  [data-ant-select-content][data-select-source-empty-input]::before {
-    flex: none;
-    width: var(--ant-native-select-empty-input-gap);
-  }
-  [data-ant-select-content][data-select-source-empty-input] > [data-ant-select-placeholder] { inset-inline-start: var(--ant-native-select-empty-input-gap); }
   [data-ant-select-control][data-ant-select-multiple] [data-ant-select-input] {
     flex: 1 1 60px;
     width: 60px;
@@ -3113,7 +3107,8 @@
                   {@attach selectStyle(() => semantics.styles.itemContent)}>{@render restLabel()}</span>{/if}</span></div>{/if}<div class={[`${prefix}-content-item`, `${prefix}-content-item-suffix`]}
           bind:this={componentInputSuffix} style:opacity={1}
           style:order={responsiveTags ? (componentOverflow?.omittedStart ?? 1) - 1 : undefined}><SelectComponent component={inputSlot} context={inputContext} /></div></div>{:else}<div data-ant-select-content
-      data-select-source-empty-input={multiple && !selectedValues.length && !isSelectContent(leading) && semantics.sourceControlColors || undefined}
+      data-select-source-empty-input={multiple && !selectedValues.length
+        && !isSelectContent(leading) || undefined}
       data-select-value-layer={selectedLayer || undefined}
       data-select-value-has-content={selectedHasValue || undefined}
       data-select-value-search={hasSingleQuery || undefined}

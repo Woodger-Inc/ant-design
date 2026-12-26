@@ -10,7 +10,7 @@
   import NoFormItemBinding from './NoFormItemBinding.svelte';
 
   let {
-    prefix, scope, messages, extraId, help, extra, item, itemClass, itemStyle,
+    prefix, scope, messages, extraId, help, hideHelp, extra, item, itemClass, itemStyle,
     margin = $bindable(0), withHelp = $bindable()
   }: {
     prefix: string;
@@ -22,6 +22,7 @@
     };
     extraId?: string;
     help?: Snippet;
+    hideHelp: boolean;
     extra?: Snippet;
     item?: HTMLDivElement;
     itemClass: ClassValue;
@@ -103,14 +104,14 @@
         {prefix}
         {scope}
         id={hasMessages ? messages.descriptionId : undefined}
-        role={hasMessages ? role : undefined}
-        ariaHidden={!hasMessages}
+        role={hasMessages && !hideHelp ? role : undefined}
+        ariaHidden={!hasMessages || hideHelp}
         visible={list.visible}
         onFinish={list.finishHolder}
         class={[`${prefix}-item-explain`, `${prefix}-item-explain-connected`, form?.classNames?.help]}
         style={form?.styles?.help}
       >
-        {#each list.entries as entry (entry.key)}
+        {#each hideHelp ? [] : list.entries as entry (entry.key)}
           <FormMessageMotion
             kind="message"
             {prefix}

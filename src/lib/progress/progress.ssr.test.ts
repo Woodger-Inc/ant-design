@@ -3,6 +3,12 @@ import { describe, expect, it, vi } from 'vitest';
 import Progress from './Progress.svelte';
 
 describe('Progress server rendering', () => {
+  it('rounds half steps without losing precision for whole percentages', () => {
+    const { body } = render(Progress, { props: { steps: 50, percent: 29 } });
+
+    expect(body.match(/ant-progress-steps-item-active/g)).toHaveLength(15);
+  });
+
   it('renders a determinate named line with complete ARIA values and no live region', () => {
     const { body } = render(Progress, { props: { percent: 42.5 } });
 

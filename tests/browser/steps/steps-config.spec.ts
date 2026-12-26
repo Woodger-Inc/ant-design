@@ -8,7 +8,23 @@ for (const entry of reference.cases) {
     await page.getByRole('combobox', { name: 'Steps config sample', exact: true })
       .selectOption(entry.sample.id);
 
-    await expect.poll(() => page.evaluate(snapshotStepsConfig)).toEqual(entry.metrics);
+    const expected = structuredClone(entry.metrics);
+    if (entry.sample.kind === 'timeline') {
+      // The sibling has no Timeline overrides. Since 6.7.5 even its plain Steps
+      // class and padding are isolated from the shared renderer.
+      const base = expected.sibling.slots;
+      base.root.classes = [];
+      base.root.paddingTop = '0px';
+      for (const scope of [expected.normal, expected.nested]) {
+        if (entry.sample.timeline) {
+          scope.slots.root.classes = ['timeline-host'];
+        }
+        else {
+          scope.slots = base;
+        }
+      }
+    }
+    await expect.poll(() => page.evaluate(snapshotStepsConfig)).toEqual(expected);
   });
 }
 

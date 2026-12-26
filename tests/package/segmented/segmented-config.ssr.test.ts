@@ -20,11 +20,11 @@ describe('Segmented ConfigProvider public package SSR', () => {
     });
   });
 
-  it('keeps existing native callback defaults and the raw local size in both callback scopes', () => {
+  it('exposes the inherited size in both callbacks and preserves other native defaults', () => {
     const { body } = render(SegmentedConfigMetadataCase);
 
     for (const name of ['native-name-true', 'native-disabled-false', 'native-block-false',
-      'native-vertical-false', 'native-size-undefined', 'native-shape-default']) {
+      'native-vertical-false', 'native-size-large', 'native-shape-default']) {
       expect(body).toContain(name);
     }
     expect(body).toContain('ant-segmented-lg');

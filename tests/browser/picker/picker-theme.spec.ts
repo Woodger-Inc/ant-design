@@ -1,3 +1,4 @@
+import react675 from '../../reference/ant-design-browser-6.7.5.json' with { type: 'json' };
 import { test, expect } from '../test';
 import { withCenteredTimeCells } from './time-cell-metrics';
 import reference from '../fixtures/ant-design-picker-theme-reference.json' with { type: 'json' };
@@ -19,7 +20,9 @@ for (const sample of reference.cases) {
     async ({ page }) => {
       await page.getByLabel('Picker theme preset', { exact: true }).selectOption(sample.name);
 
-      await expect.poll(() => page.evaluate(snapshotPickerThemeInputs)).toEqual(sample.metrics);
+      const expected = structuredClone(sample.metrics);
+      expected.normal.borderless.root['border-top-color'] = react675.borderless.color;
+      await expect.poll(() => page.evaluate(snapshotPickerThemeInputs)).toEqual(expected);
     });
 
   for (const [mode, expected] of Object.entries(sample.focused)) {

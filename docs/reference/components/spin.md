@@ -41,7 +41,7 @@ JavaScript animation. Wrapper height follows its content.
 
 `description` and `children` accept scalars, Snippets, and nested readonly
 arrays. Entries render in order. An empty description array keeps the
-description slot, and `description={0}` renders zero beside the indicator.
+description slot, and `description={0}` renders zero inside that slot.
 An explicitly supplied `children` value, including an empty array, selects the
 nested layout. [React content measurements](../../../tests/reference/ant-design-spin-content.json) ·
 [Browser and hydration tests](../../../tests/browser/spin/spin-content.spec.ts)

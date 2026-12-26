@@ -1,4 +1,5 @@
 import type { Snippet } from 'svelte';
+import type { HTMLAttributes } from 'svelte/elements';
 import type { GridGutter, GridResponsive } from '../grid/grid.types';
 import type { CSSStyle } from '../style/inline-style.types';
 import type { RenderEmptyContent } from '../types';
@@ -45,7 +46,9 @@ export interface MasonryConfig {
 }
 
 /** Measurable layout of elements of different heights in the shortest columns. */
-export interface MasonryProps<Data = unknown> {
+export interface MasonryProps<Data = unknown> extends Omit<
+  HTMLAttributes<HTMLDivElement>, 'children' | 'class' | 'style'
+> {
   /** Local CSS prefix; otherwise ConfigProvider. Namespace item width sets a general prefix. */
   prefixCls?: string;
   /** As in React PropsWithChildren, it is accepted but not used to display cells. */

@@ -1,6 +1,6 @@
-/* Ant Design 6.7.4 — MIT; vendor/LICENSE.ant-design.
+/* Ant Design 6.7.5 — MIT; vendor/LICENSE.ant-design.
  * DatePicker: single/range panels, time, variants и RTL из закреплённого dist.
- * SHA-256: faabef25e55c24ebce25a0c220cf4f79e0f8a60f562f51c3b7d0e6fa97b2d7fb
+ * SHA-256: 028821f06d66d0c05714d37f6eacf178c37e8223c7945fce15d624523ca2e4ec
  */
 .ant-picker-css-var{font-family:var(--ant-font-family);font-size:var(--ant-font-size);box-sizing:border-box;}
 .ant-picker-css-var::before,.ant-picker-css-var::after{box-sizing:border-box;}
@@ -218,7 +218,7 @@
 .ant-picker-filled.ant-picker-status-warning:not(.ant-picker-disabled):hover{background:var(--ant-color-warning-bg-hover);}
 .ant-picker-filled.ant-picker-status-warning:not(.ant-picker-disabled):focus,.ant-picker-filled.ant-picker-status-warning:not(.ant-picker-disabled):focus-within{outline:0;border-color:var(--ant-color-warning);background-color:var(--ant-date-picker-active-bg);}
 .ant-picker-filled.ant-picker-status-warning:not(.ant-picker-disabled) .ant-picker-prefix,.ant-picker-filled.ant-picker-status-warning:not(.ant-picker-disabled) .ant-picker-suffix{color:var(--ant-color-warning-affix);}
-.ant-picker-borderless{background:transparent;border:none;padding-block:calc(var(--ant-date-picker-padding-block) + var(--ant-line-width));}
+.ant-picker-borderless{background:transparent;border:var(--ant-line-width) none transparent;padding-block:calc(var(--ant-date-picker-padding-block) + var(--ant-line-width));}
 .ant-picker-borderless.ant-picker-sm,.ant-picker-borderless.ant-picker-affix-wrapper-sm{padding-block:calc(var(--ant-date-picker-padding-block-sm) + var(--ant-line-width));}
 .ant-picker-borderless.ant-picker-lg,.ant-picker-borderless.ant-picker-affix-wrapper-lg{padding-block:calc(var(--ant-date-picker-padding-block-lg) + var(--ant-line-width));}
 .ant-picker-borderless:focus,.ant-picker-borderless:focus-within{outline:none;}

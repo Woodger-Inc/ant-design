@@ -37,13 +37,30 @@ export function getTableData<Row extends object>(
   sorters: TableSorter[];
   filters: TableFilters;
 } {
+  return processTableData({ dataSource, columns, rowKey, mode, childrenColumnName }, sorting, filters);
+}
+
+/** The mounted table also knows which initial column criteria may precede their options. */
+export function processTableData<Row extends object>(
+  source: {
+    dataSource: readonly Row[];
+    columns: TableColumnsType<Row>;
+    rowKey?: TableRowKey<Row> | PropertyKey;
+    mode: TableMode;
+    childrenColumnName: string;
+    initialCriteria?: TableFilters;
+  },
+  sorting?: TableSorter | readonly TableSortState[] | null,
+  filters?: Readonly<Record<string, readonly TableFilterValue[]>>
+) {
+  const { dataSource, columns, rowKey, mode, childrenColumnName, initialCriteria } = source;
   if (!columns.length) {
     throw new Error('Table requires at least one column');
   }
 
   const dataColumns = getTableColumnOrder(columns);
   const { roots, allRows } = indexTableRows(dataSource, rowKey, childrenColumnName);
-  const activeFilters = getColumnFilters(dataColumns, filters, mode);
+  const activeFilters = getColumnFilters(dataColumns, filters, mode, initialCriteria);
   const requested = sorting ? ('columnKey' in sorting ? [sorting] : sorting) : [];
   const { sorters, compare } = createTableSortPlan(dataColumns, requested, mode);
   const state = { allRows, sorter: sorters[0] ?? null, sorters, filters: activeFilters };
@@ -72,9 +89,10 @@ export function getTableData<Row extends object>(
 export function getTableFilters<Row extends object>(
   columns: TableColumnsType<Row>,
   filters: Readonly<Record<string, readonly TableFilterValue[]>> = {},
-  mode: TableMode = 'client'
+  mode: TableMode = 'client',
+  initialCriteria?: TableFilters
 ): TableFilters {
-  return getColumnFilters(getTableColumnOrder(columns), filters, mode);
+  return getColumnFilters(getTableColumnOrder(columns), filters, mode, initialCriteria);
 }
 
 /** Returns the filter options available in the current data processing mode. */
@@ -126,7 +144,8 @@ export function getControlledTableFilters<Row extends object>(
 export function normalizeTableFilter(
   options: readonly TableFilterOption[] | undefined,
   values?: readonly TableFilterValue[] | null,
-  multiple?: boolean
+  multiple?: boolean,
+  initialValues?: readonly TableFilterValue[]
 ): TableFilterValue[] {
   if (!values?.length) {
     return [];
@@ -135,6 +154,8 @@ export function normalizeTableFilter(
   let selected = [...new Set(values)];
   if (options) {
     const available = new Set(Array.from(walkTableFilterOptions(options), option => option.value));
+    // Initial values stay valid during partial loading, even for 0 and false.
+    for (const value of initialValues ?? []) available.add(value);
     selected = selected.filter(value => available.has(value));
   }
 
@@ -145,20 +166,23 @@ export function normalizeTableFilter(
 function getColumnFilters<Row extends object>(
   columns: readonly TableColumn<Row>[],
   filters: Readonly<Record<string, readonly TableFilterValue[]>> = {},
-  mode: TableMode = 'client'
+  mode: TableMode = 'client',
+  initialCriteria?: TableFilters
 ): TableFilters {
   const entries: [string, TableFilterValue[]][] = [];
 
   for (const column of columns) {
     const custom = Boolean(column.filterDropdown);
     const options = custom ? undefined : getTableFilterOptions(column, mode);
-    if (!custom && !options?.length) {
+    if (!custom && !options) {
       continue;
     }
 
     const configured = Object.hasOwn(filters, column.key) ? filters[column.key] : undefined;
     const multiple = custom ? undefined : column.filterMultiple;
-    const values = normalizeTableFilter(options, configured, multiple);
+    const initial = initialCriteria && Object.hasOwn(initialCriteria, column.key)
+      ? initialCriteria[column.key] : undefined;
+    const values = normalizeTableFilter(options, configured, multiple, initial);
 
     if (values.length) {
       entries.push([column.key, values]);

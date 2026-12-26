@@ -8,6 +8,7 @@
   const treeData = [{ value: 'a', title: 'Alpha' }];
   let size = $state<ComponentSize>('medium');
   let variables = $state(false);
+  let clearPrices = $state(false);
 </script>
 
 <section id="clear-controls-fixture">
@@ -37,5 +38,11 @@
     <div id="narrow">
       <InputNumber prefix="USD" suffix="kg" defaultValue={42} allowClear style={{ width: '90px' }} />
     </div>
+    <label><input type="checkbox" bind:checked={clearPrices} /> Enable Clear for prices</label>
+    <ConfigProvider inputNumber={clearPrices ? { allowClear: true } : undefined}>
+      <InputNumber aria-label="Unit price" prefix="USD" suffix="/kg" defaultValue={13} />
+      <InputNumber aria-label="Compact price" prefix="USD" suffix="/kg" defaultValue={13}
+        allowClear={false} style={{ width: '120px' }} />
+    </ConfigProvider>
   </ConfigProvider>
 </section>

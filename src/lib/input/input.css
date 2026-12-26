@@ -12,6 +12,11 @@
   --ant-input-input-font-size-lg: var(--ant-font-size-lg);
 }
 
+/* Keep the initial color transparent when switching to a visible border. */
+.ant-input-borderless {
+  border: var(--ant-line-width) none transparent;
+}
+
 /* Enlarge the native controls while keeping the glyphs centered in the existing 24px field. */
 button[type="button"][data-ant-input-clear],
 button[type="button"][data-ant-input-password-icon] {

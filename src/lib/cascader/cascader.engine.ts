@@ -466,6 +466,7 @@ export function mergeCascaderSlots(
     item: join(values.map(value => value?.item)),
     itemContent: join(values.map(value => value?.itemContent)),
     itemRemove: join(values.map(value => value?.itemRemove)),
+    clear: join(values.map(value => value?.clear)),
     popup: {
       root: join(values.map(value => popup(value)?.root)),
       list: join(values.map(value => popup(value)?.list)),
@@ -482,7 +483,7 @@ export function mergeCascaderStyles(
   localRoot: CSSStyle | undefined
 ) {
   const parts = [
-    'prefix', 'suffix', 'input', 'placeholder', 'content', 'item', 'itemContent', 'itemRemove'
+    'prefix', 'suffix', 'input', 'placeholder', 'content', 'item', 'itemContent', 'itemRemove', 'clear'
   ] as const;
   const styles: Partial<Record<typeof parts[number], string>> = {};
   for (const part of parts) {

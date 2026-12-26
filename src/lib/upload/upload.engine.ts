@@ -171,8 +171,7 @@ export function limitUploadList<T = unknown>(
   const next = maxCount === 1 ? list.slice(-1) : maxCount ? list.slice(0, maxCount) : [...list];
   return {
     list: next,
-    notify: maxCount === 1
-      || !maxCount
+    notify: !maxCount
       || list.length <= maxCount
       || 'status' in file
       && file.status === 'removed'

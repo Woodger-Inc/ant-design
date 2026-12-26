@@ -301,7 +301,8 @@ export function createTableSelection<Row extends object>(input: SelectionInputs<
 
   /** Selects the available lines of the processed set and preserves already marked disabled. */
   function selectAllKeys() {
-    const selected = [];
+    const unloaded = options?.preserveSelectedRowKeys && linked ? linked.unloaded : [];
+    const selected = [...new Set(unloaded)];
     for (const { row } of flattenTableRows(input.data())) {
       if (!isDisabled(row) || checked.has(row.key)) selected.push(row.key);
     }

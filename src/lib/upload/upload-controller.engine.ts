@@ -224,7 +224,10 @@ export function createUploadController<T = unknown>(
 
   // Awaits permission to remove before the cancellation of the transport and the publication of the list.
   async function remove(file: UploadFile<T>) {
-    const result = await options.props().onRemove?.(file);
+    const decision = options.props().onRemove?.(file);
+    // Only a rejected removal request is a veto. Do not swallow abort or change errors.
+    const result = await Promise.resolve(decision).catch(() => false);
+
     if (disposed || result === false) {
       return;
     }

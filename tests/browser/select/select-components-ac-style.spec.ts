@@ -1,3 +1,4 @@
+import { currentAutoCompleteCall } from '../auto-complete-semantic-reference';
 import { test, expect } from '../test';
 import { prepareSelectSurface, drainSelectSurface } from '../select-surface-driver';
 import { selectIconsGeometry } from '../select-components-ac-style-cases.mjs';
@@ -47,6 +48,8 @@ for (const sample of selectComponentsSamples) test(`AutoComplete component style
   testInfo
 ) => {
   const source = readSelectComponentsACStyleCase(sample.id);
+  // Keep the original cleanup ledger intact when comparing current callback arguments.
+  const expected = { ...source, producerCalls: source.producerCalls.map(currentAutoCompleteCall) };
   const trace: unknown[] = [], failures: string[] = [];
   await page.goto('/?fixture=select-components-ac-style');
   await page.getByRole('combobox', { name: 'Select component AC style sample', exact: true }).selectOption(sample.id);
@@ -69,7 +72,7 @@ for (const sample of selectComponentsSamples) test(`AutoComplete component style
   const verify = async (point: typeof source.initial, label: string) => {
     const actual = await settleNativeSelectComponents(page);
     trace.push({ label, actual });
-    failures.push(...verifySelectComponentsPoint(actual, point, source, sample, label));
+    failures.push(...verifySelectComponentsPoint(actual, point, expected, sample, label));
   };
   const editor = async () => {
     const handle = await capture.evaluateHandle(owner => owner.readRefs().editor);

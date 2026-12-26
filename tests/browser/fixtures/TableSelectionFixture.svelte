@@ -30,19 +30,20 @@
     { key: 'rev', title: 'Revision', dataIndex: 'rev' }
   ];
   const data = $derived(createRows(version));
+  const linkedMenu = query.has('linked-menu');
   const decorations = query.has('attributes');
   const virtual = query.has('virtual');
   const rowSelection = $derived<TableRowSelection<Row>>({
     ...(profile.controlled ? { selectedRowKeys: owner } : { defaultSelectedRowKeys: profile.keys }),
     type: profile.radio ? 'radio' : 'checkbox',
-    checkStrictly: !profile.linked,
+    checkStrictly: !profile.linked && !linkedMenu,
     preserveSelectedRowKeys: profile.preserve,
     hideSelectAll: hidden,
     selections: profile.menu === 'custom' ? [
       Table.SELECTION_INVERT,
       { key: 'custom', text: 'Record enabled keys', onSelect: keys => record('command', keys) },
       Table.SELECTION_NONE
-    ] : profile.menu === true,
+    ] : profile.menu === true || linkedMenu,
     ...(decorations ? { columnWidth: 84, align: 'right', fixed: 'start' } : {}),
     getCheckboxProps: row => ({
       disabled: row.locked,

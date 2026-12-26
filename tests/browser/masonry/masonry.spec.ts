@@ -112,6 +112,9 @@ test(
     const root = page.locator('.fixture-masonry');
     await page.getByLabel('Taller Masonry child', { exact: true }).check();
 
+    await expect(root).toHaveAttribute('id', 'gallery');
+    await expect(root).toHaveAttribute('aria-label', 'Gallery');
+    await expect(root).toHaveAttribute('data-source', 'tiles');
     await expect(item(root, 'b')).toHaveCSS('height', '180px');
     await frames(root);
 
@@ -126,6 +129,8 @@ test(
 
     await page.getByLabel('Taller Masonry child', { exact: true }).uncheck();
     await page.getByRole('button', { name: 'Masonry image error', exact: true }).click();
+
+    await expect(page.getByLabel('Masonry events', { exact: true })).toHaveText('load,error');
 
     await expect(root).toHaveCSS('height', '200px');
     await expect.poll(() => columns(root)).toEqual([0, 1, 2, 1, 0]);

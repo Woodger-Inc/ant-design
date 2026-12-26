@@ -66,7 +66,7 @@
   let nested = $derived(hasChildren || fullscreen);
   let strings = $derived({ ...ruRU.spin, ...config.locale.spin });
   let hasDescription = $derived(
-    typeof description === 'function' || Boolean(description)
+    description === 0 || Boolean(description)
   );
   let label = $derived(
     ariaLabel ?? (ariaLabelledby ? undefined
@@ -240,7 +240,7 @@
     <div class={[`${prefix}-description`, semantics.classes.description]}
       style={inlineStyleText(semantics.styles.description)}
       data-ant-spin-part="description"><RenderContent value={description} /></div>
-  {:else if description === 0}0{/if}
+  {/if}
 {/snippet}
 
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`spin-prefix:${prefix}`} />{/if}<!-- svelte-ignore a11y_no_noninteractive_tabindex (Negative tabindex temporarily holds focus outside inert children.) --><div

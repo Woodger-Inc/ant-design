@@ -2,6 +2,7 @@ import { strict as assert } from 'node:assert';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
+import { currentAutoCompleteCall } from './auto-complete-semantic-reference';
 import { selectComponentSamples, type SelectComponentsACStyleSample, type SelectComponentsACStyleAction } from './select-components-ac-style-cases.mjs';
 import type { ComponentsCase, ComponentsPoint, ComponentsSSRState } from './select-components-reference';
 import type { SelectComponentsACStyleDOM } from './select-components-ac-style-metrics.mjs';
@@ -118,5 +119,10 @@ export function readSelectComponentsACStyleSSR() {
   );
   assert.deepEqual(source.cases.map(c => c.id), selectComponentSamples.map(s => s.id));
   assert.equal(source.cases.reduce((sum, c) => sum + c.states.length, 0), 16);
+  for (const entry of source.cases) {
+    for (const { state } of entry.states) {
+      state.calls = state.calls.map(call => currentAutoCompleteCall(call));
+    }
+  }
   return source;
 }

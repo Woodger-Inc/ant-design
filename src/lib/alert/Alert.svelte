@@ -237,11 +237,12 @@
       class={[`${prefix}-close-icon`, semantics.classes.close]} data-ant-alert-part="close"
       style={inlineStyleText(semantics.styles.close) || undefined}
       disabled={phase === 'closing' || closeConfig.disabled}
-      aria-label={closeConfig.attributes['aria-label'] ?? config.locale.closeText}
+      aria-label={closeConfig.attributes['aria-label']
+        ?? (hasDefaultCloseIcon || closeConfig.icon === '' ? config.locale.closeText : undefined)}
       onclick={handleClose}><span
         class={hasDefaultCloseIcon ? defaultCloseClass : undefined}
         data-ant-alert-close-glyph={hasDefaultCloseIcon || undefined}
-        aria-hidden="true">
+        aria-hidden={hasDefaultCloseIcon || undefined}>
         {#if hasDefaultCloseIcon}<Icon name="close" />
         {:else}<RenderContent value={closeConfig.icon} />{/if}
       </span></button>{/if}

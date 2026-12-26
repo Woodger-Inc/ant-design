@@ -145,10 +145,11 @@
     ...validateMessages
   })));
   let resolvedSize = $derived(size ?? config.explicitComponentSize);
+  let resolvedVariant = $derived(variant ?? config.form?.variant);
   let resolvedRequiredMark = $derived(requiredMark ?? config.form?.requiredMark ?? true);
   let resolvedTooltip = $derived({ ...config.form?.tooltip, ...tooltip });
   let semanticProps: FormProps<Values> = $derived({
-    ...props, children, classNames, styles, layout, size: resolvedSize,
+    ...props, children, classNames, styles, layout, size: resolvedSize, variant: resolvedVariant,
     disabled: disabled ?? config.componentDisabled,
     colon: colon ?? config.form?.colon, labelAlign: labelAlign ?? config.form?.labelAlign,
     labelWrap: labelWrap ?? config.form?.labelWrap, requiredMark: resolvedRequiredMark
@@ -221,7 +222,7 @@
       return mountedRef;
     },
     get variant() {
-      return variant;
+      return resolvedVariant;
     },
     get disabled() {
       return (disabled ?? config.componentDisabled) || form.isSubmitting;

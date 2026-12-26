@@ -64,6 +64,9 @@ the query with the editor. Clearing resets the query even if the owner declines
 the value change. The provider's explicit query has priority.
 [Controlled query measurements](../../../tests/reference/ant-design-auto-complete-controlled-query-reference.json)
 
+Local `classNames` and `styles` callbacks receive the resolved `size`,
+`disabled`, `status` and `variant`, including inherited settings.
+
 Use classNames.popup.root for the popup class. PopupClassName has been removed.
 A nested panel inherits the owner layer. PopupRender, prefix, semantic classNames
 and styles, and shared ConfigProvider.select follow Select except for the

@@ -1,9 +1,22 @@
+import react675 from '../../reference/ant-design-browser-6.7.5.json' with { type: 'json' };
 import { test, expect } from '../test';
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/?fixture=steps-variants');
 
   await expect(page.locator('#fixture-steps-variants')).toBeVisible();
+});
+
+test('Filled Steps and Timeline only remove the dot background behind a custom icon', async ({ page }) => {
+  const lists = page.locator('#filled-dots .ant-steps');
+  await expect(lists).toHaveCount(2);
+
+  for (const list of await lists.all()) {
+    const dots = list.locator('.ant-steps-item-icon');
+    await expect(dots.first()).toHaveText('X');
+    await expect(dots.first()).toHaveCSS('background-color', react675.filledCustomDot.backgroundColor);
+    await expect(dots.nth(1)).not.toHaveCSS('background-color', react675.filledCustomDot.backgroundColor);
+  }
 });
 
 test(

@@ -117,6 +117,18 @@ for (const { profile, initial, observations } of reference.captures) {
   });
 }
 
+test('FormItem suppresses validation text without clearing aria-invalid', async ({ page }) => {
+  await page.goto('/?fixture=form-item-messages');
+  const input = page.getByRole('textbox', { name: 'Title', exact: true });
+
+  await act(page, 'Suppress validation messages');
+  await act(page, 'Show validation messages');
+
+  await expect(input).toHaveAttribute('aria-invalid', 'true');
+  await expect(input).not.toHaveAttribute('aria-describedby');
+  await expect(page.locator('.motion-probe-item .ant-form-item-explain')).toHaveText('');
+});
+
 test('FormItem describes current warnings and fallback help during message exit', async ({ page }) => {
   await page.goto('/?fixture=form-item-messages');
   const item = page.locator('.motion-probe-item');

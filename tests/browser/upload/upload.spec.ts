@@ -114,6 +114,7 @@ test(
 
     await expect(owner(page)).toContainText('b.txt');
     await expect(owner(page)).not.toContainText('a.txt');
+    await expect(page.getByLabel('Upload events', { exact: true })).toHaveText('["b.txt:none:b.txt"]');
 
     await page.getByRole('button', { name: 'Clear upload owner', exact: true }).click();
     await page.getByLabel('Max files', { exact: true }).fill('2');

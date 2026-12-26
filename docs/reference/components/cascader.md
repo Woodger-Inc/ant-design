@@ -246,6 +246,7 @@ precedes `onFocus`. Moving focus from the selector into its popup
 reports `onBlur`. Closing on blur is requested when focus leaves both
 the selector and the popup. The editor's native `onfocus` and `onblur`
 run before the corresponding trigger callback.
+Use `classNames.clear` and `styles.clear` to customize the clear button.
 Tab can move focus from the editor to the clear button. If the owner
 then releases a controlled query and the button disappears, the restored
 menu stays open without a second `onBlur`. Tabbing out of the button

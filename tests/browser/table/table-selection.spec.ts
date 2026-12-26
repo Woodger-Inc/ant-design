@@ -86,6 +86,21 @@ async function act(page: Page, action: Action) {
   }
 }
 
+test('Linked selection keeps unloaded keys until the user clears the selection', async ({ page }) => {
+  await page.goto('/?fixture=table-selection&profile=unseen-key&linked-menu');
+  const keys = [0, 1, 2, 3, 4, 5, 6, 7];
+
+  await act(page, { command: 0 });
+  expect((await page.evaluate(snapshot)).events.at(-1))
+    .toEqual(['change', 'all', [99, ...keys], keys.map(key => [key, 0])]);
+
+  await act(page, { command: 1 });
+  expect((await page.evaluate(snapshot)).events.at(-1)).toEqual(['change', 'invert', [99], []]);
+
+  await act(page, { command: 2 });
+  expect((await page.evaluate(snapshot)).events.at(-1)).toEqual(['change', 'none', [], []]);
+});
+
 /** Leaves the original browser results suitable for verification of two Svelte contracts. */
 function expectedEvents(events: readonly (readonly unknown[])[]) {
   return events.map(event => {

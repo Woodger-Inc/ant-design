@@ -57,6 +57,13 @@ export function semanticArgument(
     if (props.value === undefined) delete props.value;
     if (props.open === undefined) delete props.open;
   }
+  if (baseline && sample.control === 'autocomplete' && call.side === 'own') {
+    // As of 6.7.5 the wrapper supplies these fields even without explicit props.
+    props.size ??= sample.config?.size;
+    props.disabled ??= sample.config?.disabled ?? false;
+    if (!Object.hasOwn(props, 'status')) props.status = undefined;
+    props.variant ??= sample.config?.variant ?? 'outlined';
+  }
   if (baseline && props.mode === 'SECRET_COMBOBOX_MODE_DO_NOT_USE') {
     assert.equal(props.suffixIcon, null);
     delete props.suffixIcon;

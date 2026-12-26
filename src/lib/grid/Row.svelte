@@ -57,7 +57,17 @@
       return wrap;
     }
   });
-  $effect(() => breakpoint.connect(window, mediaQueries));
+  const needsBreakpoints = $derived(
+    typeof align === 'object' || typeof justify === 'object'
+    || (Array.isArray(gutter) ? gutter.some(value => typeof value === 'object')
+      : typeof gutter === 'object')
+  );
+
+  $effect(() => {
+    if (needsBreakpoints) {
+      return breakpoint.connect(window, mediaQueries);
+    }
+  });
 </script>
 
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`grid-row-prefix:${componentPrefix}`} />{/if}<div {...rest} bind:this={nativeElement} dir={dir ?? config.direction}

@@ -15,6 +15,7 @@
   import RenderContent from '../RenderContent.svelte';
   import StepIcon from './StepIcon.svelte';
   import { setStepsIcon } from './steps-icon-context';
+  import { normalizeProgressPercent } from '../progress/progress.engine';
   import { useWave } from '../wave/wave.svelte';
   import { stepsDataHasContent } from './steps-data.engine';
   import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
@@ -57,6 +58,7 @@
   });
   const iconInfo = $derived({ index, active, item: iconItem });
   const hasIcon = $derived(item.icon === 0 || Boolean(item.icon));
+  const progressValue = $derived(normalizeProgressPercent(percent));
   let progress = $derived(!dot && !hasIcon && status === 'process' && percent !== undefined);
   setStepsIcon({
     get prefixCls() {
@@ -128,10 +130,10 @@
     {:else if status === 'error'}<CloseOutlined class={`${prefixCls}-item-icon-error`} />
     {:else}
       {#if progress}
-        <svg class={`${prefixCls}-item-progress-icon-svg`} viewBox="0 0 100 100" width="100%" height="100%" role="progressbar" aria-valuemax="100" aria-valuemin="0" aria-valuenow={percent}>
+        <svg class={`${prefixCls}-item-progress-icon-svg`} viewBox="0 0 100 100" width="100%" height="100%" role="progressbar" aria-valuemax="100" aria-valuemin="0" aria-valuenow={progressValue}>
           <circle class={`${prefixCls}-item-progress-icon-circle ${prefixCls}-item-progress-icon-circle-rail`}></circle>
           <circle class={`${prefixCls}-item-progress-icon-circle ${prefixCls}-item-progress-icon-circle-ptg`} stroke-dasharray={`calc(var(--ant-cmp-steps-progress-radius) * 2 * ${Math
-              .PI * percent! / 100}) 9999`} transform="rotate(-90 50 50)"></circle>
+              .PI * progressValue / 100}) 9999`} transform="rotate(-90 50 50)"></circle>
         </svg>
       {/if}
       <span class={`${prefixCls}-item-icon-number`}>{index + 1}</span>

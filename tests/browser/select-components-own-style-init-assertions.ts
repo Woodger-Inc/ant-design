@@ -395,10 +395,10 @@ export function verifyOwnStylePopupClassNames(
   );
   const sourceClasses = ['ant-select-dropdown', 'select-icons', 'ant-select-css-var', 'css-dev-only-do-not-override-1y106cm', 'ant-select-dropdown-placement-bottomLeft'];
   assert.deepEqual(source, sourceClasses, label + ' exact measured Source popup classes/order');
-  // The recorded source remains on 6.6.8. Native styles use the 6.7.4 scope in both builds.
+  // The recorded source remains on 6.6.8. Native styles use the 6.7.5 scope in both builds.
   const nativeHashClass = buildMode === 'development'
-    ? 'css-dev-only-do-not-override-13xtzji'
-    : 'css-13xtzji';
+    ? 'css-dev-only-do-not-override-ewzz7c'
+    : 'css-ewzz7c';
   const nativeClasses = control === 'select' ? ['popup', 'ant-select-dropdown', 'ant-select-css-var', 'ant-select-source-popup',
     'ant-select-dropdown-placement-bottomLeft', 'select-icons', nativeHashClass]
     : ['popup', 'ant-select-dropdown', 'ant-select-css-var', 'select-icons', nativeHashClass,

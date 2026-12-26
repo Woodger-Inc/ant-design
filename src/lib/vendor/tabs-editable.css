@@ -1,8 +1,8 @@
-/* Ant Design 6.7.4 — MIT; см. LICENSE.ant-design.
+/* Ant Design 6.7.5 — MIT; см. LICENSE.ant-design.
  * Tabs editable-card: кнопки добавления и удаления, размеры, RTL и focus.
  * Дополнение существующего tabs.css; declarations сохранены.
- * https://registry.npmjs.org/antd/-/antd-6.7.4.tgz
- * SHA-256: faabef25e55c24ebce25a0c220cf4f79e0f8a60f562f51c3b7d0e6fa97b2d7fb
+ * https://registry.npmjs.org/antd/-/antd-6.7.5.tgz
+ * SHA-256: 028821f06d66d0c05714d37f6eacf178c37e8223c7945fce15d624523ca2e4ec
  */
 .ant-tabs-card.ant-tabs-small >.ant-tabs-nav .ant-tabs-nav-add{min-width:var(--ant-tabs-card-height-sm);min-height:var(--ant-tabs-card-height-sm);}
 .ant-tabs-card.ant-tabs-large >.ant-tabs-nav .ant-tabs-nav-add{min-width:var(--ant-tabs-card-height-lg);min-height:var(--ant-tabs-card-height-lg);}

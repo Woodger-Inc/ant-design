@@ -91,11 +91,9 @@ uses a native button.
 
 `align` accepts `start`, `center`, and `end`. `showTitle=false` removes
 tooltip titles while retaining accessible names. At XS, `responsive`
-adds the `mini` class if there is no explicit size. In Ant Design 6.6.8
-CSS, height changes come from `size=small`. The `mini` class alone leaves
-height unchanged. This was verified against the original React build
-and preserved. `size` and `ConfigProvider.componentSize` still control
-the actual dimensions.
+uses the small size (including the `mini` class, `itemSizeSM` and smaller
+spacing) as of Ant Design 6.7.5. The local `size` and then
+`ConfigProvider.componentSize` take precedence over the responsive size.
 
 Responsive Pagination reads the global `theme.token.screenXSMax`.
 Explicit size takes precedence. Breakpoint order is validated during

@@ -4,10 +4,10 @@ import { getContext, setContext } from 'svelte';
 import type { CheckboxGroupValue } from './checkbox-group.types';
 
 interface CheckboxGroupContext<Value extends CheckboxGroupValue = CheckboxGroupValue> {
-  readonly value: readonly Value[];
+  readonly value: ReadonlySet<Value>;
   readonly classes?: CheckboxGroupSlots;
   readonly styles?: CheckboxGroupSlots<CSSStyle>;
-  readonly defaultValue: readonly Value[];
+  readonly defaultValue: ReadonlySet<Value>;
   readonly name?: string;
   readonly formFieldId?: string;
   readonly form?: string | null;

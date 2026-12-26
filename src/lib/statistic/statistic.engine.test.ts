@@ -2,6 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { formatStatisticValue } from './statistic.engine';
 
 describe('formatStatisticValue', () => {
+  it.each(['$$', '$&', "$'", '$`'])('keeps %s literal between digit groups', separator => {
+    const result = formatStatisticValue(1234567, undefined, '.', separator);
+
+    expect(result).toEqual({ integer: ['1', '234', '567'].join(separator), decimal: '' });
+  });
+
   it.each([
     [1e-7, 8, '.', { integer: '0', decimal: '.00000010' }],
     [1e21, 1, '.', { integer: '1,000,000,000,000,000,000,000', decimal: '.0' }],

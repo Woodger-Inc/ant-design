@@ -37,7 +37,10 @@
     style,
     classNames,
     styles,
-    nativeElement = $bindable()
+    nativeElement = $bindable(),
+    onload,
+    onerror,
+    ...attributes
   }: MasonryProps<Data> = $props();
 
   const config = useConfig();
@@ -80,6 +83,9 @@
   }));
   let info = $derived({
     props: {
+      ...attributes,
+      onload,
+      onerror,
       children,
       prefixCls,
       items,
@@ -157,7 +163,14 @@
       return;
     }
 
-    const controller = createMasonryRuntime<Data>(nativeElement, value => { heights = value; });
+    const controller = createMasonryRuntime<Data>(
+      nativeElement,
+      value => { heights = value; },
+      event => {
+        const handler = event.type === 'load' ? onload : onerror;
+        handler?.(event);
+      }
+    );
     runtime = controller;
 
     return () => {
@@ -207,6 +220,7 @@
 </script>
 
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`masonry-prefix:${componentPrefix}`} />{/if}<div
+  {...attributes}
   bind:this={nativeElement}
   class={[
     componentPrefix,

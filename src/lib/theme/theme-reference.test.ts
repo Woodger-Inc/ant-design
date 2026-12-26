@@ -59,12 +59,12 @@ function tokenKeys(value: unknown): string[] {
   return Object.keys(value);
 }
 
-describe('Ant Design 6.7.4 official UMD design-token conformance', () => {
+describe('Ant Design 6.7.5 official UMD design-token conformance', () => {
   it('uses the pinned artifact and reproduces every default seed field', () => {
     expect(reference.reference).toMatchObject({
-      version: '6.7.4',
-      revision: 'f7d669e065e0d1a4cc0f36c9afbb37a98a699812',
-      archiveSha256: 'faabef25e55c24ebce25a0c220cf4f79e0f8a60f562f51c3b7d0e6fa97b2d7fb',
+      version: '6.7.5',
+      revision: 'af60454534dc4d241b7e8d1264c94a77d1eacc93',
+      archiveSha256: '028821f06d66d0c05714d37f6eacf178c37e8223c7945fce15d624523ca2e4ec',
       source: 'package/dist/antd.js'
     });
     expect(reference.cases).toHaveLength(24);

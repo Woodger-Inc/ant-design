@@ -50,6 +50,8 @@ CSS object property clears the corresponding earlier declaration, including
 the custom icon color. Root style overrides styles.root before titleSpan applies.
 Tail, dot, and spacing use theme tokens, including dark and compact modes and RTL.
 
+In the `filled` variant, custom icons have a transparent dot background.
+The renderer ignores `ConfigProvider.steps` classes and styles.
 ConfigProvider.timeline sets shared class, style, classNames, and styles. Provider
 and local classes accumulate. Root style order is config.styles.root, config.style,
 local styles.root, local style, then titleSpan. Item-specific styles retain

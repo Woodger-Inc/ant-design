@@ -7,7 +7,7 @@ import type { InputStyle, InputVariant } from './input.types';
 export type InputOTPSemanticSlots<Content = string> = Partial<Record<
   'root' | 'input' | 'separator', Content
 >>;
-/** Callback receives the original Props with default length and authorized variant. */
+/** Callbacks receive the effective size, disabled state, variant and default length. */
 export type InputOTPSemantic<Content = string> =
   | InputOTPSemanticSlots<Content>
   | ((info: { props: InputOTPProps; }) => InputOTPSemanticSlots<Content> | undefined);

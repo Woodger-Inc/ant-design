@@ -166,7 +166,7 @@
     maxLength,
     autoSize,
     allowClear,
-    size,
+    size: size ?? compact?.size ?? config.explicitComponentSize,
     status: resolvedStatus,
     variant,
     onChange,

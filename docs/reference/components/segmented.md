@@ -30,8 +30,8 @@ four slots. Undefined inherits the parent record. An explicit record, including
 {}, replaces it in full. Provider classes come before local classes. Root style
 order is context styles.root, context style, local styles.root, then local style.
 Callbacks may return undefined. They retain native props such as generated name
-and disabled, block, and vertical defaults. Size stays local in the callback,
-including with inherited componentSize. The global callback is typed across
+and disabled, block, and vertical defaults. Both callbacks receive the effective size,
+including inherited `componentSize`. The global callback is typed across
 different values and options and leaves selection intact. The fixture is
 `?fixture=segmented-config`. [UMD](../../../tests/browser/fixtures/ant-design-segmented-config-reference.json) · [SSR](../../../tests/package/segmented/segmented-config.ssr.test.ts) · [Browser](../../../tests/browser/segmented/segmented-config.spec.ts)
 

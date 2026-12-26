@@ -32,6 +32,28 @@ function snapshot() {
   return { headings, rows, draft, changes };
 }
 
+test('Table keeps typed defaults while filter options arrive in batches', async ({ page }) => {
+  await page.goto(fixture + '&profile=loading-options');
+  const rows = page.locator('tbody tr[data-row-key]');
+  const update = page.getByRole('button', { name: 'Update', exact: true });
+
+  await expect(rows).toHaveText([/Alpha/, /Beta/]);
+  await update.click();
+  await expect(rows).toHaveText([/Alpha/, /Beta/]);
+  await update.click();
+
+  await page.getByRole('button', { name: 'Filter: Score' }).click();
+  const menu = page.getByRole('dialog', { name: 'Filter: Score' });
+  await expect(menu.getByRole('checkbox', { name: 'Zero' })).toBeChecked();
+  await menu.getByRole('checkbox', { name: 'String' }).check();
+  await menu.getByRole('button', { name: 'Apply', exact: true }).click();
+
+  await expect(rows).toHaveText([/Alpha/, /Beta/, /Gamma/]);
+  expect((await page.evaluate(snapshot)).changes).toEqual([
+    { action: 'filter', filters: { score: [0, false, '0'] }, rows: [0, 1, 2] }
+  ]);
+});
+
 /** Opens the named filter and confirms the selected item. */
 async function chooseFilter(page: Page, column: string, option: string) {
   await page.getByRole('button', { name: `Filter: ${column}`, exact: true }).click();

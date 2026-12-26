@@ -5,18 +5,18 @@ the [coverage registry and porting tools](readme.md).
 
 The port uses the official React repository as its reference. The project keeps
 a separate Git clone in `.upstream/ant-design`, excluded by the root `.gitignore`.
-The checkout is pinned to commit `f7d669e065e0d1a4cc0f36c9afbb37a98a699812`.
-[Ant Design 6.7.4](https://github.com/ant-design/ant-design/tree/f7d669e065e0d1a4cc0f36c9afbb37a98a699812)
+The checkout is pinned to commit `af60454534dc4d241b7e8d1264c94a77d1eacc93`.
+[Ant Design 6.7.5](https://github.com/ant-design/ant-design/tree/af60454534dc4d241b7e8d1264c94a77d1eacc93)
 
-The [6.7.4 upgrade](upgrade-6.7.4.md) records what changed since
-[6.7.3](upgrade-6.7.3.md). The registry retains the 6.7.3 and 6.6.8 archive
-pins for historical measurements.
+The [6.7.5 upgrade](upgrade-6.7.5.md) records what changed since
+[6.7.4](upgrade-6.7.4.md). The registry retains the 6.7.4, 6.7.3 and 6.6.8
+archive pins for historical measurements.
 
 Restore the checkout from the repository root.
 
 ```sh
 mkdir -p .upstream
-git clone --depth 1 --single-branch --branch 6.7.4 https://github.com/ant-design/ant-design.git .upstream/ant-design
+git clone --depth 1 --single-branch --branch 6.7.5 https://github.com/ant-design/ant-design.git .upstream/ant-design
 git -C .upstream/ant-design rev-parse HEAD
 ```
 

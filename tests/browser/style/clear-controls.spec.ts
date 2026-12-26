@@ -102,6 +102,41 @@ function fieldWidth(node: Element) {
   return node.getBoundingClientRect().width;
 }
 
+test('InputNumber keeps Clear optional for a unit price with both affixes', async ({ page }) => {
+  await page.goto('/?fixture=clear-controls');
+  const price = page.getByRole('spinbutton', { name: 'Unit price' });
+  const compact = page.getByRole('spinbutton', { name: 'Compact price' });
+  const fields = page.locator('.ant-input-number');
+  const automatic = fields.filter({ has: price });
+  const fixed = fields.filter({ has: compact });
+  const clear = automatic.locator('.ant-input-number-clear-icon');
+
+  await price.focus();
+  await expect(price).toHaveValue('13');
+  await expect(clear).toHaveCount(0);
+  expect(await price.evaluate(fieldWidth)).toBeGreaterThanOrEqual(24);
+
+  await page.getByLabel('Enable Clear for prices').check();
+  await automatic.hover();
+  await clear.click();
+  await expect(price).toHaveValue('');
+
+  await compact.focus();
+  await expect(fixed.locator('.ant-input-number-clear-icon')).toHaveCount(0);
+  await expect(fixed).toHaveCSS('width', '120px');
+  for (const text of ['USD', '/kg']) {
+    const affix = fixed.getByText(text, { exact: true });
+    expect(await affix.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+  }
+
+  await compact.press('ArrowUp');
+  await expect(compact).toHaveValue('14');
+  await compact.selectText();
+  await compact.press('Backspace');
+  await expect(compact).toHaveValue('');
+  await expect(compact).toBeFocused();
+});
+
 for (const [size, height] of Object.entries(heights)) {
   test(`InputNumber reserves room for Clear and the stepper at ${size} size`, async ({ page }) => {
     await page.goto('/?fixture=clear-controls');

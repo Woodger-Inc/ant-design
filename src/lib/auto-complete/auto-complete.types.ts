@@ -21,7 +21,7 @@ export type AutoCompleteClassNames = Pick<SelectClassNames,
   'root' | 'prefix' | 'input' | 'placeholder' | 'content' | 'clear' | 'popup'>;
 export type AutoCompleteStyles = Pick<SelectStyles,
   'root' | 'prefix' | 'input' | 'placeholder' | 'content' | 'clear' | 'popup'>;
-/** Own raw props and three normalized wrapper fields, without defaults or context applied. */
+/** Wrapper props include the effective size, disabled state, status and variant. */
 export interface AutoCompleteSemanticInfo<
   OptionType extends object = AutoCompleteItem, RootElement extends HTMLElement = HTMLDivElement,
   EditorElement extends HTMLElement = HTMLInputElement | HTMLTextAreaElement

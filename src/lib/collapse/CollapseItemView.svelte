@@ -1,5 +1,6 @@
 <script lang="ts">
   import { untrack } from 'svelte';
+  import type { AriaTextAttributes } from '../aria.types';
   import OutlinedIcon from '../icon/OutlinedIcon.svelte';
   import RenderContent from '../RenderContent.svelte';
   import CollapsePanel from './CollapsePanel.svelte';
@@ -63,6 +64,15 @@
     return { visible, element: undefined, content: value };
   });
   let triggerMode = $derived(mode === 'icon' && !icon.visible ? 'header' : mode);
+  // Keep the panel title as the name of the single native button.
+  const actionAttributes = $derived.by((): AriaTextAttributes => {
+    if (triggerMode !== 'icon' || resolvedExpandIcon) {
+      return {};
+    }
+
+    const action = open ? 'collapse' : 'expand';
+    return { 'aria-description': config.locale.Text?.[action] ?? config.locale.typography?.[action] };
+  });
   let authoredButton = $derived(icon.visible && icon.element?.tag === 'button'
     ? icon.element : undefined);
   let titleTrigger = $derived(triggerMode === 'header' && authoredButton?.attributes?.disabled === true);
@@ -283,6 +293,7 @@
 
 {#snippet nativeTrigger(titleOnly: boolean)}
   <button type="button" id={headerId} data-collapse-trigger={item.key} bind:this={headerButton}
+    {...actionAttributes}
     aria-expanded={open} aria-controls={panelId} disabled={mode === 'disabled'}
     class={titleOnly ? 'ant-collapse-title-trigger' : triggerClass}
     style={titleOnly ? undefined : itemStyles.header || undefined} onclick={handleToggle}>

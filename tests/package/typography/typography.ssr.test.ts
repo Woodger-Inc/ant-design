@@ -15,6 +15,12 @@ import {
 import TypographyFixture from './TypographyFixture.svelte';
 
 describe('Typography public package', () => {
+  it('keeps the localized edit name when a custom tooltip has no text label', () => {
+    const { body } = render(TypographyText, { props: { editable: { tooltip: 23 } } });
+
+    expect(body).toContain('aria-label="Редактировать"');
+  });
+
   it('exports article, span, heading, div and anchor variants with native contracts', () => {
     expect(render(Typography, { props: { children: 'Article' } }).body).toMatch(/<article /);
     expect(render(TypographyText, { props: { children: 'Text' } }).body).toMatch(/<span /);

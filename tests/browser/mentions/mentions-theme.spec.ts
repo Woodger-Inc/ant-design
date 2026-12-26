@@ -1,3 +1,4 @@
+import react675 from '../../reference/ant-design-browser-6.7.5.json' with { type: 'json' };
 import { test, expect } from '../test';
 import reference from '../fixtures/ant-design-mentions-theme-reference.json' with { type: 'json' };
 import { snapshotMentionsTheme } from '../mentions-theme-metrics';
@@ -16,7 +17,12 @@ for (const sample of reference.cases) {
       });
   }
 
-  for (const [mode, expected] of Object.entries(sample.modes)) {
+  for (const [mode, recorded] of Object.entries(sample.modes)) {
+    const expected = structuredClone(recorded);
+    if (mode === 'borderless') {
+      expected.root['border-top-color'] = react675.borderless.color;
+    }
+
     test(`Mentions ${mode} theme matches source control and popup for ${sample.name}`,
       async ({ page }) => {
         await page.getByLabel('Mentions theme preset', { exact: true }).selectOption(sample.name);

@@ -18,7 +18,7 @@
   let prefix = $derived(profile === 'extra-and-prefix' ? 'probe' : 'ant');
   let hasExtra = $derived(profile !== 'default');
   let mounted = $state(true);
-  let hasHelp = $state(false);
+  let help = $state<string | false>();
   let nested = $state(false);
 
   function setMessages(errors: string[], warnings: string[] = []) {
@@ -50,7 +50,8 @@
   <button type="button" onclick={() => setMessages(['Beta', 'Gamma'])}>Replace validation messages</button>
   <button type="button" onclick={() => setMessages([], ['Warning'])}>Warn without errors</button>
   <button type="button" onclick={() => setMessages([])}>Clear validation messages</button>
-  <button type="button" onclick={() => { hasHelp = true; }}>Enable fallback help</button>
+  <button type="button" onclick={() => { help = 'Fallback help'; }}>Enable fallback help</button>
+  <button type="button" onclick={() => { help = false; }}>Suppress validation messages</button>
   <button type="button" onclick={() => { nested = true; }}>Mount nested field</button>
   <button type="button" onclick={showNestedMessages}>Show nested message</button>
   <button type="button" onclick={() => { nested = false; }}>Remove nested field</button>
@@ -61,7 +62,7 @@
       <Form form={model} layout="vertical" name="motion-probe">
         {#if mounted}
           <FormItem name="title" label="Title" class="motion-probe-item" style="margin-bottom:31px"
-            help={hasHelp ? 'Fallback help' : undefined} extra={hasExtra ? 'More details' : undefined}>
+            {help} extra={hasExtra ? 'More details' : undefined}>
             <Input value={model.values.title} onValueChange={(value) => model.setFieldValue('title', value)} />
             {#if nested}<FormItem name="child" noStyle><Input aria-label="Nested" /></FormItem>{/if}
           </FormItem>

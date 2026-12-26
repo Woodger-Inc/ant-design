@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
-  import { Steps, ConfigProvider } from '@woodger/antd';
+  import { Steps, Timeline, ConfigProvider } from '@woodger/antd';
   import type {
     StepsDataItem,
     StepsType,
@@ -24,6 +24,7 @@
   let compact = $state(false);
   let changes = $state<number[]>([]);
   let clicks = $state(0);
+  const dots = [{ title: 'Custom', icon: 'X' }, { title: 'Regular' }];
   let source = $derived<StepsDataItem[]>(
     Array.from(
       { length: count },
@@ -85,5 +86,9 @@
         current = index;
       }}
     />
+    <div id="filled-dots">
+      <Steps type="dot" variant="filled" items={dots} />
+      <Timeline variant="filled" items={dots} />
+    </div>
   </ConfigProvider>
 </section>

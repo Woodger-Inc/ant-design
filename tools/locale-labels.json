@@ -32,9 +32,6 @@
     }
   },
   "az_AZ": {
-    "Input": {
-      "otpCell": "Simvol ${index} / ${total}"
-    },
     "ColorPicker": {
       "picker": "Rəng seçimi",
       "clearColor": "Rəngi sil",
@@ -553,9 +550,6 @@
     }
   },
   "fi_FI": {
-    "Input": {
-      "otpCell": "Merkki ${index} / ${total}"
-    },
     "ColorPicker": {
       "picker": "Värinvalitsin",
       "clearColor": "Tyhjennä väri",
@@ -783,9 +777,6 @@
     }
   },
   "hi_IN": {
-    "Input": {
-      "otpCell": "${total} में से अक्षर ${index}"
-    },
     "ColorPicker": {
       "picker": "रंग चयनकर्ता",
       "clearColor": "रंग हटाएँ",
@@ -2179,9 +2170,6 @@
     }
   },
   "tr_TR": {
-    "Input": {
-      "otpCell": "${total} karakterden ${index}. karakter"
-    },
     "ColorPicker": {
       "picker": "Renk seçici",
       "clearColor": "Rengi temizle",

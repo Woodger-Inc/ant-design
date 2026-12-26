@@ -389,8 +389,10 @@ test(
     await page.getByLabel('English locale', { exact: true }).check();
     await page.getByRole('button', { name: 'Restore Alert', exact: true }).click();
 
-    await expect(message(page).getByRole('button', { name: 'Close', exact: true }))
+    await expect(message(page).getByRole('button', { name: 'Dismiss', exact: true }))
       .toHaveText('Dismiss');
+    await page.getByLabel('Custom Alert close text', { exact: true }).uncheck();
+    await expect(message(page).getByRole('button', { name: 'Close', exact: true })).toBeVisible();
   }
 );
 

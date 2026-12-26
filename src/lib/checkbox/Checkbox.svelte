@@ -67,9 +67,9 @@
   let groupValue = $derived(typeof value === 'string' || typeof value === 'number'
     || typeof value === 'boolean' ? value : undefined);
   let resolvedChecked = $derived(inGroup ? groupValue !== undefined
-    && group!.value.includes(groupValue) : checkedState.value ?? false);
+    && group!.value.has(groupValue) : checkedState.value ?? false);
   let resolvedDefault = $derived(inGroup ? groupValue !== undefined
-    && group!.defaultValue.includes(groupValue) : initialDefault);
+    && group!.defaultValue.has(groupValue) : initialDefault);
   let resolvedDisabled = $derived(Boolean(group?.disabled || (props.disabled ?? group?.disabled
     ?? field?.disabled ?? form?.disabled ?? config.componentDisabled)));
   let fieldId = $derived(field?.id);

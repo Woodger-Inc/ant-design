@@ -84,7 +84,8 @@ export function captureMasonryFocus(root: HTMLDivElement) {
 // Track measured cell sizes and schedule column layout in the root's document.
 export function createMasonryRuntime<Data>(
   root: HTMLDivElement,
-  publish: (heights: MasonryHeight[]) => void
+  publish: (heights: MasonryHeight[]) => void,
+  notify?: (event: Event & { currentTarget: HTMLDivElement }) => void
 ) {
   const view = root.ownerDocument.defaultView!;
   const elements = new Map<MasonryKey, HTMLDivElement>();
@@ -178,8 +179,15 @@ export function createMasonryRuntime<Data>(
     }
   }
 
-  root.addEventListener('load', collect, true);
-  root.addEventListener('error', collect, true);
+  // Resource events need capture. Schedule the measurement before invoking user code.
+  function resourceChanged(event: Event) {
+    collect();
+    // The listener is attached directly to the root, including for descendant images.
+    notify?.(event as Event & { currentTarget: HTMLDivElement });
+  }
+
+  root.addEventListener('load', resourceChanged, true);
+  root.addEventListener('error', resourceChanged, true);
   observe();
 
   return {
@@ -223,8 +231,8 @@ export function createMasonryRuntime<Data>(
       observer.disconnect();
       observed.clear();
       elements.clear();
-      root.removeEventListener('load', collect, true);
-      root.removeEventListener('error', collect, true);
+      root.removeEventListener('load', resourceChanged, true);
+      root.removeEventListener('error', resourceChanged, true);
 
       if (frame !== undefined)
         view.cancelAnimationFrame(frame);

@@ -30,7 +30,7 @@ it.each(selectSurfaceContextSSRReference.cases)('renders $id pure context produc
       fieldErrors: state.fieldErrors, fieldWarnings: state.fieldWarnings })
       .toEqual({ open: original.state.open, disabled: original.state.disabled, variant: original.state.variant,
         fieldErrors: original.state.fieldErrors, fieldWarnings: original.state.fieldWarnings });
-    verifySelectSurfaceContextSSRCalls(state.calls, original.state.calls);
+    verifySelectSurfaceContextSSRCalls(state.calls, original.state.calls, sample.control);
     expect(body).toContain('data-surface-context-status="outside"');
     expect(body).not.toContain('data-surface-context-status="inside"');
     expect(body).not.toContain('data-surface-context-popup');

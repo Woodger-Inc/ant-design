@@ -10,7 +10,15 @@ for (const sample of reference.cases) {
       await page.goto('/?fixture=segmented-config');
       await page.getByLabel('Segmented config preset', { exact: true }).selectOption(sample.name);
 
-      await expect.poll(() => page.evaluate(snapshotSegmentedConfig)).toEqual(sample.metrics);
+      const expected = structuredClone(sample.metrics);
+      // The 6.6.8 fixture reported the local size before provider resolution.
+      if (sample.name === 'provider-size-callback') {
+        for (const scope of [expected.normal, expected.inherit, expected.undefined]) {
+          scope.classes.root = scope.classes.root.map(name =>
+            name === 'meta-size-auto' ? 'meta-size-large' : name);
+        }
+      }
+      await expect.poll(() => page.evaluate(snapshotSegmentedConfig)).toEqual(expected);
       const root = page.locator('[data-segmented-config="normal"]');
       if (sample.name === 'zero-icon-label') {
         await expect(root.getByRole('radio', { name: '0', exact: true })).toBeChecked();

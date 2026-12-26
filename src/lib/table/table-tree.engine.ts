@@ -194,6 +194,7 @@ export function getTableLinkedSelection<Row extends object>(
   }
 
   return {
+    unloaded: preserved,
     keys: [...new Set([...preserved, ...state.checked])],
     half: new Set(state.halfChecked),
     toggle

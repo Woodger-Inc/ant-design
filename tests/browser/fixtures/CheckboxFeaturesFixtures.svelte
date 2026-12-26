@@ -19,7 +19,7 @@
   let removeOnChange = $state(false);
   let hideZero = $state(false);
   let reverse = $state(false);
-  let variable = $state('variable-a');
+  let variable = $state<string | number>('variable-a');
   let skip = $state(true);
   let skipped = $state(false);
   let useOptions = $state(false);
@@ -99,6 +99,7 @@
     <label><input type="checkbox" bind:checked={compact} /> Compact source checkboxes</label>
     <label><input type="checkbox" bind:checked={autoFocus} /> Autofocus source checkbox</label>
     <label><input type="checkbox" bind:checked={mutate} /> Mutate source checkbox callback</label>
+    <button type="button" onclick={() => { variable = 0; }}>Duplicate zero value</button>
     <button type="button" onclick={() => { variable = 'variable-b'; }}>Change source child value</button>
     <button type="button" onclick={() => { owner = ['variable-b', 99]; }}>Set source checkbox owner</button>
     <button type="button" onclick={() => { events = []; }}>Clear source checkbox events</button>

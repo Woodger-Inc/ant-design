@@ -1,3 +1,4 @@
+import react675 from '../../reference/ant-design-browser-6.7.5.json' with { type: 'json' };
 import current from '../../reference/ant-design-browser-6.7.4.json' with { type: 'json' };
 import type { Page } from '@playwright/test';
 import { test, expect } from '../test';
@@ -8,6 +9,41 @@ import { snapshotInputNumberPrefix } from '../input-number-prefix-metrics';
 
 test.use({ viewport: reference.reference.viewport });
 
+/** Check the default field against its content before comparing custom prefixes with it. */
+async function checkAffixedWidth(page: Page, expected: typeof reference.cases[number]['result']) {
+  const sibling = page.locator('[data-number-prefix-scope="sibling"] .fixture-number-root');
+  const { width, cssWidth, textWidth } = await sibling.evaluate(root => {
+    const range = document.createRange();
+    let textWidth = 0;
+    for (const label of root.querySelectorAll('.fixture-number-prefix, .fixture-number-suffix')) {
+      range.selectNodeContents(label);
+      textWidth += range.getBoundingClientRect().width;
+    }
+
+    return {
+      width: root.getBoundingClientRect().width,
+      cssWidth: getComputedStyle(root).width,
+      textWidth
+    };
+  });
+
+  // Two borders, leading padding, two label gaps and the stepper including trailing padding.
+  const reserved = 2 + 11 + 2 * 4 + 22 + textWidth;
+  const defaultWidth = Number.parseFloat(expected.sibling.root.width);
+  const editorWidth = Math.max(24, defaultWidth - reserved);
+  expect(width).toBe(reserved + editorWidth);
+
+  const editors = page.locator('[data-number-prefix-scope] .fixture-number-input');
+  const widths = await editors.evaluateAll(nodes =>
+    nodes.map(node => node.getBoundingClientRect().width)
+  );
+  expect(widths).toEqual([editorWidth, editorWidth, editorWidth]);
+
+  for (const { root } of Object.values(expected)) {
+    root.width = cssWidth;
+  }
+}
+
 for (const entry of reference.cases) {
   test(`InputNumber prefixes preserve source styles for ${entry.sample.id}`, async ({ page }) => {
     await page.goto('/?fixture=input-number-prefix');
@@ -15,6 +51,14 @@ for (const entry of reference.cases) {
       .selectOption(entry.sample.id);
 
     const expected = structuredClone(entry.result);
+    if (entry.sample.id === 'affix') {
+      await checkAffixedWidth(page, expected);
+    }
+    if (entry.sample.id === 'borderless') {
+      for (const { root } of Object.values(expected)) {
+        root['border-top-color'] = react675.borderless.color;
+      }
+    }
     if (entry.sample.id === 'spinner-affix') {
       for (const { root } of Object.values(expected)) {
         root.width = current.inputNumber.affixedSpinnerWidth;
@@ -49,7 +93,9 @@ test('InputNumber prefix changes preserve refs, decimal draft, canonical form va
   for (const step of reference.transitions) {
     await setPrefix(page, step.prefix);
 
-    await expect.poll(() => page.evaluate(snapshotInputNumberPrefix)).toEqual(step.expectedNative);
+    const expected = structuredClone(step.expectedNative);
+    await checkAffixedWidth(page, expected);
+    await expect.poll(() => page.evaluate(snapshotInputNumberPrefix)).toEqual(expected);
     expect(await input.evaluate((node, old) => node === old, oldInput)).toBe(step.sameInput);
     expect(await root.evaluate((node, old) => node === old, oldRoot)).toBe(step.sameRoot);
     await expect(input).toHaveValue(step.value);

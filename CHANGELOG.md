@@ -7,6 +7,39 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+## [0.2.11]
+
+### Changed
+
+- Align component CSS and theme hashes with
+  [Ant Design React 6.7.5](docs/reference/ant-design-porting/upgrade-6.7.5.md).
+  For SSR applications, deploy the server and client builds together.
+- Update Egyptian Arabic, Hindi and Turkish translations. Azerbaijani and
+  Finnish InputOTP labels now come from Ant Design with the same wording.
+- Masonry forwards native attributes and events to its root. Cascader accepts
+  `clear` in `classNames` and `styles`.
+- Update development tools to Vite 8.4.6 and `@types/node` 26.6.12.
+  The Svelte and Day.js peer dependency ranges are unchanged.
+
+### Fixed
+
+- Form honors the configured form variant. Control style callbacks receive
+  inherited settings, and FormItem describes only the messages it renders.
+- Table keeps column keys for `dataIndex={0}`, typed default filters and
+  unloaded selections. CheckboxGroup retains values shared by multiple options.
+- Upload skips superseded files with `maxCount={1}` and cancels removal when
+  `onRemove` rejects.
+- Responsive Pagination uses the small size on narrow screens. Timeline ignores
+  Steps styles, custom filled dots stay transparent, and borderless inputs
+  transition from a transparent border.
+- Alert, Collapse and Typography expose localized action descriptions. Progress
+  and Steps handle rounding and bounds, Spin displays zero, and Statistic
+  preserves literal group separators.
+- Select in `multiple` and `tags` modes, TreeSelect with multiple selection
+  or checkboxes, and Cascader with multiple selection now align search text
+  with the placeholder even when the full stylesheet is omitted. Cascader
+  also respects the theme spacing after a prefix.
+
 ## [0.2.10]
 
 ### Changed

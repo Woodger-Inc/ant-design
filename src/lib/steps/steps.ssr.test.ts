@@ -11,6 +11,13 @@ const items = [
 const snippet = (html: string) => createRawSnippet(() => ({ render: () => html }));
 
 describe('Steps server rendering', () => {
+  it.each([[-1, 0], [135, 100], [NaN, 0]])('bounds progress at %s for the arc and ARIA', (percent, value) => {
+    const { body } = render(Steps, { props: { items, current: 1, percent } });
+
+    expect(body).toContain(`aria-valuenow="${value}"`);
+    expect(body).toContain(`var(--ant-cmp-steps-progress-radius) * 2 * ${Math.PI * value / 100}`);
+  });
+
   it(
     'renders an ordered passive list with one current step and no automatic announcements',
     () => {
