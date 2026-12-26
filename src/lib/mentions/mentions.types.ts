@@ -53,7 +53,7 @@ export type MentionsSlots<Value = string> = Partial<
 export interface MentionsSemanticProps extends Omit<MentionsProps, 'status'> {
   status?: FormValidateStatus;
 }
-/** Callback receives the parameters of an instance with disabled and status allowed. */
+/** Callbacks receive the effective size, disabled state and status. */
 export type MentionsSemantic<Value = string> = MentionsSlots<Value>
   | ((info: { props: MentionsSemanticProps; }) => MentionsSlots<Value> | undefined);
 

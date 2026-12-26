@@ -101,7 +101,7 @@ export interface CascaderSearchConfig<OptionType extends CascaderOptionData = Ca
 
 export type CascaderSlots<Value> = Partial<Record<
   'root' | 'prefix' | 'suffix' | 'input' | 'placeholder' | 'content'
-  | 'item' | 'itemContent' | 'itemRemove',
+  | 'item' | 'itemContent' | 'itemRemove' | 'clear',
   Value
 >> & {
   popup?: Value | Partial<Record<'root' | 'list' | 'listItem', Value>>;

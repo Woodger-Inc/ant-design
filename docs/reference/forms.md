@@ -1399,7 +1399,9 @@ after messages in `aria-describedby`. IDs supplied by the control come first,
 including on ColorPicker, Rate, and Segmented.
 [Browser example](../../tests/browser/form/form-description-controls.spec.ts)
 
-FormItem.help accepts the same content types. Errors and warnings take the
+FormItem.help accepts the same content types. Explicit `false` or an empty
+string hides validation text and its description link without clearing the
+field's invalid state. Errors and warnings take the
 place of help, and extra stays visible. Numeric 0 renders and appears in
 aria-describedby. Updating help or extra preserves the field and focus.
 Reset remounts descriptions and their local state.

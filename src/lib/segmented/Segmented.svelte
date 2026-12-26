@@ -76,7 +76,7 @@
         disabled,
         name: nativeName,
         block,
-        size,
+        size: size ?? config.explicitComponentSize,
         orientation,
         vertical,
         shape,

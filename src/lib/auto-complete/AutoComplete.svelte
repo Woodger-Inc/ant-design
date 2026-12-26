@@ -280,7 +280,16 @@
   let mergedSuffix = $derived(suffix !== undefined ? suffix : suffixIcon ?? null);
   let semantics = $derived.by(() => {
     const ownInfo: AutoCompleteSemanticInfo<OptionType, RootElement, EditorElement> = {
-      props: { ...componentProps, popupRender, onOpenChange, popupMatchSelectWidth }
+      props: {
+        ...componentProps,
+        popupRender,
+        onOpenChange,
+        popupMatchSelectWidth,
+        size: semanticSize,
+        disabled: blocked,
+        status: resolvedStatus,
+        variant: appearance
+      }
     };
     const ownClasses = resolveSelectSemanticValue(classNames, ownInfo);
     const ownStyles = resolveSelectSemanticValue(styles, ownInfo);

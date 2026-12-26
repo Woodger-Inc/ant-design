@@ -308,7 +308,8 @@
         typeof rule !== 'function' && rule.required && !rule.warningOnly)
       : form?.isFieldRequired(path)))
     ?? false);
-  let hasHelp = $derived(help !== undefined && help !== null && help !== false && help !== '');
+  let hideHelp = $derived(help === false || help === '');
+  let hasHelp = $derived(help !== undefined && help !== null && !hideHelp);
   const reportedFields = new Set<ReportedFormMessages>();
   let reportVersion = $state.raw<object>({});
   let reports = $derived.by(() => {
@@ -317,7 +318,7 @@
   });
   let messages = $derived(mergeFormItemMessages(errorContent, warningContent, reports));
   let hasReportedMessages = $derived(reports.some(field => field.errors.length || field.warnings.length));
-  let descriptionId = $derived(hasLayout && (hasName || hasReportedMessages)
+  let descriptionId = $derived(hasLayout && !hideHelp && (hasName || hasReportedMessages)
     && (messages.errors.length || messages.warnings.length || hasHelp)
     ? `${id}-help` : undefined);
   // noStyle children can report during the same server render. Read their list after the editor.
@@ -775,6 +776,7 @@
             scope={prefixScope}
             messages={layoutMessages}
             {extraId}
+            {hideHelp}
             help={hasHelp ? fallbackHelp : undefined}
             extra={hasExtra ? extraContent : undefined}
             item={itemElement}

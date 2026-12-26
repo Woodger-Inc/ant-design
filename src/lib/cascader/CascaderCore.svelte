@@ -2105,7 +2105,8 @@
           style={css.suffix} aria-hidden="true"><RenderContent value={fallbackSuffix.content} />{#if
           fallbackSuffix.appendFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}</span>
       {/if}
-      {#if hasClear}<button bind:this={clearButton} type="button" class={`clear ${selectPrefix}-clear`}
+      {#if hasClear}<button bind:this={clearButton} type="button"
+        class={[`clear ${selectPrefix}-clear`, classes.clear]} style={css.clear}
         aria-label={clearIcon.label} tabindex={clearIcon.tabIndex}
         onkeydown={event => {
           if (event.key === 'Enter' || event.key === ' ') event.stopPropagation();

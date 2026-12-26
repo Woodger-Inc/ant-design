@@ -287,5 +287,5 @@ export type FormComponentProps<Values extends FormValues> = Omit<FormProps<Value
 export type FormConfig = Pick<
   FormProps<FormValues>, 'colon' | 'labelAlign' | 'labelWrap' | 'requiredMark'
     | 'class' | 'style' | 'classNames' | 'styles' | 'scrollToFirstError' | 'tooltip'
-    | 'validateMessages'
+    | 'validateMessages' | 'variant'
 >;
