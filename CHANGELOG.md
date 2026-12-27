@@ -7,6 +7,11 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+### Fixed
+
+- InputNumber now moves the suffix when the step controls appear, even with
+  a prefix. Short labels fit the default width without shrinking the editor.
+
 ## [0.2.11]
 
 ### Changed

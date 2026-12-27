@@ -161,22 +161,38 @@
     localStyles,
     { root: props.style }
   ));
+  const movableSuffix = $derived(props.suffix !== undefined && !clear && !feedback.hasFeedback);
   const affixed = $derived.by(() => {
     if (mode !== 'input' || !controls) {
       return false;
+    }
+    if (movableSuffix) {
+      return true;
     }
 
     // The clear button takes up space even when the editor is empty.
     const hasPrefix = props.prefix !== undefined;
     return clear ? hasPrefix || hasSuffix : hasPrefix && hasSuffix;
   });
-  const sizeToAffixes = $derived.by(() => {
-    if (!affixed) return false;
-
-    for (const { property } of getInlineStyleDeclarations([styles.root])) {
-      if (property === 'width' || property === 'inline-size') return false;
+  const affixSizing = $derived.by(() => {
+    if (!affixed) {
+      return;
     }
-    return true;
+
+    let autoWidth = true;
+    let flexiblePadding = movableSuffix;
+    for (const { property } of getInlineStyleDeclarations([styles.root])) {
+      if (property === 'width' || property === 'inline-size') {
+        autoWidth = false;
+      }
+      // The token no longer describes the available space when the caller sets the padding.
+      if (property === 'padding' || property.startsWith('padding-inline')
+        || property === 'padding-left' || property === 'padding-right') {
+        flexiblePadding = false;
+      }
+    }
+
+    return { autoWidth, flexiblePadding };
   });
   const owned = new Set([
     'value', 'defaultValue', 'stringMode', 'min', 'max', 'step', 'precision', 'decimalSeparator',
@@ -667,16 +683,27 @@
     height: 100%;
   }
   .input-number-root .input-number-suffix { height: auto; }
-  /* Reserve two digits and the stepper before focus so neither the field nor its neighbors jump. */
+  /* Reserve the editor and stepper before focus so the field keeps its intrinsic width. */
   .input-number-root.input-number-auto-width {
     width: fit-content;
     min-width: min(100%, var(--ant-input-number-control-width));
+  }
+  /* Let the two edges give up padding down to paddingXXS before squeezing either label.
+     The spacers grow back into the normal padding when there is room. */
+  .input-number-flexible-padding::before,
+  .input-number-flexible-padding::after {
+    --edge-space: max(0px, var(--ant-input-number-input-padding-inline) - var(--ant-padding-xxs));
+    content: '';
+    flex: 1 0 0;
+    max-inline-size: var(--edge-space);
+    margin-inline-start: calc(-1 * var(--edge-space));
   }
   .input-number-affixed .input-number-input {
     width: 2ch;
     flex: 1 0 auto;
   }
-  .input-number-auto-width .input-number-input {
+  .input-number-auto-width .input-number-input,
+  .input-number-moving-suffix .input-number-input {
     min-width: 24px;
   }
   .input-number-suffix.clearable > button {
@@ -690,8 +717,16 @@
     overflow: hidden;
     white-space: nowrap;
   }
-  .input-number-root.input-number-affixed.ant-input-number-css-var > .input-number-suffix {
-    /* The stepper can use the trailing padding next to a text-only suffix. */
+  /* The native end margin grows as the stepper appears. Transfer the same space from
+     the start margin so only the suffix moves, including in RTL. */
+  .input-number-moving-suffix:not(:hover) > .input-number-input:not(:focus) + .input-number-suffix {
+    margin-inline-start: calc(
+      var(--ant-padding-xxs) + var(--ant-input-number-handle-width)
+      - var(--ant-input-number-handle-visible-width)
+    );
+  }
+  .input-number-root.input-number-affixed:not(.input-number-moving-suffix) > .input-number-suffix {
+    /* Keep the feedback icon in place next to the stepper. */
     margin-inline-end: max(0px,
       var(--ant-input-number-handle-width) - var(--ant-input-number-input-padding-inline));
   }
@@ -723,7 +758,9 @@
 <svelte:document onreset={handleReset} />
 {#if prefixCss}<ThemeScopeStyle css={prefixCss} scope={`input-number-prefix:${prefixCls}`} />{/if}<!-- svelte-ignore a11y_no_static_element_interactions, a11y_click_events_have_key_events, a11y_mouse_events_have_key_events (The root receives mouse callbacks. The native input handles keyboard input and focus.) --><div bind:this={() => controlRoot, setControlRoot} class={[
   prefixCls, 'ant-input-number-css-var', 'input-number-root', `${prefixCls}-${variant}`,
-  affixed && 'input-number-affixed', sizeToAffixes && 'input-number-auto-width',
+  affixed && 'input-number-affixed', affixSizing?.autoWidth && 'input-number-auto-width',
+  affixSizing?.flexiblePadding && 'input-number-flexible-padding',
+  affixed && movableSuffix && 'input-number-moving-suffix',
   `${prefixCls}-mode-${mode}`, disabled && `${prefixCls}-disabled`, readonly && `${prefixCls}-readonly`,
   focused && !disabled && `${prefixCls}-focused`, focused && `${prefixCls}-mode-${mode}-focused`,
   size === 'large' && `${prefixCls}-lg`, size === 'small' && `${prefixCls}-sm`,

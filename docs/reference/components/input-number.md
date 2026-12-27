@@ -168,11 +168,19 @@ zero as text. An icon set to `0`, `false`, or an empty string uses the
 standard icon. An empty array keeps the action without a visible icon.
 [Ant Design 6.6.8 measurements](../../../tests/browser/fixtures/ant-design-input-number-content-reference.json)
 
-In input mode with step controls, the field reserves room for the stepper
-before focus when both affixes are present or when `allowClear` accompanies
-a prefix or suffix. With automatic sizing, the editor has a minimum width of
-24 CSS pixels and the field can grow to fit the controls and at least two
-digits. An explicit width can leave too little room to show both affixes in full.
+In input mode, the gap between the number and the suffix reserves room for
+the step controls. When the controls appear on hover or focus, the suffix
+moves toward the number by their width (22 px by default), with or without
+a prefix. The field and editor stay in place. The suffix stays put when
+the controls are already fully visible or the field includes a Clear button.
+
+With automatic sizing, short labels such as `$ 13 kg` fit the default 90 px
+width. The field first reduces the default space at both edges down to
+`paddingXXS`, then grows for longer labels such as `USD 13 /kg`. This leaves
+at least 24 CSS pixels for the editor. Horizontal padding set through `style`
+or `styles.root` stays fixed. An explicit width can leave too little room to
+show both affixes in full.
+[Browser tests](../../../tests/browser/input-number/input-number-suffix.spec.ts)
 
 For a compact price field, omit `allowClear` to leave more room for the value
 and units. Users can still delete the number with the keyboard. Both affixes
