@@ -269,6 +269,35 @@ test(
   }
 );
 
+test('InputOTP keeps the final focus when composition ends before native input', async ({ page }) => {
+  await page.getByLabel('OTP length', { exact: true }).fill('4');
+  const cells = page.locator('.otp-field input');
+  await cells.first().focus();
+
+  await cells.first().evaluate(async (cell: HTMLInputElement) => {
+    const data = '1234';
+    const start = new CompositionEvent('compositionstart', { bubbles: true });
+    const end = new CompositionEvent('compositionend', { bubbles: true, data });
+    const input = new InputEvent('input', {
+      bubbles: true,
+      data,
+      inputType: 'insertCompositionText'
+    });
+
+    cell.dispatchEvent(start);
+    cell.value = data;
+    cell.dispatchEvent(end);
+
+    // Firefox delivers the original composition data after the cell shows just its own digit.
+    await Promise.resolve();
+    cell.dispatchEvent(input);
+  });
+
+  await expect(cells.last()).toBeFocused();
+  await expect(page.getByLabel('OTP events', { exact: true }))
+    .toHaveText('input:["1","2","3","4"]|change:1234');
+});
+
 test(
   'InputOTP blocks lowercase Ctrl and Meta undo but leaves other shortcuts native',
   async ({ page }) => {

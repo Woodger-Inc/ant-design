@@ -173,7 +173,13 @@
       }
 
       const raw = event.currentTarget.value;
-      const duplicate = composedValue === raw;
+      // Firefox can report the whole composition after the DOM already shows one cell.
+      const splitComposition = composedValue !== undefined
+        && event instanceof InputEvent
+        && event.inputType === 'insertCompositionText'
+        && event.data === composedValue
+        && raw === value;
+      const duplicate = composedValue === raw || splitComposition;
       composedValue = undefined;
       if (duplicate) {
         text = value;
