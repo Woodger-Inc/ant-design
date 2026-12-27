@@ -9,6 +9,9 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ### Fixed
 
+- Select, AutoComplete, Cascader and TreeSelect use the existing animation frame
+  to realign open lists after scrolling. This avoids a Firefox warning about
+  scroll-linked positioning.
 - InputOTP keeps focus on the next cell and emits one input callback when
   Firefox delivers a final input event after a multi-character composition.
 - InputNumber now moves the suffix when the step controls appear, even with

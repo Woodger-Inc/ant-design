@@ -100,21 +100,28 @@ export function createTreeSelectAlign(
       notify?.();
     });
   }
-  // Scroll and resize are waiting for the end of motion, unlike forceAlign.
+  // Resize waits for the end of motion, unlike forceAlign.
   function invalidate() {
     schedule(false);
   }
 
+  // connectPopup already measures before paint. Repositioning the measurement surface in
+  // the scroll handler would tie layout writes to scrolling, even for document-bound lists.
+  function invalidateScroll() {
+    const options = getOptions();
+    if (options.open !== false && !options.inMotion) dirty = true;
+  }
+
   // Reconnects listeners after changing the container and updating its cut-off boundaries.
   function watchScrollTargets() {
-    for (const node of scrollTargets) node.removeEventListener('scroll', invalidate);
+    for (const node of scrollTargets) node.removeEventListener('scroll', invalidateScroll);
     const container = getOptions().container;
     const from = container instanceof view.ShadowRoot ? null : container;
     const anchorScrollers = getPopupScrollers(anchor);
     const popupScrollers = getPopupScrollers(popup, from);
     scrollTargets = new Set([view, ...anchorScrollers, ...popupScrollers]);
     for (const node of scrollTargets) {
-      node.addEventListener('scroll', invalidate, { passive: true });
+      node.addEventListener('scroll', invalidateScroll, { passive: true });
     }
 
     const saved = clipping.get(popup);
@@ -283,7 +290,7 @@ export function createTreeSelectAlign(
       alignmentRevision++;
       notify = undefined;
       resize.disconnect();
-      for (const node of scrollTargets) node.removeEventListener('scroll', invalidate);
+      for (const node of scrollTargets) node.removeEventListener('scroll', invalidateScroll);
       view.removeEventListener('resize', invalidate);
       surface.destroy();
     }
