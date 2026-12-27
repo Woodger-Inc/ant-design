@@ -108,9 +108,11 @@ and the [Table composition decision](reference/ant-design-differences.md#table-c
 ### Browser checks
 
 The component browser tests live in `tests/browser`, and the SSR tests for the built public
-package live in `tests/package`. Each uses its own fixtures. Install Chromium for the browser tests.
+package live in `tests/package`. Each uses its own fixtures. The default browser run needs
+only Chromium. Create the temporary directory for SSR and hydration fixtures on a fresh checkout.
 
 ```sh
+mkdir -p .upstream/artifacts
 npm exec -- playwright install chromium
 npm run cli -- test browser
 ```
@@ -123,12 +125,44 @@ npm run cli -- test package -- --maxWorkers=1
 npm run cli -- test browser -- --workers=1 tests/browser/typography/typography.spec.ts
 ```
 
+#### Browser coverage
+
+The [Playwright projects](../playwright.config.ts) keep exact React reference measurements
+in Chromium. Shared tests compare observable behavior and geometry within each engine.
+
+| Project | Coverage |
+| --- | --- |
+| `chromium` | All desktop specs, including React comparisons |
+| `firefox`, `webkit` | The same desktop checks as the Chromium CI smoke run |
+| `chromium-mobile`, `webkit-mobile` | [Touch interactions](../tests/browser/compatibility/controls.spec.ts) with the Pixel 5 and iPhone 13 profiles, respectively |
+
+The shared desktop checks include the [accessibility audit](reference/accessibility.md#scope)
+in both themes, keyboard navigation, popup relationships, Button hydration, Grid without
+JavaScript, form submission, InputOTP composition and Upload requests. The
+[desktop interactions](../tests/browser/compatibility/desktop.spec.ts) exercise focus in
+Drawer and Modal and pinned Table selection in both text directions. All five projects
+check Select and DatePicker during scrolling, InputOTP editing and InputNumber controls.
+
+Run the additional engines or just the touch profiles from the same checkout.
+
+```sh
+npm exec -- playwright install firefox webkit
+npm run cli -- test browser -- --workers=1 --project=firefox
+npm run cli -- test browser -- --workers=1 --project='webkit*'
+npm run cli -- test browser -- --workers=1 --project='*-mobile'
+```
+
+Device profiles emulate touch input and viewport settings. Verify virtual keyboards,
+browser chrome and platform assistive technologies separately on physical devices.
+
 ### Continuous integration
 
 The [CI workflow](../.github/workflows/ci.yml) runs on pull requests and pushes to
 `develop` and `main`. It checks lint, the build, library and test types, the local
-porting registry, unit tests and the package suite. The Chromium selection covers
-accessibility, hydration, form submission and responsive layout.
+porting registry, unit tests and the package suite. Chromium, Firefox and WebKit
+run the [shared checks](#browser-coverage) in separate jobs with one worker each.
+The Firefox job runs five shards in sequence to limit the number of page loads per
+browser process. To reproduce a single shard, append `--shard=1/5` to the Firefox command.
 
 On Sundays at 03:17 UTC, GitHub runs the full suite on `main`. For a release
 candidate, open **Actions → CI → Run workflow** and select the candidate branch.

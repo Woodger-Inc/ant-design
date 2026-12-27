@@ -129,28 +129,17 @@ for (const mode of ['auto', 'delegate', 'transform'])
   test(
     `Upload ${mode} uses source XHR multipart, async action/data and headers`,
     async ({ page }) => {
-      let body = '';
-      let method = '';
-      let header = '';
-
-      await page.route(
-        '**/upload-fixture/a.txt',
-        async route => {
-          const request = route.request();
-          body = request.postDataBuffer()?.toString() ?? '';
-          method = request.method();
-          header = request.headers()['x-upload-fixture'];
-          await route.fulfill(
-            { status: 201, contentType: 'application/json', body: '{"uploaded":true}' }
-          );
-        }
-      );
       await page.getByLabel('Upload mode', { exact: true }).selectOption(mode);
       if (mode !== 'delegate')
         await page.getByLabel('Upload transport', { exact: true }).selectOption('xhr');
+
+      const upload = page.waitForResponse('**/upload-fixture/a.txt');
       await input(page).setInputFiles(payload());
+      const response = await upload;
 
       await expect(owner(page)).toContainText('done');
+      expect(response.status()).toBe(201);
+      const { method, header, body } = await response.json();
       expect(method).toBe('PUT');
       expect(header).toBe('yes');
       expect(body).toContain('name="tags[]"');
