@@ -74,13 +74,44 @@ jobs:
       - &fixtures
         name: Prepare temporary workspace for SSR and hydration fixtures
         run: mkdir -p .upstream/artifacts
-      - name: Check accessibility, hydration, form submission and responsive layout
+      - name: Run Chromium desktop and touch checks
         run: >-
           npm run cli -- test browser -- --workers=1 --reporter=dot
           tests/browser/accessibility/
           tests/browser/button/button-hydration.spec.ts
+          tests/browser/compatibility/
           tests/browser/form/form-submit-finish.spec.ts
           tests/browser/grid/grid-breakpoints-ssr.spec.ts
+          tests/browser/input/input-otp.spec.ts
+          tests/browser/upload/upload.spec.ts
+
+  compatibility:
+    name: Browser compatibility (${{ matrix.browser }})
+    if: github.event.repository.visibility == 'public'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Long Firefox sessions slow down as isolated pages load the Vite module graph.
+          - browser: firefox
+            shards: 5
+          - browser: webkit
+            shards: 1
+    steps:
+      - *checkout
+      - *node
+      - *install
+      - run: npm exec -- playwright install --with-deps ${{ matrix.browser }}
+      - *fixtures
+      - name: Check shared scenarios and available touch profiles
+        shell: bash
+        run: |
+          for ((shard = 1; shard <= ${{ matrix.shards }}; shard++)); do
+            npm run cli -- test browser -- --workers=1 --reporter=dot \
+              --project='${{ matrix.browser }}*' --shard="$shard/${{ matrix.shards }}"
+          done
 
   regression:
     name: Chromium shard ${{ matrix.shard }}

@@ -9,6 +9,25 @@
 An [Ant Design](https://ant.design/) component library for Svelte and TypeScript with UI components,
 form models, themes, and localization.
 
+## Cross-browser testing
+
+We run [Playwright](https://playwright.dev/) tests on every pull request.
+
+| Coverage | ![][chromium-logo]<br><sub>Chromium</sub> | ![][firefox-logo]<br><sub>Firefox</sub> | ![][webkit-logo]<br><sub>WebKit</sub> |
+| --- | :---: | :---: | :---: |
+| Desktop | ✓ | ✓ | ✓ |
+| Keyboard & focus | ✓ | ✓ | ✓ |
+| Accessibility | ✓ | ✓ | ✓ |
+| Light & dark themes | ✓ | ✓ | ✓ |
+| Touch emulation | Pixel 5 | — | iPhone 13 |
+
+[Browser coverage](https://github.com/Woodger-Inc/ant-design/blob/refs/heads/main/docs/development.md#browser-coverage) ·
+[Accessibility audit](https://github.com/Woodger-Inc/ant-design/blob/refs/heads/main/docs/reference/accessibility.md#cross-browser-audit)
+
+[chromium-logo]: https://cdn.jsdelivr.net/npm/@browser-logos/chromium@2.0.1/chromium_32x32.png
+[firefox-logo]: https://cdn.jsdelivr.net/npm/@browser-logos/firefox@3.0.10/firefox_32x32.png
+[webkit-logo]: https://cdn.jsdelivr.net/npm/@browser-logos/webkit@1.0.10/webkit_32x32.png
+
 ## Installation
 
 Run this command to use `@woodger/antd` in your project.

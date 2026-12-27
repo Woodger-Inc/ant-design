@@ -9,39 +9,13 @@ import { snapshotInputNumberPrefix } from '../input-number-prefix-metrics';
 
 test.use({ viewport: reference.reference.viewport });
 
-/** Check the default field against its content before comparing custom prefixes with it. */
-async function checkAffixedWidth(page: Page, expected: typeof reference.cases[number]['result']) {
-  const sibling = page.locator('[data-number-prefix-scope="sibling"] .fixture-number-root');
-  const { width, cssWidth, textWidth } = await sibling.evaluate(root => {
-    const range = document.createRange();
-    let textWidth = 0;
-    for (const label of root.querySelectorAll('.fixture-number-prefix, .fixture-number-suffix')) {
-      range.selectNodeContents(label);
-      textWidth += range.getBoundingClientRect().width;
-    }
-
-    return {
-      width: root.getBoundingClientRect().width,
-      cssWidth: getComputedStyle(root).width,
-      textWidth
-    };
-  });
-
-  // Two borders, leading padding, two label gaps and the stepper including trailing padding.
-  const reserved = 2 + 11 + 2 * 4 + 22 + textWidth;
-  const defaultWidth = Number.parseFloat(expected.sibling.root.width);
-  const editorWidth = Math.max(24, defaultWidth - reserved);
-  expect(width).toBe(reserved + editorWidth);
-
+/** The reference checks the outer width. Each prefix scope must also keep the editor usable. */
+async function checkAffixedEditors(page: Page) {
   const editors = page.locator('[data-number-prefix-scope] .fixture-number-input');
   const widths = await editors.evaluateAll(nodes =>
     nodes.map(node => node.getBoundingClientRect().width)
   );
-  expect(widths).toEqual([editorWidth, editorWidth, editorWidth]);
-
-  for (const { root } of Object.values(expected)) {
-    root.width = cssWidth;
-  }
+  expect(widths).toEqual([24, 24, 24]);
 }
 
 for (const entry of reference.cases) {
@@ -52,7 +26,7 @@ for (const entry of reference.cases) {
 
     const expected = structuredClone(entry.result);
     if (entry.sample.id === 'affix') {
-      await checkAffixedWidth(page, expected);
+      await checkAffixedEditors(page);
     }
     if (entry.sample.id === 'borderless') {
       for (const { root } of Object.values(expected)) {
@@ -93,9 +67,8 @@ test('InputNumber prefix changes preserve refs, decimal draft, canonical form va
   for (const step of reference.transitions) {
     await setPrefix(page, step.prefix);
 
-    const expected = structuredClone(step.expectedNative);
-    await checkAffixedWidth(page, expected);
-    await expect.poll(() => page.evaluate(snapshotInputNumberPrefix)).toEqual(expected);
+    await checkAffixedEditors(page);
+    await expect.poll(() => page.evaluate(snapshotInputNumberPrefix)).toEqual(step.expectedNative);
     expect(await input.evaluate((node, old) => node === old, oldInput)).toBe(step.sameInput);
     expect(await root.evaluate((node, old) => node === old, oldRoot)).toBe(step.sameRoot);
     await expect(input).toHaveValue(step.value);

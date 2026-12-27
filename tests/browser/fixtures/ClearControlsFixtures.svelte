@@ -38,6 +38,18 @@
     <div id="narrow">
       <InputNumber prefix="USD" suffix="kg" defaultValue={42} allowClear style={{ width: '90px' }} />
     </div>
+    <InputNumber aria-label="Amount in rubles" suffix="RUB" defaultValue={100} />
+    <InputNumber aria-label="Price per kilo" prefix="$" suffix="kg" defaultValue={13} />
+    <InputNumber aria-label="Wide price" prefix="USD" suffix="/kg" defaultValue={13}
+      style={{ width: '300px' }} />
+    <InputNumber aria-label="Unpadded price" prefix="USD" suffix="/kg" defaultValue={13}
+      style={{ paddingInline: 0 }} />
+    <ConfigProvider theme={{ components: { InputNumber: { handleVisible: true } } }}>
+      <InputNumber aria-label="Visible stepper" prefix="₽" suffix="RUB" defaultValue={3} />
+    </ConfigProvider>
+    <ConfigProvider theme={{ components: { InputNumber: { handleWidth: 26, controlWidth: 130 } } }}>
+      <InputNumber aria-label="Themed price" prefixCls="meter" suffix="kg" defaultValue={13} />
+    </ConfigProvider>
     <label><input type="checkbox" bind:checked={clearPrices} /> Enable Clear for prices</label>
     <ConfigProvider inputNumber={clearPrices ? { allowClear: true } : undefined}>
       <InputNumber aria-label="Unit price" prefix="USD" suffix="/kg" defaultValue={13} />

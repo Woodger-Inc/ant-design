@@ -32,6 +32,11 @@ for (const placement of ['before', 'after']) {
         '../fixtures/grid-breakpoints.server.ts', import.meta.url
       )));
       await page.goto('/');
+
+      // Compare the exact computed value. Engines serialize a third with different precision.
+      await page.setContent(`<!doctype html><div style="flex-basis: ${100 / 3}%"></div>`);
+      const third = await page.locator('div').evaluate(node => getComputedStyle(node).flexBasis);
+
       const stylesheet = fileURLToPath(import.meta.resolve('@woodger/antd/styles.css'));
       const href = new URL(`/@fs${stylesheet}`, page.url()).href;
       const link = `<link rel="stylesheet" href="${href}">`;
@@ -48,9 +53,9 @@ for (const placement of ['before', 'after']) {
 
           await expect(row).toHaveCSS('row-gap', '42px');
           await expect(row.locator('.ant-col').first())
-            .toHaveCSS('flex-basis', shifted ? '50%' : '33.3333%');
+            .toHaveCSS('flex-basis', shifted ? '50%' : third);
           await expect(row.locator('.ant-col').last())
-            .toHaveCSS('flex-basis', shifted ? 'auto' : '33.3333%');
+            .toHaveCSS('flex-basis', shifted ? 'auto' : third);
         }
       }
     });

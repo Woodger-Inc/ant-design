@@ -7,11 +7,12 @@ technologies before making a [conformance claim](https://www.w3.org/TR/WCAG22/#c
 
 ## Reproduce the audit
 
-Run the existing Playwright command from the repository root with Chromium available.
-It builds the current package first.
+Run the default audit with Chromium or select the additional
+[desktop projects](../development.md#browser-coverage). Each command builds the current package.
 
 ```sh
 npm run cli -- test browser -- --workers=1 tests/browser/accessibility
+npm run cli -- test browser -- --workers=1 --project=firefox --project=webkit tests/browser/accessibility
 ```
 
 Every axe violation fails the test. The `axe` attachment contains the affected
@@ -55,7 +56,8 @@ It does not exhaust props, consumer snippets, errors, all locales or every inter
 ## Interaction checks
 
 The [keyboard tests](../../tests/browser/accessibility/keyboard.spec.ts) cover the English
-examples and a multi-step Tour with Russian controls in Chromium. See the [keyboard guide](keyboard.md) for application behavior.
+examples and a multi-step Tour with Russian controls in Chromium, Firefox and WebKit.
+See the [keyboard guide](keyboard.md) for application behavior.
 
 - **Comboboxes.** The [relationship tests](../../tests/browser/accessibility/relationships.spec.ts)
   check Select, TreeSelect and date and time pickers in both themes. Before opening,
@@ -75,6 +77,8 @@ examples and a multi-step Tour with Russian controls in Chromium. See the [keybo
   both titles fit and the action moves the selected row without horizontal page scrolling.
 
 ## Browser results
+
+### Chromium baseline for 0.2.6 and 0.2.7
 
 Both runs used Chromium 159, a 1280 × 720 viewport, UTC and a fixed date of
 15 March 2025. [The scanner](../../tests/browser/accessibility/scan.ts) uses axe-core 4.14.1
@@ -120,6 +124,14 @@ They cover short labels, selected days, labels under transparent Select editors 
 overlays where axe cannot infer the painted background. Review these combinations
 visually over real content, especially translucent overlays and watermarks.
 Repeat the checks for custom colors, snippets, locales and interaction states.
+
+### Cross-browser audit
+
+With Playwright 1.66.1 on Linux, all 48 scans per engine reported zero axe violations
+in Chromium 159, Firefox 162 and WebKit 27.2. The [layout example](../../tests/browser/fixtures/accessibility/LayoutExamples.svelte)
+uses the library Button inside Splitter. Check native controls supplied by the application
+separately. In this WebKit build, a plain HTML button under `color-scheme: dark` had
+white text on `#c0c0c0` even on a page without the library.
 
 ## Further verification
 

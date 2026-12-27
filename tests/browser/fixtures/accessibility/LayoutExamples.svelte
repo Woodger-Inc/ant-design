@@ -41,7 +41,7 @@
 </div>
 <div data-example="splitter">
   <Splitter style="height:120px">
-    <SplitterPanel collapsible><button type="button">Previous</button></SplitterPanel>
+    <SplitterPanel collapsible><Button>Previous</Button></SplitterPanel>
     <SplitterPanel>Next</SplitterPanel>
   </Splitter>
 </div>
