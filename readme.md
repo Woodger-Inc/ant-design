@@ -9,6 +9,10 @@
 An [Ant Design](https://ant.design/) component library for Svelte and TypeScript with UI components,
 form models, themes, and localization.
 
+We run [Playwright tests](https://github.com/Woodger-Inc/ant-design/blob/refs/heads/main/docs/development.md#browser-coverage)
+in **Chromium, Firefox, and WebKit** on every pull request. They cover keyboard navigation, focus,
+and [accessibility in light and dark themes](https://github.com/Woodger-Inc/ant-design/blob/refs/heads/main/docs/reference/accessibility.md#cross-browser-audit).
+
 ## Installation
 
 Run this command to use `@woodger/antd` in your project.
