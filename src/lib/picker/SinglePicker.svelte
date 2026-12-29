@@ -39,7 +39,7 @@
   import { handlePopupClick } from '../popup/popup-ownership.dom';
   import { createPopupOpenState } from '../popup/popup-open.model.svelte';
   import {
-    createPickerPanelRender, createPickerPopup, focusPickerPanel, keepPickerEditorFocus, pickerBlurredAuthoredControl,
+    createPickerPanelRender, createPickerPopup, focusPickerPanel, pickerBlurredAuthoredControl,
     pickerPopupMotionName, pickerSelectorEventPath, preservePickerPanelFocus,
     restoreDisabledPickerPanelFocus, retainPickerPanelView, retainPickerRenderValue,
     retainPickerReplacementFocus
@@ -733,51 +733,40 @@
     }
     panelWasOpen = opened;
   });
-  $effect(() => {
-    const surface = popup;
-    const anchor = rootElement;
-    if (!container.present || !surface || !anchor) {
-      return;
-    }
-    return untrack(() => container.connect(surface, anchor, () => ({
-      placement: actualPlacement, popupAlign, builtinPlacements
-    }), {
-      preserveFocus: event => keepPickerEditorFocus(event.composedPath(), surface,
-        !time && Boolean(cellRender || panelRender || renderExtraFooter)),
-      onOwnedFocus: recordPickerFocus,
-      onOwnedBlur: handleBlurWithin,
-      onVisibilityChange: next => {
-        shown = next;
-      },
-      onPlacement: next => {
-        alignedPlacement = next;
-      },
-      onDismiss: reason => {
-        if (reason === 'outside') {
-          container.scheduleClose(anchor, () => requestOpen(false));
-          return;
-        }
-
-        const keepSelection = !time && retainedDateSelection;
-        const cancelPanel = retainedDateSelection === 'panel';
-        if (time) {
-          cancelTimePanel();
-        }
-        else if (cancelPanel) {
-          dateSelectionInteraction.trigger(0, 'esc');
-          requestOpen(false);
-        }
-        else if (keepSelection) {
-          closeDateSelection();
-        }
-        else {
-          finish(false);
-        }
-        if (!destroyed && (!keepSelection || cancelPanel))
-          input?.focus();
-      }
-    }));
+  container.observe({
+    get surface() { return popup; },
+    get anchor() { return rootElement; },
+    alignment: () => ({ placement: actualPlacement, popupAlign, builtinPlacements }),
+    allowNestedEditors: () => !time && Boolean(cellRender || panelRender || renderExtraFooter),
+    onOwnedFocus: recordPickerFocus,
+    onOwnedBlur: handleBlurWithin,
+    onPlacement: next => { alignedPlacement = next; },
+    onVisibilityChange: next => { shown = next; },
+    onOutside: () => requestOpen(false),
+    onEscape: handlePopupEscape
   });
+
+  function handlePopupEscape() {
+    const keepSelection = !time && retainedDateSelection;
+    const cancelPanel = retainedDateSelection === 'panel';
+    if (time) {
+      cancelTimePanel();
+    }
+    else if (cancelPanel) {
+      dateSelectionInteraction.trigger(0, 'esc');
+      requestOpen(false);
+    }
+    else if (keepSelection) {
+      closeDateSelection();
+    }
+    else {
+      finish(false);
+    }
+    if (!destroyed && (!keepSelection || cancelPanel)) {
+      input?.focus();
+    }
+  }
+
   $effect(() => {
     if (blocked) {
       // Hiding the panel settles its draft through the normal visibility transition.

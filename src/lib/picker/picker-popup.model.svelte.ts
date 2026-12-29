@@ -25,6 +25,18 @@ interface PickerPopupMotionOptions {
   readonly enabled: boolean;
 }
 
+type PickerPopupEvents = Pick<Parameters<typeof connectPickerPopup>[3],
+  'onOwnedFocus' | 'onOwnedBlur' | 'onVisibilityChange' | 'onPlacement'>;
+
+interface PickerPopupOwner extends PickerPopupEvents {
+  readonly surface?: HTMLElement;
+  readonly anchor?: HTMLElement;
+  alignment: Parameters<typeof connectPickerPopup>[2];
+  allowNestedEditors(): boolean;
+  onOutside(): void;
+  onEscape(): void;
+}
+
 /** Keeps the last rendered panel view during leave and while the popup is hidden. */
 export function retainPickerPanelView<View extends object>(open: () => boolean, read: () => View) {
   let previous = $state.raw<View>();
@@ -191,7 +203,7 @@ export function preservePickerPanelFocus(read: () => PickerPanelFocusOptions) {
   };
 }
 
-/** Хранит панель после закрытия в её контейнере и ведёт выравнивание во время анимации. */
+/** Retain the closed panel in its container and align it during motion. */
 export function createPickerPopup(
   getOptions: () => PickerPopupContainerOptions,
   motionOptions: PickerPopupMotionOptions,
@@ -389,19 +401,43 @@ export function createPickerPopup(
     });
   }
 
-  /** Connects one surface to the current CSS frame and releases the matching alignment. */
-  function connect(
-    popup: HTMLElement, root: HTMLElement,
-    props: Parameters<typeof connectPickerPopup>[2],
-    options: Pick<Parameters<typeof connectPickerPopup>[3],
-      'preserveFocus' | 'onOwnedFocus' | 'onOwnedBlur' | 'onDismiss' | 'onVisibilityChange'
-      | 'onPlacement'>
-  ) {
+  /** Reconnect only when the mounted surface, anchor or presence changes.
+   * Placement and authored controls are read later, during alignment and native presses.
+   */
+  function observe(owner: PickerPopupOwner) {
+    $effect(() => {
+      const popup = owner.surface;
+      const root = owner.anchor;
+      if (!present || !popup || !root) {
+        return;
+      }
+
+      return untrack(() => connect(popup, root, owner));
+    });
+  }
+
+  /** Bind dismissal to the connected anchor, even if the component later changes its root. */
+  function connect(popup: HTMLElement, root: HTMLElement, owner: PickerPopupOwner) {
     const getAuthoredStyle = () => getOptions().themeStyle;
     const usesPaintOnlyMotion = createPickerPaintMotionProbe(popup, getAuthoredStyle);
     let viewportMotion: string | undefined;
-    const current = connectPickerPopup(popup, root, props, {
-      ...options,
+    const current = connectPickerPopup(popup, root, owner.alignment, {
+      preserveFocus: event => keepPickerEditorFocus(
+        event.composedPath(),
+        popup,
+        owner.allowNestedEditors()
+      ),
+      onOwnedFocus: owner.onOwnedFocus,
+      onOwnedBlur: owner.onOwnedBlur,
+      onPlacement: owner.onPlacement,
+      onVisibilityChange: owner.onVisibilityChange,
+      onDismiss: reason => {
+        if (reason === 'outside') {
+          scheduleClose(root, owner.onOutside);
+          return;
+        }
+        owner.onEscape();
+      },
       get interactive() { return motionOptions.open; },
       getMotion: () => frame,
       getSlide,
@@ -441,7 +477,7 @@ export function createPickerPopup(
   }
 
   return {
-    portal, preparePortal, connect, attachStyle, attachFormBoundary, attachMotion: motion.attach,
+    portal, preparePortal, observe, attachStyle, attachFormBoundary, attachMotion: motion.attach,
     scheduleClose, cancelClose, refreshAfterInteraction,
     get style() { return popupStyle; },
     get key() { return panelKey; },
@@ -488,7 +524,7 @@ function canFocusPickerContent(target: HTMLElement) {
 }
 
 /** Lets authored controls receive focus while built-in navigation keeps the editor active. */
-export function keepPickerEditorFocus(
+function keepPickerEditorFocus(
   path: readonly EventTarget[], popup: HTMLElement, allowNestedEditors: boolean
 ) {
   let canFocus = false;

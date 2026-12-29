@@ -47,7 +47,7 @@
   import { handlePopupClick } from '../popup/popup-ownership.dom';
   import { createPopupOpenState } from '../popup/popup-open.model.svelte';
   import {
-    createPickerPanelRender, createPickerPopup, focusPickerPanel, keepPickerEditorFocus, pickerBlurredAuthoredControl,
+    createPickerPanelRender, createPickerPopup, focusPickerPanel, pickerBlurredAuthoredControl,
     pickerPopupMotionName, pickerSelectorEventPath, preservePickerPanelFocus,
     restoreDisabledPickerPanelFocus, retainPickerPanelView, retainPickerRenderValue,
     retainPickerReplacementFocus
@@ -788,39 +788,27 @@
       untrack(() => send(blocked.findIndex(item => !item), 'field-switch'));
     }
   });
-  $effect(() => {
-    const surface = popup;
-    const anchor = rootElement;
-    if (!container.present || !surface || !anchor) {
-      return;
-    }
-    return untrack(() => container.connect(surface, anchor, () => ({
-      placement: actualPlacement, popupAlign, builtinPlacements
-    }), {
-      preserveFocus: event => keepPickerEditorFocus(event.composedPath(), surface,
-        !time && Boolean(cellRender || panelRender || renderExtraFooter)),
-      onOwnedFocus: recordPickerFocus,
-      onOwnedBlur: handleBlurWithin,
-      onPlacement: next => {
-        alignedPlacement = next;
-      },
-      onVisibilityChange: next => {
-        shown = next;
-      },
-      onDismiss: reason => {
-        if (reason === 'outside') {
-          container.scheduleClose(anchor, () => requestOpen(false));
-          return;
-        }
-
-        send(active, 'esc');
-        if (!destroyed) {
-          inputs()[active]?.focus();
-          requestOpen(false);
-        }
-      }
-    }));
+  container.observe({
+    get surface() { return popup; },
+    get anchor() { return rootElement; },
+    alignment: () => ({ placement: actualPlacement, popupAlign, builtinPlacements }),
+    allowNestedEditors: () => !time && Boolean(cellRender || panelRender || renderExtraFooter),
+    onOwnedFocus: recordPickerFocus,
+    onOwnedBlur: handleBlurWithin,
+    onPlacement: next => { alignedPlacement = next; },
+    onVisibilityChange: next => { shown = next; },
+    onOutside: () => requestOpen(false),
+    onEscape: handlePopupEscape
   });
+
+  function handlePopupEscape() {
+    send(active, 'esc');
+    if (!destroyed) {
+      inputs()[active]?.focus();
+      requestOpen(false);
+    }
+  }
+
   $effect(() => {
     if (!visible || !rootElement || !popupWrapper || !panelContainer || !rangeArrow) {
       return;
