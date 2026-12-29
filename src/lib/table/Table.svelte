@@ -19,9 +19,12 @@
     type TableServiceColumn
   } from './table-columns.engine';
   import {
-    readTableCellValue, resolveTableCell, resolveTableCellDisplay, resolveTableVirtualCells,
+    resolveTableCell, resolveTableVirtualCells,
     type TableCell, type TableMergedRow
   } from './table-cell.engine';
+  import {
+    createCellContentReader, createTableCellHover, type TableCellContent
+  } from './table-cell.model.svelte';
   import { observeTableLayout } from './table-layout.dom';
   import { getTableLayout } from './table-layout.engine';
   import { resolveTableLocale } from './table-locale.engine';
@@ -333,16 +336,6 @@
   let visibleRows = $derived(flattenTableRows(pageRows, tree ? expandedKeys : collapsed));
   type TableRowEntry = (typeof visibleRows)[number];
 
-  interface TableCellContent {
-    record: Row;
-    index: number;
-    render: TableColumn<Row>['render'];
-    value: unknown;
-    produced: RenderEmptyContent;
-    text?: string;
-    title?: string;
-  }
-
   const treeControlColumn = $derived(rowSelection ? 1 : 0);
 
   let resolvedDisabled = $derived((disabled ?? config.componentDisabled) || loadingRequested);
@@ -431,7 +424,11 @@
   });
   let headerCount = $derived(showHeader ? headerRows.length : 0);
   let hasCellProps = $derived(leaves.some(({ column }) => Boolean(column.onCell)));
-  let hovered = $state<{ key: TableKey; leaf: number; first: number; last: number; }>();
+  const cellHover = createTableCellHover(
+    () => rowHoverable,
+    () => hasCellProps,
+    () => visibleRows
+  );
   let hasHeaderProps = $derived(headerRows.some(row => row.some(({ column }) =>
     column.onHeaderCell || column.colSpan !== undefined || column.rowSpan !== undefined
   )));
@@ -645,81 +642,6 @@
     }
 
     return column.onCell ? resolveTableCell(column.onCell(record, index)) : emptyCell;
-  }
-
-  /** Retains accepted content for the lifetime of the mounted cell. */
-  function createCellContentReader() {
-    let accepted: TableCellContent | undefined;
-
-    /** Passes the original records to the predicate. A rejection preserves the previous render parameters. */
-    return function readCellContent(leaf: TableLeaf<Row>, entry: TableRowEntry) {
-      if (leaf.service) {
-        return undefined;
-      }
-
-      const { row: { record }, index } = entry;
-      const { dataIndex, render, shouldCellUpdate } = leaf.column;
-      const previous = accepted;
-
-      // State read by the owner's callback does not become a cell dependency.
-      if (previous && shouldCellUpdate
-        && !untrack(() => shouldCellUpdate(record, previous.record))) {
-        return previous;
-      }
-
-      const value = render ? readTableCellValue(record, dataIndex) : undefined;
-      const produced = render && typeof render !== 'function'
-        ? render.render(value, record, index) : undefined;
-      const display = render ? undefined : resolveTableCellDisplay(record, dataIndex);
-      const title = typeof produced === 'string' || typeof produced === 'number'
-        ? String(produced) : display?.title;
-
-      accepted = {
-        record,
-        index,
-        render,
-        value,
-        produced,
-        text: display?.text,
-        title
-      };
-      return accepted;
-    };
-  }
-
-  function inHoveredRows(first: number, last = first) {
-    const current = hovered;
-    return rowHoverable && current !== undefined && current.first <= last && current.last >= first
-      && visibleRows[current.first]?.row.key === current.key;
-  }
-
-  function clearHoveredCell(key: TableKey, leaf: number) {
-    if (hovered?.key === key && hovered.leaf === leaf) {
-      hovered = undefined;
-    }
-  }
-
-  // A node removed from the virtual window may never receive mouseleave.
-  function detachHoveredCell(key: TableKey, leaf: number) {
-    return () => clearHoveredCell(key, leaf);
-  }
-
-  function cellHoverEvents(cell: TableCell, key: TableKey, leaf: number, index: number) {
-    if (!rowHoverable || !hasCellProps) {
-      return undefined;
-    }
-
-    return {
-      onmouseenter: (event: MouseEvent & { currentTarget: HTMLTableCellElement; }) => {
-        const last = Math.min(visibleRows.length - 1, index + Math.max(1, cell.rowSpan) - 1);
-        hovered = { key, leaf, first: index, last };
-        cell.attributes.onmouseenter?.(event);
-      },
-      onmouseleave: (event: MouseEvent & { currentTarget: HTMLTableCellElement; }) => {
-        clearHoveredCell(key, leaf);
-        cell.attributes.onmouseleave?.(event);
-      }
-    };
   }
 
   /** Keeps the row or theme style and adds the configured semantic layer. */
@@ -1854,14 +1776,14 @@
   {const { column, service } = $derived(leaf)}
   {const fixed = $derived(fixedCells[columnIndex])}
   {const sorted = $derived(!service && sortsByColumn.has(column.key))}
-  {const readContent = $derived(createCellContentReader())}
+  {const readContent = $derived(createCellContentReader<Row>())}
   {const content = $derived(readContent(leaf, entry))}
   {const showTitle = $derived(column.ellipsis === true || (column.ellipsis && column.ellipsis.showTitle))}
   {const wrapText = $derived(Boolean(column.ellipsis) && typeof content?.render !== 'function'
     && isFixedBoundary(columnIndex, cell.colSpan))}
   {const attributes = $derived({
     ...cell.attributes,
-    ...cellHoverEvents(cell, key, columnIndex, index),
+    ...cellHover.events(cell, key, columnIndex, index),
     'data-ant-table-part': 'cell',
     'data-ant-table-sorted': sorted || undefined,
     title: cell.attributes.title ?? (showTitle ? content?.title : undefined),
@@ -1870,7 +1792,7 @@
       column.ellipsis && `${prefix}-cell-ellipsis`,
       fixed.side && `table-fixed-cell ${prefix}-cell-fix ${prefix}-cell-fix-${fixed.side}`,
       sorted && `${prefix}-column-sort`,
-      inHoveredRows(index, index + Math.max(1, cell.rowSpan) - 1) && `${prefix}-cell-row-hover`,
+      cellHover.includes(index, index + Math.max(1, cell.rowSpan) - 1) && `${prefix}-cell-row-hover`,
       classes.body.cell,
       cell.className
     ],
@@ -1885,7 +1807,7 @@
     ...attributes,
     scope: column.rowScope,
     style: spanCellStyle(attributes.style, overlay)
-  }, body, hasCellProps ? () => detachHoveredCell(key, columnIndex) : undefined)}
+  }, body, hasCellProps ? () => cellHover.detach(key, columnIndex) : undefined)}
 {/snippet}
 
 {#snippet bodyContent(
@@ -1894,7 +1816,7 @@
   entry: TableRowEntry,
   canExpand: boolean,
   expanded: boolean,
-  content: TableCellContent | undefined,
+  content: TableCellContent<Row> | undefined,
   wrapText: boolean
 )}
   {const { row, depth, index } = $derived(entry)}
@@ -2230,7 +2152,7 @@
     ...properties,
     'data-ant-table-part': 'row',
     'data-ant-table-selected': selected || undefined,
-    'data-ant-table-span-hovered': inHoveredRows(index) || undefined,
+    'data-ant-table-span-hovered': cellHover.includes(index) || undefined,
     class: [
       `${prefix}-row`,
       tree && `${prefix}-row-level-${depth}`,
