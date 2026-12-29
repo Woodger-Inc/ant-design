@@ -7,7 +7,7 @@ import {
   listySizes,
   listySticky,
   listyTag,
-  listyWindow,
+  createListyWindow,
   type ListyHeader,
   type ListyRow
 } from './listy.engine';
@@ -34,9 +34,10 @@ export function createListyVirtual<T, K extends ListyKey>(options: {
   let measurementRevision = 0;
   let scrollRevision = 0;
   const nodes = new Map<string, HTMLElement>();
-  const range = $derived(listyWindow(
-    options.rows(), heights, options.estimate(), options.height(), top, innerHeight, options.width()
+  const windowAt = $derived(createListyWindow(
+    options.rows(), heights, options.estimate(), options.height(), options.width()
   ));
+  const range = $derived(windowAt(top, innerHeight));
   const maximumX = $derived(Math.max(0, (options.width() ?? 0) - holderWidth));
   const sizes = $derived(listySizes(options.rows(), heights, options.estimate()));
   const headers = $derived(options.rows().filter(

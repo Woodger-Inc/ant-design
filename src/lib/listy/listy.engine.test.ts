@@ -7,7 +7,7 @@ import {
   listySizes,
   listySticky,
   listyTag,
-  listyWindow
+  createListyWindow
 } from './listy.engine';
 
 describe('Listy grouping and identity', () => {
@@ -54,7 +54,9 @@ describe('Listy virtual window', () => {
   const rows = Array.from({ length: 20 }, (_, index) => ({ taggedKey: `item:${index}` }));
 
   it('renders the estimated viewport and one overscan row before measurements', () => {
-    const range = listyWindow(rows, new Map(), 46, 200, 0, 0);
+    const windowAt = createListyWindow(rows, new Map(), 46, 200);
+
+    const range = windowAt(0, 0);
 
     expect(range).toEqual({
       useVirtual: true, virtual: true, start: 0, end: 5, offset: 0, scrollHeight: 920
@@ -62,14 +64,18 @@ describe('Listy virtual window', () => {
   });
 
   it('includes the preceding row exactly at a bottom boundary', () => {
-    expect(listyWindow(rows, new Map(), 46, 200, 46, 0)).toMatchObject({ start: 0, offset: 0 });
-    expect(listyWindow(rows, new Map(), 46, 200, 47, 0)).toMatchObject({ start: 1, offset: 46 });
+    const windowAt = createListyWindow(rows, new Map(), 46, 200);
+
+    expect(windowAt(46, 0)).toMatchObject({ start: 0, offset: 0 });
+    expect(windowAt(47, 0)).toMatchObject({ start: 1, offset: 46 });
   });
 
   it('uses measured variable heights and preserves zero-height entries', () => {
     const heights = new Map([['item:0', 0], ['item:1', 90], ['item:2', 12]]);
 
-    const range = listyWindow(rows, heights, 46, 100, 91, 0);
+    const windowAt = createListyWindow(rows, heights, 46, 100);
+
+    const range = windowAt(91, 0);
     const sizes = listySizes(rows, heights, 46);
 
     expect(range).toMatchObject({ start: 2, offset: 90, end: 5, scrollHeight: 884 });
@@ -78,14 +84,18 @@ describe('Listy virtual window', () => {
   });
 
   it.each([undefined, 0])('renders every row without a truthy height (%s)', height => {
-    expect(listyWindow(rows, new Map(), 46, height, 500, 920)).toEqual({
+    const windowAt = createListyWindow(rows, new Map(), 46, height);
+
+    expect(windowAt(500, 920)).toEqual({
       useVirtual: false, virtual: false, start: 0, end: 19,
       offset: undefined, scrollHeight: undefined
     });
   });
 
   it('uses the inner height for a fitting dataset', () => {
-    expect(listyWindow(rows.slice(0, 2), new Map(), 46, 200, 0, 94)).toEqual({
+    const windowAt = createListyWindow(rows.slice(0, 2), new Map(), 46, 200);
+
+    expect(windowAt(0, 94)).toEqual({
       useVirtual: true, virtual: false, start: 0, end: 1, offset: undefined, scrollHeight: 94
     });
   });
@@ -93,16 +103,22 @@ describe('Listy virtual window', () => {
   it('keeps virtual mode when retained measurements exceed a reduced dataset', () => {
     const heights = new Map([['removed', 1000]]);
 
-    expect(listyWindow(rows.slice(0, 1), heights, 46, 200, 900, 47)).toEqual({
+    const remaining = createListyWindow(rows.slice(0, 1), heights, 46, 200);
+
+    expect(remaining(900, 47)).toEqual({
       useVirtual: true, virtual: true, start: 0, end: 0, offset: 0, scrollHeight: 46
     });
-    expect(listyWindow([], heights, 46, 200, 900, 0)).toMatchObject({
+    const empty = createListyWindow([], heights, 46, 200);
+
+    expect(empty(900, 0)).toMatchObject({
       virtual: true, start: 0, end: -1, scrollHeight: 0
     });
   });
 
   it('clamps overscan at the final row', () => {
-    expect(listyWindow(rows, new Map(), 46, 200, 850, 0)).toMatchObject({
+    const windowAt = createListyWindow(rows, new Map(), 46, 200);
+
+    expect(windowAt(850, 0)).toMatchObject({
       start: 18, end: 19, offset: 828
     });
   });

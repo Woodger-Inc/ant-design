@@ -1,7 +1,7 @@
 // Links the virtual list window to the actual dimensions of DOM and scrollTo. Measurement and
 // scroll are canceled separately, maintaining the heights of the overused strings.
 import { tick, untrack } from 'svelte';
-import { virtualListScrollStep, virtualListSizes, virtualListWindow } from './virtual-list.engine';
+import { createVirtualListWindow, virtualListScrollStep, virtualListSizes } from './virtual-list.engine';
 import { createVirtualListSizeCache } from './virtual-list-size-cache.engine';
 import { measureVirtualListRow } from './virtual-list.dom';
 import type { VirtualScrollAlign } from './virtual-list.engine';
@@ -49,10 +49,11 @@ export function createVirtualList<Row, Key>(options: {
   let alignment = $state.raw<Alignment>();
   const nodes = new Map<Key, HTMLElement>();
   const readRowHeight = options.measureRow ?? measureVirtualListRow;
-  const range = $derived(virtualListWindow(
-    options.rows(), options.getKey, heights, options.estimate(), options.height(), top,
-    innerHeight, options.enabled(), options.width(), options.scrollTail?.()
+  const windowAt = $derived(createVirtualListWindow(
+    options.rows(), options.getKey, heights, options.estimate(), options.height(),
+    options.enabled(), options.width()
   ));
+  const range = $derived(windowAt(top, innerHeight, options.scrollTail?.()));
   const sizes = $derived(virtualListSizes(
     options.rows(),
     options.getKey,
