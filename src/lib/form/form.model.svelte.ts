@@ -388,21 +388,30 @@ export function createForm<Values extends FormValues>({
     return addField(name);
   }
 
-  // Adds the field to the living register and publishes a new reactive list.
-  function addField(name: NamePath): StoredField {
+  // Keep each registration reactive even when publishing several fields in one snapshot.
+  function registerFieldRecord(name: NamePath): StoredField {
     const field = $state<StoredField>({
       path: formNamePath(name), touched: false, dirty: false, validating: false,
       validated: false, run: 0
     });
     fieldRegistry.add(field);
+    return field;
+  }
+
+  // Editors mounted after initialization must be visible to the next lookup immediately.
+  function addField(name: NamePath): StoredField {
+    const field = registerFieldRecord(name);
     fields = [...fieldRegistry];
 
     return field;
   }
 
-  for (const name of new Set([...Object.keys(defaults), ...Object.keys(rules)])) {
-    ensureField(name).persistent = true;
+  // The initial registry is empty. Shared names keep their position from the defaults.
+  const initialNames = new Set([...Object.keys(defaults), ...Object.keys(rules)]);
+  for (const name of initialNames) {
+    registerFieldRecord(name).persistent = true;
   }
+  fields = [...fieldRegistry];
 
   function fieldRules(field: StoredField, path = fieldPath(field)) {
     return field.registration?.rules

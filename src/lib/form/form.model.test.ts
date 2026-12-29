@@ -13,6 +13,31 @@ function deferred<Value>() {
 }
 
 describe('createForm', () => {
+  it('keeps one entry per initial name and appends fields defined only by rules', async () => {
+    const initialValues = { count: 0, enabled: false, title: '' };
+    const form = createForm<typeof initialValues & { code?: string }>({
+      initialValues,
+      rules: {
+        title: [{ required: true, message: 'Missing title' }],
+        code: [{ required: true, message: 'Missing code' }],
+        count: [{ required: true }]
+      }
+    });
+
+    await expect(form.validateFields()).rejects.toBeInstanceOf(FormValidationError);
+    expect(form.getFieldsError().map(({ name, errors }) => [name, errors])).toEqual([
+      [['count'], []],
+      [['enabled'], []],
+      [['title'], ['Missing title']],
+      [['code'], ['Missing code']]
+    ]);
+
+    form.setFieldValue('code', 'AB');
+    form.resetFields();
+    expect(form.getFieldsValue(true)).toEqual(initialValues);
+    expect(form.getFieldError('code')).toEqual([]);
+  });
+
   it('validates the current editor after its predecessor releases the same path', async () => {
     const form = createForm({ initialValues: { name: '' } });
     const hooks = getFormHooks(form);
