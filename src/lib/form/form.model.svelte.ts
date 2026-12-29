@@ -209,6 +209,18 @@ interface ValidationRequest {
   changedList?: StoredField;
 }
 
+interface ValidationEntry {
+  field: StoredField;
+  path: (string | number)[];
+  previousRun: number;
+  hasRules: boolean;
+  publishes: boolean;
+  event?: string;
+  delay?: number;
+}
+
+type ValidationResult = FieldError & { cancelled?: boolean };
+
 interface PendingFieldRemoval {
   resolvePath: FormRemovalPath;
   isListField?: boolean;
@@ -739,63 +751,69 @@ export function createForm<Values extends FormValues>({
     });
   }
 
-  // Runs selected checks at the same time and rejects an outdated shot.
+  // Cancel superseded timers before taking a snapshot. A listener can change the form here.
+  function cancelPendingValidations(selected: readonly StoredField[]) {
+    for (const field of selected) {
+      if (cancelValidationDelay(field)) {
+        field.validating = false;
+        notifyFieldMeta(field);
+      }
+    }
+  }
+
+  // Mark all participating fields before the first rules factory is evaluated.
+  function markValidating(
+    entries: readonly ValidationEntry[],
+    validationRun: number,
+    source: ValidationRequest['source'],
+    changedList?: StoredField
+  ) {
+    for (const { field, hasRules } of entries) {
+      if (!hasRules) {
+        // Retain manually assigned messages while preserving empty keys in the error projection.
+        field.errors ??= [];
+        field.warnings ??= [];
+        continue;
+      }
+
+      field.run = validationRun;
+      field.validating = true;
+      if (source === 'control' || source === 'dependency' || field === changedList) {
+        field.errors = [];
+      }
+      field.warnings = [];
+      field.dirty = true;
+      field.validated = false;
+      notifyFieldMeta(field);
+    }
+  }
+
+  // All fields validate the same snapshot. A newer run can supersede the returned promise
+  // without superseding the visible metadata of a field that it did not validate.
   async function validate(
     selected: readonly StoredField[],
     { source, validateOnly = false, trigger, changedList }: ValidationRequest
   ): Promise<Values> {
     if (!validateOnly) {
-      for (const field of selected) {
-        if (cancelValidationDelay(field)) {
-          field.validating = false;
-          notifyFieldMeta(field);
-        }
-      }
+      cancelPendingValidations(selected);
     }
 
     const snapshot = copyFormValue(values);
     const snapshotRevision = valuesRevision;
     const validationRun = ++validationSequence;
-    // Promises share freshness tracking. validateOnly leaves the visible validation's field.run unchanged.
     latestValidationRun = validationRun;
+
     const publishesChanges = source !== 'refresh' || changedList !== undefined;
     const callbacks = publishesChanges ? currentCallbackProvider() : undefined;
-    const entries = selected.map((field) => {
-      const hasRules = fieldRules(field).length > 0;
-      const publishes = Boolean(callbacks && hasRules && (!changedList || changedList === field));
-      const event = source === 'control' ? trigger : field === changedList ? 'onChange' : undefined;
-      const debounced = source === 'refresh' || (source === 'control' && !!event);
-      return {
-        field, path: fieldPath(field), run: field.run, hasRules, publishes, event,
-        delay: debounced ? field.registration?.validateDebounce : undefined
-      };
-    });
-
+    const entries = selected.map(createEntry);
     if (!validateOnly) {
-      for (const { field, hasRules } of entries) {
-        if (!hasRules) {
-          // The previous error-projection preserves empty keys; manual metadata are not cleared.
-          field.errors ??= [];
-          field.warnings ??= [];
-          continue;
-        }
-
-        field.run = validationRun;
-        field.validating = true;
-        if (source === 'control' || source === 'dependency' || field === changedList) {
-          field.errors = [];
-        }
-        field.warnings = [];
-        field.dirty = true;
-        field.validated = false;
-        notifyFieldMeta(field);
-      }
+      markValidating(entries, validationRun, source, changedList);
     }
 
-    let results;
+    let results: ValidationResult[];
     try {
       if (callbacks) {
-        const started = entries.filter((entry) => entry.publishes).map(({ path }) => path);
+        const started = entries.filter(entry => entry.publishes).map(entry => entry.path);
         publishFieldsChange(started, callbacks);
       }
     }
@@ -804,16 +822,64 @@ export function createForm<Values extends FormValues>({
       results = await Promise.all(entries.map(validateEntry));
     }
 
-    if ((callbacks || storeListeners.size) && valuesRevision === snapshotRevision) {
+    publishCompletion(results);
+    const nextErrors = results.filter(result => result.errors.length);
+    const outOfDate = latestValidationRun !== validationRun
+      || valuesRevision !== snapshotRevision
+      || results.some(result => result.cancelled)
+      || entries.some(entry => !ownsResult(entry));
+
+    if (outOfDate || nextErrors.length) {
+      throw new FormValidationError(snapshot, rootErrors(nextErrors), outOfDate, nextErrors);
+    }
+
+    return snapshot;
+
+    // Capture the list path and previous run before any field publishes pending metadata.
+    function createEntry(field: StoredField): ValidationEntry {
+      const hasRules = fieldRules(field).length > 0;
+      const publishes = Boolean(callbacks && hasRules && (!changedList || changedList === field));
+      let event: string | undefined;
+      if (source === 'control') {
+        event = trigger;
+      }
+      else if (field === changedList) {
+        event = 'onChange';
+      }
+
+      const debounced = source === 'refresh' || (source === 'control' && !!event);
+      return {
+        field,
+        path: fieldPath(field),
+        previousRun: field.run,
+        hasRules,
+        publishes,
+        event,
+        delay: debounced ? field.registration?.validateDebounce : undefined
+      };
+    }
+
+    // Read-only checks and fields without rules never claim the visible validation run.
+    function ownsResult({ field, path, previousRun, hasRules }: ValidationEntry) {
+      const expectedRun = validateOnly || !hasRules ? previousRun : validationRun;
+      return field.run === expectedRun && fieldRegistry.has(field)
+        && sameFormPath(path, fieldPath(field));
+    }
+
+    // A store listener may edit the form before the field change callback runs.
+    function publishCompletion(results: readonly ValidationResult[]) {
+      if ((!callbacks && !storeListeners.size) || valuesRevision !== snapshotRevision) {
+        return;
+      }
+
       const validatedPaths: NamePath[] = [];
       const completed: NamePath[] = [];
       for (const [index, entry] of entries.entries()) {
-        const { field, path, run, hasRules, publishes } = entry;
-        if (hasRules && !results[index].cancelled && field.run === (validateOnly ? run : validationRun)
-          && fields.includes(field) && sameFormPath(path, fieldPath(field))) {
-          validatedPaths.push(path);
-          if (publishes) completed.push(path);
+        if (!entry.hasRules || results[index].cancelled || !ownsResult(entry)) {
+          continue;
         }
+        validatedPaths.push(entry.path);
+        if (entry.publishes) completed.push(entry.path);
       }
 
       if (storeListeners.size && (validatedPaths.length || entries.every(entry => !entry.hasRules))) {
@@ -824,26 +890,11 @@ export function createForm<Values extends FormValues>({
       }
     }
 
-    const nextErrors = results.filter((field) => field.errors.length);
-
-    const outOfDate = latestValidationRun !== validationRun || valuesRevision !== snapshotRevision
-      || results.some((result) => result.cancelled)
-      || entries.some(({ field, path, run, hasRules }) =>
-        field.run !== (validateOnly || !hasRules ? run : validationRun) || !fields.includes(field)
-          || !sameFormPath(path, fieldPath(field))
-      );
-
-    if (outOfDate || nextErrors.length) {
-      throw new FormValidationError(snapshot, rootErrors(nextErrors), outOfDate, nextErrors);
-    }
-
-    return snapshot;
-
     // A control event publishes pending metadata before the control finishes its own handler.
     // Dependent rule factories run after the UI has had a frame to apply changes from the edit.
     async function validateEntry(
-      { field, path, hasRules, delay, event }: (typeof entries)[number]
-    ): Promise<FieldError & { cancelled?: boolean }> {
+      { field, path, hasRules, delay, event }: ValidationEntry
+    ): Promise<ValidationResult> {
       if (!hasRules) {
         return { name: path, errors: [], warnings: [] };
       }
@@ -865,27 +916,11 @@ export function createForm<Values extends FormValues>({
         }
       }
 
-      let rules: readonly ValidationRule<Values>[];
-      try {
-        rules = resolveValidationRules(fieldRules(field), form);
-      }
-      catch (error) {
-        if (!validateOnly && field.run === validationRun) {
-          field.validating = false;
-          notifyFieldMeta(field);
-        }
-        throw error;
-      }
-
-      if (event) {
-        rules = rules.filter(({ validateTrigger }) =>
-          !validateTrigger || allowsValidationTrigger(validateTrigger, event)
-        );
-      }
-
+      const rules = resolveEntryRules(field, event);
+      const label = path.map(String).join('.');
       const messageContext = {
-        name: path.map(String).join('.'),
-        variables: { label: path.map(String).join('.'), ...field.registration?.messageVariables },
+        name: label,
+        variables: { label, ...field.registration?.messageVariables },
         messages: mergeValidationMessages([...messageProviders].at(-1)?.())
       };
       const validateFirst = field.registration?.validateFirst;
@@ -915,6 +950,29 @@ export function createForm<Values extends FormValues>({
       }
 
       return { name: path, ...snapshotValidationMessages(messages.errors, messages.warnings) };
+    }
+
+    // A failing rule factory releases its own field without catching validation failures.
+    function resolveEntryRules(field: StoredField, event: string | undefined) {
+      let rules: readonly ValidationRule<Values>[];
+      try {
+        rules = resolveValidationRules(fieldRules(field), form);
+      }
+      catch (error) {
+        if (!validateOnly && field.run === validationRun) {
+          field.validating = false;
+          notifyFieldMeta(field);
+        }
+        throw error;
+      }
+
+      if (event) {
+        rules = rules.filter(({ validateTrigger }) =>
+          !validateTrigger || allowsValidationTrigger(validateTrigger, event)
+        );
+      }
+
+      return rules;
     }
 
     // A pending timer or frame cannot continue with another value or a reassigned list row.
