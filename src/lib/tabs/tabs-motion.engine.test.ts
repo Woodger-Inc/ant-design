@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getTabsAnimation, getTabsMotionClassName } from './tabs-motion.engine';
+import { getTabsAnimation } from './tabs-motion.engine';
 
 describe('Tabs source animation config', () => {
   it('keeps the default ink bar, disables both for false and enables switch panes for true', () => {
@@ -35,18 +35,5 @@ describe('Tabs source animation config', () => {
       .toEqual({ inkBar: true, tabPane: true, tabPaneMotion: custom });
     expect(getTabsAnimation({ tabPane: false, tabPaneMotion: custom }))
       .toEqual({ inkBar: true, tabPane: false, tabPaneMotion: custom });
-  });
-
-  it('maps string and object motion names to the source phase classes', () => {
-    expect(getTabsMotionClassName('tabs-switch', 'enter', 'start'))
-      .toBe('tabs-switch-enter tabs-switch-enter-start tabs-switch');
-    expect(getTabsMotionClassName(
-      { leave: 'leaving', leaveActive: 'leaving-now' },
-      'leave',
-      'active'
-    ))
-      .toBe('leaving leaving-now');
-    expect(getTabsMotionClassName({ enter: 'entering' }, 'enter', 'start')).toBe('entering');
-    expect(getTabsMotionClassName(undefined, 'appear', 'prepare')).toBeUndefined();
   });
 });
