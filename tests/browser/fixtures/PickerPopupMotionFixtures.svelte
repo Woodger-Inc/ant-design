@@ -87,7 +87,7 @@
 <svelte:head>{@html `<style>${treeSelectMotionCss}</style>`}</svelte:head>
 
 {#snippet recordCell(_value: unknown, info: { originNode: Snippet })}
-  {@const origin = countCell(info.originNode)}
+  {const origin = $derived(countCell(info.originNode))}
   {@render origin()}
 {/snippet}
 

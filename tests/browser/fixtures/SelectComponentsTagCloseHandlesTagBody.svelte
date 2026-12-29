@@ -22,5 +22,5 @@
     + 'line-height:24px;'
     + 'font-size:14px;'
     + 'white-space:nowrap'}>{@render info.label()}</span>{/snippet}
-{#snippet renderedBody()}{@const content = observe(body)}{@render content()}{/snippet}
+{#snippet renderedBody()}{const content = $derived(observe(body))}{@render content()}{/snippet}
 {@render renderedBody()}

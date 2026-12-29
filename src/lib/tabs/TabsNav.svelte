@@ -575,8 +575,8 @@
     data-tabs-overflow={hiddenKeys.length ? '' : undefined}>
     <div bind:this={list} role="tablist" aria-label={ariaLabel} aria-labelledby={ariaLabelledby} aria-orientation={vertical ? 'vertical' : 'horizontal'} tabindex={tabStop === undefined ? 0 : undefined} data-ant-tabs-part="nav-list" class={`${prefixCls}-nav-list`} data-tabs-editable={editable ? '' : undefined} data-tabs-nested={nestedNavigation ? '' : undefined} onkeydown={handleKeydown} onfocusout={handleFocusout}>
       {#each items as item, index (item.key)}
-        {@const attributes = nestedNavigation ? cellAttributes(item, index === 0)
-          : tabAttributes(item, false, index === 0)}
+        {const attributes = $derived(nestedNavigation ? cellAttributes(item, index === 0)
+          : tabAttributes(item, false, index === 0))}
         {#snippet node(overrides: TabsTabAttributes = {})}
         {#if nestedNavigation}
           <div {...attributes} {...overrides}>

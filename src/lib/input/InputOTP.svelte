@@ -302,7 +302,7 @@
       onCellBlur={handleCellBlur}
     />
     {#if index < length - 1}
-      {@const content = typeof separator === 'function' ? separator(index) : separator}
+      {const content = $derived(typeof separator === 'function' ? separator(index) : separator)}
       {#if content !== null && content !== undefined && content !== false && content !== ''}
         <span
           class={[`${componentPrefix}-separator`, contextClasses?.separator, localClasses?.separator].filter(Boolean).join(' ')}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { findTreeMotionKey, getTreeMotionClassName, getTreeMotionConfig, getTreeMotionRange } from './tree-motion.engine';
+import { findTreeMotionKey, getTreeMotionConfig, getTreeMotionRange } from './tree-motion.engine';
 import { buildTreeEntities, flattenTree } from './tree.engine';
 import type { TreeMotionConfig } from './tree-motion.types';
 import reference from '../../../tests/browser/fixtures/ant-design-tree-motion-reference.json';
@@ -103,14 +103,5 @@ describe('Tree collapse motion config', () => {
     expect(config.onLeaveEnd?.(node, opacity)).toBe(false);
     expect(config.onAppearEnd?.(node, Object.assign(opacity, { deadline: false }))).toBe(false);
     expect(config.onEnterEnd?.(node, { deadline: true })).toBe(true);
-  });
-
-  it('uses the Source string/object phase class rules', () => {
-    expect(getTreeMotionClassName('collapse', 'appear', 'start'))
-      .toBe('collapse-appear collapse-appear-start collapse');
-    expect(getTreeMotionClassName({ leave: 'close', leaveActive: 'closing' }, 'leave', 'active'))
-      .toBe('close closing');
-    expect(getTreeMotionClassName({ appear: 'open' }, 'appear', 'start')).toBe('open');
-    expect(getTreeMotionClassName(undefined, 'leave', 'prepare')).toBeUndefined();
   });
 });

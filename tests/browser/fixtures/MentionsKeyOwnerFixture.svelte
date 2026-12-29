@@ -53,7 +53,7 @@
 <section id="mentions-key-owner-fixture" data-revision={revision}>
   <ConfigProvider {theme}>
     {#if mounted}
-      {@const callbacks = listeners(revision)}
+      {const callbacks = $derived(listeners(revision))}
       <Mentions id="owner-mentions" {options} onKeyDown={callbacks.down}
         onPressEnter={callbacks.press} onChange={callbacks.change} onSelect={callbacks.select} />
     {/if}

@@ -140,7 +140,7 @@
       + 'overflow:hidden'}>
     {#snippet accessibleRows(indexes: number[])}
       {#each indexes as index (index)}
-        {@const row = items[index]}
+        {const row = $derived(items[index])}
         <div aria-label={row.ariaLabel} aria-setsize={optionIndex.count}
           aria-posinset={optionIndex.positions[index]} {...row.ariaAttributes}
           role="option" id={itemId(row.originalIndex)}

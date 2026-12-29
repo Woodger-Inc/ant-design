@@ -144,7 +144,7 @@
 
   {#each profile.actions as [action, value], index}
     {#if action === 'scroll'}
-      {@const target = value as TableScrollConfig}
+      {const target = $derived(value as TableScrollConfig)}
       <button type="button" data-testid={`scroll-${index}`}
         onclick={() => table?.scrollTo(target)}>Scroll {index}</button>
     {:else if action === 'signal' && typeof value === 'number'}

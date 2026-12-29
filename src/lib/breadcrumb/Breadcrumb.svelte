@@ -106,7 +106,7 @@
     {#if entry.item.type === 'separator'}
       <li class={[`${componentPrefix}-separator`, classes.separator]} style={slots.separator} aria-hidden="true">{@render value(entry.item.separator ?? '/')}</li>
     {:else}
-      {@const content = resolveItem(entry)}
+      {const content = $derived(resolveItem(entry))}
       {#if content.visible}
         <BreadcrumbEntry prefixCls={componentPrefix} {entry} {params} routes={items ?? []} {itemRender}
           renderedItem={content.value} dropdownIcon={mergedDropdownIcon} {classes} styles={slots} />

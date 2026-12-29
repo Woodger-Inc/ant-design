@@ -161,12 +161,14 @@
 </style>
 
 {#snippet sortArrow(direction: 'up' | 'down', active: boolean)}
-  {@const name = `caret-${direction}` as const}
+  {const name = $derived(`caret-${direction}` as const)}
   {#if designTheme.enabled}
     <TableIcon {name} class={[`${prefix}-column-sorter-${direction}`, active && 'active']} />
   {:else}
-    <span class={[prefixedIconClass(config.iconPrefixCls, name), 'sort-arrow', `sort-${direction}`]}
-      class:active></span>
+    <span class={[
+      prefixedIconClass(config.iconPrefixCls, name), 'sort-arrow', `sort-${direction}`,
+      active && 'active'
+    ]}></span>
   {/if}
 {/snippet}
 
@@ -177,10 +179,10 @@
     class={[
       'sort-button',
       !iconOnly && `${prefix}-column-sorters`,
-      !iconOnly && iconTarget && `${prefix}-column-sorters-tooltip-target-sorter`
+      !iconOnly && iconTarget && `${prefix}-column-sorters-tooltip-target-sorter`,
+      !iconOnly && fullTarget && 'sort-button-full',
+      iconOnly && 'sort-button-icon'
     ]}
-    class:sort-button-full={!iconOnly && fullTarget}
-    class:sort-button-icon={iconOnly}
     {disabled}
     aria-label={accessibleLabel}
     aria-labelledby={labelledby}
@@ -212,10 +214,12 @@
 {#if titleContent}
   <div
     bind:this={heading}
-    class={['sort-heading', `${prefix}-column-sorters`,
-      iconTarget && `${prefix}-column-sorters-tooltip-target-sorter`]}
-    class:sort-heading-full={fullTarget}
-    class:sort-heading-disabled={disabled}
+    class={[
+      'sort-heading', `${prefix}-column-sorters`,
+      iconTarget && `${prefix}-column-sorters-tooltip-target-sorter`,
+      fullTarget && 'sort-heading-full',
+      disabled && 'sort-heading-disabled'
+    ]}
     {@attach connectHeading}
   >
     <div id={titleId} class={`sort-title ${prefix}-column-title`}>{@render titleContent()}</div>

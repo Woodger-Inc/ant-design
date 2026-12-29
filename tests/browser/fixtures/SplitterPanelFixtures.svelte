@@ -87,7 +87,7 @@
 </script>
 
 {#snippet content(panel: Definition)}
-  {@const label = panel.id === 'alpha' ? 'Alpha' : 'Beta'}
+  {const label = $derived(panel.id === 'alpha' ? 'Alpha' : 'Beta')}
   <strong data-declared-label={panel.id}>{label}</strong><input
     aria-label={`${label} editor`}
     defaultValue={`${label} draft`}

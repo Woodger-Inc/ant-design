@@ -49,7 +49,7 @@
   <section data-listy-theme={id} dir={id === 'rtl' ? 'rtl' : 'ltr'} style={'width:600px;'
     + 'padding:16px'}>
     {#each ['raw', 'raw-grouped', 'virtual', 'virtual-grouped'] as part}
-      {@const grouped = part.endsWith('-grouped')}
+      {const grouped = $derived(part.endsWith('-grouped'))}
       <div data-listy-part={part}>
         <Listy {style} {styles} {items} rowKey="id" height={160}
           virtual={part.startsWith('virtual')} sticky={grouped}

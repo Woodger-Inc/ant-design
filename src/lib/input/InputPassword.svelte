@@ -243,7 +243,7 @@
       {#if renderer}
         <RenderContent value={icon} />
       {:else}
-        {@const glyph = visible ? 'eye' : 'eye-invisible'}
+        {const glyph = $derived(visible ? 'eye' : 'eye-invisible')}
         <span class={prefixedIconClass(config.iconPrefixCls, glyph)} data-ant-input-password-glyph
           aria-hidden="true">
           <svg viewBox="64 64 896 896" fill="currentColor" focusable="false" aria-hidden="true">

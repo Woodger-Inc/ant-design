@@ -31,7 +31,7 @@
 </script>
 
 {#snippet textareaInput({ attributes, register }: SelectInputContext<HTMLTextAreaElement>)}
-  {@const { value, ...rest } = attributes}
+  {const { value, ...rest } = $derived(attributes)}
   <textarea {...rest} {value} name="query" rows={3} {@attach register}></textarea>
 {/snippet}
 

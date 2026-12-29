@@ -20,11 +20,11 @@
 <button id="probe-update" onclick={() => { phase += 1; }}>Next</button>
 <output id="probe-phase">{phase}</output>
 <ConfigProvider rate={settings.provider.rate} {segmented} {theme}>
-  {@const options = [
+  {const options = $derived([
     { value: 'view', label: 'View', icon },
     { value: 'edit', label: 'Edit', icon },
     { value: 'archive', label: 'Archive', disabled: true }
-  ]}
+  ])}
   <div>
     <Rate count={4} defaultValue={2} aria-label="Quality" class="probe-rate" style={styles.rate}
       onChange={value => append('rate', value)} />

@@ -313,14 +313,14 @@
         : '\u00a0'}</div></div>
   <div class={[`${prefixCls}-content`, classNames?.content]} style={styles?.content}>
     {#each columns as column (column.unit)}
-      {@const formatter = timeUnitFormatter(locale.locale, column.unit)}
+      {const formatter = $derived(timeUnitFormatter(locale.locale, column.unit))}
       <ul class={`${prefixCls}-time-panel-column`} data-type={column.unit}
         aria-label={locale[`${column.unit}Select`]} onfocusout={keyboard.leave}
         {@attach scrollActive && config.changeOnScroll ? node => watchColumnScroll(node, column.unit) : undefined}
         onscroll={event => handleColumnScroll(event.currentTarget)}>
         {#each items(column) as item (item)}
-          {@const unavailable = blocked(column.unit, item)}
-          {@const label = cellLabel(column.unit, item)}
+          {const unavailable = $derived(blocked(column.unit, item))}
+          {const label = $derived(cellLabel(column.unit, item))}
           {#if !config.hideDisabledOptions || !unavailable}
             <li role={cellRender ? 'presentation' : undefined}
               data-picker-authored-content={cellRender ? true : undefined}
@@ -360,9 +360,9 @@
         {@attach scrollActive && config.changeOnScroll ? node => watchColumnScroll(node, 'meridiem') : undefined}
         onscroll={event => handleColumnScroll(event.currentTarget)}>
         {#each [0, 12] as hour}
-          {@const unavailable = timePickerOptions(24, config.hourStep, restrictions.disabledHours?.())
-            .every(option => option.disabled || (option.value < 12) !== (hour === 0))}
-          {@const meridiem = hour === 0 ? 'am' : 'pm'}
+          {const unavailable = $derived(timePickerOptions(24, config.hourStep, restrictions.disabledHours?.())
+            .every(option => option.disabled || (option.value < 12) !== (hour === 0)))}
+          {const meridiem = $derived(hour === 0 ? 'am' : 'pm')}
           <li role={cellRender ? 'presentation' : undefined}
             data-picker-authored-content={cellRender ? true : undefined}
             data-picker-time-value={hour ? 'pm' : 'am'} data-picker-time-label={meridiemLabel(hour)}

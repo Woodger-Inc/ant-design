@@ -16,6 +16,6 @@
   </select>
 </label>
 {#key selected}
-  {@const currentSample = untrack(() => sample)}
+  {const currentSample = $derived(untrack(() => sample))}
   <PopupOverflowCase sample={currentSample} />
 {/key}

@@ -26,7 +26,7 @@
   </select>
 </label>
 {#key selected}
-  {@const current = untrack(() => sample)}
+  {const current = $derived(untrack(() => sample))}
   <TreeSelectMotionCase sample={current} />
 {/key}
 <div style={'position:absolute;'

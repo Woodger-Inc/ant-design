@@ -33,7 +33,7 @@
   : 'flex:1 1 auto;'
     + 'min-width:0;'
     + 'overflow:hidden'}>{@render info.label()}</span>{/snippet}
-{#snippet button()}{#if info.closable}{@const click = closeHandler()}<button type="button" data-custom-tag-close={String(info.value)} aria-label={'Remove ' + info.value}
+{#snippet button()}{#if info.closable}{const click = $derived(closeHandler())}<button type="button" data-custom-tag-close={String(info.value)} aria-label={'Remove ' + info.value}
   style={'display:inline-block;'
     + 'flex:0 0 auto;'
     + 'box-sizing:border-box;'
@@ -54,5 +54,5 @@
   + 'line-height:24px;'
   + 'font-size:14px;'
   + 'white-space:nowrap'}>{@render label()}{@render button()}</span>{/snippet}
-{#snippet renderedBody()}{@const content = observe(fragment ? fragmentBody : spanBody)}{@render content()}{/snippet}
+{#snippet renderedBody()}{const content = $derived(observe(fragment ? fragmentBody : spanBody))}{@render content()}{/snippet}
 {@render renderedBody()}

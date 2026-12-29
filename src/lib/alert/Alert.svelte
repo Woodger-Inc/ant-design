@@ -219,7 +219,7 @@
     {#if hasIcon}<span class={[`${prefix}-icon`, semantics.classes.icon]}
       data-ant-alert-part="icon" style={inlineStyleText(semantics.styles.icon) || undefined} aria-hidden="true">
       {#if resolvedIcon !== undefined && resolvedIcon !== null}<RenderContent value={resolvedIcon} />
-      {:else}{@const name = statusIcon[resolvedType]}<Icon {name} iconName={name.replace('-filled', '')} />{/if}
+      {:else}{const name = $derived(statusIcon[resolvedType])}<Icon {name} iconName={name.replace('-filled', '')} />{/if}
     </span>{/if}
     <div class={[`${prefix}-section`, semantics.classes.section]} data-ant-alert-part="section"
       style={inlineStyleText(semantics.styles.section) || undefined}>

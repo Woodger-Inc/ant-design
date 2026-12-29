@@ -8,7 +8,7 @@
   import { useCompact } from './space-compact-context';
   import { compactEntries } from './space-compact.engine';
   import { spaceOrientation } from './space.engine';
-  import { connectFeedbackFocus } from '../feedback.dom';
+  import { useSpaceFocus } from './space-focus.svelte';
   import SpaceCompactItem from './SpaceCompactItem.svelte';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
   import type { SpaceCompactProps } from './space-compact.types';
@@ -36,44 +36,8 @@
   let entries = $derived(compactEntries(items, children));
   let actualOrientation = $derived(spaceOrientation(orientation, vertical));
   let actualSize = $derived(size ?? config.explicitComponentSize);
-  let retainedFocus: HTMLElement | undefined;
-  $effect.pre(() => {
-    const host = nativeElement;
-    const focused = host?.ownerDocument.activeElement;
-    retainedFocus = entries.length
-      && host
-      && focused instanceof HTMLElement
-      && host.contains(
-        focused
-      )
-      ? focused
-      : undefined;
-  });
-  $effect(() => {
-    const host = nativeElement;
-    const focused = retainedFocus;
-    retainedFocus = undefined;
-    if (entries.length
-      && host
-      && focused?.isConnected
-      && host.contains(focused)
-      && host.ownerDocument.activeElement === host.ownerDocument.body
-      && focused.getClientRects().length
-      && !focused.matches(':disabled')
-      && !focused.closest(
-        '[inert]'
-      )
-      && host.ownerDocument.defaultView!.getComputedStyle(
-        focused
-      ).visibility === 'visible') {
-      focused.focus({ preventScroll: true });
-    }
-  });
-  $effect(() => {
-    if (nativeElement) {
-      return connectFeedbackFocus(nativeElement);
-    }
-  });
+
+  useSpaceFocus(() => nativeElement, () => entries.length > 0);
 </script>
 
 {#if entries.length}

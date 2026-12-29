@@ -39,7 +39,7 @@
 
 <section id="tabs-key-release-fixture" style="width: 600px">
   <ConfigProvider {theme}>
-    {@const items = buildItems(gammaPanel)}
+    {const items = $derived(buildItems(gammaPanel))}
     {#if bindOwner}
       <Tabs id="release-tabs" {items} defaultActiveKey={profile.defaultKey} bind:activeKey
         animated={false} onChange={key => events.push(key)} />

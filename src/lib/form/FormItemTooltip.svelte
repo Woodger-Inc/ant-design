@@ -31,7 +31,7 @@
     const prevent = (event: MouseEvent) => event.preventDefault();
     node.addEventListener('click', prevent);
 
-    return { destroy: () => node.removeEventListener('click', prevent) };
+    return () => node.removeEventListener('click', prevent);
   }
 
   function defaultContainer(node: HTMLElement) {
@@ -61,7 +61,7 @@
   getPopupContainer={popupContainer}>
   <span class={`${formPrefix}-item-tooltip`} data-ant-form-prefix={formScope}
     data-ant-form-tooltip data-ant-popup-zero-size={iconContent ? '' : undefined}
-    tabindex="-1" use:preventLabelClick>
+    tabindex="-1" {@attach preventLabelClick}>
     {#if iconContent}<RenderContent value={iconContent} />
     {:else}
       <!-- QuestionCircleOutlined from the Ant Design 6.6.8 UMD bundle, under MIT. See vendor/LICENSE.ant-design-icons. -->

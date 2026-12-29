@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { treeSelectAlignProjection, treeSelectBuiltinPlacements } from './tree-select-align.engine';
-import { getPopupPosition } from '../popup/popup-position.engine';
+import { getPopupPlaneProjection } from './popup-plane.engine';
+import { selectPopupBuiltinPlacements } from './select-popup-align.engine';
+import { getPopupPosition } from './popup-position.engine';
 
-describe('treeSelectBuiltinPlacements', () => {
+describe('selectPopupBuiltinPlacements', () => {
   it('uses Ant Select corner offsets, visible clipping and vertical shift without arrow offsets', () => {
-    const placements = treeSelectBuiltinPlacements();
+    const placements = selectPopupBuiltinPlacements();
 
     expect(Object.keys(placements)).toEqual(['bottomLeft', 'bottomRight', 'topLeft', 'topRight']);
     expect(placements.topRight).toEqual({ points: ['br', 'tr'], offset: [0, -4],
@@ -24,7 +25,7 @@ describe('treeSelectBuiltinPlacements', () => {
   });
 });
 
-describe('treeSelectAlignProjection', () => {
+describe('getPopupPlaneProjection', () => {
   function project(matrix: number[], x: number, y: number) {
     const w = matrix[3] * x + matrix[7] * y + matrix[15];
     return [(matrix[0] * x + matrix[4] * y + matrix[12]) / w,
@@ -32,7 +33,7 @@ describe('treeSelectAlignProjection', () => {
   }
 
   it('preserves browser-quantized translation and ancestor scale', () => {
-    const matrix = treeSelectAlignProjection([{ x: 184.23828125, y: 206.73828125 },
+    const matrix = getPopupPlaneProjection([{ x: 184.23828125, y: 206.73828125 },
       { x: 309.23828125, y: 206.73828125 }, { x: 309.23828125, y: 331.73828125 },
       { x: 184.23828125, y: 331.73828125 }]);
 
@@ -41,7 +42,7 @@ describe('treeSelectAlignProjection', () => {
   });
 
   it('maps a rotated CSS plane without treating its bounding box as an axis scale', () => {
-    const matrix = treeSelectAlignProjection([{ x: 30, y: 40 }, { x: 110, y: 100 },
+    const matrix = getPopupPlaneProjection([{ x: 30, y: 40 }, { x: 110, y: 100 },
       { x: 50, y: 180 }, { x: -30, y: 120 }]);
 
     expect(project(matrix, 50, 25)).toEqual([55, 90]);
@@ -49,7 +50,7 @@ describe('treeSelectAlignProjection', () => {
 
   it('retains the four browser-resolved corners of a perspective plane', () => {
     const points = [{ x: 20, y: 30 }, { x: 140, y: 40 }, { x: 130, y: 150 }, { x: 10, y: 120 }] as const;
-    const matrix = treeSelectAlignProjection(points);
+    const matrix = getPopupPlaneProjection(points);
     for (const [index, pair] of [[0, [0, 0]], [1, [100, 0]], [2, [100, 100]], [3, [0, 100]]] as const) {
       expect(project(matrix, pair[0], pair[1])[0]).toBeCloseTo(points[index].x, 10);
       expect(project(matrix, pair[0], pair[1])[1]).toBeCloseTo(points[index].y, 10);

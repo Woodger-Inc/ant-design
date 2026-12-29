@@ -1243,7 +1243,7 @@
           <div data-ant-tabs-part="dropdown-arrow" class={`${triggerPrefix}-arrow`}></div>
         {/if}
         {#if contentRendered}
-          {@const content = readPopupContent()}
+          {const content = $derived(readPopupContent())}
           {#if content.kind === 'overlay'}{@render content.overlay?.()}
           {:else if content.kind === 'snippet'}
             {@render content.renderer(menu, { restTabs: content.items, onClose: closePopupContent })}

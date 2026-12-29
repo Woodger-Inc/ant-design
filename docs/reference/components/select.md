@@ -982,7 +982,7 @@ are exported. DOM type parameters follow the existing parameters.
   const options = [{ value: 'a', label: 'Alpha' }];
 </script>
 {#snippet editor({ attributes, register }: SelectInputContext<HTMLTextAreaElement>)}
-  {@const { value, ...rest } = attributes}
+  {const { value, ...rest } = $derived(attributes)}
   <textarea {...rest} {value} rows="3" {@attach register}></textarea>
 {/snippet}
 <Select {options} components={{ input: editor }} aria-label="Value" />

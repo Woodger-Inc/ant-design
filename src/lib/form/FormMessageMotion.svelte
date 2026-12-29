@@ -35,6 +35,7 @@
 </script>
 
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   // Applies the connected Form help phases to the actual holder or row without adding a wrapper.
   import type { Snippet } from 'svelte';
   import type { ClassValue } from 'svelte/elements';
@@ -129,7 +130,7 @@
   data-ant-form-prefix={scope}
   class={[className, painted.className]}
   style={serializeInlineStyleLayers([style, painted.style])}
-  use:connect={{
+  {@attach fromAction(connect, () => ({
     name: motionName, visible, enabled: theme.state.token.motion !== false, onFinish
-  }}
+  }))}
 >{@render children()}</div>

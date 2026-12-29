@@ -856,7 +856,7 @@ The `datetime` key maps to public mode `date`.
 </script>
 
 {#snippet month(context: DatePickerPanelContext)}
-  {@const date = context.pickerValue.startOf('month')}
+  {const date = $derived(context.pickerValue.startOf('month'))}
   <button type="button" onclick={() => context.onPickerValueChange(date.add(1, 'month'))}>
     Next month
   </button>

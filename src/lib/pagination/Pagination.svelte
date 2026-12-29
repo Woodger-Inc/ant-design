@@ -608,7 +608,7 @@
 
 {#snippet jumpControl(type: PaginationJump, frame?: Snippet<[Snippet]>,
   renderer?: PaginationProps['itemRender'])}
-  {@const { page, label, icon } = jumps[type]}
+  {const { page, label, icon } = $derived(jumps[type])}
   <PaginationControl {page} {type} disabled={blocked} {label} prefix={prefixCls} {rtl} {icon}
     itemRender={renderer} {frame} onClick={jumpActions[type]} />
 {/snippet}
@@ -661,7 +661,7 @@
             }} />{/if}<span class={`${prefixCls}-slash`}>/</span>{count}
         </li>
       {:else}
-        {@const { items, jumpContent } = view}
+        {const { items, jumpContent } = $derived(view)}
         {#each items as item, index (item)}
           {#if typeof item === 'number'}
             {#snippet pageItem(body: Snippet)}
@@ -680,7 +680,7 @@
               disabled={blocked || pagination.total === 0} prefix={prefixCls} {rtl} {itemRender}
               frame={pageItem} onClick={event => changePage(item, event)} />
           {:else}
-            {@const { label, icon } = jumps[item]}
+            {const { label, icon } = $derived(jumps[item])}
             {#snippet jumpItem(body: Snippet)}
               <li class={[`${prefixCls}-${item}`,
                   (icon === undefined || hasNavigationContent(icon))

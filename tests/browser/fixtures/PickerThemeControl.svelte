@@ -69,8 +69,8 @@
     + 'padding:16px'}>
   <ConfigProvider locale={enUS} direction={id === 'rtl' ? 'rtl' : 'ltr'}>
     {#each modes as mode}
-      {@const props = common(mode)}
-      {@const active = id === 'normal' && opened === mode}
+      {const props = $derived(common(mode))}
+      {const active = $derived(id === 'normal' && opened === mode)}
       <div data-picker-input={mode} style="margin-bottom:16px">
         {#if mode === 'time'}
           <TimePicker {...props} defaultValue={empty ? undefined : start} {disabledTime}

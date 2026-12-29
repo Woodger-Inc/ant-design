@@ -557,7 +557,7 @@
   <ImagePreviewPicture props={imageNode} {attachImage} />
 {/snippet}
 {#snippet actionButton(action: PreviewOperation, handleAction: () => void, disabled = false)}
-  {@const glyph = artwork[action]}
+  {const glyph = $derived(artwork[action])}
   <button data-ant-image-preview-action type="button" aria-label={labels[action]} class={[
       `${previewPrefix}-actions-action`,
       `${previewPrefix}-actions-action-${action}`,
@@ -575,7 +575,7 @@
 {#snippet zoomOutIcon()}{@render actionButton('zoomOut', info.actions.onZoomOut, transform.scale <= min)}{/snippet}
 {#snippet zoomInIcon()}{@render actionButton('zoomIn', info.actions.onZoomIn, transform.scale === max)}{/snippet}
 {#snippet toolbar(props: ImagePreviewActionsNodeProps)}
-  {@const { style, children, ...attributes } = props}
+  {const { style, children, ...attributes } = $derived(props)}
   <div {...attributes} style={inlineStyleText(style) || undefined}>
     {#if Object.hasOwn(props, 'children')}
       <RenderContent value={children} />

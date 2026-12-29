@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { virtualListScrollStep, virtualListSizes, virtualListWindow } from './virtual-list.engine';
+import { virtualListScrollStep, virtualListSizes, createVirtualListWindow } from './virtual-list.engine';
 import { treeItemHeight } from '../tree/tree-virtual.engine';
 
 describe('virtual list window', () => {
@@ -7,30 +7,58 @@ describe('virtual list window', () => {
   const key = (row: { key: number; }) => row.key;
 
   it.each([undefined, 0])('renders every row without a bounded viewport (%s)', height => {
-    expect(virtualListWindow(rows, key, new Map(), 28, height, 200, 224)).toEqual({
+    const windowAt = createVirtualListWindow(rows, key, new Map(), 28, height);
+
+    expect(windowAt(200, 224)).toEqual({
       useVirtual: false, virtual: false, start: 0, end: 7,
       offset: undefined, scrollHeight: undefined
     });
   });
   it('honors virtual=false even when horizontal width is provided', () => {
-    expect(virtualListWindow(rows, key, new Map(), 28, 112, 0, 224, false, 700))
+    const windowAt = createVirtualListWindow(rows, key, new Map(), 28, 112, false, 700);
+
+    expect(windowAt(0, 224))
       .toMatchObject({ useVirtual: false, virtual: false, start: 0, end: 7 });
   });
   it('uses horizontal virtualization for a fitting dataset and keeps the previous boundary row', () => {
-    expect(virtualListWindow(rows.slice(0, 3), key, new Map(), 28, 112, 0, 84, true, 700))
+    const horizontal = createVirtualListWindow(rows.slice(0, 3), key, new Map(), 28, 112, true, 700);
+
+    expect(horizontal(0, 84))
       .toEqual({ useVirtual: true, virtual: true, start: 0, end: 2, offset: 0, scrollHeight: 84 });
-    expect(virtualListWindow(rows, key, new Map(), 28, 112, 56, 168))
+    const windowAt = createVirtualListWindow(rows, key, new Map(), 28, 112);
+
+    expect(windowAt(56, 168))
       .toMatchObject({ start: 1, end: 7, offset: 28, scrollHeight: 224 });
   });
   it('recalculates an estimate change with retained measurements and the same row array', () => {
     const items = Object.freeze(Array.from({ length: 64 }, (_, key) => ({ key })));
     const heights = new Map(Array.from({ length: 6 }, (_, key) => [key, 53] as const));
 
-    expect(virtualListWindow(items, key, heights, 28, 112, 0, 212).scrollHeight).toBe(1942);
-    expect(virtualListWindow(items, key, heights, 36, 112, 0, 212).scrollHeight).toBe(2406);
+    const small = createVirtualListWindow(items, key, heights, 28, 112);
+    const large = createVirtualListWindow(items, key, heights, 36, 112);
+
+    expect(small(0, 212).scrollHeight).toBe(1942);
+    expect(large(0, 212).scrollHeight).toBe(2406);
+  });
+  it('keeps distinct boundaries through zero heights, overscan and a fixed summary', () => {
+    const heights = new Map([[1, 0], [2, 0], [3, 20.5]]);
+    const windowAt = createVirtualListWindow(rows, key, heights, 20, 20.5);
+
+    expect(windowAt(20, 0)).toMatchObject({ start: 0, end: 5, offset: 0 });
+    expect(windowAt(20.1, 0)).toMatchObject({ start: 3, end: 5, offset: 20 });
+    expect(windowAt(130, 0, 40)).toMatchObject({ start: 7, end: 7, offset: 100.5 });
+    expect(windowAt(130, 0)).toMatchObject({ start: 0, end: 3, offset: 0 });
+  });
+  it('keeps the first intersecting row when negative margins invert two boundaries', () => {
+    const heights = new Map([[0, 40], [1, -25], [2, 10]]);
+    const windowAt = createVirtualListWindow(rows, key, heights, 20, 10);
+
+    expect(windowAt(26, 0)).toMatchObject({ start: 0, end: 1, offset: 0 });
   });
   it('retains removed-key measurements when deciding whether to keep virtual mode', () => {
-    expect(virtualListWindow(rows.slice(0, 1), key, new Map([[999, 300]]), 28, 112, 0, 28))
+    const windowAt = createVirtualListWindow(rows.slice(0, 1), key, new Map([[999, 300]]), 28, 112);
+
+    expect(windowAt(0, 28))
       .toMatchObject({ virtual: true, start: 0, end: 0, scrollHeight: 28 });
   });
   it('preserves key identity in size queries and resolves measured offsets for both alignments', () => {

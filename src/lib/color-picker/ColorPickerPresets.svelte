@@ -77,9 +77,9 @@
     data-ant-collapse-prefix={hasCustomCollapsePrefix ? collapsePrefix : undefined}
     style={collapseTheme.style}>
     {#each presets as preset, index (preset.key ?? index)}
-      {@const key = `panel-${preset.key ?? index}`}
-      {@const open = opened.includes(key)}
-      {@const headerId = `color-preset-${id}-${index}-header`}
+      {const key = $derived(`panel-${preset.key ?? index}`)}
+      {const open = $derived(opened.includes(key))}
+      {const headerId = $derived(`color-preset-${id}-${index}-header`)}
       <div class={[`${collapsePrefix}-item`, open && `${collapsePrefix}-item-active`]}>
         <div class={`${collapsePrefix}-header`}>
           <h3 class="preset-heading">
@@ -103,7 +103,7 @@
         {#snippet content()}
           <div class={`${prefixCls}-presets-items`}>
             {#each preset.colors as presetColor}
-              {@const color = generateColor(presetColor)}
+              {const color = $derived(generateColor(presetColor))}
               <button type="button" aria-label={color.toCssString()}
                 aria-pressed={color.toCssString() === value.toCssString()}
                 class={[`${prefixCls}-color-block`, `${prefixCls}-presets-color`, 'preset-color',

@@ -19,9 +19,12 @@
     type TableServiceColumn
   } from './table-columns.engine';
   import {
-    readTableCellValue, resolveTableCell, resolveTableCellDisplay, resolveTableVirtualCells,
+    resolveTableCell, resolveTableVirtualCells,
     type TableCell, type TableMergedRow
   } from './table-cell.engine';
+  import {
+    createCellContentReader, createTableCellHover, type TableCellContent
+  } from './table-cell.model.svelte';
   import { observeTableLayout } from './table-layout.dom';
   import { getTableLayout } from './table-layout.engine';
   import { resolveTableLocale } from './table-locale.engine';
@@ -333,16 +336,6 @@
   let visibleRows = $derived(flattenTableRows(pageRows, tree ? expandedKeys : collapsed));
   type TableRowEntry = (typeof visibleRows)[number];
 
-  interface TableCellContent {
-    record: Row;
-    index: number;
-    render: TableColumn<Row>['render'];
-    value: unknown;
-    produced: RenderEmptyContent;
-    text?: string;
-    title?: string;
-  }
-
   const treeControlColumn = $derived(rowSelection ? 1 : 0);
 
   let resolvedDisabled = $derived((disabled ?? config.componentDisabled) || loadingRequested);
@@ -431,7 +424,11 @@
   });
   let headerCount = $derived(showHeader ? headerRows.length : 0);
   let hasCellProps = $derived(leaves.some(({ column }) => Boolean(column.onCell)));
-  let hovered = $state<{ key: TableKey; leaf: number; first: number; last: number; }>();
+  const cellHover = createTableCellHover(
+    () => rowHoverable,
+    () => hasCellProps,
+    () => visibleRows
+  );
   let hasHeaderProps = $derived(headerRows.some(row => row.some(({ column }) =>
     column.onHeaderCell || column.colSpan !== undefined || column.rowSpan !== undefined
   )));
@@ -645,81 +642,6 @@
     }
 
     return column.onCell ? resolveTableCell(column.onCell(record, index)) : emptyCell;
-  }
-
-  /** Retains accepted content for the lifetime of the mounted cell. */
-  function createCellContentReader() {
-    let accepted: TableCellContent | undefined;
-
-    /** Passes the original records to the predicate. A rejection preserves the previous render parameters. */
-    return function readCellContent(leaf: TableLeaf<Row>, entry: TableRowEntry) {
-      if (leaf.service) {
-        return undefined;
-      }
-
-      const { row: { record }, index } = entry;
-      const { dataIndex, render, shouldCellUpdate } = leaf.column;
-      const previous = accepted;
-
-      // State read by the owner's callback does not become a cell dependency.
-      if (previous && shouldCellUpdate
-        && !untrack(() => shouldCellUpdate(record, previous.record))) {
-        return previous;
-      }
-
-      const value = render ? readTableCellValue(record, dataIndex) : undefined;
-      const produced = render && typeof render !== 'function'
-        ? render.render(value, record, index) : undefined;
-      const display = render ? undefined : resolveTableCellDisplay(record, dataIndex);
-      const title = typeof produced === 'string' || typeof produced === 'number'
-        ? String(produced) : display?.title;
-
-      accepted = {
-        record,
-        index,
-        render,
-        value,
-        produced,
-        text: display?.text,
-        title
-      };
-      return accepted;
-    };
-  }
-
-  function inHoveredRows(first: number, last = first) {
-    const current = hovered;
-    return rowHoverable && current !== undefined && current.first <= last && current.last >= first
-      && visibleRows[current.first]?.row.key === current.key;
-  }
-
-  function clearHoveredCell(key: TableKey, leaf: number) {
-    if (hovered?.key === key && hovered.leaf === leaf) {
-      hovered = undefined;
-    }
-  }
-
-  // A node removed from the virtual window may never receive mouseleave.
-  function detachHoveredCell(key: TableKey, leaf: number) {
-    return () => clearHoveredCell(key, leaf);
-  }
-
-  function cellHoverEvents(cell: TableCell, key: TableKey, leaf: number, index: number) {
-    if (!rowHoverable || !hasCellProps) {
-      return undefined;
-    }
-
-    return {
-      onmouseenter: (event: MouseEvent & { currentTarget: HTMLTableCellElement; }) => {
-        const last = Math.min(visibleRows.length - 1, index + Math.max(1, cell.rowSpan) - 1);
-        hovered = { key, leaf, first: index, last };
-        cell.attributes.onmouseenter?.(event);
-      },
-      onmouseleave: (event: MouseEvent & { currentTarget: HTMLTableCellElement; }) => {
-        clearHoveredCell(key, leaf);
-        cell.attributes.onmouseleave?.(event);
-      }
-    };
   }
 
   /** Keeps the row or theme style and adds the configured semantic layer. */
@@ -1602,8 +1524,7 @@
   {#if typeof renderer === 'function'}
     {@render renderer({ tag, attributes, children, ref: ref ?? ignoreElementRef })}
   {:else}
-    {@const forwarded: Record<string, unknown> = attributes}
-    <svelte:element this={renderer} {...forwarded} {@attach ref}>
+    <svelte:element this={renderer} {...attributes} {@attach ref}>
       {@render children()}
     </svelte:element>
   {/if}
@@ -1623,8 +1544,8 @@
   children: Snippet,
   ref?: Attachment<HTMLElement>
 )}
-  {@const renderer = bodyElements?.cell}
-  {@const element = typeof renderer === 'string' && renderer ? renderer : tag}
+  {const renderer = $derived(bodyElements?.cell)}
+  {const element = $derived(typeof renderer === 'string' && renderer ? renderer : tag)}
   {#if typeof renderer === 'function'}
     {@render overrideElement(renderer, tag, attributes, children, ref)}
   {:else if element === 'th'}
@@ -1662,7 +1583,7 @@
 {/snippet}
 
 {#snippet pageExpansionControl()}
-  {@const available = expandableRows.length > 0}
+  {const available = $derived(expandableRows.length > 0)}
   {#snippet origin()}
     {#if available}
       <button type="button" data-ant-table-part="expand-icon"
@@ -1686,8 +1607,8 @@
 {/snippet}
 
 {#snippet expansionControl(row: TableRow<Row>, canExpand: boolean, expanded: boolean, depth?: number)}
-  {@const nested = depth !== undefined}
-  {@const controls = expanded && canExpand ? expandedTargets(row, nested) : undefined}
+  {const nested = $derived(depth !== undefined)}
+  {const controls = $derived(expanded && canExpand ? expandedTargets(row, nested) : undefined)}
   {#if depth !== undefined}
     <span
       aria-hidden="true"
@@ -1718,13 +1639,13 @@
     {/if}
   {/snippet}
   {#if expandControl}
-    {@const info = expandIconInfo(row, canExpand, expanded, controls)}
+    {const info = $derived(expandIconInfo(row, canExpand, expanded, controls))}
     {@render renderExpandControl({
       type: 'row', prefixCls: prefix, expanded, expandable: canExpand, record: row.record,
       disabled: info.disabled, ariaControls: controls, onClick: info.onExpand
     }, origin)}
   {:else if expandIcon}
-    {@const info = expandIconInfo(row, canExpand, expanded, controls)}
+    {const info = $derived(expandIconInfo(row, canExpand, expanded, controls))}
     {#if typeof expandIcon === 'function'}{@render expandIcon(info, origin)}
     {:else}<RenderContent value={expandIcon.render(info, origin)} />{/if}
   {:else}
@@ -1733,35 +1654,35 @@
 {/snippet}
 
 {#snippet columnHeading(cell: TableHeading<Row>)}
-  {@const column = cell.column}
-  {@const fixed = fixedSpan(cell.start, cell.colSpan)}
-  {@const props = resolveTableCell(column.onHeaderCell?.(column), cell.colSpan, cell.rowSpan)}
-  {@const sortable = isTableSortable(column, mode)}
-  {@const currentSort = sortsByColumn.get(column.key)}
-  {@const order = currentSort?.order}
-  {@const directions = column.sortDirections ?? sortDirections}
-  {@const nextSort = sortable ? getNextTableSorter(column.key, currentSort ?? null, directions) : null}
-  {@const tooltip = column.showSorterTooltip === undefined
-    ? showSorterTooltip : column.showSorterTooltip}
-  {@const filterOptions = getTableFilterOptions(column, mode)}
-  {@const hasColumnFilter = Boolean(Filter && (filterOptions || column.filterDropdown))}
+  {const column = $derived(cell.column)}
+  {const fixed = $derived(fixedSpan(cell.start, cell.colSpan))}
+  {const props = $derived(resolveTableCell(column.onHeaderCell?.(column), cell.colSpan, cell.rowSpan))}
+  {const sortable = $derived(isTableSortable(column, mode))}
+  {const currentSort = $derived(sortsByColumn.get(column.key))}
+  {const order = $derived(currentSort?.order)}
+  {const directions = $derived(column.sortDirections ?? sortDirections)}
+  {const nextSort = $derived(sortable ? getNextTableSorter(column.key, currentSort ?? null, directions) : null)}
+  {const tooltip = $derived(column.showSorterTooltip === undefined
+    ? showSorterTooltip : column.showSorterTooltip)}
+  {const filterOptions = $derived(getTableFilterOptions(column, mode))}
+  {const hasColumnFilter = $derived(Boolean(Filter && (filterOptions || column.filterDropdown)))}
   {#if props.colSpan !== 0 && props.rowSpan !== 0}
-    {@const title = resolveHeadingTitle(column.title)}
-    {@const titleText = typeof title.value === 'string' || typeof title.value === 'number'
-      ? String(title.value) : undefined}
-    {@const titleId = title.separate && (title.snippet || hasHeadingLabel(title.value))
-      ? `ant-table-column-title-${id}-${columnIndices.get(column.key)}` : undefined}
-    {@const headingLabel = props.attributes['aria-label']}
-    {@const titleLabel = titleText ?? headingLabel ?? column.key}
-    {@const titleReference = titleText === undefined
+    {const title = $derived(resolveHeadingTitle(column.title))}
+    {const titleText = $derived(typeof title.value === 'string' || typeof title.value === 'number'
+      ? String(title.value) : undefined)}
+    {const titleId = $derived(title.separate && (title.snippet || hasHeadingLabel(title.value))
+      ? `ant-table-column-title-${id}-${columnIndices.get(column.key)}` : undefined)}
+    {const headingLabel = $derived(props.attributes['aria-label'])}
+    {const titleLabel = $derived(titleText ?? headingLabel ?? column.key)}
+    {const titleReference = $derived(titleText === undefined
       ? props.attributes['aria-labelledby'] ?? (headingLabel === undefined ? titleId : undefined)
-      : undefined}
+      : undefined)}
     {#snippet renderTitle()}
       {#if title.snippet}{@render title.snippet(columnTitleInfo)}
       {:else}<RenderContent value={title.value} />{/if}
     {/snippet}
-    {@const align = column.align ?? (props.colSpan > 1 ? 'center' : undefined)}
-    {@const attributes: TableElementAttributes<'th'> = {
+    {const align = $derived(column.align ?? (props.colSpan > 1 ? 'center' : undefined))}
+    {const attributes: TableElementAttributes<'th'> = $derived({
       ...props.attributes,
       title: props.attributes.title ?? (column.ellipsis ? titleText : undefined),
       'data-ant-table-part': 'cell',
@@ -1784,9 +1705,9 @@
       style: cellStyle(fixed, 3, align, props.style, slots.header.cell),
       'aria-description': sortable ? sortableDescription : props.attributes['aria-description'],
       'aria-sort': order ? ariaSort[order] : props.attributes['aria-sort']
-    }}
+    })}
     {#snippet headingContent()}
-      <div class="column-heading" class:column-heading-ellipsis={Boolean(column.ellipsis)}>
+      <div class={['column-heading', Boolean(column.ellipsis) && 'column-heading-ellipsis']}>
         {#if sortable}
           <TableSortButton
             {prefix}
@@ -1808,10 +1729,10 @@
           <div id={titleId} class={`${prefix}-column-title`}>{@render renderTitle()}</div>
         {:else}<span class={column.ellipsis ? `${prefix}-column-title` : undefined}>{titleText ?? ''}</span>{/if}
         {#if Filter && hasColumnFilter}
-          {@const value = Object.hasOwn(tableData.filters, column.key)
-            ? tableData.filters[column.key] : []}
-          {@const resetValues = column.filterResetToDefaultFilteredValue
-            ? column.defaultFilteredValue : undefined}
+          {const value = $derived(Object.hasOwn(tableData.filters, column.key)
+            ? tableData.filters[column.key] : [])}
+          {const resetValues = $derived(column.filterResetToDefaultFilteredValue
+            ? column.defaultFilteredValue : undefined)}
           <Filter
             prefixCls={prefix}
             {dropdownPrefix}
@@ -1851,18 +1772,18 @@
   expanded: boolean,
   overlay?: { width: number; height: number; gap: number; }
 )}
-  {@const key = entry.row.key}
-  {@const { column, service } = leaf}
-  {@const fixed = fixedCells[columnIndex]}
-  {@const sorted = !service && sortsByColumn.has(column.key)}
-  {@const readContent = createCellContentReader()}
-  {@const content = readContent(leaf, entry)}
-  {@const showTitle = column.ellipsis === true || (column.ellipsis && column.ellipsis.showTitle)}
-  {@const wrapText = Boolean(column.ellipsis) && typeof content?.render !== 'function'
-    && isFixedBoundary(columnIndex, cell.colSpan)}
-  {@const attributes = {
+  {const key = $derived(entry.row.key)}
+  {const { column, service } = $derived(leaf)}
+  {const fixed = $derived(fixedCells[columnIndex])}
+  {const sorted = $derived(!service && sortsByColumn.has(column.key))}
+  {const readContent = $derived(createCellContentReader<Row>())}
+  {const content = $derived(readContent(leaf, entry))}
+  {const showTitle = $derived(column.ellipsis === true || (column.ellipsis && column.ellipsis.showTitle))}
+  {const wrapText = $derived(Boolean(column.ellipsis) && typeof content?.render !== 'function'
+    && isFixedBoundary(columnIndex, cell.colSpan))}
+  {const attributes = $derived({
     ...cell.attributes,
-    ...cellHoverEvents(cell, key, columnIndex, index),
+    ...cellHover.events(cell, key, columnIndex, index),
     'data-ant-table-part': 'cell',
     'data-ant-table-sorted': sorted || undefined,
     title: cell.attributes.title ?? (showTitle ? content?.title : undefined),
@@ -1871,14 +1792,14 @@
       column.ellipsis && `${prefix}-cell-ellipsis`,
       fixed.side && `table-fixed-cell ${prefix}-cell-fix ${prefix}-cell-fix-${fixed.side}`,
       sorted && `${prefix}-column-sort`,
-      inHoveredRows(index, index + Math.max(1, cell.rowSpan) - 1) && `${prefix}-cell-row-hover`,
+      cellHover.includes(index, index + Math.max(1, cell.rowSpan) - 1) && `${prefix}-cell-row-hover`,
       classes.body.cell,
       cell.className
     ],
     style: cellStyle(fixed, 1, column.align, cell.style, slots.body.cell),
     colspan: cell.colSpan !== 1 ? cell.colSpan : undefined,
     rowspan: cell.rowSpan !== 1 ? cell.rowSpan : undefined
-  }}
+  })}
   {#snippet body()}
     {@render bodyContent(leaf, columnIndex, entry, canExpand, expanded, content, wrapText)}
   {/snippet}
@@ -1886,7 +1807,7 @@
     ...attributes,
     scope: column.rowScope,
     style: spanCellStyle(attributes.style, overlay)
-  }, body, hasCellProps ? () => detachHoveredCell(key, columnIndex) : undefined)}
+  }, body, hasCellProps ? () => cellHover.detach(key, columnIndex) : undefined)}
 {/snippet}
 
 {#snippet bodyContent(
@@ -1895,18 +1816,18 @@
   entry: TableRowEntry,
   canExpand: boolean,
   expanded: boolean,
-  content: TableCellContent | undefined,
+  content: TableCellContent<Row> | undefined,
   wrapText: boolean
 )}
-  {@const { row, depth, index } = entry}
-  {@const text = content?.text ?? ''}
+  {const { row, depth, index } = $derived(entry)}
+  {const text = $derived(content?.text ?? '')}
   {#if showTreeControls && columnIndex === treeControlColumn}
     {@render expansionControl(row, canExpand, expanded, depth)}
   {/if}{#if leaf.service === 'selection'}
-    {@const checked = selectedKeys.has(row.key)}
-    {@const renderCell = selectionOptions?.renderCell}
+    {const checked = $derived(selectedKeys.has(row.key))}
+    {const renderCell = $derived(selectionOptions?.renderCell)}
     {#snippet origin()}
-      {@const control = selection.control(row.key)}
+      {const control = $derived(selection.control(row.key))}
       <TableSelectionControl
         radio={selection.radio}
         {checked}
@@ -1958,8 +1879,8 @@
 {/snippet}
 
 {#snippet selectionHeading()}
-  {@const title = selectionOptions?.columnTitle}
-  {@const checkbox = selection.radio ? undefined : selectPageControl}
+  {const title = $derived(selectionOptions?.columnTitle)}
+  {const checkbox = $derived(selection.radio ? undefined : selectPageControl)}
   {#if typeof title === 'function'}
     {@render title(checkbox)}
   {:else if title && typeof title === 'object' && 'render' in title}
@@ -1980,15 +1901,15 @@
 {/snippet}
 
 {#snippet serviceHeading(cell: TableHeading<Row>, service: TableServiceColumn)}
-  {@const fixed = fixedCells[cell.leaf]}
-  {@const detailsTitle = expandable?.columnTitle}
-  {@const titleInfo = { expandIcon: showExpandAll ? pageExpansionControl : undefined }}
-  {@const detailsLabel = typeof detailsTitle === 'string' || typeof detailsTitle === 'number'
-    ? String(detailsTitle) : strings.expandColumn}
-  {@const detailsOwnName = typeof detailsTitle === 'function'
+  {const fixed = $derived(fixedCells[cell.leaf])}
+  {const detailsTitle = $derived(expandable?.columnTitle)}
+  {const titleInfo = $derived({ expandIcon: showExpandAll ? pageExpansionControl : undefined })}
+  {const detailsLabel = $derived(typeof detailsTitle === 'string' || typeof detailsTitle === 'number'
+    ? String(detailsTitle) : strings.expandColumn)}
+  {const detailsOwnName = $derived(typeof detailsTitle === 'function'
     || (detailsTitle && typeof detailsTitle === 'object' && 'render' in detailsTitle)
-    || (Array.isArray(detailsTitle) && hasHeadingLabel(detailsTitle))}
-  {@const attributes: TableElementAttributes<'th'> = {
+    || (Array.isArray(detailsTitle) && hasHeadingLabel(detailsTitle)))}
+  {const attributes: TableElementAttributes<'th'> = $derived({
     'data-ant-table-part': 'cell',
     scope: 'col',
     rowspan: cell.rowSpan > 1 ? cell.rowSpan : undefined,
@@ -2000,7 +1921,7 @@
       classes.header.cell
     ],
     style: cellStyle(fixed, 3, cell.column.align, undefined, slots.header.cell)
-  }}
+  })}
   {#snippet contents()}
     {#if service === 'selection'}
       {@render selectionHeading()}
@@ -2037,7 +1958,7 @@
   {#if leaves.length || gutter}
     <colgroup>
       {#each leaves as leaf, columnIndex (leaf.key)}
-        {@const width = widths ? cssSize(widths[columnIndex]) : columnWidth(columnIndex)}
+        {const width = $derived(widths ? cssSize(widths[columnIndex]) : columnWidth(columnIndex))}
         {#if leaf.service === 'selection'}
           <col class={[
             (designTheme.enabled || selectionCommands) && `${prefix}-selection-col`,
@@ -2061,20 +1982,20 @@
 
 {#snippet tableHeader(gutter: number)}
   {#if showHeader}
-    {@const attributes: TableElementAttributes<'thead'> = {
+    {const attributes: TableElementAttributes<'thead'> = $derived({
       'data-ant-table-part': 'head',
       class: [`${prefix}-thead`, classes.header.wrapper],
       style: inlineStyleText(slots.header.wrapper) || undefined
-    }}
+    })}
     {#snippet headings()}
       {#each headerRows as row, depth}
-        {@const rowProperties = headerRowProperties?.[depth]}
-        {@const rowAttributes: TableElementAttributes<'tr'> = {
+        {const rowProperties = $derived(headerRowProperties?.[depth])}
+        {const rowAttributes: TableElementAttributes<'tr'> = $derived({
           ...rowProperties,
           class: [rowProperties?.class, classes.header.row],
           style: inlineStyleText(rowProperties?.style, slots.header.row) || undefined,
           'aria-rowindex': virtualRowIndices ? depth + 1 : rowProperties?.['aria-rowindex']
-        }}
+        })}
         {#snippet headerCells()}
           {#each row as cell (cell.key)}
             {#if cell.service}
@@ -2145,15 +2066,15 @@
 {/snippet}
 
 {#snippet fixedBand(kind: Band)}
-  {@const heading = kind === 'header'}
-  {@const captionNamesHeader = bodyRenderer && hasNamedCaption}
-  {@const label = heading && !ariaLabelledBy && !captionNamesHeader ? strings.label : undefined}
-  {@const attributes: TableElementAttributes<'table'> = {
+  {const heading = $derived(kind === 'header')}
+  {const captionNamesHeader = $derived(bodyRenderer && hasNamedCaption)}
+  {const label = $derived(heading && !ariaLabelledBy && !captionNamesHeader ? strings.label : undefined)}
+  {const attributes: TableElementAttributes<'table'> = $derived({
     ...tableAttributes,
     'aria-label': ariaLabel ?? label,
     'aria-busy': ariaBusy ?? (heading && loadingRequested || undefined)
-  }}
-  {@const ref = (node: HTMLElement) => registerBandTable(kind, node)}
+  })}
+  {const ref = $derived((node: HTMLElement) => registerBandTable(kind, node))}
   {#snippet bandContent()}
     {#if heading && bodyRenderer}{@render tableCaption()}{/if}
     {@render columnGroup(bandWidths, customGutter)}
@@ -2183,7 +2104,7 @@
 {#snippet expandedDetails(
   row: TableRow<Row>, index: number, depth: number, expanded: boolean, expansionClass?: string
 )}
-  {@const indent = depth + 1}
+  {const indent = $derived(depth + 1)}
   {#snippet detail()}
     <div class="expanded-content" id={expansionId(row.key)}>
       {#if typeof expandedRowRender === 'function'}
@@ -2219,19 +2140,19 @@
 {/snippet}
 
 {#snippet visibleBodyRow(entry: TableRowEntry, index: number)}
-  {@const { row, depth } = entry}
-  {@const properties = bodyRowProperties?.get(row.key)}
-  {@const canExpand = canExpandRow(row)}
-  {@const expanded = expandedKeys.has(row.key)}
-  {@const hasDetails = expandedRowRender && canExpand && (expanded || forceExpandedRows)}
-  {@const expansionClass = depth > 0 || hasDetails
-    ? expandedRowClass(row.record, index, depth) : undefined}
-  {@const selected = rowSelection && selectedKeys.has(row.key)}
-  {@const attributes: TableElementAttributes<'tr'> = {
+  {const { row, depth } = $derived(entry)}
+  {const properties = $derived(bodyRowProperties?.get(row.key))}
+  {const canExpand = $derived(canExpandRow(row))}
+  {const expanded = $derived(expandedKeys.has(row.key))}
+  {const hasDetails = $derived(expandedRowRender && canExpand && (expanded || forceExpandedRows))}
+  {const expansionClass = $derived(depth > 0 || hasDetails
+    ? expandedRowClass(row.record, index, depth) : undefined)}
+  {const selected = $derived(rowSelection && selectedKeys.has(row.key))}
+  {const attributes: TableElementAttributes<'tr'> = $derived({
     ...properties,
     'data-ant-table-part': 'row',
     'data-ant-table-selected': selected || undefined,
-    'data-ant-table-span-hovered': inHoveredRows(index) || undefined,
+    'data-ant-table-span-hovered': cellHover.includes(index) || undefined,
     class: [
       `${prefix}-row`,
       tree && `${prefix}-row-level-${depth}`,
@@ -2246,11 +2167,11 @@
     'aria-rowindex': virtualRowIndices ? index + inlineHeaderCount + 1 : properties?.['aria-rowindex'],
     id: properties?.id ?? (depth > 0 ? expansionId(row.key, 'row') : undefined),
     onclick: rowClick(row, canExpand, properties?.onclick)
-  }}
+  })}
   {#snippet cells()}
     {#each leaves as leaf, columnIndex (leaf.key)}
-      {@const cell = bodyCellProps(leaf.column, row.record, index, columnIndex)}
-      {@const placeholder = cellPlan?.placeholders.get(index)?.[columnIndex]}
+      {const cell = $derived(bodyCellProps(leaf.column, row.record, index, columnIndex))}
+      {const placeholder = $derived(cellPlan?.placeholders.get(index)?.[columnIndex])}
       {#if placeholder !== undefined}
         {#if placeholder > 0}
           <!-- The grid retains the width while the span row contains the content. -->
@@ -2281,15 +2202,15 @@
 {/snippet}
 
 {#snippet spanRow(entry: (typeof mergedRows)[number])}
-  {@const { row, depth, sourceIndex, top, parts } = entry}
-  {@const properties = bodyRowProperties?.get(row.key)}
-  {@const primary = sourceIndex >= scrollport.start
-    && sourceIndex < scrollport.start + scrollport.rows.length}
-  {@const canExpand = canExpandRow(row)}
-  {@const expanded = expandedKeys.has(row.key)}
-  {@const selected = rowSelection && selectedKeys.has(row.key)}
-  {@const rowStyle = inlineStyleText(properties?.style, slots.body.row)}
-  {@const attributes: TableElementAttributes<'tr'> = {
+  {const { row, depth, sourceIndex, top, parts } = $derived(entry)}
+  {const properties = $derived(bodyRowProperties?.get(row.key))}
+  {const primary = $derived(sourceIndex >= scrollport.start
+    && sourceIndex < scrollport.start + scrollport.rows.length)}
+  {const canExpand = $derived(canExpandRow(row))}
+  {const expanded = $derived(expandedKeys.has(row.key))}
+  {const selected = $derived(rowSelection && selectedKeys.has(row.key))}
+  {const rowStyle = $derived(inlineStyleText(properties?.style, slots.body.row))}
+  {const attributes: TableElementAttributes<'tr'> = $derived({
     ...properties,
     'data-ant-table-part': 'span-row',
     'data-row-key': row.key,
@@ -2308,10 +2229,10 @@
     ],
     style: appendSemanticStyle(rowStyle, `top: ${cssSize(top)}`),
     onclick: rowClick(row, canExpand, properties?.onclick)
-  }}
+  })}
   {#snippet cells()}
     {#each parts as part (part.columnIndex)}
-      {@const leaf = leaves[part.columnIndex]}
+      {const leaf = $derived(leaves[part.columnIndex])}
       {@render bodyCell(leaf, part.columnIndex, entry, sourceIndex, part.cell, canExpand, expanded, part)}
     {/each}
   {/snippet}
@@ -2319,14 +2240,14 @@
 {/snippet}
 
 {#snippet tableBody()}
-  {@const attributes: TableElementAttributes<'tbody'> = {
+  {const attributes: TableElementAttributes<'tbody'> = $derived({
     'data-ant-table-part': 'body',
     class: [
       `${prefix}-tbody`, useBodyWrapperSlot && classes.body.wrapper,
       mergedRows.length > 0 && 'table-span-body'
     ],
     style: useBodyWrapperSlot ? inlineStyleText(slots.body.wrapper) || undefined : undefined
-  }}
+  })}
   {#snippet rows()}
     {@render virtualSpacer(scrollport.before)}
     {#each scrollport.rows as entry, windowIndex (entry.row.key)}
@@ -2347,16 +2268,16 @@
 {/snippet}
 
 {#snippet mainTable()}
-  {@const attributes: TableElementAttributes<'table'> = {
+  {const attributes: TableElementAttributes<'table'> = $derived({
     ...tableAttributes,
     'aria-label': ariaLabel ?? (ariaLabelledBy || hasNamedCaption ? undefined : strings.label),
     'aria-busy': ariaBusy ?? (loadingRequested || undefined),
     'aria-rowcount': ariaRowCount ?? (virtualRowIndices
       ? visibleRows.length + inlineHeaderCount : undefined)
-  }}
-  {@const autoWidth = scroll?.x === true}
-  {@const minWidth = virtual || autoWidth ? '100%' : cssSize(horizontalWidth)}
-  {@const width = !virtual && autoWidth ? 'auto' : scrollport.tableWidth}
+  })}
+  {const autoWidth = $derived(scroll?.x === true)}
+  {const minWidth = $derived(virtual || autoWidth ? '100%' : cssSize(horizontalWidth))}
+  {const width = $derived(!virtual && autoWidth ? 'auto' : scrollport.tableWidth)}
   {#snippet parts()}
     {@render tableCaption()}
     {@render columnGroup(undefined, 0)}

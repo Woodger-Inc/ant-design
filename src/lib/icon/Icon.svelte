@@ -57,8 +57,7 @@
   aria-hidden="true"
   focusable="false"
   data-ant-icon-name={iconClass ? iconName : undefined}
-  class={iconClass}
-  class:loading={name === 'loading' && (!iconClass || !runtimeStyles)}
+  class={[iconClass, name === 'loading' && (!iconClass || !runtimeStyles) && 'loading']}
 >
   {#if statusPath}
     <path d={statusPath} />

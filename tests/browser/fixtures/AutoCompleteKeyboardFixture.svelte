@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   import { flushSync } from 'svelte';
   import { AutoComplete, ConfigProvider, type AutoCompleteInput } from '@woodger/antd';
   import { autoCompleteKeyboardOptions, type AutoCompleteOwnerUpdate, type AutoCompleteKeyboardEditor,
@@ -62,7 +63,7 @@
 </script>
 
 {#snippet authoredEditor(control: AutoCompleteInput)}
-  <input {...control.attributes} use:control.register />
+  <input {...control.attributes} {@attach fromAction((node: HTMLInputElement) => control.register(node))} />
 {/snippet}
 
 {#snippet controls()}

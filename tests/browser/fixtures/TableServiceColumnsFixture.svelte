@@ -113,7 +113,7 @@
 {/snippet}
 
 {#snippet wrappedCell(checked: boolean, row: Row, index: number, origin: Snippet)}
-  {@const state = `${row.key}:${index}:${Number(checked)}`}
+  {const state = $derived(`${row.key}:${index}:${Number(checked)}`)}
   <span data-render={state}>{#if profile.render === 'replace'}Option {state}{:else}{@render origin()}{/if}</span>
 {/snippet}
 

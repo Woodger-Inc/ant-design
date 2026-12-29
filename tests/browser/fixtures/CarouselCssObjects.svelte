@@ -18,11 +18,11 @@
 <output id="probe-phase">{phase}</output>
 <ConfigProvider {carousel} {theme}>
   {#each settings.profiles as profile (profile.name)}
-    {@const items = profile.children.map(label => ({
+    {const items = $derived(profile.children.map(label => ({
       children: label,
       class: 'probe-slide',
       style: styles.child
-    }))}
+    })))}
     <section id={'probe-' + profile.name} style="width:440px;
       margin-block:12px">
       <Carousel {items} arrows={profile.name === 'normal'} dots speed={0} infinite={false}

@@ -128,7 +128,7 @@
   </ConfigProvider>
   {#each profile.actions as action, index}
     {#if 'scroll' in action && action.scroll}
-      {@const target = action.scroll}
+      {const target = $derived(action.scroll)}
       <button type="button" data-testid={`spans-scroll-${index}`} onclick={() => scrollTo(target)}>
         Scroll {index}
       </button>

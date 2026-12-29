@@ -8,7 +8,7 @@
 </script>
 
 {#if sample}
-  {@const { before, after, split, prefix, option } = sample.profile}
+  {const { before, after, split, prefix, option } = $derived(sample.profile)}
   <Mentions aria-label="Split editor" defaultValue={before + after} {split} {prefix}
     options={[{ value: option, label: 'Suggestion' }]}
     onChange={value => events.push(['change', value])}

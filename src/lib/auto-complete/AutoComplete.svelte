@@ -1,4 +1,5 @@
 <script lang="ts" generics="OptionType extends object = AutoCompleteItem, RootElement extends HTMLElement = HTMLDivElement, EditorElement extends HTMLElement = HTMLInputElement | HTMLTextAreaElement">
+  import { fromAction } from 'svelte/attachments';
   import '../style/base.css';
   import '../select/select.css';
   import '../vendor/tree-select-popup-motion.css';
@@ -65,7 +66,7 @@
   import { handlePopupClick } from '../popup/popup-ownership.dom';
   import { selectPopupMotionCss, selectPopupMotionName } from '../popup/select-popup-motion.engine';
   import { createPopupCssMotion } from '../popup/popup-css-motion.model.svelte';
-  import { createTreeSelectAlign } from '../tree-select/tree-select-align.dom';
+  import { createSelectPopupAlign } from '../popup/select-popup-align.dom';
   import { createOverlayStyle } from '../popup/overlay-style.model.svelte';
   import { serializeInlineStyleLayers } from '../style/inline-style.engine';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
@@ -78,7 +79,11 @@
   } from '../select/select-icons.engine';
   import { selectIconAttribute } from '../select/select-icon-attribute.engine';
   import { connectSelectMouseBoundary } from '../select/select-mouse-boundary.dom';
-  import { connectSelectPopupPress, hasSelectOwnedFocus } from '../select/select-popup-boundary.dom';
+  import {
+    connectSelectPopupPress,
+    hasSelectOwnedFocus,
+    preserveSelectListFocus
+  } from '../select/select-popup-boundary.dom';
   import {
     createSelectEditorAutofocus, selectEditorAutofocus, selectEditorAutofocusAttributes
   } from '../select/select-editor-focus.dom';
@@ -438,7 +443,7 @@
   });
   let menuElement = $state<HTMLDivElement>();
   let shown = $state(false);
-  let popupAlignment: ReturnType<typeof createTreeSelectAlign> | undefined;
+  let popupAlignment: ReturnType<typeof createSelectPopupAlign> | undefined;
   const popupMotion = createPopupCssMotion({
     get visible() { return visible; },
     get name() { return popupName; },
@@ -589,7 +594,7 @@
     }
     const node = popup;
     const anchor = root;
-    const source = untrack(() => createTreeSelectAlign(anchor, node, () => untrack(() => ({
+    const source = untrack(() => createSelectPopupAlign(anchor, node, () => untrack(() => ({
       placement: requestedPlacement,
       popupAlign,
       builtinPlacements,
@@ -808,27 +813,9 @@
     editor?.focus({ preventScroll: true });
     requestOpen(true);
   }
-  function isMenuIconEvent(event: Event) {
-    return event.composedPath().some(node => node instanceof Element
-      && node.classList.contains(`${prefix}-item-option-state`));
-  }
-
-  /** Authored popup controls and scrollbar drags keep their native focus behavior. */
-  function preservesPopupFocus(event: Event) {
-    const path = event.composedPath();
-    const scrollbar = path.some(node => node instanceof Element
-      && node.classList.contains(`${prefix}-dropdown-list-scrollbar`));
-    if (scrollbar || isMenuIconEvent(event)) {
-      return false;
-    }
-
-    return !customPopup || path.some(node => node instanceof Element
-      && (node.classList.contains(`${prefix}-dropdown-list`)
-        || node.classList.contains(`${prefix}-item-empty`)));
-  }
 
   function preservePopupMouseFocus(event: MouseEvent) {
-    if (preservesPopupFocus(event)) event.preventDefault();
+    preserveSelectListFocus(event, prefix, Boolean(customPopup));
   }
 
   function popupMouseDown(event: MouseEvent) {
@@ -1748,22 +1735,22 @@
 <svelte:document onreset={handleReset} />
 {#snippet menu()}
 {#snippet optionRow(entry: Entry, info: SelectOptionListRenderInfo)}
-  {@const index = info.index}
-  {@const content = selectDataContent(entry) as RenderEmptyContent}
-  {@const title = selectDataTitle(entry) as string | undefined}
-  {@const physical = selectDataAttributes(entry, fields).physical}
-  {@const aria = info.virtual
+  {const index = $derived(info.index)}
+  {const content = $derived(selectDataContent(entry) as RenderEmptyContent)}
+  {const title = $derived(selectDataTitle(entry) as string | undefined)}
+  {const physical = $derived(selectDataAttributes(entry, fields).physical)}
+  {const aria = $derived(info.virtual
     ? { 'aria-selected': undefined, 'aria-disabled': info.attributes['aria-disabled'] }
-    : info.attributes}
+    : info.attributes)}
   {#if entry.group}<div data-ant-auto-complete-item data-ant-auto-complete-item-group
     class={[`${prefix}-item ${prefix}-item-group`, entry.data.className as string | undefined]}
     {title} {@attach info.attach}><RenderContent value={content} /></div>
   {:else}
-    {@const optionForRender = entry as SelectFlattenOption<string, OptionType>}
-    {@const rowStyle = createSelectStyle(() => mergeSelectStyle(semantics.styles.popup.listItem, entry.data.style))}
-    {@const initialRowStyle = untrack(rowStyle.initialStyle)}
-    {@const menuIcon = resolveSelectMenuIcon(menuItemSelectedIcon, config.select?.menuItemSelectedIcon, null,
-      { value: entry.value, disabled: Boolean(entry.data.disabled), isSelected: false })}
+    {const optionForRender = $derived(entry as SelectFlattenOption<string, OptionType>)}
+    {const rowStyle = $derived(createSelectStyle(() => mergeSelectStyle(semantics.styles.popup.listItem, entry.data.style)))}
+    {const initialRowStyle = $derived(untrack(rowStyle.initialStyle))}
+    {const menuIcon = $derived(resolveSelectMenuIcon(menuItemSelectedIcon, config.select?.menuItemSelectedIcon, null,
+      { value: entry.value, disabled: Boolean(entry.data.disabled), isSelected: false }))}
     <button data-ant-auto-complete-item data-ant-auto-complete-item-option
       {...physical}
       data-ant-auto-complete-item-option-disabled={entry.data.disabled || undefined}
@@ -1824,7 +1811,7 @@
 
 {#snippet componentPopup(view: { mounted: boolean; content: PopupContent })}
 {#if view.mounted}
-    {@const initialPopupStyle = untrack(() => popupStyle.initialStyle())}
+    {const initialPopupStyle = $derived(untrack(() => popupStyle.initialStyle()))}
     <div data-ant-select-prefix={prefix} data-ant-select-root-prefix={rootPrefix}
       data-ant-select-popup-motion
       data-ant-auto-complete-source-popup={Boolean(componentTheme.className) && entries.length > 0 || undefined}
@@ -1887,7 +1874,7 @@
       className,
       semantics.rootClass
     ]}>
-  {#if isSelectContent(prefixContent)}{@const prefixStyle = createSelectStyle(() => semantics.styles.prefix)}{@const initialPrefixStyle = untrack(prefixStyle.initialStyle)}<div class={[`${prefix}-prefix`, semantics.classes.prefix]}
+  {#if isSelectContent(prefixContent)}{const prefixStyle = $derived(createSelectStyle(() => semantics.styles.prefix))}{const initialPrefixStyle = $derived(untrack(prefixStyle.initialStyle))}<div class={[`${prefix}-prefix`, semantics.classes.prefix]}
     {...selectStyleAttributes(semantics.styles.prefix)} style={initialPrefixStyle} {@attach prefixStyle.attach}><RenderContent value={prefixContent} /></div>{/if}<div data-ant-auto-complete-content class={[`${prefix}-content`,
       !legacyColor && hasDisplayValue && `${prefix}-content-has-value`,
       !legacyColor && searchText && `${prefix}-content-has-search-value`,
@@ -1896,16 +1883,16 @@
     title={hasSelectedStyle ? undefined : selectedTitle}>
     {#if children}{@render children(input)}{:else if inputSlot}<SelectComponent component={inputSlot} context={componentEditorContext} />{:else}
       {#if displayValue}
-        {#if hasSelectedStyle}{@const valueStyle = createSelectStyle(() => mergeSelectStyle(searchText ? { visibility: 'hidden' } : undefined, selectedStyle))}{@const initialValueStyle = untrack(valueStyle.initialStyle)}<div class={[`${prefix}-content-value`, selectedClass]}
+        {#if hasSelectedStyle}{const valueStyle = $derived(createSelectStyle(() => mergeSelectStyle(searchText ? { visibility: 'hidden' } : undefined, selectedStyle)))}{const initialValueStyle = $derived(untrack(valueStyle.initialStyle))}<div class={[`${prefix}-content-value`, selectedClass]}
           {...selectStyleAttributes(mergeSelectStyle(searchText ? { visibility: 'hidden' } : undefined, selectedStyle))} style={initialValueStyle} {@attach valueStyle.attach}
           title={selectedTitle}><RenderContent value={displayLabel} /></div>
         {:else}<RenderContent value={displayLabel} />{/if}
-      {:else}{@const placeholderStyle = createSelectStyle(() => mergeSelectStyle(searchText ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder))}{@const initialPlaceholderStyle = untrack(placeholderStyle.initialStyle)}<div data-ant-auto-complete-placeholder class={[`${prefix}-placeholder`, semantics.classes.placeholder]}
+      {:else}{const placeholderStyle = $derived(createSelectStyle(() => mergeSelectStyle(searchText ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder)))}{const initialPlaceholderStyle = $derived(untrack(placeholderStyle.initialStyle))}<div data-ant-auto-complete-placeholder class={[`${prefix}-placeholder`, semantics.classes.placeholder]}
           {...selectStyleAttributes(mergeSelectStyle(searchText ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder))} style={initialPlaceholderStyle} {@attach placeholderStyle.attach}><RenderContent value={placeholder} /></div>
-      {/if}<input {...nativeAttributes} {...input.attributes} use:register data-ant-auto-complete-input
+      {/if}<input {...nativeAttributes} {...input.attributes} {@attach fromAction(register)} data-ant-auto-complete-input
         class={[`${prefix}-input`, semantics.classes.input]} type="text" />
     {/if}
-  </div>{#if resolvedSuffix.visible}{@const suffixStyle = createSelectStyle(() => semantics.styles.suffix)}{@const initialSuffixStyle = untrack(suffixStyle.initialStyle)}<div class={[`${prefix}-suffix`, 'feedback-suffix', loading && `${prefix}-suffix-loading`, semantics.classes.suffix]} {...selectStyleAttributes(semantics.styles.suffix)} style={initialSuffixStyle} {@attach suffixStyle.attach} {...{ onmousedown: suffixMouseDown }}><RenderContent value={resolvedSuffix.content} />{#if resolvedSuffix.appendFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}</div>{/if}{#if showClear}{@const clearStyle = createSelectStyle(() => semantics.styles.clear)}{@const initialClearStyle = untrack(clearStyle.initialStyle)}<button type="button" class={['clear', `${prefix}-clear`, semantics.classes.clear]} {...selectStyleAttributes(semantics.styles.clear)} style={initialClearStyle} {@attach clearStyle.attach} aria-label={clearIcon.label} tabindex={clearIcon.tabIndex} onmousedown={handleClearMouseDown} onkeydown={handleClearKeyDown} onclick={handleClear}>
+  </div>{#if resolvedSuffix.visible}{const suffixStyle = $derived(createSelectStyle(() => semantics.styles.suffix))}{const initialSuffixStyle = $derived(untrack(suffixStyle.initialStyle))}<div class={[`${prefix}-suffix`, 'feedback-suffix', loading && `${prefix}-suffix-loading`, semantics.classes.suffix]} {...selectStyleAttributes(semantics.styles.suffix)} style={initialSuffixStyle} {@attach suffixStyle.attach} {...{ onmousedown: suffixMouseDown }}><RenderContent value={resolvedSuffix.content} />{#if resolvedSuffix.appendFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}</div>{/if}{#if showClear}{const clearStyle = $derived(createSelectStyle(() => semantics.styles.clear))}{const initialClearStyle = $derived(untrack(clearStyle.initialStyle))}<button type="button" class={['clear', `${prefix}-clear`, semantics.classes.clear]} {...selectStyleAttributes(semantics.styles.clear)} style={initialClearStyle} {@attach clearStyle.attach} aria-label={clearIcon.label} tabindex={clearIcon.tabIndex} onmousedown={handleClearMouseDown} onkeydown={handleClearKeyDown} onclick={handleClear}>
     <RenderContent value={clearIcon.content} />
   </button>{/if}{@render componentPopup(view)}
 </div>{/if}

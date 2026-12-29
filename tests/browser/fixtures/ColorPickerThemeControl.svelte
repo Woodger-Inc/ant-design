@@ -25,7 +25,7 @@
     + 'padding:16px;'
     + 'color:rgb(1,2,3)'}>
     {#each modes as mode}
-      {@const active = id === 'normal' && opened === mode}
+      {const active = $derived(id === 'normal' && opened === mode)}
       <div data-color-control={mode} style="margin-bottom:16px">
         <ColorPicker defaultValue={mode === 'gradient' ? gradient : mode === 'cleared' ? '' : '#1677ff'}
           mode={mode === 'gradient' ? 'gradient' : 'single'}

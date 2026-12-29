@@ -261,9 +261,9 @@
     style={inlineStyleText(semantics.styles.indicator)}
     title={typeof text === 'function' || Array.isArray(text) ? undefined : valueText}
     dir={statusIcon || infoPosition === 'inner' || steps ? undefined : 'auto'}>{#if statusIcon}
-      {@const result = resolvedStatus === 'success' ? 'success' : 'exception'}
-      {@const filledIcon = result === 'success' ? 'check-circle-filled' : 'close-circle-filled'}
-      {@const path = type === 'line' ? statusIcons[filledIcon] : progressCircleIcons[result]}
+      {const result = $derived(resolvedStatus === 'success' ? 'success' : 'exception')}
+      {const filledIcon = $derived(result === 'success' ? 'check-circle-filled' : 'close-circle-filled')}
+      {const path = $derived(type === 'line' ? statusIcons[filledIcon] : progressCircleIcons[result])}
       <span class={iconPrefix ? prefixedIconClass(iconPrefix, statusIcon) : defaultIconPrefix}
         data-ant-progress-glyph role="img" aria-label={statusIcon}><svg
           viewBox="64 64 896 896" width="1em" height="1em" fill="currentColor"

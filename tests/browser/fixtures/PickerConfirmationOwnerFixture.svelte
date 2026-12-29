@@ -205,8 +205,8 @@
 </script>
 
 {#snippet replacementChoice(context: DatePickerPanelContext)}
-  {@const date = authoredDate(context)}
-  {@const type = context.mode === 'datetime' ? 'date' : context.mode}
+  {const date = $derived(authoredDate(context))}
+  {const type = $derived(context.mode === 'datetime' ? 'date' : context.mode)}
   {#if changesOnPanel}
     <button type="button" data-owner-navigation
       disabled={context.disabledDate(context.pickerValue, { type })}

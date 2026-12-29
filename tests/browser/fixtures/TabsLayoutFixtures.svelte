@@ -75,7 +75,7 @@
   <ConfigProvider direction={options.direction === 'rtl' ? 'rtl' : 'ltr'}
     componentSize={interactive ? providerSize : undefined}
     theme={{ mode: dark ? 'dark' : 'light', compact }}>
-    <div class="stage" class:narrow>
+    <div class={['stage', narrow && 'narrow']}>
       {#if mounted}
         <Tabs id="tabs-layout-main" aria-label="Layout sections" bind:activeKey={current}
           type={options.type as TabsType}

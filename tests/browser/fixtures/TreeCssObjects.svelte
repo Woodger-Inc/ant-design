@@ -25,7 +25,7 @@
 <output id="probe-phase">{phase}</output>
 <ConfigProvider direction="rtl" {theme} {tree}>
   {#each profiles as profile (profile)}
-    {@const TreeView = profile === 'tree' ? Tree : DirectoryTree}
+    {const TreeView = $derived(profile === 'tree' ? Tree : DirectoryTree)}
     <TreeView treeData={data} classNames={{ ...classNames, root: 'probe-' + profile }}
       defaultExpandedKeys={['parent']} {icon} showIcon height={140}
       styles={({ props }) => props.style === current.direct ? current.slots : undefined}

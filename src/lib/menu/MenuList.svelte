@@ -24,13 +24,13 @@
 </script>
 
 {#each entries as entry, index (entry.key)}
-  {@const semantic = context.semantics}
-  {@const nested = entry.parent && !entry.parent.overflow}
-  {@const classes = nested ? semantic.classes.subMenu : semantic.classes}
-  {@const styles = nested ? semantic.styles.subMenu : semantic.styles}
-  {@const overflowItem = overflowCount !== undefined}
-  {@const overflowHidden = overflowCount !== undefined && index >= overflowCount}
-  {@const entryInactive = inactive || overflowHidden}
+  {const semantic = $derived(context.semantics)}
+  {const nested = $derived(entry.parent && !entry.parent.overflow)}
+  {const classes = $derived(nested ? semantic.classes.subMenu : semantic.classes)}
+  {const styles = $derived(nested ? semantic.styles.subMenu : semantic.styles)}
+  {const overflowItem = $derived(overflowCount !== undefined)}
+  {const overflowHidden = $derived(overflowCount !== undefined && index >= overflowCount)}
+  {const entryInactive = $derived(inactive || overflowHidden)}
   {#if entry.kind === 'divider'}
     <li role="separator" data-menu-overflow-item={overflowItem || undefined}
       data-menu-overflow-hidden={overflowHidden || undefined}

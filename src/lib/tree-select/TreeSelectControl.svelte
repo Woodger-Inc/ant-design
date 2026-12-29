@@ -44,7 +44,7 @@
   } from '../select/select-token.engine';
   import type { TreeSelectEditorElement, TreeSelectRootContext, TreeSelectInputContext,
     TreeSelectRootRegistration, TreeSelectInputRegistration } from './tree-select-components.types';
-  import { mergeTreeSelectComponentAttributes, treeSelectNativeKeyCancelled } from './tree-select-components.engine';
+  import { composeSelectSlotAttributes, selectNativeKeyCancelled } from '../select/select-component-attributes.engine';
   import { createTreeSelectLabelCache } from './tree-select-labels';
   import SelectLabelBinding from '../select/SelectLabelBinding.svelte';
   import SelectPopupContent from '../select/SelectPopupContent.svelte';
@@ -66,16 +66,16 @@
   import {
     createSelectEditorAutofocus, selectEditorAutofocus, selectEditorAutofocusAttributes
   } from '../select/select-editor-focus.dom';
-  import { connectTreeSelectComponentOverflow } from './tree-select-component-overflow.dom';
+  import { connectSelectComponentOverflow } from '../select/select-component-overflow.dom';
   import { createTreeSelectComponentAnchor } from './tree-select-component-anchor.dom';
-  import { createTreeSelectAlign, type TreeSelectAlignSnapshot } from './tree-select-align.dom';
-  import { treeSelectBuiltinPlacements } from './tree-select-align.engine';
+  import { createSelectPopupAlign, type SelectPopupAlignSnapshot } from '../popup/select-popup-align.dom';
+  import { selectPopupBuiltinPlacements } from '../popup/select-popup-align.engine';
   import { selectPopupMotionName, selectPopupMotionCss } from '../popup/select-popup-motion.engine';
   import { createPopupCssMotion } from '../popup/popup-css-motion.model.svelte';
   import {
     getPopupPlacement, type PopupFlipCache, type PopupSourceAlign
   } from '../popup/popup-position.engine';
-  import type { TreeSelectComponentOverflowLayout } from './tree-select-component-overflow.engine';
+  import type { SelectComponentOverflowLayout } from '../select/select-component-overflow.engine';
   import { useConfig } from '../config-provider/config-context';
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import { getSelectPrefixCss } from '../select/select-prefix.engine';
@@ -91,7 +91,8 @@
   import FormFeedbackIcon from '../form/FormFeedbackIcon.svelte';
   import { useCompact } from '../space/space-compact-context';
   import { compactClasses } from '../space/space-compact.engine';
-  import { connectPopup, getPopupActiveElement, isNativeOutsidePress, isPopupFocusWithin }
+  import { hasSelectOwnedFocus } from '../select/select-popup-boundary.dom';
+  import { connectPopup, isNativeOutsidePress, isPopupFocusWithin }
     from '../popup/popup.dom';
   import { handlePopupClick } from '../popup/popup-ownership.dom';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
@@ -282,7 +283,7 @@
     index, checks.checked, display.length
   ));
   let responsiveCount = $state(Number.POSITIVE_INFINITY);
-  let componentOverflow = $state.raw<TreeSelectComponentOverflowLayout>();
+  let componentOverflow = $state.raw<SelectComponentOverflowLayout>();
   let clientMounted = $state(false);
   onMount(() => { clientMounted = true; });
   let responsiveTags = $derived(isMultiple && maxTagCount === 'responsive');
@@ -521,8 +522,8 @@
       return connectSelectMouseBoundary(selector, () => popup, onMouseEnter, onMouseLeave);
     }
   });
-  let popupAlignment: ReturnType<typeof createTreeSelectAlign> | undefined;
-  let popupAlignmentSnapshot: TreeSelectAlignSnapshot | undefined;
+  let popupAlignment: ReturnType<typeof createSelectPopupAlign> | undefined;
+  let popupAlignmentSnapshot: SelectPopupAlignSnapshot | undefined;
   const popupMotion = createPopupCssMotion({
     get visible() { return visible; },
     get name() { return popupMotionName; },
@@ -537,7 +538,7 @@
   let cachedPopupAlignment = $state.raw<PopupSourceAlign>();
   let legacyPopupClass = $state<string>();
   let popupFlipCache: PopupFlipCache | undefined;
-  let sourcePlacements = $derived(treeSelectBuiltinPlacements(config.popupOverflow));
+  let sourcePlacements = $derived(selectPopupBuiltinPlacements(config.popupOverflow));
   let alignedPopupClass = $derived(sourceAlignmentUsed || sourceMotionUsed
     ? cachedPopupAlignment && getPopupPlacement(
       builtinPlacements || sourcePlacements,
@@ -708,7 +709,7 @@
       return;
     }
     const host = tagContent, suffix = componentInputSuffix;
-    const overflow = untrack(() => connectTreeSelectComponentOverflow(host, suffix, () => display.length,
+    const overflow = untrack(() => connectSelectComponentOverflow(host, suffix, () => display.length,
       layout => { componentOverflow = layout; }));
     // Static renderers may leave the DOM unchanged as the selection grows.
     $effect(() => {
@@ -861,7 +862,7 @@
       placement ?? (config.direction === 'rtl' ? 'bottomRight' : 'bottomLeft'));
     // Track the Source cache from open, including before alignment props are first added live.
     // Native keeps its existing default presentation until the inherited alignment API is used.
-    const source = untrack(() => createTreeSelectAlign(
+    const source = untrack(() => createSelectPopupAlign(
       anchor,
       surface,
       () => untrack(() => ({
@@ -1177,7 +1178,7 @@
         onKeyUp?.(event);
       }
     };
-    return { attributes: mergeTreeSelectComponentAttributes(attrs, generated,
+    return { attributes: composeSelectSlotAttributes(attrs, generated,
       own, 'root'), register: registerRoot };
   }
   function handleEditorInput(event: Event & { currentTarget: EventTarget & (EditorElement | HTMLInputElement); }) {
@@ -1249,7 +1250,7 @@
     };
     if (typeof inputSlot === 'object') Object.assign(generated, { placeholder: placeholderText });
     return {
-      attributes: mergeTreeSelectComponentAttributes(attrs, generated, inputOwnProps, 'input'),
+      attributes: composeSelectSlotAttributes(attrs, generated, inputOwnProps, 'input'),
       register: registerInput
     };
   }
@@ -1697,14 +1698,9 @@
     clearTimeout(popupMouseDownTimer);
     popupMouseDownTimer = setTimeout(() => { popupMouseDownTimer = undefined; }, 0);
   }
-  function hasOwnedFocus(element: HTMLElement) {
-    const target = getPopupActiveElement(element);
-    const popupTarget = popup && getPopupActiveElement(popup);
-    return target && element.contains(target) || popupTarget && popup?.contains(popupTarget);
-  }
   function closeAfterBlur(element: HTMLElement) {
     // Focus can return before the deferred close runs, including in a popup owned by this selector.
-    if (componentDestroyed || !element.isConnected || root !== element || hasOwnedFocus(element)) {
+    if (componentDestroyed || !element.isConnected || root !== element || hasSelectOwnedFocus(element, popup)) {
       cancelClose();
       return;
     }
@@ -1732,7 +1728,7 @@
       if (componentDestroyed || !element.isConnected || root !== element) {
         return;
       }
-      if (hasOwnedFocus(element)) {
+      if (hasSelectOwnedFocus(element, popup)) {
         return;
       }
       focused = false;
@@ -1753,7 +1749,7 @@
       return;
     }
 
-    const nativeCancelled = inputSlot ? treeSelectNativeKeyCancelled(event, onkeydown)
+    const nativeCancelled = inputSlot ? selectNativeKeyCancelled(event, onkeydown)
       : (onkeydown?.(event), event.defaultPrevented);
     if (componentDestroyed) {
       return;
@@ -2066,11 +2062,11 @@
 {#snippet clearGlyph()}<Icon name="close-circle-filled" iconName="close-circle" />{/snippet}
 {#snippet removeGlyph()}<Icon name="close" iconName="close" />{/snippet}
 {#snippet labelNode(item: TreeSelectLabeledValue, tag = false)}
-  {@const node = index.values.get(item.value)}
+  {const node = $derived(index.values.get(item.value))}
   {#if titleSnippet && node}
     {@render titleSnippet(node)}
   {:else}
-    {@const label = item.label ?? item.value}
+    {const label = $derived(item.label ?? item.value)}
     <TreeTitle value={tag ? treeSelectTagText(label, maxTagTextLength) : label} node={node ?? {}} />
   {/if}
 {/snippet}
@@ -2084,13 +2080,13 @@
 {#snippet customTag(info: Extract<TreeSelectTagInfo, { isMaxTag: false }>, item: TreeSelectLabeledValue)}
   {#if typeof renderTag === 'function'}{@render renderTag(info)}
   {:else if renderTag}
-    {@const { value, index, disabled, closable, onClose } = info}
-    {@const label = tagRenderLabel(item, info.label)}
+    {const { value, index, disabled, closable, onClose } = $derived(info)}
+    {const label = $derived(tagRenderLabel(item, info.label))}
     <RenderContent value={renderTag.render({ label, value, index, disabled, closable, onClose, isMaxTag: false })} />
   {/if}
 {/snippet}
 {#snippet panelTitle(node:TreeDataNode)}
-  {@const original = typeof node.key === 'bigint' ? undefined : filteredIndex.values.get(node.key)}
+  {const original = $derived(typeof node.key === 'bigint' ? undefined : filteredIndex.values.get(node.key))}
   {#if original}
     {#if titleSnippet}
       {@render titleSnippet(original)}
@@ -2100,12 +2096,12 @@
   {/if}
 {/snippet}
 {#snippet panelNodeIcon(node: TreeEventNode)}
-  {@const original = panelNode(node)}
+  {const original = $derived(panelNode(node))}
   <TreeTitle value={Reflect.get(original, 'icon') as TreeTitleContent<TreeEventNode<Data>>}
     node={original} />
 {/snippet}
 {#snippet panelNodeSwitcher(node: TreeEventNode)}
-  {@const original = panelSwitcherNode(node)}
+  {const original = $derived(panelSwitcherNode(node))}
   <TreeTitle value={Reflect.get(original, 'switcherIcon') as TreeTitleContent<TreeEventNode<Data>>}
     node={original} />
 {/snippet}
@@ -2210,7 +2206,7 @@
     {/if}
     {#if isMultiple}{#if placeholderProducer}{#each omittedTags.pending as binding (binding)}
       <SelectLabelBinding {...binding} />{/each}{/if}{#each tagView.tags as item, index(item.value)}
-      {@const hidden = responsiveTags && (!clientMounted || !visibleTagKeys.has(item.value))}
+      {const hidden = $derived(responsiveTags && (!clientMounted || !visibleTagKeys.has(item.value)))}
       {#snippet tagLabel()}{@render labelNode(item, true)}{/snippet}
       {#snippet choiceItem()}
       <span data-ant-tree-choice-selection-item={!renderTag || undefined}
@@ -2233,7 +2229,7 @@
           }
         }, item)}{:else}
           <span class={[`${prefix}-selection-item-content`, classes.itemContent]} style={css.itemContent}>{@render tagLabel()}</span>{#if !blocked && !item.disabled}
-            {@const tagIcon = resolveSelectTagRemoveIcon(removeIcon, removeGlyph)}
+            {const tagIcon = $derived(resolveSelectTagRemoveIcon(removeIcon, removeGlyph))}
             <button type="button" data-ant-tree-choice-selection-item-remove
               class={[`${prefix}-selection-item-remove`, classes.itemRemove]} style={css.itemRemove}
               aria-label={`${config.locale.removeText ?? 'Remove'} ${tagRemoveText(item)}`}
@@ -2313,7 +2309,7 @@
       {#if authoredSuffix?.snippet}{@render authoredSuffix.snippet(readSuffixInfo(visible, editorFocused))}
       {:else if authoredSuffix}<RenderContent value={authoredSuffix.content} />
       {:else if defaultSuffix}
-        {@const glyph = loading ? 'loading' : visible && suffixSearch ? 'search' : 'down'}
+        {const glyph = $derived(loading ? 'loading' : visible && suffixSearch ? 'search' : 'down')}
         <Icon name={glyph} iconName={glyph} />
       {:else}<RenderContent value={suffixIcon} />{/if}{#if feedback.hasFeedback}<FormFeedbackIcon descriptor={feedback.icon} />{/if}
     </div>

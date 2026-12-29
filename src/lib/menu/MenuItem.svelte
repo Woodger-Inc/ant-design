@@ -243,7 +243,7 @@
         class={`${context.prefixCls}-item-extra`}><RenderContent value={item.extra} /></span>
     {:else}<RenderContent value={item.label} />{/if}
   </span>{#if typeof trailingIcon === 'function' || isMenuIconRenderer(trailingIcon)}
-    {@const info = { ...item, eventKey: entry.key, isSelected: selected }}
+    {const info = $derived({ ...item, eventKey: entry.key, isSelected: selected })}
     {#if typeof trailingIcon === 'function'}{@render trailingIcon(info)}
     {:else}<RenderContent value={trailingIcon.render(info)} />{/if}
   {:else if Array.isArray(trailingIcon)}<RenderContent value={trailingIcon} />

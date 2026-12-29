@@ -64,15 +64,14 @@ test('Form feedback updates status, icons and prefixes without replacing the foc
   for (const id of ['live-feedback', 'live-prefix']) {
     await mount(page, id);
     const input = await editor(page).elementHandle();
-    const root = await page.locator('[data-feedback-control] > div').elementHandle();
+    // The closed ARIA tree is a sibling of the editor's root.
+    const control = page.locator('[data-feedback-control] > div').filter({ has: editor(page) });
+    const root = await control.elementHandle();
     const sample = feedbackSamples.find(sample => sample.id === id)!;
     for (const [index, action] of sample.actions!.entries()) {
       await apply(page, action, index);
       expect(await editor(page).evaluate((node, original) => node === original, input)).toBe(true);
-      expect(await page.locator('[data-feedback-control] > div').evaluate(
-        (node, original) => node === original,
-        root
-      )).toBe(true);
+      expect(await control.evaluate((node, original) => node === original, root)).toBe(true);
       if (action !== 'outside') await expect(editor(page)).toBeFocused();
     }
   }

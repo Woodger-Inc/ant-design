@@ -374,7 +374,7 @@
 
   function focusOnClick(element: HTMLSpanElement) {
     // The delegated affix handlers can change or remove the editor before focus moves.
-    const destroy = on(element, 'click', event => {
+    return on(element, 'click', event => {
       const target = event.target as Node;
       // Clear focuses the editor itself after capturing the click's callbacks.
       if (affix === element && element.isConnected
@@ -382,8 +382,6 @@
         focus();
       }
     });
-
-    return { destroy };
   }
 
   function setControl(node: HTMLInputElement | undefined) {
@@ -526,7 +524,7 @@
       bind:this={affix}
       data-ant-input-affix
       data-ant-input-prefix={hasCustomPrefix ? componentPrefix : undefined}
-      use:focusOnClick
+      {@attach focusOnClick}
       {hidden}
       class={[
           `${componentPrefix}-affix-wrapper`,

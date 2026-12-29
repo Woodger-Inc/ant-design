@@ -112,7 +112,7 @@
 
 {#snippet editor({ attributes, register, range }: DatePickerEditorContext)}
   {#if profile.textarea || profile.editor === 'textarea'}
-    {@const { value, defaultValue, type, size, ...textareaAttributes } = attributes}
+    {const { value, defaultValue, type, size, ...textareaAttributes } = $derived(attributes)}
     <textarea {...textareaAttributes} {value} data-editor={range ?? 'single'}
       {@attach register}></textarea>
   {:else}

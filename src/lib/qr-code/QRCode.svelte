@@ -209,7 +209,7 @@
       style={inlineStyleText(contextStyles?.cover, localStyles?.cover) || undefined}
     >
       {#if statusRender}
-        {@const statusInfo = { status, locale, onRefresh }}
+        {const statusInfo = $derived({ status, locale, onRefresh })}
         {#if typeof statusRender === 'function'}{@render statusRender(statusInfo)}
         {:else}<RenderContent value={statusRender.render(statusInfo)} />{/if}
       {:else if status === 'expired'}

@@ -180,7 +180,7 @@
   </Form>
 
   {#each clearCases as id}
-    {@const form = detachModels[id]}
+    {const form = $derived(detachModels[id])}
     {#if detachShown[id]}
       <Form {form} name={id} clearOnDestroy={clearFlags[id]}>
         {@render field(form, 'title', id + '-title')}
@@ -207,7 +207,7 @@
       <FormList name="rows">
         {#snippet children(rows, operations)}
           {#each rows as row (row.key)}
-            {@const id = listForm.values.rows[row.name]?.id}
+            {const id = $derived(listForm.values.rows[row.name]?.id)}
             <section id={'row-' + id}>
               {#if id === 'A' && showA}
                 <FormItem name={[row.name, 'nested', 'text']} preserve={false}>

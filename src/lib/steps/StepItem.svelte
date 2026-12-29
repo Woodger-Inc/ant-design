@@ -144,7 +144,7 @@
   {#if Array.isArray(content)}
     {#each content as element}{@render renderIconContent(element)}{/each}
   {:else if content && typeof content === 'object' && 'iconProps' in content}
-    {@const { children, ...props } = content.iconProps}
+    {const { children, ...props } = $derived(content.iconProps)}
     <StepIcon {...props}>{@render renderIconContent(children)}</StepIcon>
   {:else if typeof content === 'function'}{@render content()}
   {:else if typeof content !== 'boolean'}{content}{/if}

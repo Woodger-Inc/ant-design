@@ -40,10 +40,10 @@
   <label><input type="checkbox" bind:checked={utcMode} /> UTC datetime values</label>
   <ConfigProvider locale={enUS} theme={{ cssVar: {}, token: { motion: false } }}>
     {#key `${preset}:${utcMode}`}
-      {@const start = utcMode ? dayjs.utc('2024-09-15T12:34:56.789Z')
-        : dayjs('2024-09-15T12:34:56.789Z')}
-      {@const end = utcMode ? dayjs.utc('2024-09-18T18:45:10.456Z')
-        : dayjs('2024-09-18T18:45:10.456Z')}
+      {const start = $derived(utcMode ? dayjs.utc('2024-09-15T12:34:56.789Z')
+        : dayjs('2024-09-15T12:34:56.789Z'))}
+      {const end = $derived(utcMode ? dayjs.utc('2024-09-18T18:45:10.456Z')
+        : dayjs('2024-09-18T18:45:10.456Z'))}
       {#if sample.range}
         <RangePicker defaultValue={[start, end]} format={sample.format}
           showTime={sample.config ?? true} locale={{ lang: sample.locale ?? {} }}

@@ -127,12 +127,12 @@
 {/snippet}
 
 {#snippet formatValueNode(props: StatisticValueNodeProps)}
-  {@const format = props.formatter}
-  {@const display = typeof format === 'function' ? { content: format(props.value) } : {
+  {const format = $derived(props.formatter)}
+  {const display = $derived(typeof format === 'function' ? { content: format(props.value) } : {
     parts: formatStatisticValue(
       props.value, props.precision, String(props.decimalSeparator), props.groupSeparator ?? ''
     )
-  }}
+  })}
   {@render valueSpan(props, display)}
 {/snippet}
 

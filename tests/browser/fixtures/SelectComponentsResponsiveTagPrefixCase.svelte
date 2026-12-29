@@ -219,11 +219,11 @@
   const position = selectCustomTagPrefixGeometry.root;
 </script>
 {#snippet inputFunction(context: SelectInputContext<HTMLInputElement>)}
-  {#snippet inputBody()}{@const { value, ...attrs } = context.attributes}<input {...attrs} data-select-icons-component="input:function" value={value} {@attach node => connectInput(untrack(() => context), node)} />{/snippet}
-  {@const content = inputCall(context, inputBody)}{@render content()}
+  {#snippet inputBody()}{const { value, ...attrs } = $derived(context.attributes)}<input {...attrs} data-select-icons-component="input:function" value={value} {@attach node => connectInput(untrack(() => context), node)} />{/snippet}
+  {const content = $derived(inputCall(context, inputBody))}{@render content()}
 {/snippet}
 {#snippet renderTag(info: SelectTagInfo<string>)}
-  {#snippet content()}<TagBody {info} />{/snippet}{@const rendered = tagCall(info, content)}{@render rendered()}
+  {#snippet content()}<TagBody {info} />{/snippet}{const rendered = $derived(tagCall(info, content))}{@render rendered()}
 {/snippet}
 {#snippet prefixBody()}<PrefixBody />{/snippet}
 <section data-surface-case={initial.id} style={'font-family:initial;'

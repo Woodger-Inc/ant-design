@@ -452,7 +452,7 @@
                         <div class={`${prefix}-cell-inner`}>{generateConfig.locale.getWeek(filledLocale.locale, cell.date)}</div>
                       {:else}
                         {#snippet originNode()}<div class={`${prefix}-cell-inner`}>{originText(cell.date)}</div>{/snippet}
-                        {@const renderInfo = cellInfo(cell.date, originNode)}
+                        {const renderInfo = $derived(cellInfo(cell.date, originNode))}
                         {#if typeof fullCellRender === 'function'}
                           {@render fullCellRender(cell.date, renderInfo)}
                         {:else if fullCellRender}

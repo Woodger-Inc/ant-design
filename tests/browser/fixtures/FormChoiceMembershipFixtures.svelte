@@ -19,7 +19,7 @@
   <ConfigProvider prefixCls={prefix}>
     <Form>
       {#each controls as control}
-        {@const valuePropName = control === 'checkbox' ? 'checked' : 'value'}
+        {const valuePropName = $derived(control === 'checkbox' ? 'checked' : 'value')}
         <section data-case={`${control}:outside`}>{@render choice(control)}</section>
         <section data-case={`${control}:named`}>
           <FormItem name={`${control}-named`} {valuePropName}>{@render choice(control)}</FormItem>

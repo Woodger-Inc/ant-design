@@ -1,5 +1,5 @@
 /** Ant Design 6.6.8 / @rc-component/overflow 1.0.1; MIT, vendor/LICENSE.rc-overflow. */
-export interface TreeSelectComponentOverflowLayout {
+export interface SelectComponentOverflowLayout {
   renderCount: number;
   visibleCount: number;
   omittedStart: number;
@@ -8,7 +8,7 @@ export interface TreeSelectComponentOverflowLayout {
 }
 
 /** Source Overflow retains the size of the previous rest and measures the Switched suffix again. */
-export function treeSelectComponentOverflow({
+export function selectComponentOverflow({
   containerWidth, dataCount, widths, prefixWidth = 0, suffixWidth, restWidth, previousRestWidth,
   previous
 }: {
@@ -19,8 +19,8 @@ export function treeSelectComponentOverflow({
   suffixWidth: number;
   restWidth: number;
   previousRestWidth: number;
-  previous?: TreeSelectComponentOverflowLayout;
-}): TreeSelectComponentOverflowLayout {
+  previous?: SelectComponentOverflowLayout;
+}): SelectComponentOverflowLayout {
   const renderCount = Math.min(dataCount, Math.trunc(containerWidth / 10));
   const current = previous ?? {
     renderCount: 0,

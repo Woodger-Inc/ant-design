@@ -114,18 +114,18 @@
   {:else}{@render value(dropdownIcon)}{/if}
 {/snippet}
 {#snippet overlayTitle()}
-  <span class="breadcrumb-overlay-title" class:breadcrumb-default-icons={usesDefaultIcons}>{@render value(entry.title)}</span>
+  <span class={['breadcrumb-overlay-title', usesDefaultIcons && 'breadcrumb-default-icons']}>{@render value(entry.title)}</span>
 {/snippet}
 {#snippet renderedTitle()}
   {#if typeof itemRender === 'function'}{@render itemRender(entry.item, params, routes, entry.paths)}
   {:else}{@render value(renderedItem)}{/if}
 {/snippet}
 {#snippet link(overlay: boolean)}
-  {@const linkClasses = [
+  {const linkClasses = $derived([
     `${prefixCls}-link`,
     overlay && `${prefixCls}-overlay-link`,
     entry.item.class
-  ]}
+  ])}
   {#if itemRender}
     {#if overlay && renderedText !== undefined}
       <button type="button" class={`${prefixCls}-overlay-link`} data-ant-breadcrumb-overlay

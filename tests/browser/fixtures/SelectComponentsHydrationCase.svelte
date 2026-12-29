@@ -137,7 +137,7 @@
 </script>
 
 {#snippet compositeInput(context: SelectInputContext<HTMLTextAreaElement>)}
-  {@const { value, ...rest } = context.attributes}
+  {const { value, ...rest } = $derived(context.attributes)}
   <span bind:this={compositeWrapper} data-hydration-composite><textarea {...rest} value={value}
     data-hydration-editor="" {@attach editor => connectComposite(untrack(() => context), editor)}></textarea></span>
 {/snippet}

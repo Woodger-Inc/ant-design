@@ -45,7 +45,7 @@
 <output data-upload-server-requests hidden>{requests.join(',')}</output>
 <ConfigProvider {upload} theme={{ token: { motion: false } }}>
   {#each ['upload', 'dragger'] as component (component)}
-    {@const Widget = component === 'upload' ? Upload : UploadDragger}
+    {const Widget = $derived(component === 'upload' ? Upload : UploadDragger)}
     <section data-upload-server-case={component}>
       <Widget {...options} {classNames} {styles} {customRequest}>
         <button type="button" data-upload-server-trigger="yes">Choose {component} file</button>

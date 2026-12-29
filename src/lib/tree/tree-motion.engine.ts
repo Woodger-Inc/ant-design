@@ -2,7 +2,7 @@
 // adapter without merging.
 // @rc-component/tree 1.4.0 and Ant Design 6.6.8; MIT, vendor/LICENSE.rc-tree and LICENSE.ant-design.
 import type { TreeKey } from './tree.types';
-import type { TreeMotionConfig, TreeMotionEvent, TreeMotionName } from './tree-motion.types';
+import type { TreeMotionConfig, TreeMotionEvent } from './tree-motion.types';
 
 /** Returns the single changed expanded key. Multiple changes update without motion. */
 export function findTreeMotionKey(previous: readonly TreeKey[], next: readonly TreeKey[]) {
@@ -57,20 +57,4 @@ export function getTreeMotionConfig(
     onLeaveActive: collapsed,
     onAppearEnd: endHeight, onEnterEnd: endHeight, onLeaveEnd: endHeight
   };
-}
-
-// Allows status classes and steps from a string name or custom card.
-export function getTreeMotionClassName(
-  name: TreeMotionName | undefined,
-  status: 'appear' | 'enter' | 'leave',
-  step: 'prepare' | 'start' | 'active'
-) {
-  if (!name) {
-    return undefined;
-  }
-  if (typeof name === 'string') {
-    return `${name}-${status} ${name}-${status}-${step} ${name}`;
-  }
-  const suffix = `${status}${step[0].toUpperCase()}${step.slice(1)}` as keyof typeof name;
-  return [name[status], name[suffix]].filter(Boolean).join(' ') || undefined;
 }

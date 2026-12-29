@@ -193,7 +193,7 @@
   ]} style={rootStyle}>
   {#if imageSnippet}{@render imageSnippet()}
   {:else if hasImage}{#key source}
-    {@const request = source}
+    {const request = $derived(source)}
     <img src={request.src} srcset={request.srcSet} alt="" aria-hidden="true" {draggable}
       crossorigin={crossOrigin} {@attach node => watchImage(node, request)} />
   {/key}

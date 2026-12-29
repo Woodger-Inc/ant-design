@@ -29,7 +29,7 @@
   }}>
     {#each samples as sample}<option value={sample.id}>{sample.id}</option>{/each}
   </select></label>
-  {#if mounted}{#key selected}{@const current = sample}<SelectComponentsModesCase sample={untrack(() => current)} {capture} />{/key}{/if}
+  {#if mounted}{#key selected}{const current = $derived(sample)}<SelectComponentsModesCase sample={untrack(() => current)} {capture} />{/key}{/if}
   <div hidden data-select-components-fixture-command {@attach element => {
     const captured = (event: Event) => Object.assign((event as CustomEvent).detail,
       { read: capture.read, readRefs: capture.readRefs, update: capture.update, dispose: () => {

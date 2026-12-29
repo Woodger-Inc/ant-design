@@ -69,7 +69,7 @@
   push?: boolean | DrawerPushConfig,
   nested?: Snippet
 )}
-  {@const first = id === 'a'}
+  {const first = $derived(id === 'a')}
   <Drawer
     prefixCls={profile.draggerSize ? 'geometry-panel' : undefined}
     id={`geometry-drawer-${id}`}

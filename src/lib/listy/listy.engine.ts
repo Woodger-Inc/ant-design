@@ -2,7 +2,7 @@
 // used when the scroll, renderKey distinguishes the duplicates in Svelte.
 import type { ListyGroup, ListyKey, ListyProps, ListyScrollAlign } from './listy.types';
 import type { GlobalToken } from '../theme/theme-component-token.types';
-import { virtualListScrollStep, virtualListSizes, virtualListWindow } from '../virtual-list/virtual-list.engine';
+import { createVirtualListWindow, virtualListScrollStep, virtualListSizes } from '../virtual-list/virtual-list.engine';
 
 /** Source estimate does not include the boundary; the actual heights are refined by measuring the lines. */
 export function listyItemHeight(token: GlobalToken): number {
@@ -100,17 +100,15 @@ export function listyRows<T, K extends ListyKey>(
 }
 
 // Passes sizes to the shared virtualization algorithm by logical Listy key.
-export function listyWindow(
+export function createListyWindow(
   rows: readonly { taggedKey: string; }[],
   heights: ListyHeights,
   estimate: number,
   height: number | undefined,
-  scrollTop: number,
-  innerHeight: number,
   scrollWidth?: number
 ) {
-  return virtualListWindow(
-    rows, row => row.taggedKey, heights, estimate, height, scrollTop, innerHeight, true, scrollWidth
+  return createVirtualListWindow(
+    rows, row => row.taggedKey, heights, estimate, height, true, scrollWidth
   );
 }
 

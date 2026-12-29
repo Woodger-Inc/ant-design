@@ -64,7 +64,7 @@
 </script>
 
 {#snippet renderItem(child: MenuItemType)}
-  {@const row = child ? rows.get(child) : undefined}
+  {const row = $derived(child ? rows.get(child) : undefined)}
   {#if row}
     {#key isInlineCopy}<MenuList entries={[row]} {theme} />{/key}
   {/if}

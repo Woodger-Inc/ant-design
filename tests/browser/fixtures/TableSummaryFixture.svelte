@@ -94,8 +94,8 @@
 </style>
 
 {#snippet summaryRows(page: readonly Row[])}
-  {@const keys = page.map(row => row.key)}
-  {@const total = page.reduce((sum, row) => sum + row.rank, 0)}
+  {const keys = $derived(page.map(row => row.key))}
+  {const total = $derived(page.reduce((sum, row) => sum + row.rank, 0))}
   <TableSummary>
     <TableSummaryRow data-summary-keys={JSON.stringify(keys)}>
       {#if withServices}

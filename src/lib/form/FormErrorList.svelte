@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   import '../style/base.css';
   import './form.css';
   import RenderContent from '../RenderContent.svelte';
@@ -57,10 +58,10 @@
     style={[componentTheme.style, form?.styles?.help].filter(Boolean).join(';') || undefined}
     data-ant-form-error-list
     data-visible={messages.visible}
-    use:formErrorMotion={{
-      visible: messages.visible, enabled: motionEnabled, kind: 'holder',
+    {@attach fromAction(formErrorMotion, () => ({
+      visible: messages.visible, enabled: motionEnabled, kind: 'holder' as const,
       onFinish: messages.finishHolder
-    }}
+    }))}
   >
     {#each messages.entries as entry (entry.key)}
       <div
@@ -68,12 +69,12 @@
         style={form?.styles?.helpItem}
         data-ant-form-error-message
         data-visible={entry.visible}
-        use:formErrorMotion={{
+        {@attach fromAction(formErrorMotion, () => ({
           visible: entry.visible,
           enabled: motionEnabled,
-          kind: 'message',
+          kind: 'message' as const,
           onFinish: (shown) => messages.finishMessage(entry.key, shown)
-        }}
+        }))}
       ><RenderContent value={entry.content} /></div>
     {/each}
   </div>

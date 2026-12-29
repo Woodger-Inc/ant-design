@@ -8,7 +8,7 @@
   import ThemeScopeStyle from '../theme/ThemeScopeStyle.svelte';
   import RenderContent from '../RenderContent.svelte';
   import { spaceEntries, spaceGap, spaceHasContent, spaceOrientation } from './space.engine';
-  import { connectFeedbackFocus } from '../feedback.dom';
+  import { useSpaceFocus } from './space-focus.svelte';
   import { inlineStyleText, mergeInlineStyleLayers } from '../style/inline-style-layers.engine';
   import { serializeCssProperties } from '../style/inline-style.engine';
   import type { CSSStyle } from '../style/inline-style.types';
@@ -111,45 +111,8 @@
   let separatorStyle = $derived(
     slots.separator == null ? undefined : inlineStyleText(slots.separator)
   );
-  let retainedFocus: HTMLElement | undefined;
-  $effect.pre(() => {
-    const host = nativeElement;
-    const focused = host?.ownerDocument.activeElement;
-    retainedFocus = entries.length
-      && host
-      && focused instanceof HTMLElement
-      && host.contains(
-        focused
-      )
-      ? focused
-      : undefined;
-  });
-  $effect(() => {
-    const host = nativeElement;
-    const focused = retainedFocus;
-    retainedFocus = undefined;
-    // The keyed DOM stays mounted, but moving the input with before() drops browser focus.
-    if (entries.length
-      && host
-      && focused?.isConnected
-      && host.contains(focused)
-      && host.ownerDocument.activeElement === host.ownerDocument.body
-      && focused.getClientRects().length
-      && !focused.matches(':disabled')
-      && !focused.closest(
-        '[inert]'
-      )
-      && host.ownerDocument.defaultView!.getComputedStyle(
-        focused
-      ).visibility === 'visible') {
-      focused.focus({ preventScroll: true });
-    }
-  });
-  $effect(() => {
-    if (nativeElement) {
-      return connectFeedbackFocus(nativeElement);
-    }
-  });
+
+  useSpaceFocus(() => nativeElement, () => entries.length > 0);
 </script>
 
 {#snippet value(node: SpaceContent)}

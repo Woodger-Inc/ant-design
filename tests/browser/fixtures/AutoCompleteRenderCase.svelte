@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   import { createRawSnippet, onDestroy, untrack, type Snippet } from 'svelte';
   import { AutoComplete, ConfigProvider, enUS, type AutoCompleteInput, type AutoCompleteProps,
     type SelectFlattenOption, type SelectLabelRenderInfo, type SelectRef, type SelectTagInfo, type RenderEmptyContent } from '@woodger/antd';
@@ -341,17 +342,17 @@
   }</style>
 
 {#snippet rendered(value: RenderEmptyContent)}{#if Array.isArray(value)}{#each value as item}{@render rendered(item)}{/each}{:else if typeof value === 'function'}{@render value()}{:else if typeof value !== 'boolean'}{value}{/if}{/snippet}
-{#snippet rich(option: Option, info: { index: number })}{@const result = optionValue('rich', option, info)}{@render rendered(result)}{/snippet}
-{#snippet array(option: Option, info: { index: number })}{@const result = optionValue('array', option, info)}{@render rendered(result)}{/snippet}
-{#snippet empty(option: Option, info: { index: number })}{@const result = optionValue('null', option, info)}{@render rendered(result)}{/snippet}
-{#snippet scalar(option: Option, info: { index: number })}{@const result = optionValue('scalar', option, info)}{@render rendered(result)}{/snippet}
-{#snippet falsy(option: Option, info: { index: number })}{@const result = optionValue('falsy', option, info)}{@render rendered(result)}{/snippet}
+{#snippet rich(option: Option, info: { index: number })}{const result = $derived(optionValue('rich', option, info))}{@render rendered(result)}{/snippet}
+{#snippet array(option: Option, info: { index: number })}{const result = $derived(optionValue('array', option, info))}{@render rendered(result)}{/snippet}
+{#snippet empty(option: Option, info: { index: number })}{const result = $derived(optionValue('null', option, info))}{@render rendered(result)}{/snippet}
+{#snippet scalar(option: Option, info: { index: number })}{const result = $derived(optionValue('scalar', option, info))}{@render rendered(result)}{/snippet}
+{#snippet falsy(option: Option, info: { index: number })}{const result = $derived(optionValue('falsy', option, info))}{@render rendered(result)}{/snippet}
 {#snippet labelNode()}<em data-ac-render-label>Display {model}</em>{/snippet}
-{#snippet tag(info: SelectTagInfo<string>)}{@const result = tagValue(info)}{@render rendered(result)}{/snippet}
+{#snippet tag(info: SelectTagInfo<string>)}{const result = $derived(tagValue(info))}{@render rendered(result)}{/snippet}
 {#snippet child(context: AutoCompleteInput)}
   {#if initial.input === 'textarea'}<textarea {...context.attributes} data-ac-render-child="textarea" aria-label="Surface value"
     class="ac-render-child" style={'color:rgb(9,31,57);'
-      + 'font-size:15px'} rows="2" use:childRegistration={context.register}
+      + 'font-size:15px'} rows="2" {@attach fromAction(childRegistration, () => context.register)}
     oninput={input => {
       childChange(input);
       context.attributes.oninput(input);
@@ -362,7 +363,7 @@
     }}></textarea>
   {:else}<input {...context.attributes} data-ac-render-child="input" aria-label="Surface value"
     class="ac-render-child" style={'color:rgb(9,31,57);'
-      + 'font-size:15px'} use:childRegistration={context.register}
+      + 'font-size:15px'} {@attach fromAction(childRegistration, () => context.register)}
     oninput={input => {
       childChange(input);
       context.attributes.oninput(input);

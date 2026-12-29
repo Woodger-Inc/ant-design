@@ -35,7 +35,7 @@
 <output id="probe-phase">{phase}</output>
 <ConfigProvider progress={provider} {theme}>
   {#each settings.profiles as profile (profile.name)}
-    {@const props = progressProps(profile)}
+    {const props = $derived(progressProps(profile))}
     <section id={'probe-' + profile.name} style="margin-block:12px">
       <Progress {...props} style={settings.phases[phase].direct}
         styles={() => progressStyles(profile.name, props.type)} classNames={{

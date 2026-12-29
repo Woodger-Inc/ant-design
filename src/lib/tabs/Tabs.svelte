@@ -407,7 +407,7 @@
   {#if Array.isArray(content)}
     {#each content as entry}{@render producedTabBar(entry)}{/each}
   {:else if content && typeof content === 'object' && 'defaultTabBar' in content}
-    {@const { defaultTabBar: props, wrap } = content}
+    {const { defaultTabBar: props, wrap } = $derived(content)}
     {#if wrap}
       {#snippet barToWrap()}{@render defaultTabBar(props)}{/snippet}
       {@render wrap(barToWrap)}
@@ -438,7 +438,7 @@
   ]} style={inlineStyleText(componentTheme.style, slots.root) || undefined}>
   {#if typeof renderTabBar === 'function'}{@render renderTabBar(bar, defaultTabBar)}
   {:else if renderTabBar}
-    {@const content = renderTabBar.render(bar, createDefaultTabBar)}
+    {const content = $derived(renderTabBar.render(bar, createDefaultTabBar))}
     {@render producedTabBar(content)}
   {:else}<TabsNav bar={authoredBar} context={navContext} />{/if}
   <div class={`${prefixCls}-body-holder`}><div bind:this={body} class={[

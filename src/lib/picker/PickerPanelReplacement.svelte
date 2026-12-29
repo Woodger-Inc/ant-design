@@ -23,7 +23,7 @@
   {:else if dateCell}
     <RenderContent value={dateCell.render(value, info)} />
   {:else if timeCell && typeof value !== 'object' && info.type === 'time' && info.subType}
-    {@const timeInfo = { ...info, type: 'time' as const, subType: info.subType }}
+    {const timeInfo = $derived({ ...info, type: 'time' as const, subType: info.subType })}
     {#if typeof timeCell === 'function'}{@render timeCell(value, timeInfo)}
     {:else}<RenderContent value={timeCell.render(value, timeInfo)} />{/if}
   {:else}

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   import { onDestroy, untrack, type Snippet } from 'svelte';
   import { AutoComplete, ConfigProvider, enUS, type AutoCompleteInput, type AutoCompleteProps,
     type SelectLabelRenderInfo, type SelectRef } from '@woodger/antd';
@@ -104,7 +105,7 @@
     min-width:2200px;
     min-height:1800px;
   }</style>
-{#snippet child(context: AutoCompleteInput)}<input {...context.attributes} data-label-title-child aria-label="Label title value" use:registerChild={context.register} />{/snippet}
+{#snippet child(context: AutoCompleteInput)}<input {...context.attributes} data-label-title-child aria-label="Label title value" {@attach fromAction(registerChild, () => context.register)} />{/snippet}
 <section data-surface-case={initial.id} data-surface-bound={Boolean(control)} style={'font-family:initial;'
   + 'font-size:16px;'
   + 'line-height:normal'}>

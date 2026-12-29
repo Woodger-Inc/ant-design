@@ -100,7 +100,7 @@
     class={[`${prefixCls}-list-content`, appearance.classes.listContent]}
     style={contentStyle} {@attach stack ? connectInteraction : undefined}>
     {#each notices as notice (notice.id)}
-      {@const rank = ranks.get(notice.id)}
+      {const rank = $derived(ranks.get(notice.id))}
       <NotificationNotice {notice} {notification} {prefixCls} {appearance}
         providerClass={provider?.class} providerCloseIcon={provider?.closeIcon}
         holderCloseIcon={options.closeIcon}

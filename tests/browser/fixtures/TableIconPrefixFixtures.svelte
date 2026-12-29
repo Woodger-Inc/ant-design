@@ -30,11 +30,11 @@
 {#snippet filterIcon()}<span data-authored-icon="filter" class="own-filter">+</span>{/snippet}
 
 {#snippet field(name: string, primary = false)}
-  {@const prefixCls = profile.id === 'local' && name !== 'outside' ? profile.tablePrefix : undefined}
-  {@const columns: TableColumn<Row>[] = primary ? [nameColumn, {
+  {const prefixCls = $derived(profile.id === 'local' && name !== 'outside' ? profile.tablePrefix : undefined)}
+  {const columns: TableColumn<Row>[] = $derived(primary ? [nameColumn, {
     key: 'authored', title: 'Authored', sorter: () => 0, filters: tableIconFilters, onFilter: () => true,
     sortIcon, filterIcon
-  }] : [nameColumn]}
+  }] : [nameColumn])}
   <section id={`table-icons-${name}`}>
     <Table components={{ filter: TableFilter, selectionMenu: TableSelectionMenu }}
       {prefixCls} {columns} dataSource={tableIconRows} pagination={false} showSorterTooltip={false}

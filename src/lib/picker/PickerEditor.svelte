@@ -54,7 +54,7 @@
 {#if typeof editor === 'function'}
   {@render editor({ attributes, register, range })}
 {:else if editor === 'textarea'}
-  {@const { value, defaultValue, type, size, ...textareaAttributes } = attributes}
+  {const { value, defaultValue, type, size, ...textareaAttributes } = $derived(attributes)}
   <textarea {...textareaAttributes} {value} data-picker-editor-size={editorSize}
     {@attach register}></textarea>
 {:else}

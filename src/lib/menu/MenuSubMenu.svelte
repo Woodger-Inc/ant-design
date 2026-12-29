@@ -794,7 +794,7 @@
         {@render expandContent(expandIcon)}
       {:else if expandIcon !== false && expandIcon !== null}
         {#if dropdown}
-          {@const name = rtl ? 'left' : 'right'}
+          {const name = $derived(rtl ? 'left' : 'right')}
           <span class={[`${context.prefixCls}-submenu-expand-icon`,
               `${context.prefixCls}-submenu-arrow`, 'dropdown-arrow']} aria-hidden="true">
             <span class={[prefixedIconClass(config.iconPrefixCls, name),

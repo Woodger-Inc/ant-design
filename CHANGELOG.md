@@ -7,15 +7,35 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+## [0.2.13]
+
+### Changed
+
+- `createForm` registers initial fields in one batch. Large forms no longer
+  rebuild the field list for every initial value or validation rule.
+- Virtual lists reuse measured row boundaries while scrolling. They use
+  binary search to find the visible rows and rebuild the index when the
+  data, measurements or layout change.
+- Components use Svelte 5 template declarations and attachments to avoid
+  deprecation warnings. Public imports, props and peer dependencies are unchanged.
+
+## [0.2.12]
+
 ### Fixed
 
-- Select, AutoComplete, Cascader and TreeSelect use the existing animation frame
-  to realign open lists after scrolling. This avoids a Firefox warning about
+- InputNumber moves the suffix when the step controls appear, even with a
+  prefix. Short labels fit the default 90 px width. Longer labels can expand
+  the field while leaving at least 24 px for the editor with automatic sizing.
+- InputOTP calls `onInput` once and keeps focus on the correct cell when Firefox
+  sends a final input event after a multi-character composition.
+- Select, AutoComplete, Cascader and TreeSelect realign open lists in the
+  existing animation frame after scrolling, avoiding a Firefox warning about
   scroll-linked positioning.
-- InputOTP keeps focus on the next cell and emits one input callback when
-  Firefox delivers a final input event after a multi-character composition.
-- InputNumber now moves the suffix when the step controls appear, even with
-  a prefix. Short labels fit the default width without shrinking the editor.
+
+### Added
+
+- [Cross-browser checks](docs/development.md#browser-coverage) on pull requests
+  cover Chromium, Firefox and WebKit, with touch emulation in Chromium and WebKit.
 
 ## [0.2.11]
 

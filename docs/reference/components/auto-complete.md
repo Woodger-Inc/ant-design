@@ -263,9 +263,18 @@ focus, and blur are available.
 Provide an editor through a children(control) snippet.
 
 ```svelte
+<script lang="ts">
+  import { fromAction } from 'svelte/attachments';
+  import { AutoComplete } from '@woodger/antd';
+</script>
+
 <AutoComplete options={[{ value: 'example' }]} aria-label="Suggestions">
   {#snippet children(control)}
-    <textarea {...control.attributes} use:control.register rows="3"></textarea>
+    <textarea
+      {...control.attributes}
+      {@attach fromAction((node: HTMLTextAreaElement) => control.register(node))}
+      rows="3"
+    ></textarea>
   {/snippet}
 </AutoComplete>
 ```

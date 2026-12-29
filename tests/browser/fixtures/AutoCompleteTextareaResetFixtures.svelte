@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   import { AutoComplete, type AutoCompleteProps, type SelectRef } from '@woodger/antd';
 
   type ResetId = 'uncontrolled' | 'controlled' | 'cancelled';
@@ -72,7 +73,7 @@
     }}>
       {#if field.mounted}
         <AutoComplete {...props(field)} bind:this={field.control} bind:nativeElement={field.root} bind:inputElement={field.editor}>
-          {#snippet children(context)}<textarea {...context.attributes} use:context.register></textarea>{/snippet}
+          {#snippet children(context)}<textarea {...context.attributes} {@attach fromAction((node: HTMLTextAreaElement) => context.register(node))}></textarea>{/snippet}
         </AutoComplete>
       {/if}
       <button type="reset">Reset {field.id} textarea</button>

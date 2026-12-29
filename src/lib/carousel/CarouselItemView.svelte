@@ -43,8 +43,8 @@
 {#if item.root}
   {@render item.root({ class: item.class, style, tabindex: groupedTabindex }, content)}
 {:else}
-  {@const tag = item.tag ?? 'div'}
-  {@const tabindex = groupedTabindex ?? item.attributes?.tabindex}
+  {const tag = $derived(item.tag ?? 'div')}
+  {const tabindex = $derived(groupedTabindex ?? item.attributes?.tabindex)}
   {#if item.tag === 'svg'}
     <!-- svelte-ignore a11y_no_noninteractive_tabindex (The authored SVG owns its focus semantics in responsive unslick.) -->
     <svg {...item.attributes} class={item.class} {style} {tabindex}>
@@ -53,8 +53,8 @@
   {:else if item.tag === 'input'}
     <input {...item.attributes} class={item.class} {style} {tabindex} />
   {:else if item.tag === 'textarea'}
-    {@const { value, defaultValue, defaultvalue, ...attributes } = item.attributes ?? {}}
-    {@const authoredDefault = defaultValue ?? defaultvalue ?? textContent(item.children)}
+    {const { value, defaultValue, defaultvalue, ...attributes } = $derived(item.attributes ?? {})}
+    {const authoredDefault = $derived(defaultValue ?? defaultvalue ?? textContent(item.children))}
     <textarea {...attributes} class={item.class} {style} {tabindex}
       value={textareaValue(value, authoredDefault)} defaultValue={authoredDefault}></textarea>
   {:else if item.tag === 'select'}

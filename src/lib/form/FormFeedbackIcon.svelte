@@ -44,12 +44,14 @@
     `${descriptor.prefixCls}-item-feedback-icon`, `${descriptor.prefixCls}-item-feedback-icon-${descriptor.status}`
   ]}>
     {#if descriptor.content !== undefined}<RenderContent value={descriptor.content} />{:else}
-      {@const glyph = formFeedbackIcons[descriptor.status]}
-      {@const glyphName = icons[descriptor.status]}
-      {@const validating = descriptor.status === 'validating'}
+      {const glyph = $derived(formFeedbackIcons[descriptor.status])}
+      {const glyphName = $derived(icons[descriptor.status])}
+      {const validating = $derived(descriptor.status === 'validating')}
       <span data-form-feedback-glyph
-        class={prefixedIconClass(config.iconPrefixCls, glyphName, validating && customIcons)}
-        class:spin={validating && (!customIcons || !runtimeStyles)} role="img" aria-label={glyphName}>
+        class={[
+          prefixedIconClass(config.iconPrefixCls, glyphName, validating && customIcons),
+          validating && (!customIcons || !runtimeStyles) && 'spin'
+        ]} role="img" aria-label={glyphName}>
         <svg viewBox={glyph.viewBox} aria-hidden="true" focusable="false"><path d={glyph.path} /></svg>
       </span>{/if}
   </span>

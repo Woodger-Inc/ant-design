@@ -148,13 +148,13 @@
   </ConfigProvider>
   {#each profile.actions as action, index}
     {#if 'hide' in action && action.hide}
-      {@const next = action.hide}
+      {const next = $derived(action.hide)}
       <button type="button" data-testid={`hide-columns-${index}`} onclick={() => { hidden = next; }}>
         Hide columns {index}
       </button>
     {/if}
     {#if 'scroll' in action && action.scroll}
-      {@const key = action.scroll.key}
+      {const key = $derived(action.scroll.key)}
       <button type="button" data-testid={`scroll-columns-${index}`} onclick={() => scrollTo(key)}>
         Scroll to {key}
       </button>

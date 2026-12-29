@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   import { untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
   import { englishControls } from '../locale-controls';
@@ -165,12 +166,12 @@
     </div>{/if}
   </div>
   {#each ['start', 'end'] as side}
-    {@const isStart = side === 'start'}
-    {@const shown = isStart ? resizable.startCollapsible : resizable.endCollapsible}
-    {@const mode = isStart ? resizable.showStartCollapsibleIcon : resizable.showEndCollapsibleIcon}
-    {@const icon = isStart ? icons?.start : icons?.end}
-    {@const key = isStart ? 'toggleStartPanel' : 'toggleEndPanel'}
-    {@const label = labels?.[key] ?? englishControls.Splitter[key]}
+    {const isStart = $derived(side === 'start')}
+    {const shown = $derived(isStart ? resizable.startCollapsible : resizable.endCollapsible)}
+    {const mode = $derived(isStart ? resizable.showStartCollapsibleIcon : resizable.showEndCollapsibleIcon)}
+    {const icon = $derived(isStart ? icons?.start : icons?.end)}
+    {const key = $derived(isStart ? 'toggleStartPanel' : 'toggleEndPanel')}
+    {const label = $derived(labels?.[key] ?? englishControls.Splitter[key])}
     {#if shown}<button
       type="button"
       class={[
@@ -180,7 +181,7 @@
         `${barPrefix}-collapse-bar-${visibility(mode)}`
       ]}
       data-ant-splitter-collapse
-      aria-label={label} use:iconLabel={label}
+      aria-label={label} {@attach fromAction(iconLabel, () => label)}
       onclick={() => onCollapse(index, isStart ? 'start' : 'end')}
       onkeydown={event => handleCollapseKey(event, isStart ? 'start' : 'end')}
     ><span class={`${barPrefix}-collapse-icon ${barPrefix}-collapse-${side}`}>

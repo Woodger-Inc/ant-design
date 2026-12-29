@@ -106,7 +106,7 @@
 
   {#each profile.actions as action, index}
     {#if action.scroll}
-      {@const target = action.scroll as TableScrollConfig}
+      {const target = $derived(action.scroll as TableScrollConfig)}
       <button type="button" data-testid={`scroll-${index}`} onclick={() => scrollTo(target)}>
         Scroll {index}
       </button>

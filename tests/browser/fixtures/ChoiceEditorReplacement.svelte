@@ -47,7 +47,7 @@
 </script>
 
 {#snippet textarea(context: SelectInputContext<HTMLTextAreaElement>)}
-  {@const { value: text, ...attributes } = context.attributes}
+  {const { value: text, ...attributes } = $derived(context.attributes)}
   <textarea {...attributes} value={text}
     {@attach node => register(untrack(() => context), node)}></textarea>
 {/snippet}

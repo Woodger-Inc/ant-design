@@ -49,7 +49,7 @@
       <div style={parentAliases ? '--ant-font-size:33px;'
         + '--ant-color-text:red' : undefined}>
         {#each reference.variants as variant (variant.name)}
-          <div class="stage" class:overflow={Boolean('overflow' in variant && variant.overflow)}>
+          <div class={['stage', Boolean('overflow' in variant && variant.overflow) && 'overflow']}>
             <Tabs class={`tabs-token-${variant.name}`} type={variant.type as TabsType}
               size={'size' in variant ? variant.size as 'small' | 'large' : undefined}
               tabPlacement={'tabPlacement' in variant ? variant.tabPlacement as TabsPlacement : undefined}

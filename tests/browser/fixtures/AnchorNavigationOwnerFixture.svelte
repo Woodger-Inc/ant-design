@@ -40,8 +40,8 @@
 
 <section id="anchor-navigation-owner-fixture">
   {#if mounted && scroller}
-    {@const callbacks = listeners(revision)}
-    {@const scrollContainer = scroller}
+    {const callbacks = $derived(listeners(revision))}
+    {const scrollContainer = $derived(scroller)}
     <Anchor affix={false} {items} getContainer={() => scrollContainer}
       onClick={callbacks.click} onChange={callbacks.change} />
   {/if}

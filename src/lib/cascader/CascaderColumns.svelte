@@ -162,20 +162,20 @@
 
 <div bind:this={host} id={id} class={[`${prefixCls}-menus`, !columns.length && `${prefixCls}-menu-empty`]}>
   {#each columns as rows, column}
-    {@const activeKey = search ? searchCursor : cascaderPathKey(active.slice(0, column + 1))}
+    {const activeKey = $derived(search ? searchCursor : cascaderPathKey(active.slice(0, column + 1)))}
     <ul role="menu" aria-label={label} tabindex={panel && column === 0 ? 0 : -1}
       data-ant-cascader-menu class={[`${prefixCls}-menu`, classes.list]} style={styles.list}
       onkeydown={onKeyDown} onkeyup={onKeyUp} onscroll={onScroll}>
       {#each rows as row (row.key)}
-        {@const blocked = disabled || row.disabled}
-        {@const selected = checked.includes(row.key)}
-        {@const indeterminate = half.includes(row.key)}
-        {@const pending = loading.includes(row.key)}
-        {@const current = activeKey === null
-          ? row.option[fields.value] === active[0] : row.key === activeKey}
-        {@const titleContent = search ? row.searchLabel : row.option[fields.label]}
-        {@const title = typeof row.option.title === 'string' ? row.option.title
-          : typeof titleContent === 'string' ? titleContent : undefined}
+        {const blocked = $derived(disabled || row.disabled)}
+        {const selected = $derived(checked.includes(row.key))}
+        {const indeterminate = $derived(half.includes(row.key))}
+        {const pending = $derived(loading.includes(row.key))}
+        {const current = $derived(activeKey === null
+          ? row.option[fields.value] === active[0] : row.key === activeKey)}
+        {const titleContent = $derived(search ? row.searchLabel : row.option[fields.label])}
+        {const title = $derived(typeof row.option.title === 'string' ? row.option.title
+          : typeof titleContent === 'string' ? titleContent : undefined)}
         <li {...optionAttributes(row.option, 'data-')} role="presentation" class={[
           `${prefixCls}-menu-item`,
           !row.leaf && `${prefixCls}-menu-item-expand`,
@@ -222,7 +222,7 @@
             <span data-ant-cascader-content class={`${prefixCls}-menu-item-content`}>
               {#snippet originNode()}{@render rowLabel(row)}{/snippet}
               {#if optionRender}
-                {@const info = { path: row.options, searchValue: search, originNode }}
+                {const info = $derived({ path: row.options, searchValue: search, originNode })}
                 {#if typeof optionRender === 'function'}{@render optionRender(row.option, info)}
                 {:else}<RenderContent value={optionRender.render(row.option, info)} />{/if}
               {:else}{@render originNode()}{/if}
@@ -235,7 +235,7 @@
             {:else if !pending && !row.leaf && expandIcon !== false}
               <span data-ant-cascader-expand-icon class={`${prefixCls}-menu-item-expand-icon`} aria-hidden="true">
                 {#if expandIcon == null}
-                  {@const glyph = rtl ? 'left' : 'right'}
+                  {const glyph = $derived(rtl ? 'left' : 'right')}
                   <Icon name={glyph} iconName={glyph} />
                 {:else}<RenderContent value={expandIcon} />{/if}
               </span>

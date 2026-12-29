@@ -48,5 +48,5 @@
 </style>
 
 <span class={iconClass} aria-hidden="true"><svg viewBox="64 64 896 896" data-icon={name}
-  fill="currentColor" focusable="false" aria-hidden="true" class:vertical
+  fill="currentColor" focusable="false" aria-hidden="true" class={vertical ? 'vertical' : undefined}
 >{#each paths[name] as path}<path d={path} />{/each}</svg></span>

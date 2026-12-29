@@ -210,7 +210,7 @@
       onBlur={() => { keyedEvents = [...keyedEvents, 'blur']; }} />
   {/key}
   {#key generation}
-    {@const owner = { ...keyedProps(generation), value: undefined }}
+    {const owner = $derived({ ...keyedProps(generation), value: undefined })}
     <InputNumber defaultValue={owner.defaultValue} precision={owner.precision}
       bind:value={() => owner.value, () => {}} aria-label="Keyed rejected number"
       onChange={value => { rejectedEvents = [...rejectedEvents, `change:${value}`]; }}

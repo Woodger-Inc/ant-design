@@ -253,7 +253,7 @@
   ]}>
     <svelte:element this={`h${headingLevel}`} class="ant-collapse-heading">
       {#if authoredButton}
-        {@const attributes = authoredButton.attributes}
+        {const attributes = $derived(authoredButton.attributes)}
         <span class={triggerClass} style={itemStyles.header || undefined} role="presentation"
           onclick={handleAuthoredHeaderClick}>
           <span class={iconClass} data-ant-collapse-part="icon" style={itemStyles.icon || undefined}>
@@ -307,12 +307,12 @@
 
 {#snippet graphic()}
   {#if icon.element && icon.element.tag !== 'button'}
-    {@const element = icon.element}
-    {@const attributes = {
+    {const element = $derived(icon.element)}
+    {const attributes = $derived({
       class: [element.attributes?.class, `${prefix}-arrow`],
       style: inlineStyleText(element.attributes?.style) || undefined,
       'data-ant-collapse-part': 'arrow'
-    }}
+    })}
     {#if element.tag === 'svg'}
       <svg {...element.attributes} {...attributes}><RenderContent value={element.children} /></svg>
     {:else if element.tag === 'img'}

@@ -26,7 +26,7 @@
 
 {#snippet sections(id: string)}
   {#each parts as part}
-    {@const Component = components[part]}
+    {const Component = $derived(components[part])}
     <Component data-section-part={part} style={localStyle}
       prefixCls={enabled && id !== 'sibling' ? layoutSectionPrefix(sample, part) : undefined}>
       {part}

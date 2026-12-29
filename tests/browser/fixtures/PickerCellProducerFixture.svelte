@@ -66,20 +66,20 @@
 
 {#snippet customOrigin()}<b data-custom-cell-origin>Origin</b>{/snippet}
 {#snippet customDate(context: DatePickerPanelContext)}
-  {@const info = {
+  {const info = $derived({
     prefixCls: context.prefixCls, originNode: customOrigin, today: selected,
     locale: context.locale, type: 'date' as const
-  }}
+  })}
   <section data-custom-cell-panel="date">
     {@render context.cellRender(selected.add(4, 'day'), info)}
     {@render context.cellRender(selected.add(2, 'day'), info)}
   </section>
 {/snippet}
 {#snippet customClock(context: DatePickerPanelContext)}
-  {@const info = {
+  {const info = $derived({
     prefixCls: context.prefixCls, originNode: customOrigin, today: selected,
     locale: context.locale, type: 'time' as const, subType: 'hour' as const
-  }}
+  })}
   <section data-custom-cell-panel="time">
     {@render context.cellRender(18, info)}
     {@render context.cellRender(16, info)}

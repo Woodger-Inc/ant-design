@@ -106,7 +106,7 @@
   import { createPopupCssMotion } from '../popup/popup-css-motion.model.svelte';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { useZIndex } from '../popup/z-index-context.svelte';
-  import { createTreeSelectAlign, type TreeSelectAlignSnapshot } from '../tree-select/tree-select-align.dom';
+  import { createSelectPopupAlign, type SelectPopupAlignSnapshot } from '../popup/select-popup-align.dom';
   import { createOverlayStyle } from '../popup/overlay-style.model.svelte';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { serializeInlineStyleLayers } from '../style/inline-style.engine';
@@ -431,8 +431,8 @@
   let alignedPopupPlacement = $state<string>();
   const alignment: {
     open: boolean;
-    current?: ReturnType<typeof createTreeSelectAlign>;
-    snapshot?: TreeSelectAlignSnapshot;
+    current?: ReturnType<typeof createSelectPopupAlign>;
+    snapshot?: SelectPopupAlignSnapshot;
   } = { open: false };
   const popupMotion = createPopupCssMotion({
     get visible() { return popupVisible; },
@@ -736,7 +736,7 @@
     const trigger = anchor;
     const surface = popup;
     const requestedPlacement = () => untrack(() => placement ?? (rtl ? 'bottomRight' : 'bottomLeft'));
-    const source = untrack(() => createTreeSelectAlign(trigger, surface, () => untrack(() => ({
+    const source = untrack(() => createSelectPopupAlign(trigger, surface, () => untrack(() => ({
       placement: placement ?? (rtl ? 'bottomRight' : 'bottomLeft'),
       popupAlign,
       builtinPlacements,
@@ -1875,17 +1875,17 @@
   {:else}+ {omitted.length} ...{/if}
 {/snippet}
 {#snippet customTag(item: DisplayItem, index: number, label: Snippet)}
-  {@const closable = !blocked && !item.disabled}
-  {@const onClose = (event?: Event) => {
+  {const closable = $derived(!blocked && !item.disabled)}
+  {const onClose = $derived((event?: Event) => {
     event?.stopPropagation();
     if (!blocked && !item.disabled) {
       removeTag(item.path);
     }
-  }}
+  })}
   {#if typeof tagRender === 'function'}
     {@render tagRender({ label, value: item.pathValue, disabled: item.disabled, closable, index, isMaxTag: false, onClose })}
   {:else if tagRender}
-    {@const disabled = item.options.at(-1)?.disabled}
+    {const disabled = $derived(item.options.at(-1)?.disabled)}
     <RenderContent value={tagRender.render({
       label: tagRenderLabel(item, label), value: item.pathValue, index, disabled, closable, onClose, isMaxTag: false
     })} />
@@ -1988,7 +1988,7 @@
             <SelectLabelBinding {...binding} />
           {/each}
           {#each tagView.tags as item, index (item.key)}
-            {@const hidden = index >= visibleTags.length}
+            {const hidden = $derived(index >= visibleTags.length)}
             {#snippet label()}{@render displayLabel(item, true)}{/snippet}
             <div class={['overflow-item', cascaderTheme.className && `${selectPrefix}-content-item`]}>
               <span data-cascader-tag data-ant-path-choice-selection-item={!tagRender || undefined}
@@ -2011,7 +2011,7 @@
                   <span class={[`${selectPrefix}-selection-item-content`, classes.itemContent]}
                     style={css.itemContent}>{@render label()}</span>
                   {#if !blocked && !item.disabled}
-                    {@const tagIcon = resolveSelectTagRemoveIcon(tagRemoveIcon, removeGlyph)}
+                    {const tagIcon = $derived(resolveSelectTagRemoveIcon(tagRemoveIcon, removeGlyph))}
                     <button type="button" data-ant-path-choice-selection-item-remove
                       class={[`${selectPrefix}-selection-item-remove`, classes.itemRemove]}
                       style={css.itemRemove} tabindex="-1"
@@ -2118,7 +2118,7 @@
   </div>
   <NoCompactStyle>
     {#if popupView.mounted}
-      {@const initialPopupStyle = untrack(() => serializeInlineStyleLayers(popupLayers))}
+      {const initialPopupStyle = $derived(untrack(() => serializeInlineStyleLayers(popupLayers)))}
       <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions (The panel observes clicks from its controls, which own activation and keyboard handling.) -->
       <div data-ant-cascader-prefix={cascaderPrefix} data-ant-cascader-select-prefix={selectPrefix} data-ant-cascader-root-prefix={rootPrefix} data-ant-select-prefix={selectPrefix} data-ant-select-root-prefix={rootPrefix}
         data-ant-path-choice-source-theme={Boolean(cascaderTheme.className) || undefined}

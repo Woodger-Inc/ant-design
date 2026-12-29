@@ -101,8 +101,8 @@
     {:else}
       <div class={`${prefixCls}-${colorFormat}-input`} data-color-picker-channels>
         {#each channels as [channel, label]}
-          {@const number = colorFormat === 'rgb' ? value.toRgb()[channel as 'r' | 'g' | 'b']
-            : value.toHsb()[channel as 'h' | 's' | 'b'] * (channel === 'h' ? 1 : 100)}
+          {const number = $derived(colorFormat === 'rgb' ? value.toRgb()[channel as 'r' | 'g' | 'b']
+            : value.toHsb()[channel as 'h' | 's' | 'b'] * (channel === 'h' ? 1 : 100))}
           <InputNumber bind:value={() => number, () => {}} min={0}
             max={colorFormat === 'rgb' ? 255 : channel === 'h' ? 360 : 100}
             size="small" aria-label={locale[label]}

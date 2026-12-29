@@ -33,9 +33,9 @@
       {#each samples as sample}<option value={sample.id}>{sample.id}</option>{/each}
     </select>
   </label>
-  {#if mounted}{#key selected}{#if 'initialWidthKind' in sample}{@const activeSample = sample}<SelectSurfaceInputWidthOwnCase
+  {#if mounted}{#key selected}{#if 'initialWidthKind' in sample}{const activeSample = $derived(sample)}<SelectSurfaceInputWidthOwnCase
       sample={untrack(() => activeSample)} capture={widthCapture}
-      withoutTheme={activeSample.id === minimumWidthSample.id} initialQuery={activeSample.id === minimumWidthSample.id ? '' : undefined} />{:else}{@const activeSample = sample}<SelectSurfaceOmissionCase
+      withoutTheme={activeSample.id === minimumWidthSample.id} initialQuery={activeSample.id === minimumWidthSample.id ? '' : undefined} />{:else}{const activeSample = $derived(sample)}<SelectSurfaceOmissionCase
       sample={untrack(() => activeSample)} {capture} />{/if}{/key}{/if}
   <div hidden data-surface-fixture-command {@attach node => {
     const reading = (event: Event) => {
