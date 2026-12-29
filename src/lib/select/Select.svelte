@@ -2870,13 +2870,13 @@
 
   {#snippet originMenu()}
       {#snippet optionRow(option: Row, info: SelectOptionListRenderInfo)}
-        {@const index = info.index}
-        {@const data = option.data}
-        {@const rowDisabled = info.attributes['aria-disabled'] === true}
-        {@const rowSelected = option.value !== undefined
-          && (multiple ? selectedKeys.has(option.value) : option.value === selectedRaw)}
-        {@const content = selectDataContent(option)}
-        {@const presentation = selectDataAttributes(option, fields)}
+        {const index = $derived(info.index)}
+        {const data = $derived(option.data)}
+        {const rowDisabled = $derived(info.attributes['aria-disabled'] === true)}
+        {const rowSelected = $derived(option.value !== undefined
+          && (multiple ? selectedKeys.has(option.value) : option.value === selectedRaw))}
+        {const content = $derived(selectDataContent(option))}
+        {const presentation = $derived(selectDataAttributes(option, fields))}
         {#if option.group}
           <div data-ant-select-item-group class={[`${prefix}-item ${prefix}-item-group`,
             typeof data.className === 'string' && data.className]}
@@ -2884,11 +2884,11 @@
             <RenderContent value={content as RenderEmptyContent} />
           </div>
         {:else}
-        {@const initialRowStyle = untrack(() => serializeSelectStyle(mergeSelectStyle(semantics.styles.popup.listItem, data.style)))}
-        {@const menuIcon = resolveSelectMenuIcon(menuItemSelectedIcon, config.select?.menuItemSelectedIcon,
+        {const initialRowStyle = $derived(untrack(() => serializeSelectStyle(mergeSelectStyle(semantics.styles.popup.listItem, data.style))))}
+        {const menuIcon = $derived(resolveSelectMenuIcon(menuItemSelectedIcon, config.select?.menuItemSelectedIcon,
           multiple ? checkIcon : null,
           { value: option.value as (Mode extends 'tags' ? Value | string : Value) | undefined,
-            disabled: rowDisabled, isSelected: rowSelected })}
+            disabled: rowDisabled, isSelected: rowSelected }))}
         <button
           {...presentation.physical}
           type="button"
@@ -2973,7 +2973,7 @@
 {#snippet customTag(info: Extract<SelectTagInfo<RawValue>, { isMaxTag: false }>, rawLabel: unknown)}
   {#if typeof renderTag === 'function'}{@render renderTag(info)}
   {:else if renderTag}
-    {@const label = getSelectTagText(rawLabel, maxTagTextLength) as RenderEmptyContent}
+    {const label = $derived(getSelectTagText(rawLabel, maxTagTextLength) as RenderEmptyContent)}
     <RenderContent value={renderTag.render({ ...info, label })} />
   {/if}
 {/snippet}
@@ -3042,7 +3042,7 @@
       ]}
     style={initialRootStyle} {...selectStyleAttributes(semantics.styles.root)} {@attach rootStyle.attach}
   >
-    {#if isSelectContent(leading)}{@const initialPrefixStyle = untrack(() => serializeSelectStyle(semantics.styles.prefix))}<div class={[`${prefix}-prefix`, semantics.classes.prefix]} style={initialPrefixStyle} {...selectStyleAttributes(semantics.styles.prefix)} {@attach selectStyle(() => semantics.styles.prefix)}><RenderContent value={leading} /></div>{/if}{#if inputSlot && inputContext && !multiple}
+    {#if isSelectContent(leading)}{const initialPrefixStyle = $derived(untrack(() => serializeSelectStyle(semantics.styles.prefix)))}<div class={[`${prefix}-prefix`, semantics.classes.prefix]} style={initialPrefixStyle} {...selectStyleAttributes(semantics.styles.prefix)} {@attach selectStyle(() => semantics.styles.prefix)}><RenderContent value={leading} /></div>{/if}{#if inputSlot && inputContext && !multiple}
       <div class={[`${prefix}-content`, selected && selectedHasValue && `${prefix}-content-has-value`, componentInputValue && `${prefix}-content-has-search-value`, hasSelectedStyle && `${prefix}-content-has-option-style`, semantics.classes.content]}
         style={initialContentStyle} {...selectStyleAttributes(semantics.styles.content)} {@attach selectStyle(() => semantics.styles.content)} title={hasSelectedStyle ? undefined : selectedTitle}>
         {#if selected}{#if hasSelectedStyle}<div class={[`${prefix}-content-value`, selectedClass]}
@@ -3053,12 +3053,12 @@
           {:else}<RenderContent value={selected.label as RenderEmptyContent} />{/if}
         {:else}<div class={`${prefix}-placeholder`} style={componentInputValue ? 'visibility:hidden' : undefined}><RenderContent value={placeholder} /></div>{/if}<SelectComponent component={inputSlot} context={inputContext} />
       </div>
-    {:else if inputSlot && inputContext && multiple}{@const multipleInputValue = componentInputValue}<div data-ant-select-content class={[`${prefix}-content`, semantics.classes.content]}
+    {:else if inputSlot && inputContext && multiple}{const multipleInputValue = $derived(componentInputValue)}<div data-ant-select-content class={[`${prefix}-content`, semantics.classes.content]}
         style={initialContentStyle} {...selectStyleAttributes(semantics.styles.content)}
-        {@attach selectStyle(() => semantics.styles.content)} bind:this={contentElement}>{#if !selectedValues.length && !multipleInputValue}{@const initialPlaceholderStyle = untrack(() => serializeSelectStyle(semantics.styles.placeholder))}<div class={[`${prefix}-content-item`, `${prefix}-content-item-prefix`]}
+        {@attach selectStyle(() => semantics.styles.content)} bind:this={contentElement}>{#if !selectedValues.length && !multipleInputValue}{const initialPlaceholderStyle = $derived(untrack(() => serializeSelectStyle(semantics.styles.placeholder)))}<div class={[`${prefix}-content-item`, `${prefix}-content-item-prefix`]}
             style:opacity={1} style:order={responsiveTags ? -1 : undefined}><div data-ant-select-placeholder class={[`${prefix}-placeholder`, semantics.classes.placeholder]}
               style={initialPlaceholderStyle} {...selectStyleAttributes(semantics.styles.placeholder)}
-              {@attach selectStyle(() => semantics.styles.placeholder)} aria-hidden={placeholderAriaHidden}><RenderContent value={placeholder} /></div></div>{/if}{#each tagView.tags as tag, index (tag.value)}{@const hidden = responsiveTags && !visibleTagKeys.has(tag.value)}{@const initialTagStyle = untrack(() => !renderTag ? serializeSelectStyle(semantics.styles.item) : undefined)}<div class={`${prefix}-content-item`}
+              {@attach selectStyle(() => semantics.styles.placeholder)} aria-hidden={placeholderAriaHidden}><RenderContent value={placeholder} /></div></div>{/if}{#each tagView.tags as tag, index (tag.value)}{const hidden = $derived(responsiveTags && !visibleTagKeys.has(tag.value))}{const initialTagStyle = $derived(untrack(() => !renderTag ? serializeSelectStyle(semantics.styles.item) : undefined))}<div class={`${prefix}-content-item`}
             style:opacity={hidden ? 0 : 1} style:height={hidden ? 0 : undefined}
             style:overflow-y={hidden ? 'hidden' : undefined} style:order={responsiveTags ? index : undefined}
             style:pointer-events={hidden ? 'none' : undefined} style:position={hidden ? 'absolute' : undefined}
@@ -3075,9 +3075,9 @@
                   label: componentTagLabel, value: tag.value, index, disabled: tag.disabled,
                   closable: !resolvedDisabled && !tag.disabled,
                   onClose: componentTagClose(tag), isMaxTag: false
-                }, tag.label)}{:else}{@const initialItemContentStyle = untrack(() => serializeSelectStyle(semantics.styles.itemContent))}<span class={[`${prefix}-selection-item-content`, semantics.classes.itemContent]}
+                }, tag.label)}{:else}{const initialItemContentStyle = $derived(untrack(() => serializeSelectStyle(semantics.styles.itemContent)))}<span class={[`${prefix}-selection-item-content`, semantics.classes.itemContent]}
                   style={initialItemContentStyle} {...selectStyleAttributes(semantics.styles.itemContent)}
-                  {@attach selectStyle(() => semantics.styles.itemContent)}>{@render componentTagLabel()}</span>{#if !resolvedDisabled && !tag.disabled}{@const initialRemoveStyle = untrack(() => serializeSelectStyle(semantics.styles.itemRemove))}{@const tagIcon = resolveSelectRemoveIcon(removeIcon, config.select?.removeIcon, removeGlyph)}<button type="button" data-ant-select-selection-item-remove
+                  {@attach selectStyle(() => semantics.styles.itemContent)}>{@render componentTagLabel()}</span>{#if !resolvedDisabled && !tag.disabled}{const initialRemoveStyle = $derived(untrack(() => serializeSelectStyle(semantics.styles.itemRemove)))}{const tagIcon = $derived(resolveSelectRemoveIcon(removeIcon, config.select?.removeIcon, removeGlyph))}<button type="button" data-ant-select-selection-item-remove
                     class={[`${prefix}-selection-item-remove`, semantics.classes.itemRemove]}
                     style={initialRemoveStyle} {...selectStyleAttributes(semantics.styles.itemRemove)}
                     {@attach selectStyle(() => semantics.styles.itemRemove)}
@@ -3089,8 +3089,8 @@
                     onclick={event => {
                       event.stopPropagation();
                       remove(tag.value, false);
-                    }}>{#if tagIcon.fallback}<span class={selectRemoveFallbackClass(prefix, semantics.classes.itemRemove)}><RenderContent value={tagIcon.content} /></span>{:else}<RenderContent value={tagIcon.content} />{/if}</button>{/if}{/if}</span></div>{/each}{#if tagOverflow.omitted.length || responsiveTags && tags.length}{@const hidden = componentResponsive
-            ? !componentOverflow?.restReady || !tagOverflow.omitted.length : responsiveTags && !tagOverflow.omitted.length}{@const initialRestStyle = untrack(() => !renderTag ? serializeSelectStyle(semantics.styles.item) : undefined)}<div class={[`${prefix}-content-item`, `${prefix}-content-item-rest`]}
+                    }}>{#if tagIcon.fallback}<span class={selectRemoveFallbackClass(prefix, semantics.classes.itemRemove)}><RenderContent value={tagIcon.content} /></span>{:else}<RenderContent value={tagIcon.content} />{/if}</button>{/if}{/if}</span></div>{/each}{#if tagOverflow.omitted.length || responsiveTags && tags.length}{const hidden = $derived(componentResponsive
+            ? !componentOverflow?.restReady || !tagOverflow.omitted.length : responsiveTags && !tagOverflow.omitted.length)}{const initialRestStyle = $derived(untrack(() => !renderTag ? serializeSelectStyle(semantics.styles.item) : undefined))}<div class={[`${prefix}-content-item`, `${prefix}-content-item-rest`]}
             style:opacity={hidden ? 0 : 1} style:height={hidden ? 0 : undefined}
             style:overflow-y={hidden ? 'hidden' : undefined}
             style:order={responsiveTags ? hidden ? Number.MAX_SAFE_INTEGER
@@ -3102,7 +3102,7 @@
               style={initialRestStyle} {...selectStyleAttributes(!renderTag ? semantics.styles.item : undefined)}
               {@attach selectStyle(() => !renderTag ? semantics.styles.item : undefined)}
               data-select-custom-tag={renderTag ? '' : undefined}
-              role="presentation" onmousedown={renderTag ? handleCustomTagMouseDown : undefined}>{#if renderTag}{@render customTagSummary()}{:else}{@const initialRestContentStyle = untrack(() => serializeSelectStyle(semantics.styles.itemContent))}<span class={[`${prefix}-selection-item-content`, semantics.classes.itemContent]}
+              role="presentation" onmousedown={renderTag ? handleCustomTagMouseDown : undefined}>{#if renderTag}{@render customTagSummary()}{:else}{const initialRestContentStyle = $derived(untrack(() => serializeSelectStyle(semantics.styles.itemContent)))}<span class={[`${prefix}-selection-item-content`, semantics.classes.itemContent]}
                   style={initialRestContentStyle} {...selectStyleAttributes(semantics.styles.itemContent)}
                   {@attach selectStyle(() => semantics.styles.itemContent)}>{@render restLabel()}</span>{/if}</span></div>{/if}<div class={[`${prefix}-content-item`, `${prefix}-content-item-suffix`]}
           bind:this={componentInputSuffix} style:opacity={1}
@@ -3117,9 +3117,9 @@
         hasSingleQuery && `${prefix}-content-has-search-value`, semantics.classes.content]}
       style={initialContentStyle} {...selectStyleAttributes(semantics.styles.content)} {@attach selectStyle(() => semantics.styles.content)}
       title={hasSelectedStyle ? undefined : selectedTitle}
-      bind:this={contentElement}>{#if intrinsicWidth && !selectedLayer}<span class="intrinsic-label" aria-hidden="true">{#if selected}<RenderContent value={selected.label as RenderEmptyContent} />{:else}{selectValueText(placeholder)}{/if}</span>{/if}{#if !selected && !selectedValues.length && (!multiple || !nativeEditorQuery)}{@const initialPlaceholderStyle = untrack(() => serializeSelectStyle(mergeSelectStyle(nativeEditorQuery ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder)))}<div data-ant-select-placeholder class={[`${prefix}-placeholder`, semantics.classes.placeholder]} style={initialPlaceholderStyle} {...selectStyleAttributes(mergeSelectStyle(nativeEditorQuery ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder))} {@attach selectStyle(() => mergeSelectStyle(nativeEditorQuery ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder))} aria-hidden={placeholderAriaHidden}><RenderContent value={placeholder} /></div>{/if}{#if selectedLayer && selected}
-        {@const initialSelectedStyle = untrack(() => serializeSelectStyle(mergeSelectStyle(
-          hasSelectedStyle && hasSingleQuery ? { visibility: 'hidden' } : undefined, selectedStyle)))}
+      bind:this={contentElement}>{#if intrinsicWidth && !selectedLayer}<span class="intrinsic-label" aria-hidden="true">{#if selected}<RenderContent value={selected.label as RenderEmptyContent} />{:else}{selectValueText(placeholder)}{/if}</span>{/if}{#if !selected && !selectedValues.length && (!multiple || !nativeEditorQuery)}{const initialPlaceholderStyle = $derived(untrack(() => serializeSelectStyle(mergeSelectStyle(nativeEditorQuery ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder))))}<div data-ant-select-placeholder class={[`${prefix}-placeholder`, semantics.classes.placeholder]} style={initialPlaceholderStyle} {...selectStyleAttributes(mergeSelectStyle(nativeEditorQuery ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder))} {@attach selectStyle(() => mergeSelectStyle(nativeEditorQuery ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder))} aria-hidden={placeholderAriaHidden}><RenderContent value={placeholder} /></div>{/if}{#if selectedLayer && selected}
+        {const initialSelectedStyle = $derived(untrack(() => serializeSelectStyle(mergeSelectStyle(
+          hasSelectedStyle && hasSingleQuery ? { visibility: 'hidden' } : undefined, selectedStyle))))}
         <div data-ant-select-value class={[hasSelectedStyle && `${prefix}-content-value`, selectedClass]}
           style={initialSelectedStyle}
           {...selectStyleAttributes(mergeSelectStyle(
@@ -3128,8 +3128,8 @@
           <RenderContent value={selected.label as RenderEmptyContent} />
         </div>{/if}{#if multiple}
         {#each tagView.tags as tag, index (tag.value)}
-          {@const hidden = responsiveTags && !visibleTagKeys.has(tag.value)}
-          {@const initialTagStyle = untrack(() => !renderTag ? serializeSelectStyle(semantics.styles.item) : undefined)}
+          {const hidden = $derived(responsiveTags && !visibleTagKeys.has(tag.value))}
+          {const initialTagStyle = $derived(untrack(() => !renderTag ? serializeSelectStyle(semantics.styles.item) : undefined))}
           {#snippet tagLabel()}<RenderContent value={getSelectTagText(tag.label, maxTagTextLength) as RenderEmptyContent} />{/snippet}
           <span data-ant-select-selection-item={!renderTag || undefined}
             data-ant-select-selection-item-disabled={!renderTag && (resolvedDisabled || tag.disabled) || undefined}
@@ -3155,12 +3155,12 @@
                 }, isMaxTag: false
               }, tag.label)}
             {:else}
-              {@const initialItemContentStyle = untrack(() => serializeSelectStyle(semantics.styles.itemContent))}
-              <span class={[`${prefix}-selection-item-content`, semantics.classes.itemContent]} style={initialItemContentStyle} {...selectStyleAttributes(semantics.styles.itemContent)} {@attach selectStyle(() => semantics.styles.itemContent)}>{@render tagLabel()}</span>{#if !resolvedDisabled && !tag.disabled}{@const initialRemoveStyle = untrack(() => serializeSelectStyle(semantics.styles.itemRemove))}{@const tagIcon = resolveSelectRemoveIcon(removeIcon, config.select?.removeIcon, removeGlyph)}<button type="button" data-ant-select-selection-item-remove class={[`${prefix}-selection-item-remove`, semantics.classes.itemRemove]} style={initialRemoveStyle} {...selectStyleAttributes(semantics.styles.itemRemove)} {@attach selectStyle(() => semantics.styles.itemRemove)} aria-label={`${config.locale.removeText
+              {const initialItemContentStyle = $derived(untrack(() => serializeSelectStyle(semantics.styles.itemContent)))}
+              <span class={[`${prefix}-selection-item-content`, semantics.classes.itemContent]} style={initialItemContentStyle} {...selectStyleAttributes(semantics.styles.itemContent)} {@attach selectStyle(() => semantics.styles.itemContent)}>{@render tagLabel()}</span>{#if !resolvedDisabled && !tag.disabled}{const initialRemoveStyle = $derived(untrack(() => serializeSelectStyle(semantics.styles.itemRemove)))}{const tagIcon = $derived(resolveSelectRemoveIcon(removeIcon, config.select?.removeIcon, removeGlyph))}<button type="button" data-ant-select-selection-item-remove class={[`${prefix}-selection-item-remove`, semantics.classes.itemRemove]} style={initialRemoveStyle} {...selectStyleAttributes(semantics.styles.itemRemove)} {@attach selectStyle(() => semantics.styles.itemRemove)} aria-label={`${config.locale.removeText
                 ?? ruRU.removeText} ${selectValueText(tag.label) || tag.value}`} onmousedown={(event) => event.preventDefault()} onclick={() => remove(tag.value)}>{#if tagIcon.fallback}<span class={selectRemoveFallbackClass(prefix, semantics.classes.itemRemove)}><RenderContent value={tagIcon.content} /></span>{:else}<RenderContent value={tagIcon.content} />{/if}</button>{/if}
             {/if}
           </span>{/each}{#if tagOverflow.omitted.length || responsiveTags && tags.length}
-          {@const initialRestStyle = untrack(() => !renderTag ? serializeSelectStyle(semantics.styles.item) : undefined)}
+          {const initialRestStyle = $derived(untrack(() => !renderTag ? serializeSelectStyle(semantics.styles.item) : undefined))}
           <span data-ant-select-selection-item={!renderTag || undefined}
             class={[`${prefix}-selection-overflow-item-rest`,
               renderTag ? 'custom-tag' : `${prefix}-selection-item`,
@@ -3173,7 +3173,7 @@
             data-select-custom-tag={renderTag ? '' : undefined}
             role="presentation" onmousedown={renderTag ? handleCustomTagMouseDown : undefined}
             aria-hidden={!tagOverflow.omitted.length || undefined} inert={!tagOverflow.omitted.length}>
-            {#if renderTag}{@render customTagSummary()}{:else}{@const initialRestContentStyle = untrack(() => serializeSelectStyle(semantics.styles.itemContent))}<span class={[`${prefix}-selection-item-content`, semantics.classes.itemContent]} style={initialRestContentStyle} {...selectStyleAttributes(semantics.styles.itemContent)} {@attach selectStyle(() => semantics.styles.itemContent)}>{@render restLabel()}</span>{/if}
+            {#if renderTag}{@render customTagSummary()}{:else}{const initialRestContentStyle = $derived(untrack(() => serializeSelectStyle(semantics.styles.itemContent)))}<span class={[`${prefix}-selection-item-content`, semantics.classes.itemContent]} style={initialRestContentStyle} {...selectStyleAttributes(semantics.styles.itemContent)} {@attach selectStyle(() => semantics.styles.itemContent)}>{@render restLabel()}</span>{/if}
           </span>{/if}{/if}{#if inputSlot && inputContext}<SelectComponent component={inputSlot} context={inputContext} />{:else}<input
         {...nativeAttributes}
         {...selectEditorAutofocusAttributes(editorAutoFocus)}
@@ -3224,7 +3224,7 @@
         onblur={handleBlur}
         onfocus={handleFocus}
       />{/if}
-    </div>{/if}{#if resolvedSuffix.visible}<span class={['suffix', `${prefix}-suffix`, loading && `${prefix}-suffix-loading`, semantics.classes.suffix]} style={initialSuffixStyle} {...selectStyleAttributes(semantics.styles.suffix)} {@attach selectStyle(() => semantics.styles.suffix)} {...{ onmousedown: suffixMouseDown }}><RenderContent value={resolvedSuffix.content} />{#if resolvedSuffix.appendFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}</span>{/if}{#if showClear}{@const initialClearStyle = untrack(() => serializeSelectStyle(semantics.styles.clear))}<button type="button" class={['clear', `${prefix}-clear`, semantics.classes.clear]} style={initialClearStyle} {...selectStyleAttributes(semantics.styles.clear)} {@attach selectStyle(() => semantics.styles.clear)} aria-label={clearIcon.label} tabindex={clearIcon.tabIndex} onmousedown={handleClearMouseDown} onkeydown={handleClearKeyDown} onclick={handleClearSelection}><RenderContent value={clearIcon.content} /></button>{/if}
+    </div>{/if}{#if resolvedSuffix.visible}<span class={['suffix', `${prefix}-suffix`, loading && `${prefix}-suffix-loading`, semantics.classes.suffix]} style={initialSuffixStyle} {...selectStyleAttributes(semantics.styles.suffix)} {@attach selectStyle(() => semantics.styles.suffix)} {...{ onmousedown: suffixMouseDown }}><RenderContent value={resolvedSuffix.content} />{#if resolvedSuffix.appendFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}</span>{/if}{#if showClear}{const initialClearStyle = $derived(untrack(() => serializeSelectStyle(semantics.styles.clear)))}<button type="button" class={['clear', `${prefix}-clear`, semantics.classes.clear]} style={initialClearStyle} {...selectStyleAttributes(semantics.styles.clear)} {@attach selectStyle(() => semantics.styles.clear)} aria-label={clearIcon.label} tabindex={clearIcon.tabIndex} onmousedown={handleClearMouseDown} onkeydown={handleClearKeyDown} onclick={handleClearSelection}><RenderContent value={clearIcon.content} /></button>{/if}
   </div>
   {#if !inputSlot && (name ?? field?.name)}
     {#if multiple}
@@ -3237,9 +3237,9 @@
 </div>{/if}
 
 {#snippet componentPopup()}
-  {@const ready = popupView.present}
+  {const ready = $derived(popupView.present)}
   {#if ready || !rootSlot}
-    {@const initialPopupStyle = untrack(() => ready ? popupStyle.initialStyle() : undefined)}
+    {const initialPopupStyle = $derived(untrack(() => ready ? popupStyle.initialStyle() : undefined))}
     <!-- The dormant popup owns the ID until its virtual or ordinary listbox takes over. -->
     <div
       {@attach ready ? registerPopup : undefined}

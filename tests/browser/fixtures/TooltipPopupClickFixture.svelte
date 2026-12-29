@@ -66,11 +66,11 @@
 
 {#snippet control()}
   {#if profile.kind === 'slider'}
-    {@const tooltip = {
+    {const tooltip = $derived({
       ...options,
       open: profile.slider === 'active-range' ? undefined : true,
       formatter: (value: number) => value === 25 ? firstThumb : secondThumb
-    }}
+    })}
     {#if profile.slider === 'single'}
       <Slider defaultValue={25} style={{ width: 460 }} {tooltip} />
     {:else}

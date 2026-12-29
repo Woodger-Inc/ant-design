@@ -252,8 +252,8 @@
           section.showRemove && `${section.prefixCls}-list-content-show-remove`]}
         style={styles.list} onscroll={section.onScroll}>
         {#each visibleRows as row (transferKey(row.item))}
-          {@const key = transferKey(row.item)}
-          {@const blocked = section.disabled || transferDisabled(row.item)}
+          {const key = $derived(transferKey(row.item))}
+          {const blocked = $derived(section.disabled || transferDisabled(row.item))}
           <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions (The native checkbox handles keyboard activation. Only the row padding needs a pointer handler.) -->
           <li class={[`${section.prefixCls}-list-content-item`, section.classNames.item,
               blocked && `${section.prefixCls}-list-content-item-disabled`,

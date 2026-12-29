@@ -33,7 +33,7 @@
 <section data-listy-prefix-scope={scope} style={'width:480px;'
   + 'padding:12px'}>
   {#each ['raw', 'raw-grouped', 'virtual', 'virtual-grouped'] as part}
-    {@const grouped = part.endsWith('-grouped')}
+    {const grouped = $derived(part.endsWith('-grouped'))}
     <div data-listy-prefix-part={part}>
       <Listy prefixCls={local ? sample.local : undefined} items={records} rowKey="id"
         height={sample.noHeight ? undefined : 160} virtual={part.startsWith('virtual')}

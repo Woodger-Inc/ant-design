@@ -279,7 +279,7 @@
   {:else}<RenderContent value={content} />{/if}
 {/snippet}
 {#snippet fileExtra()}
-  {@const content = row.extra}
+  {const content = $derived(row.extra)}
   {#if typeof content === 'function' || hasContentSlot(content)}<span
     class={`${prefixCls}-list-item-extra`}>{@render listContent(content)}</span>{/if}
 {/snippet}
@@ -294,8 +294,8 @@
   disabled: boolean,
   activate: () => void
 )}
-  {@const { content, custom } = graphic}
-  {@const bodyContent = content && typeof content !== 'function' ? content : undefined}
+  {const { content, custom } = $derived(graphic)}
+  {const bodyContent = $derived(content && typeof content !== 'function' ? content : undefined)}
   {#snippet actionContent()}<RenderContent value={bodyContent} />{/snippet}
   {#snippet icon()}
     {#if custom}<RenderContent value={custom.content} />

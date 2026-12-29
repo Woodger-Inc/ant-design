@@ -179,7 +179,7 @@
         class={['ant-notification-surface ant-notification-css-var', componentTheme.className, className]}
         style={untrack(() => rootStyle)} {...container.portalAttributes} {@attach connectRootStyle}>
         {#each notificationPlacements as placement}
-          {@const items = notices.filter(notice => notice.placement === placement)}
+          {const items = $derived(notices.filter(notice => notice.placement === placement))}
           {#if items.length}
             <NotificationList {notification} notices={items} {placement} prefixCls={componentPrefix}
               {rootPrefix} {rtl} {options} provider={config.notification} {appearance}

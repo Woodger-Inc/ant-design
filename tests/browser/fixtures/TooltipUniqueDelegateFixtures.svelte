@@ -61,9 +61,9 @@
 </style>
 
 {#snippet item(id: 'a' | 'b')}
-  {@const click = mode === 'keyboard' || mode === 'pending' || mode === 'default-open'}
-  {@const controlled = mode === 'controlled'}
-  {@const options = {
+  {const click = $derived(mode === 'keyboard' || mode === 'pending' || mode === 'default-open')}
+  {const controlled = $derived(mode === 'controlled')}
+  {const options = $derived({
     id: `external-id-${id}`,
     rootClassName: 'study-delegate-popup',
     placement: id === 'a' ? 'top' as const : 'bottom' as const,
@@ -74,7 +74,7 @@
     getPopupContainer: container,
     onOpenChange: (open: boolean) => record(id, 'request', open),
     afterOpenChange: (open: boolean) => record(id, 'settled', open)
-  }}
+  })}
   {#snippet trigger()}<button id={`unique-delegate-${id}`} type="button">Trigger {id}</button>{/snippet}
   {#snippet payload()}
     <span data-study-content={id}>Payload {id}</span>

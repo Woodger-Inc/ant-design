@@ -751,7 +751,7 @@
             ]} style={form?.styles?.label}
             title={typeof label === 'string' ? label : undefined} use:focusGroupLabel>
             {#key resetKey}
-              {@const caption = tooltipOptions ? captionWithTooltip : labelContent}
+              {const caption = $derived(tooltipOptions ? captionWithTooltip : labelContent)}
               {#if typeof requiredMark === 'function'}
                 {@render requiredMark(caption, { required: isRequired })}
               {:else if typeof requiredMark === 'object'}

@@ -523,7 +523,7 @@
 </style>
 
 {#snippet control()}
-  {@const initial = untrack(nativeEditorValue.prepare)}
+  {const initial = $derived(untrack(nativeEditorValue.prepare))}
   {#if initial.value === ''}
     <!-- A hydration marker inside an empty textarea changes its selection direction. -->
     <textarea {...editorAttributes} bind:this={() => editorElement, setEditorElement}

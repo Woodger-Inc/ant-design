@@ -374,24 +374,24 @@
   label: string | undefined,
   icon: InputContent | undefined
 )}
-  {@const amount = part.endsWith('prev') ? -1 : 1}
-  {@const large = part.startsWith('super-')}
-  {@const disabled = headerDisabled(amount, large)}
-  {@const className = `${prefixCls}-header-${part}-btn`}
+  {const amount = $derived(part.endsWith('prev') ? -1 : 1)}
+  {const large = $derived(part.startsWith('super-'))}
+  {const disabled = $derived(headerDisabled(amount, large))}
+  {const className = $derived(`${prefixCls}-header-${part}-btn`)}
   <button type="button" tabindex="-1" data-picker-navigation class={[className, disabled && `${className}-disabled`]}
     {disabled} style:visibility={visible ? undefined : 'hidden'} aria-label={label}
     onclick={disabled ? undefined : () => move(amount, large)}>{@render navigationIcon(icon, part)}</button>
 {/snippet}
 {#snippet monthHeader()}
-  {@const format = locale.monthFormat}
-  {@const text = format
-    ? adapter.locale.format(locale.locale, cellPanel, format) : months[fields.getMonth(cellPanel)]}
+  {const format = $derived(locale.monthFormat)}
+  {const text = $derived(format
+    ? adapter.locale.format(locale.locale, cellPanel, format) : months[fields.getMonth(cellPanel)])}
   <button type="button" tabindex="-1" class={`${prefixCls}-month-btn`}
     aria-label={`${text} — ${locale.monthSelect}`} onclick={() => onModeChange('month', cellPanel)}>{text}</button>
 {/snippet}
 {#snippet yearHeader()}
-  {@const part = mode === 'year' && (picker !== 'date' || periodNavigation) ? 'decade' : 'year'}
-  {@const nextMode = mode === 'year' || mode === 'decade' ? 'decade' : 'year'}
+  {const part = $derived(mode === 'year' && (picker !== 'date' || periodNavigation) ? 'decade' : 'year')}
+  {const nextMode = $derived(mode === 'year' || mode === 'decade' ? 'decade' : 'year')}
   <button type="button" tabindex="-1" class={`${prefixCls}-${part}-btn`}
     aria-label={`${yearHeading} — ${nextMode === 'decade' ? locale.decadeSelect : locale.yearSelect}`}
     onclick={() => onModeChange(nextMode, cellPanel)}>{yearHeading}</button>
@@ -425,9 +425,9 @@
         + 'opacity:0'}>{locale.week}</span></th>{/if}{#each weeks as _, n}<th scope="col">{weeks[(n + firstDay) % 7]}</th>{/each}</tr></thead>{/if}
       <tbody>
         {#each Array.from({ length: cells.length / width }, (_, n) => n) as row}
-          {@const rowDate = cells[row * width]}
+          {const rowDate = $derived(cells[row * width])}
           <tr class={weekRowClasses(rowDate)}>{#if weekPrefix}
-              {@const prefixDisabled = pickerDateDisabled(rowDate, restrictions, 'week', locale.locale)}
+              {const prefixDisabled = $derived(pickerDateDisabled(rowDate, restrictions, 'week', locale.locale))}
               <td class={[`${prefixCls}-cell`, `${prefixCls}-cell-week`, prefixDisabled && `${prefixCls}-cell-disabled`]}
                 aria-disabled={prefixDisabled || undefined} onclick={() => {
                   if (!prefixDisabled) onSelect(rowDate);
@@ -444,8 +444,8 @@
                 <button type="button" data-picker-week={label(rowDate)} class={`${prefixCls}-cell-inner date-cell`}
                   aria-label={`${locale.week} ${adapter.locale.getWeek(locale.locale, rowDate)}`} disabled={prefixDisabled} tabindex="-1">{adapter.locale.getWeek(locale.locale, rowDate)}</button>
               </td>{/if}{#each cells.slice(row * width, (row + 1) * width) as date (label(date))}
-            {@const disabled = unavailable(date)}
-            {@const inView = cellInView(date)}
+            {const disabled = $derived(unavailable(date))}
+            {const inView = $derived(cellInView(date))}
             <td data-picker-authored-content={cellRender ? true : undefined}
               onclick={event => {
                 // A built-in button can remove the calendar before its click reaches the cell.
@@ -475,8 +475,8 @@
                   classNames?.item
                 ]} style={styles?.item}>
               {#snippet originNode()}
-              {@const text = cellText(date)}
-              {@const keyLabel = label(date)}
+              {const text = $derived(cellText(date))}
+              {const keyLabel = $derived(label(date))}
               <button type="button" data-picker-date={keyLabel}
                 aria-label={cellName(date, text, keyLabel)}
                 {disabled}

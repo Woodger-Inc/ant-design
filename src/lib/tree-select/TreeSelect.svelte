@@ -19,7 +19,7 @@
 </script>
 
 {#snippet field()}
-  {@const declared = nodes.data as unknown as readonly Data[]}
+  {const declared = $derived(nodes.data as unknown as readonly Data[])}
   <TreeSelectControl {...props} _nodes={declared} bind:nativeElement bind:inputElement bind:this={control} />
 {/snippet}
 

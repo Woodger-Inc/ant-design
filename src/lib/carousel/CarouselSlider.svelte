@@ -163,13 +163,13 @@
 </script>
 
 {#snippet nativeArrow(element: CarouselArrowElement, info: CarouselArrowProps)}
-  {@const tag = element.tag ?? 'button'}
-  {@const slickAttributes = {
+  {const tag = $derived(element.tag ?? 'button')}
+  {const slickAttributes = $derived({
     class: info.class,
     style: info.style,
     onclick: info.onClick,
     'data-role': info['data-role']
-  }}
+  })}
   {#if element.tag === 'svg'}
     <svg {...element.attributes} {...slickAttributes}>
       <CarouselContent value={element.children} />
@@ -184,12 +184,12 @@
 {/snippet}
 
 {#snippet arrow(previous: boolean)}
-  {@const info = arrowProps(previous)}
-  {@const custom = previous ? settings.prevArrow : settings.nextArrow}
+  {const info = $derived(arrowProps(previous))}
+  {const custom = $derived(previous ? settings.prevArrow : settings.nextArrow)}
   {#if typeof custom === 'function'}
     {@render custom(info)}
   {:else if custom}
-    {@const element = 'render' in custom ? custom.render(info) : custom}
+    {const element = $derived('render' in custom ? custom.render(info) : custom)}
     {#if element}{@render nativeArrow(element, info)}{/if}
   {:else}
     <button type="button" class={info.class} style={info.style} onclick={info.onClick}
@@ -198,7 +198,7 @@
 {/snippet}
 
 {#snippet dotItem(dot: CarouselDot)}
-  {@const paging = dot.paging}
+  {const paging = $derived(dot.paging)}
   <li class:slick-active={dot.active}>
     {#if typeof paging === 'function'}
       {@render paging()}
@@ -242,7 +242,7 @@
       onmouseover={settings.pauseOnHover ? model.handleHover : undefined}
       onmouseleave={settings.pauseOnHover ? model.handleLeave : undefined}>
       {#each slides as item (item.key)}
-        {@const classes = carouselSlideClasses(spec, item.index)}
+        {const classes = $derived(carouselSlideClasses(spec, item.index))}
         <!-- svelte-ignore a11y_click_events_have_key_events a11y_no_noninteractive_tabindex a11y_no_static_element_interactions (The source slide receives focusOnSelect and programmatic focus.) -->
         <div data-index={item.index} class={Object.keys(classes).filter(name => classes[name as keyof typeof classes])}
           tabindex="-1" aria-hidden={!classes['slick-active']} style={slideStyle(item)}
@@ -260,7 +260,7 @@
   </div>
   {#if settings.arrows && !settings.unslick}{@render arrow(false)}{/if}
   {#if settings.dots && groups.length >= settings.slidesToShow && !settings.unslick}
-    {@const root = renderedDots.root}
+    {const root = $derived(renderedDots.root)}
     {#if typeof settings.appendDots === 'function'}
       {@render settings.appendDots(dotsContent, dotProps)}
     {:else if root}

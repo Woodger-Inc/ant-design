@@ -174,7 +174,7 @@
     style={inlineStyleText(semantics.styles.icon) || undefined} aria-hidden="true" inert>
     {#if exception}<ResultImage status={exception} />
     {:else if isRenderable(icon)}<RenderContent value={icon} />
-    {:else}{@const name = icons[kind as keyof typeof icons]}
+    {:else}{const name = $derived(icons[kind as keyof typeof icons])}
       <span class={prefixedIconClass(config.iconPrefixCls, name.replace('-filled', ''))}>
         <Icon {name} />
       </span>{/if}

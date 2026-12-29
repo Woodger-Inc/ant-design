@@ -408,7 +408,7 @@
           {@render renderResult(part)}
         {/each}
       {:else if result && typeof result === 'object' && 'wrap' in result}
-        {@const props = { ...prepared.original.star, ...result.star }}
+        {const props = $derived({ ...prepared.original.star, ...result.star })}
         {#snippet wrapped()}
           {@render starNode(props)}
         {/snippet}

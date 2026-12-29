@@ -17,7 +17,7 @@
     </select>
   </label>
   {#key selected}
-    {@const currentSample = untrack(() => sample)}
+    {const currentSample = $derived(untrack(() => sample))}
     <PopupWidthNestedCase sample={currentSample} />
   {/key}
 </section>

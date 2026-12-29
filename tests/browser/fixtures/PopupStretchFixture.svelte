@@ -108,7 +108,7 @@
 {/snippet}
 
 {#snippet owner()}
-  {@const tooltip = { ...options, title: content }}
+  {const tooltip = $derived({ ...options, title: content })}
   {#if sample.family === 'dropdown'}
     <Dropdown {...options} transitionName="" popupRender={content} children={trigger} />
   {:else if sample.family === 'tabs'}

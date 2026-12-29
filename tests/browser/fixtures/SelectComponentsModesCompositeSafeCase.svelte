@@ -24,7 +24,7 @@
 </script>
 
 {#snippet input(context: SelectInputContext<HTMLTextAreaElement>)}
-  {@const { value, ...rest } = context.attributes}
+  {const { value, ...rest } = $derived(context.attributes)}
   <textarea {...rest} value={value} data-modes-composite-safe-editor={initial}
     {@attach node => register(untrack(() => context), node)}></textarea>
 {/snippet}

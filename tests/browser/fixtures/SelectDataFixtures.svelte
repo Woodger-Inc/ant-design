@@ -17,7 +17,7 @@
     </select>
   </label>
   {#key selected}
-    {@const current = untrack(() => sample)}
+    {const current = $derived(untrack(() => sample))}
     <SelectDataCase sample={current} groupAttributes={current.scenario === 'group-attribute-probe'} />
   {/key}
 </section>

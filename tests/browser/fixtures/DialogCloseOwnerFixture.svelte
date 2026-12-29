@@ -36,7 +36,7 @@
 <section id="dialog-close-owner-fixture" data-revision={revision}>
   <ConfigProvider locale={enUS} {theme}>
     {#if mounted}
-      {@const listeners = createListeners(revision)}
+      {const listeners = $derived(createListeners(revision))}
       {#if drawer}
         <Drawer bind:open={() => open, acceptOpen} title="Drawer" onClose={listeners.drawerClose} />
       {:else}

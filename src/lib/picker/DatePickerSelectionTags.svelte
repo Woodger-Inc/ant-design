@@ -89,7 +89,7 @@
 <div class={`${prefix}-selector`} data-picker-tag-selector>
   <div bind:this={host} class={`${prefix}-selection-overflow`}>
     {#each rendered as tag, index (tag.key)}
-      {@const hidden = index >= visibleCount}
+      {const hidden = $derived(index >= visibleCount)}
       <div
         class={`${prefix}-selection-overflow-item`}
         data-picker-selection-tag
@@ -98,13 +98,13 @@
         inert={hidden}
       >
         {#if tagRender}
-          {@const info = {
+          {const info = $derived({
             label: tag.label,
             value: tag.value,
             disabled,
             closable: !disabled,
             onClose: (event?: MouseEvent) => onRemove(tag.value, event)
-          }}
+          })}
           {#if typeof tagRender === 'function'}
             {@render tagRender(info)}
           {:else}

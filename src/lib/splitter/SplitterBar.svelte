@@ -165,12 +165,12 @@
     </div>{/if}
   </div>
   {#each ['start', 'end'] as side}
-    {@const isStart = side === 'start'}
-    {@const shown = isStart ? resizable.startCollapsible : resizable.endCollapsible}
-    {@const mode = isStart ? resizable.showStartCollapsibleIcon : resizable.showEndCollapsibleIcon}
-    {@const icon = isStart ? icons?.start : icons?.end}
-    {@const key = isStart ? 'toggleStartPanel' : 'toggleEndPanel'}
-    {@const label = labels?.[key] ?? englishControls.Splitter[key]}
+    {const isStart = $derived(side === 'start')}
+    {const shown = $derived(isStart ? resizable.startCollapsible : resizable.endCollapsible)}
+    {const mode = $derived(isStart ? resizable.showStartCollapsibleIcon : resizable.showEndCollapsibleIcon)}
+    {const icon = $derived(isStart ? icons?.start : icons?.end)}
+    {const key = $derived(isStart ? 'toggleStartPanel' : 'toggleEndPanel')}
+    {const label = $derived(labels?.[key] ?? englishControls.Splitter[key])}
     {#if shown}<button
       type="button"
       class={[

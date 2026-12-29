@@ -2408,7 +2408,7 @@
   />
 {/snippet}
 {#snippet datePanelLayout()}
-  {@const { mode: panelMode, withTime, dateTime, confirm: panelConfirm, showDateNow: showCurrent } = renderedPanel}
+  {const { mode: panelMode, withTime, dateTime, confirm: panelConfirm, showDateNow: showCurrent } = $derived(renderedPanel)}
   <div class={`${prefix}-panel-layout`} data-picker-panel-layout>
         {#if renderedPanel.datePresets?.length}<div data-picker-presets class={`${prefix}-presets`}><ul>
           {#each renderedPanel.datePresets as preset, index (index)}<li onmouseenter={() => handleDateHover(readPresetDate(preset))} onmouseleave={() => handleDateHover(null)}>
@@ -2490,7 +2490,7 @@
 {/snippet}
 
 {#snippet timePanelLayout()}
-  {@const { mode: panelMode, confirm: panelConfirm, showTimeCurrent: showCurrent } = renderedPanel}
+  {const { mode: panelMode, confirm: panelConfirm, showTimeCurrent: showCurrent } = $derived(renderedPanel)}
   <div class={`${prefix}-panel-layout`} data-picker-panel-layout>
     {#if renderedPanel.timePresets?.length}
       <div data-picker-presets class={`${prefix}-presets`}><ul>
@@ -2706,11 +2706,11 @@
     </div>
   {/if}
 </div><NoCompactStyle>{#key container.key}
-    {@const ready = container.rendered}
-    {@const panelHidden = !shown || !container.present}
-    {@const dialogLabel = ready
+    {const ready = $derived(container.rendered)}
+    {const panelHidden = $derived(!shown || !container.present)}
+    {const dialogLabel = $derived(ready
       ? attributes['aria-label'] ?? (time ? placeholderText || actualLocale.timeSelect : actualLocale.placeholder)
-      : undefined}
+      : undefined)}
     <!-- Keep the dialog addressable without creating its panels or attaching a portal before use. -->
     <!-- svelte-ignore a11y_click_events_have_key_events, a11y_interactive_supports_focus (The panel observes descendant clicks. The input and panel controls own focus and keyboard activation.) -->
     <div
@@ -2742,7 +2742,7 @@
       onfocusout={handleBlurWithin}
       onclick={handlePopupClick}>
       {#if ready}
-        {@const panelContainer = readPanelContainer()}
+        {const panelContainer = $derived(readPanelContainer())}
         {#if renderedPanel.clockEditor}
           <div
             class={[`${prefix}-panel-container`,

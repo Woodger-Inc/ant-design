@@ -544,7 +544,7 @@
 {/snippet}
 
 {#snippet renderDropdown()}
-  {@const renderer = filterDropdownProps?.popupRender}
+  {const renderer = $derived(filterDropdownProps?.popupRender)}
   {#if typeof renderer === 'function'}
     {@render renderer(renderContent)}
   {:else if renderer}

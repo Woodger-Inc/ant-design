@@ -49,7 +49,7 @@
 
 {#snippet draft()}<input id="render-draft" defaultValue="Draft" />{/snippet}
 {#snippet boundInput(control: FormItemControl)}
-  {@const value = control.props.value}
+  {const value = $derived(control.props.value)}
   <Input id="render-editor" value={typeof value === 'string' ? value : undefined}
     onChange={event => control.emit('onChange', event)} />
 {/snippet}

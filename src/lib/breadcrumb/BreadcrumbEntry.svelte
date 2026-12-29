@@ -121,11 +121,11 @@
   {:else}{@render value(renderedItem)}{/if}
 {/snippet}
 {#snippet link(overlay: boolean)}
-  {@const linkClasses = [
+  {const linkClasses = $derived([
     `${prefixCls}-link`,
     overlay && `${prefixCls}-overlay-link`,
     entry.item.class
-  ]}
+  ])}
   {#if itemRender}
     {#if overlay && renderedText !== undefined}
       <button type="button" class={`${prefixCls}-overlay-link`} data-ant-breadcrumb-overlay

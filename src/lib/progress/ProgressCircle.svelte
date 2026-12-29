@@ -222,7 +222,7 @@
       {/if}
       {#each layout.paths as path (path.index)}
         {#if !path.step && path.color && typeof path.color === 'object'}
-          {@const backgrounds = progressCircleGradient(path.color, gap)}
+          {const backgrounds = $derived(progressCircleGradient(path.color, gap))}
           <mask id={`${gradientId}-conic`}>{@render pathNode(path)}</mask>
           <foreignObject x="0" y="0" width="100" height="100" mask={`url(#${gradientId}-conic)`}>
             <div style={`width:100%;`

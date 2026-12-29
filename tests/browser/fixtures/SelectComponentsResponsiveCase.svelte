@@ -488,20 +488,20 @@
   {:else}{@render choice()}{/if}
 {/snippet}
 {#snippet rootFunction(context: ReplacementContext)}
-  {@const attrs = recordComponent('root', 'function', context)}
+  {const attrs = $derived(recordComponent('root', 'function', context))}
   <input {...attrs} data-select-icons-component="root:function" {@attach element => connectComponent('root', 'function', untrack(() => context), element)} />
 {/snippet}
 {#snippet rootComposite(context: ReplacementContext)}
-  {@const attrs = recordComponent('root', 'composite', context)}
+  {const attrs = $derived(recordComponent('root', 'composite', context))}
   <input {...attrs} data-select-icons-component="root:composite" {@attach element => connectComponent('root', 'composite', untrack(() => context), element)} />
 {/snippet}
 {#snippet rootNativeOnly(context: ReplacementContext)}
-  {@const attrs = recordComponent('root', 'composite-native-only', context)}
+  {const attrs = $derived(recordComponent('root', 'composite-native-only', context))}
   <input {...attrs} data-select-icons-component="root:composite-native-only" {@attach element => connectComponent('root', 'composite-native-only', untrack(() => context), element)} />
 {/snippet}
 {#snippet inputFunction(context: ReplacementContext)}
-  {@const attrs = recordComponent('input', 'function', context)}
-  {@const { value, ...rest } = attrs}
+  {const attrs = $derived(recordComponent('input', 'function', context))}
+  {const { value, ...rest } = $derived(attrs)}
   <input {...rest} data-select-icons-component="input:function" value={value as string | undefined} {@attach element => connectComponent('input', 'function', untrack(() => context), element)} />{#if initial.renderer === 'forwardRef-fragment-input-adornment'}<span data-select-components-responsive-adornment="" aria-hidden="true" style={'display:inline-block;'
     + `width:${settings.adornmentWidth ?? 36}px;`
     + 'height:12px;'
@@ -510,13 +510,13 @@
     + 'vertical-align:middle'}>+</span>{/if}
 {/snippet}
 {#snippet inputComposite(context: ReplacementContext)}
-  {@const attrs = recordComponent('input', 'composite', context)}
-  {@const { value, ...rest } = attrs}
+  {const attrs = $derived(recordComponent('input', 'composite', context))}
+  {const { value, ...rest } = $derived(attrs)}
   <textarea {...rest} value={value as string | undefined} data-select-icons-component="input:composite" {@attach element => connectComponent('input', 'composite', untrack(() => context), element)}></textarea>
 {/snippet}
 {#snippet inputCompositeInput(context: ReplacementContext)}
-  {@const attrs = recordComponent('input', 'composite', context)}
-  {@const { value, ...rest } = attrs}
+  {const attrs = $derived(recordComponent('input', 'composite', context))}
+  {const { value, ...rest } = $derived(attrs)}
   <input {...rest} data-select-icons-component="input:composite" value={value as string | undefined} {@attach element => connectComponent('input', 'composite', untrack(() => context), element)} />
 {/snippet}
 {#snippet prefixBody()}{prefixActivity()}<strong data-select-icons-prefix-body>P</strong>{/snippet}

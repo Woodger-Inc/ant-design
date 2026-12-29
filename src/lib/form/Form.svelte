@@ -452,11 +452,11 @@
 
 {#snippet formContent()}
   {#if render}
-    {@const context = {
+    {const context = $derived({
       values: form.getFieldsValue(true),
       form,
       get ref() { return mountedRef; }
-    }}
+    })}
     {#if typeof render === 'function'}
       {@render render(context)}
     {:else}

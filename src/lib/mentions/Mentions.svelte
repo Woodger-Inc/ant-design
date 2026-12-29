@@ -929,8 +929,8 @@
 {#snippet searching()}<Spin size="small" aria-hidden={true} />{/snippet}
 
 {#snippet menu(overrides: Partial<MentionsPopupRenderInfo> = {})}
-  {@const menuPrefix = overrides.prefixCls ?? menuInfo.prefixCls}
-  {@const rows = overrides.options === undefined ? menuRows : buildMentionMenuRows(overrides.options)}
+  {const menuPrefix = $derived(overrides.prefixCls ?? menuInfo.prefixCls)}
+  {const rows = $derived(overrides.options === undefined ? menuRows : buildMentionMenuRows(overrides.options))}
   <MentionsListbox
     owner={menuOwner}
     {rows}
@@ -967,7 +967,7 @@
       semantics.classes.root
     ]}>
   {#snippet editorControl()}
-    {@const initial = untrack(nativeEditorValue.prepare)}
+    {const initial = $derived(untrack(nativeEditorValue.prepare))}
     {#if initial.value === ''}
       <!-- Appending a hydration marker to an empty textarea resets its selection direction. -->
       <textarea
@@ -988,7 +988,7 @@
   {/snippet}
   {#key editorGeneration}
     {#if counterVisible}
-      {@const content = counter.content}
+      {const content = $derived(counter.content)}
       <span
         class={[
           'rc-textarea-affix-wrapper',
@@ -1013,7 +1013,7 @@
     style={semantics.styles.suffix}>{@render clearControl()}{#if feedback.hasFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}</span>{/if}
   {#key popupContainer}
     {#if renderPopup}
-      {@const initialPopupStyle = untrack(popupStyle.initialStyle)}
+      {const initialPopupStyle = $derived(untrack(popupStyle.initialStyle))}
       <div {...prefixAttributes} {...popupPortalAttributes} bind:this={popup} popover="manual" hidden={!popupShown}
         onclick={handlePopupClick}
         class={['popup', `${componentPrefix}-dropdown ant-mentions-css-var`,

@@ -93,9 +93,9 @@
 <div id={listbox.id} role="listbox" class={`${prefix}-menu`}
   aria-label={label} onscroll={onScroll} aria-busy={loading || undefined} {@attach connectFocus}>
   {#each rows as { option, menuKey, domKey }, index (domKey)}
-    {@const selected = owner.active === index}
-    {@const loadingLabel = option.label === loadingIndicator}
-    {@const optionAttributes = {
+    {const selected = $derived(owner.active === index)}
+    {const loadingLabel = $derived(option.label === loadingIndicator)}
+    {const optionAttributes = $derived({
       id: optionId(index),
       'aria-selected': selected,
       'aria-disabled': option.disabled || undefined,
@@ -107,7 +107,7 @@
         option.class
       ],
       style: option.style == null ? undefined : inlineStyleText(option.style)
-    }}
+    })}
     {#if loadingLabel && option.disabled}
       <!-- The disabled placeholder can host the block root of Spin. -->
       <div data-ant-mentions-option role="option" {...optionAttributes}

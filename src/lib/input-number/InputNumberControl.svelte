@@ -747,7 +747,7 @@
 </style>
 
 {#snippet action(direction: 'up' | 'down')}
-  {@const isUp = direction === 'up'}
+  {const isUp = $derived(direction === 'up')}
   <InputNumberAction {prefixCls} action={direction} disabled={isUp ? !upValue : !downValue}
     {controlId} content={isUp ? upIcon : downIcon} spinner={mode === 'spinner'}
     fallbackToPlaceholder={isUp ? hasUpHandler : hasDownHandler}

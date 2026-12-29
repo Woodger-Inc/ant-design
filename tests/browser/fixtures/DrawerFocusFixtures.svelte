@@ -106,7 +106,7 @@
 </script>
 
 {#snippet panel(id: Id, options?: Options, content?: Snippet)}
-  {@const first = id === 'a'}
+  {const first = $derived(id === 'a')}
   <Drawer
     {...options}
     id={`${id}-root`}

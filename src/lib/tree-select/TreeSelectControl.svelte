@@ -2066,11 +2066,11 @@
 {#snippet clearGlyph()}<Icon name="close-circle-filled" iconName="close-circle" />{/snippet}
 {#snippet removeGlyph()}<Icon name="close" iconName="close" />{/snippet}
 {#snippet labelNode(item: TreeSelectLabeledValue, tag = false)}
-  {@const node = index.values.get(item.value)}
+  {const node = $derived(index.values.get(item.value))}
   {#if titleSnippet && node}
     {@render titleSnippet(node)}
   {:else}
-    {@const label = item.label ?? item.value}
+    {const label = $derived(item.label ?? item.value)}
     <TreeTitle value={tag ? treeSelectTagText(label, maxTagTextLength) : label} node={node ?? {}} />
   {/if}
 {/snippet}
@@ -2084,13 +2084,13 @@
 {#snippet customTag(info: Extract<TreeSelectTagInfo, { isMaxTag: false }>, item: TreeSelectLabeledValue)}
   {#if typeof renderTag === 'function'}{@render renderTag(info)}
   {:else if renderTag}
-    {@const { value, index, disabled, closable, onClose } = info}
-    {@const label = tagRenderLabel(item, info.label)}
+    {const { value, index, disabled, closable, onClose } = $derived(info)}
+    {const label = $derived(tagRenderLabel(item, info.label))}
     <RenderContent value={renderTag.render({ label, value, index, disabled, closable, onClose, isMaxTag: false })} />
   {/if}
 {/snippet}
 {#snippet panelTitle(node:TreeDataNode)}
-  {@const original = typeof node.key === 'bigint' ? undefined : filteredIndex.values.get(node.key)}
+  {const original = $derived(typeof node.key === 'bigint' ? undefined : filteredIndex.values.get(node.key))}
   {#if original}
     {#if titleSnippet}
       {@render titleSnippet(original)}
@@ -2100,12 +2100,12 @@
   {/if}
 {/snippet}
 {#snippet panelNodeIcon(node: TreeEventNode)}
-  {@const original = panelNode(node)}
+  {const original = $derived(panelNode(node))}
   <TreeTitle value={Reflect.get(original, 'icon') as TreeTitleContent<TreeEventNode<Data>>}
     node={original} />
 {/snippet}
 {#snippet panelNodeSwitcher(node: TreeEventNode)}
-  {@const original = panelSwitcherNode(node)}
+  {const original = $derived(panelSwitcherNode(node))}
   <TreeTitle value={Reflect.get(original, 'switcherIcon') as TreeTitleContent<TreeEventNode<Data>>}
     node={original} />
 {/snippet}
@@ -2210,7 +2210,7 @@
     {/if}
     {#if isMultiple}{#if placeholderProducer}{#each omittedTags.pending as binding (binding)}
       <SelectLabelBinding {...binding} />{/each}{/if}{#each tagView.tags as item, index(item.value)}
-      {@const hidden = responsiveTags && (!clientMounted || !visibleTagKeys.has(item.value))}
+      {const hidden = $derived(responsiveTags && (!clientMounted || !visibleTagKeys.has(item.value)))}
       {#snippet tagLabel()}{@render labelNode(item, true)}{/snippet}
       {#snippet choiceItem()}
       <span data-ant-tree-choice-selection-item={!renderTag || undefined}
@@ -2233,7 +2233,7 @@
           }
         }, item)}{:else}
           <span class={[`${prefix}-selection-item-content`, classes.itemContent]} style={css.itemContent}>{@render tagLabel()}</span>{#if !blocked && !item.disabled}
-            {@const tagIcon = resolveSelectTagRemoveIcon(removeIcon, removeGlyph)}
+            {const tagIcon = $derived(resolveSelectTagRemoveIcon(removeIcon, removeGlyph))}
             <button type="button" data-ant-tree-choice-selection-item-remove
               class={[`${prefix}-selection-item-remove`, classes.itemRemove]} style={css.itemRemove}
               aria-label={`${config.locale.removeText ?? 'Remove'} ${tagRemoveText(item)}`}
@@ -2313,7 +2313,7 @@
       {#if authoredSuffix?.snippet}{@render authoredSuffix.snippet(readSuffixInfo(visible, editorFocused))}
       {:else if authoredSuffix}<RenderContent value={authoredSuffix.content} />
       {:else if defaultSuffix}
-        {@const glyph = loading ? 'loading' : visible && suffixSearch ? 'search' : 'down'}
+        {const glyph = $derived(loading ? 'loading' : visible && suffixSearch ? 'search' : 'down')}
         <Icon name={glyph} iconName={glyph} />
       {:else}<RenderContent value={suffixIcon} />{/if}{#if feedback.hasFeedback}<FormFeedbackIcon descriptor={feedback.icon} />{/if}
     </div>

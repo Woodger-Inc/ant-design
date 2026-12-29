@@ -316,9 +316,9 @@
 <svelte:document onreset={handleReset} />
 
 {#snippet optionNode(item: SegmentedOption<Value>)}
-  {@const hasIcon = Boolean(item.icon)}
-  {@const hasLabel = item.label !== undefined && item.label !== null
-    && item.label !== false && item.label !== ''}
+  {const hasIcon = $derived(Boolean(item.icon))}
+  {const hasLabel = $derived(item.label !== undefined && item.label !== null
+    && item.label !== false && item.label !== '')}
   <label data-ant-segmented-item data-ant-segmented-item-disabled={disabled || item.disabled || undefined}
     class={[
       `${prefix}-item`,

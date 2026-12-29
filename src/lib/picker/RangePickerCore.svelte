@@ -2766,15 +2766,15 @@
 
 {#snippet replacementPanelBody(offset: number)}
   {#if renderedPanel.panelReplacement}
-    {@const context = offset ? readSecondReplacementContext() : readFirstReplacementContext()}
+    {const context = $derived(offset ? readSecondReplacementContext() : readFirstReplacementContext())}
     <PickerPanelReplacement panel={renderedPanel.panelReplacement} {context} prefixCls={prefix}
       dateCell={renderedPanel.cellRender} timeCell={renderedPanel.timeCellRender} />
   {/if}
 {/snippet}
 
 {#snippet datePanelLayout()}
-  {@const { mode: panelMode, withTime, dateTime, multiplePanels: paired, confirm: panelConfirm } = renderedPanel}
-  {@const showCurrentDate = panelMode === 'date' && renderedPanel.showCurrent}
+  {const { mode: panelMode, withTime, dateTime, multiplePanels: paired, confirm: panelConfirm } = $derived(renderedPanel)}
+  {const showCurrentDate = $derived(panelMode === 'date' && renderedPanel.showCurrent)}
   <div class={`${prefix}-panel-layout`} data-picker-panel-layout>
         {#if renderedPanel.presets?.length}<div data-picker-presets class={`${prefix}-presets`}><ul>{#each renderedPanel.presets as preset, index (index)}<li><button
             type="button"
@@ -2855,7 +2855,7 @@
 {/snippet}
 
 {#snippet timePanelLayout()}
-  {@const { mode: panelMode, confirm: panelConfirm, showCurrent: showCurrentTime } = renderedPanel}
+  {const { mode: panelMode, confirm: panelConfirm, showCurrent: showCurrentTime } = $derived(renderedPanel)}
   <div class={`${prefix}-panel-layout`} data-picker-panel-layout>
     {#if renderedPanel.presets?.length}<div data-picker-presets class={`${prefix}-presets`}><ul>
       {#each renderedPanel.presets as preset, index (index)}<li><button
@@ -3034,11 +3034,11 @@
     {:else}<FeedbackIcon name="close-circle-filled" />{/if}</button>
   {/if}
 </div><NoCompactStyle>{#key container.key}
-    {@const ready = container.rendered}
-    {@const panelHidden = !shown || !container.present}
-    {@const dialogLabel = ready
+    {const ready = $derived(container.rendered)}
+    {const panelHidden = $derived(!shown || !container.present)}
+    {const dialogLabel = $derived(ready
       ? attributes['aria-label'] ?? (time ? lang.timeSelect : lang.placeholder)
-      : undefined}
+      : undefined)}
     <!-- Keep the dialog addressable without creating its panels or attaching a portal before use. -->
     <div
       bind:this={popup}
@@ -3080,8 +3080,8 @@
         }
       }}>
       {#if ready}
-        {@const panelContainerSlots = readPanelContainer()}
-        {@const panelPicker = renderedPanel.clockEditor ? 'time' : renderedPanel.picker}
+        {const panelContainerSlots = $derived(readPanelContainer())}
+        {const panelPicker = $derived(renderedPanel.clockEditor ? 'time' : renderedPanel.picker)}
         <div
           bind:this={popupWrapper}
           class={`${prefix}-range-wrapper ${prefix}-${panelPicker}-range-wrapper`}

@@ -161,7 +161,7 @@
 </style>
 
 {#snippet sortArrow(direction: 'up' | 'down', active: boolean)}
-  {@const name = `caret-${direction}` as const}
+  {const name = $derived(`caret-${direction}` as const)}
   {#if designTheme.enabled}
     <TableIcon {name} class={[`${prefix}-column-sorter-${direction}`, active && 'active']} />
   {:else}

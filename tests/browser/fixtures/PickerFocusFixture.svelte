@@ -93,7 +93,7 @@
 {/snippet}
 
 {#snippet textarea({ attributes, register }: DatePickerEditorContext)}
-  {@const { type, size, defaultValue, value, ...textareaAttributes } = attributes}
+  {const { type, size, defaultValue, value, ...textareaAttributes } = $derived(attributes)}
   <textarea {...textareaAttributes} {value} rows={2} {@attach register}></textarea>
 {/snippet}
 

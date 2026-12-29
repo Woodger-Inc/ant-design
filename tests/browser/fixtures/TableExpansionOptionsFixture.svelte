@@ -83,7 +83,7 @@
 </script>
 
 {#snippet iconButton(info: TableExpandIconInfo, key: number, name: string, owner: string)}
-  {@const state = [owner, info.prefixCls, key, Number(info.expanded), Number(info.expandable)]}
+  {const state = $derived([owner, info.prefixCls, key, Number(info.expanded), Number(info.expandable)])}
   <button type="button" data-icon-state={state.join(':')} aria-label={`Toggle ${key}`}
     aria-expanded={info.expanded} aria-controls={info.ariaControls}
     disabled={info.disabled} onclick={info.onExpand}>{name}</button>

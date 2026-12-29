@@ -117,7 +117,7 @@
 </script>
 
 {#snippet cursor(context: DatePickerPanelContext)}
-  {@const date = encode(context.pickerValue)}
+  {const date = $derived(encode(context.pickerValue))}
   <button type="button" data-cursor={date} onclick={() => advance(context)}>{date}</button>
 {/snippet}
 

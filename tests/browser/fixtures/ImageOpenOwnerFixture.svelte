@@ -44,8 +44,8 @@
 <section id="image-open-owner-fixture" data-revision={revision}>
   <ConfigProvider locale={enUS} {theme}>
     {#if mounted}
-      {@const listeners = createListeners(revision)}
-      {@const preview = { open, onOpenChange: listeners.open }}
+      {const listeners = $derived(createListeners(revision))}
+      {const preview = $derived({ open, onOpenChange: listeners.open })}
       {#if group}
         <ImagePreviewGroup {preview}>
           <Image src={imageOne} alt="First photo" width={96} height={64} />

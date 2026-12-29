@@ -24,8 +24,8 @@
     {theme} csp={{ nonce: 'badge-spin-nonce' }}>
     <span data-badge-spin-case="plain">{@render glyph(namespace, undefined)}</span>
     {#each badgeSpinCases as sample (sample.id)}
-      {@const spin = sample.fixedPrefix ?? namespace}
-      {@const numeric = sample.kind === 'number' || sample.kind === 'dot'}
+      {const spin = $derived(sample.fixedPrefix ?? namespace)}
+      {const numeric = $derived(sample.kind === 'number' || sample.kind === 'dot')}
       {#snippet custom(context: BadgeCountContext)}{@render glyph(spin, context)}{/snippet}
       {#snippet anchor()}
         {#if sample.kind === 'number'}

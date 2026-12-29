@@ -727,9 +727,9 @@
   [data-ant-tree-switcher]:focus-visible { outline:2px solid var(--ant-color-primary); }
 </style>
 {#snippet nodeSwitcher(entry: Entry, node: TreeEventNode<Data>, isLeaf: boolean)}
-  {@const switcherNode = { ...node, isLeaf }}
-  {@const own = entry.node.switcherIcon}
-  {@const ownContent = own ? resolveIcon(own, switcherNode) : undefined}
+  {const switcherNode = $derived({ ...node, isLeaf })}
+  {const own = $derived(entry.node.switcherIcon)}
+  {const ownContent = $derived(own ? resolveIcon(own, switcherNode) : undefined)}
   {#snippet graphic()}
     {#if own}<TreeTitle value={ownContent} node={switcherNode} />
     {:else if node.loading}
@@ -737,13 +737,13 @@
       {:else}<TreeIcon name="loading" class={`${componentPrefix}-switcher-loading-icon`} />{/if}
     {:else if isLeaf}
       {#if showLine}
-        {@const leafIcon = typeof showLine === 'object' ? showLine.showLeafIcon : undefined}
+        {const leafIcon = $derived(typeof showLine === 'object' ? showLine.showLeafIcon : undefined)}
         {#if leafIcon === true}<TreeIcon name="file" class={`${componentPrefix}-switcher-line-icon`} />
         {:else if leafIcon}<TreeTitle value={resolveIcon(leafIcon, switcherNode)} node={switcherNode} />
         {:else}<span class={`${componentPrefix}-switcher-leaf-line`}></span>{/if}
       {/if}
     {:else}
-      {@const content = resolveIcon(switcherIcon, switcherNode)}
+      {const content = $derived(resolveIcon(switcherIcon, switcherNode))}
       {#if content !== undefined}<TreeTitle value={content} node={switcherNode} />
       {:else if showLine}<TreeIcon name={node.expanded ? 'minus-square' : 'plus-square'}
         class={`${componentPrefix}-switcher-line-icon`} />
@@ -768,8 +768,8 @@
 {/snippet}
 {#snippet nodeIcon(entry: Entry, node: TreeEventNode<Data>, isLeaf: boolean)}
   {#if showIcon || loadData && node.loading}
-    {@const content = showIcon ? entry.node.icon || icon : undefined}
-    {@const state = isLeaf ? 'docu' : node.expanded ? 'open' : 'close'}
+    {const content = $derived(showIcon ? entry.node.icon || icon : undefined)}
+    {const state = $derived(isLeaf ? 'docu' : node.expanded ? 'open' : 'close')}
     <span class={[
       `${componentPrefix}-iconEle`,
       `${componentPrefix}-icon__${content ? 'customize' : state}`,
@@ -780,14 +780,14 @@
   {/if}
 {/snippet}
 {#snippet row(entry: Entry, nested = false)}
-  {@const node = eventNode(entry)}
-  {@const title = getTreeNodeTitle<Data>(entry.node, fieldNames, titleRender)}
-  {@const isLeaf = leaf(entry)}
-  {@const unavailable = blocked || Boolean(entry.node.disabled || _nodeDisabled?.(entry.node))}
-  {@const hasCheck = checkable && entry.node.checkable !== false}
-  {@const canSelect = entry.node.selectable ?? selectable}
-  {@const nodeDraggable = drag.draggable(entry)}
-  {@const nodeAttributes = Object.fromEntries(Object.entries(entry.node).filter(([name]) => name.startsWith('data-') || name.startsWith('aria-')))}
+  {const node = $derived(eventNode(entry))}
+  {const title = $derived(getTreeNodeTitle<Data>(entry.node, fieldNames, titleRender))}
+  {const isLeaf = $derived(leaf(entry))}
+  {const unavailable = $derived(blocked || Boolean(entry.node.disabled || _nodeDisabled?.(entry.node)))}
+  {const hasCheck = $derived(checkable && entry.node.checkable !== false)}
+  {const canSelect = $derived(entry.node.selectable ?? selectable)}
+  {const nodeDraggable = $derived(drag.draggable(entry))}
+  {const nodeAttributes = $derived(Object.fromEntries(Object.entries(entry.node).filter(([name]) => name.startsWith('data-') || name.startsWith('aria-'))))}
   <div id={nodeId(entry.key)} role="treeitem" tabindex={nodeDraggable && !unavailable ? -1 : undefined} aria-labelledby={nodeAttributes['aria-label'] === undefined ? `${nodeId(entry.key)}-title` : undefined} aria-level={entry.level + 1} aria-posinset={entry.index + 1} aria-setsize={entry.siblings} aria-expanded={isLeaf ? undefined : node.expanded} aria-selected={canSelect && !unavailable
       ? node.selected
       : undefined} aria-checked={hasCheck && !unavailable

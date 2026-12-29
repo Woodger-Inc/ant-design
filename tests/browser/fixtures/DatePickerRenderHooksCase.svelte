@@ -85,7 +85,7 @@
 </script>
 
 {#snippet cell(current: Dayjs | number | 'am' | 'pm', info: DatePickerCellRenderInfo)}
-  {@const observation = observe(current, info)}
+  {const observation = $derived(observe(current, info))}
   {#if cellStrategy !== 'empty-fragment'}
     <span data-hook-cell={cellStrategy} data-hook-revision={revision} data-hook-sequence={observation.sequence}
       data-hook-type={info.type} data-hook-unit={info.subType} data-hook-range={info.range}
@@ -109,7 +109,7 @@
   {@render cell(current, info)}
 {/snippet}
 {#snippet panel(content: Snippet)}
-  {@const ordinal = observePanel()}
+  {const ordinal = $derived(observePanel())}
   {#if panelStrategy !== 'empty-fragment'}
     <section data-hook-panel={panelStrategy} data-panel-ordinal={ordinal}>
       {#if panelStrategy === 'wrap'}{@render content()}{/if}
@@ -121,7 +121,7 @@
   {/if}
 {/snippet}
 {#snippet footer(mode: DatePickerMode)}
-  {@const actualMode = observeFooter(mode)}
+  {const actualMode = $derived(observeFooter(mode))}
   {#if footerStrategy === 'element'}<button type="button" data-hook-footer
     data-hook-footer-mode={actualMode} onclick={() => callback('custom-footer')}>
     Footer {actualMode}

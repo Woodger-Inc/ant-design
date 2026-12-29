@@ -20,7 +20,7 @@
     </select>
   </label>
   {#key selected}
-    {@const current = untrack(() => sample)}
+    {const current = $derived(untrack(() => sample))}
     {#if required}<form data-select-value-native-form><SelectValueCase sample={current} required name="value-selection" /></form>
     {:else}<SelectValueCase sample={current} />{/if}
   {/key}

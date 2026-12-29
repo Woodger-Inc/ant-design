@@ -17,7 +17,7 @@
     </select>
   </label>
   {#key selected}
-    {@const currentSample = untrack(() => sample)}
+    {const currentSample = $derived(untrack(() => sample))}
     <SelectVirtualCase sample={currentSample} />
   {/key}
 </section>

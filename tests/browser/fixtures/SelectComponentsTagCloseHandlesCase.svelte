@@ -241,10 +241,10 @@
   const box = selectTagCloseHandleGeometry.root, actionPosition = selectTagCloseHandleGeometry.actions;
 </script>
 {#snippet inputFunction(context: SelectInputContext<HTMLInputElement>)}
-  {#snippet inputBody()}{@const { value, ...attrs } = context.attributes}<input {...attrs} data-handles-editor="" value={value} {@attach node => connectInput(untrack(() => context), node)} />{/snippet}
-  {@const content = inputCall(context, inputBody)}{@render content()}
+  {#snippet inputBody()}{const { value, ...attrs } = $derived(context.attributes)}<input {...attrs} data-handles-editor="" value={value} {@attach node => connectInput(untrack(() => context), node)} />{/snippet}
+  {const content = $derived(inputCall(context, inputBody))}{@render content()}
 {/snippet}
-{#snippet renderTag(info: Info)}{#snippet content()}<TagBody {info} />{/snippet}{@const rendered = tagCall(info, content)}{@render rendered()}{/snippet}
+{#snippet renderTag(info: Info)}{#snippet content()}<TagBody {info} />{/snippet}{const rendered = $derived(tagCall(info, content))}{@render rendered()}{/snippet}
 {#snippet button(action: SelectTagCloseHandleAction | SelectTagCloseHandleRetain)}<button type="button" data-handles-action={action.id} onclick={() => activate(action)}>{action.id}</button>{/snippet}
 <section data-handles-case={initial.id} style={'font-family:initial;'
   + 'font-size:16px;'

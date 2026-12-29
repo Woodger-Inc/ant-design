@@ -25,12 +25,12 @@
 <output id="probe-phase">{phase}</output>
 <ConfigProvider direction="rtl" {theme} {typography} {textArea}>
   {#each profiles as profile (profile)}
-    {@const props = {
+    {const props = $derived({
       classNames: { ...classNames, root: 'probe-' + profile },
       styles: localStyles,
       style: { ...(profile === 'clamp' ? { width: 215 } : {}), ...current.direct },
       children: profile === 'clamp' ? content : profile
-    }}
+    })}
     {#if profile === 'article'}<Typography {...props} />
     {:else if profile === 'text'}<TypographyText {...props} />
     {:else if profile === 'link'}<TypographyLink {...props} href="#probe-link" />

@@ -105,7 +105,7 @@
   </select>
   <ConfigProvider {theme} locale={enUS} pagination={provider}>
     {#if mounted}
-      {@const scopedPage = current + revision}
+      {const scopedPage = $derived(current + revision)}
       <Pagination
         total={200}
         bind:current={() => profile === 'bind-size-remove' ? scopedPage : current, acceptPage}

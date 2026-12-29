@@ -58,7 +58,7 @@
 {/snippet}
 
 {#snippet customTextarea({ attributes, register }: SelectInputContext<HTMLTextAreaElement>)}
-  {@const { value, ...rest } = attributes}
+  {const { value, ...rest } = $derived(attributes)}
   <textarea {...rest} {value} rows={3} {@attach register}></textarea>
 {/snippet}
 
