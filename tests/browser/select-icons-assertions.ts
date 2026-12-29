@@ -345,7 +345,7 @@ interface IconBoundary {
   feedbackSVG?: boolean;
 }
 // Recognize the recorded clear-icon variant for this case.
-function usesLegacyClear(owner: IconOwner, sample: SelectIconSample) {
+function usesLegacyClear(owner: IconOwner, sample: Pick<SelectIconSample, 'control'>) {
   const own = normalizedSelectSurfaceAuthoredProps(owner.authoredProps);
   const provider = decodeSelectSurface(owner.authoredProvider) as { select?: { allowClear?: unknown } };
   const inner = decodeSelectSurface(owner.authoredInnerProvider) as typeof provider | undefined;
@@ -608,7 +608,7 @@ export function verifySelectIconSSRNodes(
   actual: ReturnType<typeof readSelectIconsSSR>,
   source: ReturnType<typeof readSelectIconsSSR>,
   owner: IconOwner,
-  sample: SelectIconSample,
+  sample: Pick<SelectIconSample, 'control'>,
   label: string
 ) {
   const legacyClear = usesLegacyClear(owner, sample);
