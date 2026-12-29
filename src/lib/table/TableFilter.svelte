@@ -517,10 +517,12 @@
     data-ant-table-filter-part="dropdown"
     data-ant-table-prefix={prefixCls}
     data-ant-table-root-prefix={config.getPrefixCls()}
-    class={`${prefixCls}-filter-dropdown`}
-    class:dropdown-content={usesDropdown}
-    class:dropdown-options={usesDropdown && !filterDropdown}
-    class:table-filter-source={usesDropdown && designTheme.enabled}
+    class={[
+      `${prefixCls}-filter-dropdown`,
+      usesDropdown && 'dropdown-content',
+      usesDropdown && !filterDropdown && 'dropdown-options',
+      usesDropdown && designTheme.enabled && 'table-filter-source'
+    ]}
     {@attach usesDropdown ? connectDropdownContent : undefined}
   >
     {#if filterDropdown}

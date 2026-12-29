@@ -181,7 +181,7 @@
       placement="bottom"
       trigger="click"
     ><Button>Clipped Popover trigger</Button></Popover></div>
-    <div class="scroller"><div class="scroll-content" class:shifted><Popover
+    <div class="scroller"><div class={['scroll-content', shifted && 'shifted']}><Popover
       title="Moving card"
       content="Moving content"
       placement="bottom"

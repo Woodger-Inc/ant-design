@@ -39,10 +39,12 @@
   }
 </style>
 
-<span class={[prefixedIconClass(config.iconPrefixCls, name, namespacedSpin), className]}
-  data-ant-typography-icon-spin={namespacedSpin || undefined}
-  class:loading={namespacedSpin && !runtimeStyles} aria-hidden="true">
-  <svg viewBox={typographyIcons[name].viewBox} focusable="false" class:loading={loading && !namespacedSpin}>
+<span class={[
+  prefixedIconClass(config.iconPrefixCls, name, namespacedSpin), className,
+  namespacedSpin && !runtimeStyles && 'loading'
+]}
+  data-ant-typography-icon-spin={namespacedSpin || undefined} aria-hidden="true">
+  <svg viewBox={typographyIcons[name].viewBox} focusable="false" class={loading && !namespacedSpin ? 'loading' : undefined}>
     <path d={typographyIcons[name].path} />
   </svg>
 </span>

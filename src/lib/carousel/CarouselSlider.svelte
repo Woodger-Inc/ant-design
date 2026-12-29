@@ -199,7 +199,7 @@
 
 {#snippet dotItem(dot: CarouselDot)}
   {const paging = $derived(dot.paging)}
-  <li class:slick-active={dot.active}>
+  <li class={dot.active ? 'slick-active' : undefined}>
     {#if typeof paging === 'function'}
       {@render paging()}
     {:else if paging}

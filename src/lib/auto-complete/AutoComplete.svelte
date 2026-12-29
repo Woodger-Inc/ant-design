@@ -1,4 +1,5 @@
 <script lang="ts" generics="OptionType extends object = AutoCompleteItem, RootElement extends HTMLElement = HTMLDivElement, EditorElement extends HTMLElement = HTMLInputElement | HTMLTextAreaElement">
+  import { fromAction } from 'svelte/attachments';
   import '../style/base.css';
   import '../select/select.css';
   import '../vendor/tree-select-popup-motion.css';
@@ -1902,7 +1903,7 @@
         {:else}<RenderContent value={displayLabel} />{/if}
       {:else}{const placeholderStyle = $derived(createSelectStyle(() => mergeSelectStyle(searchText ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder)))}{const initialPlaceholderStyle = $derived(untrack(placeholderStyle.initialStyle))}<div data-ant-auto-complete-placeholder class={[`${prefix}-placeholder`, semantics.classes.placeholder]}
           {...selectStyleAttributes(mergeSelectStyle(searchText ? { visibility: 'hidden' } : undefined, semantics.styles.placeholder))} style={initialPlaceholderStyle} {@attach placeholderStyle.attach}><RenderContent value={placeholder} /></div>
-      {/if}<input {...nativeAttributes} {...input.attributes} use:register data-ant-auto-complete-input
+      {/if}<input {...nativeAttributes} {...input.attributes} {@attach fromAction(register)} data-ant-auto-complete-input
         class={[`${prefix}-input`, semantics.classes.input]} type="text" />
     {/if}
   </div>{#if resolvedSuffix.visible}{const suffixStyle = $derived(createSelectStyle(() => semantics.styles.suffix))}{const initialSuffixStyle = $derived(untrack(suffixStyle.initialStyle))}<div class={[`${prefix}-suffix`, 'feedback-suffix', loading && `${prefix}-suffix-loading`, semantics.classes.suffix]} {...selectStyleAttributes(semantics.styles.suffix)} style={initialSuffixStyle} {@attach suffixStyle.attach} {...{ onmousedown: suffixMouseDown }}><RenderContent value={resolvedSuffix.content} />{#if resolvedSuffix.appendFeedback && feedback.icon}<FormFeedbackIcon descriptor={feedback.icon} />{/if}</div>{/if}{#if showClear}{const clearStyle = $derived(createSelectStyle(() => semantics.styles.clear))}{const initialClearStyle = $derived(untrack(clearStyle.initialStyle))}<button type="button" class={['clear', `${prefix}-clear`, semantics.classes.clear]} {...selectStyleAttributes(semantics.styles.clear)} style={initialClearStyle} {@attach clearStyle.attach} aria-label={clearIcon.label} tabindex={clearIcon.tabIndex} onmousedown={handleClearMouseDown} onkeydown={handleClearKeyDown} onclick={handleClear}>

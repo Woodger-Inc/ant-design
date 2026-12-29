@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   import { flushSync } from 'svelte';
   import {
     AutoComplete, Cascader, ConfigProvider, Form, Select, TreeSelect, createForm, enUS, FormItem,
@@ -42,7 +43,7 @@
 </script>
 
 {#snippet authoredInput(input: AutoCompleteInput)}
-  <input {...input.attributes} use:input.register />
+  <input {...input.attributes} {@attach fromAction((node: HTMLInputElement) => input.register(node))} />
 {/snippet}
 
 {#snippet control()}

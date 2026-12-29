@@ -104,7 +104,7 @@
       styles={profile.minWidth === undefined ? undefined : { root: `min-width:${profile.minWidth}px` }}
       onOpenChange={(next, info) => events.push(['open', next, info.source])}>
       <button type="button" id="trigger" disabled={profile.disabled}
-        class:corner={profile.corner} class:centered={profile.centered}
+        class={[profile.corner && 'corner', profile.centered && 'centered']}
         oncontextmenu={onContext} onclick={onClick}>Commands</button>
     </Dropdown>
   </ConfigProvider>{/if}
@@ -115,7 +115,7 @@
   {#if profile.scrollingAnchor}<section id="scroller">
     {@render subject()}<div class="filler"></div>
   </section>{:else}{@render subject()}{/if}
-  <div id="host" class:scrolling={profile.scrollingPortal} bind:this={host}>
+  <div id="host" class={profile.scrollingPortal ? 'scrolling' : undefined} bind:this={host}>
     {#if profile.scrollingPortal}<div class="filler"></div>{/if}
   </div>
   <button hidden id="set-owner-open" onclick={() => { owner = true; }}>Open</button>

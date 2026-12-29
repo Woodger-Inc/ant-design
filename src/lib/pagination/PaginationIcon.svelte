@@ -34,7 +34,7 @@
   }
 </style>
 
-<span class={[iconClass, 'paging-icon', className]} class:ellipsis={name === 'ellipsis'}
+<span class={[iconClass, 'paging-icon', className, name === 'ellipsis' && 'ellipsis']}
   aria-hidden="true">
   <svg viewBox="64 64 896 896" data-icon={name} width="1em" height="1em" fill="currentColor"
     focusable="false">

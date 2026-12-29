@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   import { createRawSnippet, onMount, tick, untrack } from 'svelte';
   import { AutoComplete, ConfigProvider, Form, FormItem, InputOTP, createForm,
     type AutoCompleteInput, type FormFeedbackIcons, type FormFeedbackInfo, type FormItemProps, type FormValidateStatus } from '@woodger/antd';
@@ -64,8 +65,8 @@
 </script>
 
 {#snippet customInput(control: AutoCompleteInput)}
-  {#if sample.input === 'native-input'}<input {...control.attributes} use:control.register />
-  {:else if sample.input === 'native-textarea'}<textarea {...control.attributes} use:control.register rows="3"></textarea>
+  {#if sample.input === 'native-input'}<input {...control.attributes} {@attach fromAction((node: HTMLInputElement) => control.register(node))} />
+  {:else if sample.input === 'native-textarea'}<textarea {...control.attributes} {@attach fromAction((node: HTMLTextAreaElement) => control.register(node))} rows="3"></textarea>
   {:else}<AutoCompletePrefixInput {control} textarea={sample.input === 'textarea'} />{/if}
 {/snippet}
 {#snippet field()}

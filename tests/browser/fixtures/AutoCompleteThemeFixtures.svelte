@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   import { referenceSizeLabel } from './reference-size';
   import {
     AutoComplete, ConfigProvider, type AutoCompleteItem, type ThemeConfig
@@ -85,7 +86,7 @@
           <AutoComplete {options} defaultValue="b" class="completion-token-textarea" name="notes"
             aria-label="Themed completion textarea" style="width:240px">
             {#snippet children(control)}
-              <textarea {...control.attributes} use:control.register rows="3"
+              <textarea {...control.attributes} {@attach fromAction((node: HTMLTextAreaElement) => control.register(node))} rows="3"
                 style={'width:100%;'
                   + 'font:inherit;'
                   + 'box-sizing:border-box'}></textarea>

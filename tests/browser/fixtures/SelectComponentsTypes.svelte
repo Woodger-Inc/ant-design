@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   import {
     Select, AutoComplete, type SelectInputContext, type SelectLabelValue,
     type SelectRef, type SelectRootContext, type AutoCompleteInput, type SelectInputOwnProps
@@ -40,7 +41,7 @@
   <textarea {...context.attributes} {@attach context.register}></textarea>
 {/snippet}
 {#snippet legacyInput(context: AutoCompleteInput)}
-  <input {...context.attributes} use:context.register />
+  <input {...context.attributes} {@attach fromAction((node: HTMLInputElement) => context.register(node))} />
 {/snippet}
 
 <LabeledMultipleSelect mode="multiple" labelInValue {options} bind:value={selected}

@@ -32,7 +32,7 @@
   }
 </style>
 
-<span class={glyphClass} class:loading={spinning} aria-hidden="true"><svg
+<span class={[glyphClass, spinning && 'loading']} aria-hidden="true"><svg
   viewBox={spinning ? '0 0 1024 1024' : '64 64 896 896'} width="1em" height="1em"
   fill="currentColor" fill-rule={glyph === 'close-circle' ? 'evenodd' : undefined}
   data-icon={glyph} focusable="false" aria-hidden="true"><path d={path} /></svg></span>

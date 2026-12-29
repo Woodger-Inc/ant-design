@@ -133,7 +133,7 @@
       }}
     >
       <label for="bound-slider">Bound Slider</label>
-      <div class="slider-zone" class:vertical>
+      <div class={['slider-zone', vertical && 'vertical']}>
         {#if mounted}<Slider
           id="bound-slider"
           name="volume"

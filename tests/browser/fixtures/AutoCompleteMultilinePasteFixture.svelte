@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   import { flushSync } from 'svelte';
   import { AutoComplete, type AutoCompleteInput } from '@woodger/antd';
   import { autoCompletePasteProfiles } from '../auto-complete/auto-complete-multiline-paste-driver';
@@ -51,7 +52,7 @@
 </script>
 
 {#snippet customEditor(control: AutoCompleteInput)}<textarea {...control.attributes}
-  use:control.register onpaste={event => paste(event, control)}></textarea>{/snippet}
+  {@attach fromAction((node: HTMLTextAreaElement) => control.register(node))} onpaste={event => paste(event, control)}></textarea>{/snippet}
 
 <section id="auto-complete-multiline-paste-fixture" onpaste={cancelInAncestor}>
   <AutoComplete aria-label="Paste query" {...settings} {options}

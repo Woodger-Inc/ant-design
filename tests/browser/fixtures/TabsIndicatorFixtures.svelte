@@ -74,7 +74,7 @@
   <input aria-label="Indicator outside" />
   <ConfigProvider direction={selected.direction === 'rtl' ? 'rtl' : 'ltr'}
     theme={{ mode: dark ? 'dark' : 'light', compact }}>
-    <div class="stage" class:narrow={overflow}>
+    <div class={['stage', overflow && 'narrow']}>
       {#if mounted}
         <Tabs id="tabs-indicator-main" aria-label="Indicator sections" {items} {indicator}
           bind:activeKey={current} tabPlacement={selected.placement as TabsPlacement}

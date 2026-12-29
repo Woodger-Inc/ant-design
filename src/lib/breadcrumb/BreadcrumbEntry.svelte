@@ -114,7 +114,7 @@
   {:else}{@render value(dropdownIcon)}{/if}
 {/snippet}
 {#snippet overlayTitle()}
-  <span class="breadcrumb-overlay-title" class:breadcrumb-default-icons={usesDefaultIcons}>{@render value(entry.title)}</span>
+  <span class={['breadcrumb-overlay-title', usesDefaultIcons && 'breadcrumb-default-icons']}>{@render value(entry.title)}</span>
 {/snippet}
 {#snippet renderedTitle()}
   {#if typeof itemRender === 'function'}{@render itemRender(entry.item, params, routes, entry.paths)}

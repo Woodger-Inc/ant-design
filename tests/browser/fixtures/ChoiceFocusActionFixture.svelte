@@ -16,6 +16,7 @@
 </script>
 
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   import { AutoComplete, ConfigProvider, Select, enUS, type AutoCompleteInput } from '@woodger/antd';
 
   let { profile }: { profile: ChoiceFocusActionProfile; } = $props();
@@ -57,7 +58,7 @@
 </script>
 
 {#snippet children(control: AutoCompleteInput)}
-  <textarea {...control.attributes} use:control.register></textarea>
+  <textarea {...control.attributes} {@attach fromAction((node: HTMLTextAreaElement) => control.register(node))}></textarea>
 {/snippet}
 
 <ConfigProvider {theme} locale={enUS}>

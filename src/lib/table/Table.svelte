@@ -1785,7 +1785,7 @@
       'aria-sort': order ? ariaSort[order] : props.attributes['aria-sort']
     })}
     {#snippet headingContent()}
-      <div class="column-heading" class:column-heading-ellipsis={Boolean(column.ellipsis)}>
+      <div class={['column-heading', Boolean(column.ellipsis) && 'column-heading-ellipsis']}>
         {#if sortable}
           <TableSortButton
             {prefix}

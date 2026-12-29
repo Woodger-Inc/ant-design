@@ -7,6 +7,7 @@
 </script>
 
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   import { untrack } from 'svelte';
   import {
     AutoComplete, ConfigProvider, Pagination, Select, enUS, type AutoCompleteInput
@@ -50,7 +51,7 @@
 </script>
 
 {#snippet textareaChild(control: AutoCompleteInput)}
-  <textarea {...control.attributes} use:control.register></textarea>
+  <textarea {...control.attributes} {@attach fromAction((node: HTMLTextAreaElement) => control.register(node))}></textarea>
 {/snippet}
 
 <ConfigProvider {theme} locale={enUS}>

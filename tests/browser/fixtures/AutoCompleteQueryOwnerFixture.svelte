@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   import { flushSync } from 'svelte';
   import { AutoComplete, type AutoCompleteInput, type AutoCompleteOption } from '@woodger/antd';
 
@@ -69,7 +70,7 @@
 </script>
 
 {#snippet authoredInput(control: AutoCompleteInput)}
-  <textarea {...control.attributes} use:control.register rows={2}></textarea>
+  <textarea {...control.attributes} {@attach fromAction((node: HTMLTextAreaElement) => control.register(node))} rows={2}></textarea>
 {/snippet}
 
 {#if mounted}

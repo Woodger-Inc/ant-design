@@ -217,8 +217,11 @@
 {#snippet searchIcon()}<TableIcon name="search" class="table-filter-search-icon" />{/snippet}
 
 {#snippet mark(info: MenuItemIconInfo)}
-  <span aria-hidden="true" class="menu-option-mark" class:checked={info.isSelected}
-    class:radio={!multiple}>
+  <span aria-hidden="true" class={[
+    'menu-option-mark',
+    info.isSelected && 'checked',
+    !multiple && 'radio'
+  ]}>
     {#if multiple && info.isSelected}<Icon name="check" />{/if}
   </span>
 {/snippet}

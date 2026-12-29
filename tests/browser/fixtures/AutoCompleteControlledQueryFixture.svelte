@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   import { untrack } from 'svelte';
   import {
     AutoComplete, ConfigProvider, type AutoCompleteInput, type AutoCompleteOption
@@ -35,7 +36,7 @@
 </script>
 
 {#snippet authoredEditor(control: AutoCompleteInput)}
-  <textarea {...control.attributes} use:control.register rows={2}></textarea>
+  <textarea {...control.attributes} {@attach fromAction((node: HTMLTextAreaElement) => control.register(node))} rows={2}></textarea>
 {/snippet}
 
 <form id="controlled-query-form">

@@ -178,11 +178,11 @@
     getPopupContainer={portalOnReopen || content?.portal ? getContainer : undefined}
     classNames={{ root: 'subject-popup', item: replacement ? 'dropdown-item' : undefined }}
     onOpenChange={(open, info) => recordEvent('open', open, info.source)}>
-    <button id="trigger" type="button" class:near-bottom={motion?.nearBottom}>Commands</button>
+    <button id="trigger" type="button" class={motion?.nearBottom ? 'near-bottom' : undefined}>Commands</button>
   </Dropdown>
 {/snippet}
 
-<div id="dropdown-lifecycle-fixture" class:motion-case={motion}>
+<div id="dropdown-lifecycle-fixture" class={motion ? 'motion-case' : undefined}>
   {#if mounted}<ConfigProvider {theme} menu={menuConfig}>
     {#if editorForm}
       <Form form={editorForm}>

@@ -74,9 +74,9 @@
 
 <section id="form-dom-scroll-fixture" aria-label="Form scrolling">
   <Form form={form} component={false}>
-    <div bind:this={outer} class="outer" class:nested>
+    <div bind:this={outer} class={['outer', nested && 'nested']}>
       <div class="spacer"></div>
-      <div bind:this={box} class="box" class:hidden={overflowHidden} data-testid="scroll-box">
+      <div bind:this={box} class={['box', overflowHidden && 'hidden']} data-testid="scroll-box">
         <div class="space"></div>
         <input bind:this={input} id="dom-scroll-target" class="target" aria-label="Scroll target"
           style:scroll-margin={margin ? '12px 7px 4px 3px' : '0px'} />

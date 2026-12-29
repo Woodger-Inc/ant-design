@@ -835,8 +835,11 @@
       if (alive) props.oncompositionend?.(event);
     }} />
   {#if clear || hasSuffix}
-    <div class={[`${prefixCls}-suffix`, 'input-number-suffix', classes.suffix]}
-      class:clearable={Boolean(clear)} class:with-content={clear && hasSuffix}
+    <div class={[
+      `${prefixCls}-suffix`, 'input-number-suffix', classes.suffix,
+      Boolean(clear) && 'clearable',
+      clear && hasSuffix && 'with-content'
+    ]}
       style={styles.suffix}>{#if clear}<button
         type="button"
         aria-label={clear.label ?? config.locale.clearText}

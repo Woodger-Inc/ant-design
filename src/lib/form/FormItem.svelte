@@ -684,11 +684,7 @@
 
     label.addEventListener('click', handleClick);
 
-    return {
-      destroy() {
-        label.removeEventListener('click', handleClick);
-      }
-    };
+    return () => label.removeEventListener('click', handleClick);
   }
 
   /** Чтение живой модели не должно обходить shouldUpdate и dependencies. */
@@ -749,7 +745,7 @@
                 && `${componentPrefix}-item-required-mark-optional`,
               !computedColon && `${componentPrefix}-item-no-colon`
             ]} style={form?.styles?.label}
-            title={typeof label === 'string' ? label : undefined} use:focusGroupLabel>
+            title={typeof label === 'string' ? label : undefined} {@attach focusGroupLabel}>
             {#key resetKey}
               {const caption = $derived(tooltipOptions ? captionWithTooltip : labelContent)}
               {#if typeof requiredMark === 'function'}

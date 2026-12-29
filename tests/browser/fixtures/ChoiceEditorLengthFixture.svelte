@@ -10,6 +10,7 @@
 </script>
 
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   import { untrack } from 'svelte';
   import { AutoComplete, ConfigProvider, Select, enUS, type AutoCompleteInput } from '@woodger/antd';
 
@@ -50,7 +51,7 @@
 
 {#snippet children(control: AutoCompleteInput)}
   <textarea {...control.attributes} {...profile.editor === 'children' ? { maxlength: 1 } : {}}
-    use:control.register></textarea>
+    {@attach fromAction((node: HTMLTextAreaElement) => control.register(node))}></textarea>
 {/snippet}
 
 <ConfigProvider {theme} locale={enUS}>

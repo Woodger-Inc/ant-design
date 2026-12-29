@@ -35,7 +35,7 @@
     <div class={[`${prefixCls}-footer`, classNames.footer]} style={styles.footer}>
       <div class={`${prefixCls}-sliders`}>
         {#if total > 1}{#each Array.from({ length: total }, (_, index) => index) as index}
-          <span class:active={index === current}></span>
+          <span class={index === current ? 'active' : undefined}></span>
         {/each}{/if}
       </div>
       <div class={[`${prefixCls}-actions`, classNames.actions]} style={styles.actions}>

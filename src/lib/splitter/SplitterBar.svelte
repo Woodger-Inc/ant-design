@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   import { untrack } from 'svelte';
   import { useConfig } from '../config-provider/config-context';
   import { englishControls } from '../locale-controls';
@@ -180,7 +181,7 @@
         `${barPrefix}-collapse-bar-${visibility(mode)}`
       ]}
       data-ant-splitter-collapse
-      aria-label={label} use:iconLabel={label}
+      aria-label={label} {@attach fromAction(iconLabel, () => label)}
       onclick={() => onCollapse(index, isStart ? 'start' : 'end')}
       onkeydown={event => handleCollapseKey(event, isStart ? 'start' : 'end')}
     ><span class={`${barPrefix}-collapse-icon ${barPrefix}-collapse-${side}`}>

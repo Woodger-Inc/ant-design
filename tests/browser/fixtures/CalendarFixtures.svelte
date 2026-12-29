@@ -161,7 +161,7 @@
     locale={translated ? { calendar: { lang: { year: 'My year', month: 'My month', yearSelect: 'My year selector' } } } : undefined}
   >
     <ConfigProvider calendar={nested ? { class: 'nested-calendar-context' } : undefined}>
-      <div class="calendar-holder" class:mini={!fullscreen}>
+      <div class={['calendar-holder', !fullscreen && 'mini']}>
         {#if mounted}{#key instance}<Calendar
           value={controlledValue ? ownerValue : undefined}
           defaultValue={ownerValue}

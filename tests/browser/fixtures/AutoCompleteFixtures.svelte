@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   import {
     AutoComplete,
     Form,
@@ -72,7 +73,7 @@
   />
   <AutoComplete options={initial} aria-label="Custom completion">{#snippet children(control)}<textarea
     {...control.attributes}
-    use:control.register
+    {@attach fromAction((node: HTMLTextAreaElement) => control.register(node))}
     rows="3"
     class="custom-completion"
   ></textarea>{/snippet}</AutoComplete>

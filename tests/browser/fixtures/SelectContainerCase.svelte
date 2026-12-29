@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   import { untrack } from 'svelte';
   import {
     AutoComplete,
@@ -91,7 +92,7 @@
 </script>
 
 {#snippet textarea(control: AutoCompleteInput)}
-  <textarea {...control.attributes} use:control.register rows="3"></textarea>
+  <textarea {...control.attributes} {@attach fromAction((node: HTMLTextAreaElement) => control.register(node))} rows="3"></textarea>
 {/snippet}
 
 <div id="select-parent" data-select-container="parent"></div>

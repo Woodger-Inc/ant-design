@@ -119,7 +119,7 @@
       <Tooltip title="Initially visible" defaultOpen trigger={[]}><Button>Default Tooltip trigger</Button></Tooltip>
     </div>
     <div class="clipped"><Tooltip title="Outside clipping" placement="bottom"><Button>Clipped Tooltip trigger</Button></Tooltip></div>
-    <div bind:this={scroller} class="scroller"><div class="scroll-content" class:shifted><Tooltip
+    <div bind:this={scroller} class="scroller"><div class={['scroll-content', shifted && 'shifted']}><Tooltip
       title="Moving description"
       placement="bottom"
     ><Button>Scrolling Tooltip trigger</Button></Tooltip></div></div>
