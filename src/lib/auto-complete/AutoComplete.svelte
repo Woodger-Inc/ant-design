@@ -66,7 +66,7 @@
   import { handlePopupClick } from '../popup/popup-ownership.dom';
   import { selectPopupMotionCss, selectPopupMotionName } from '../popup/select-popup-motion.engine';
   import { createPopupCssMotion } from '../popup/popup-css-motion.model.svelte';
-  import { createTreeSelectAlign } from '../tree-select/tree-select-align.dom';
+  import { createSelectPopupAlign } from '../popup/select-popup-align.dom';
   import { createOverlayStyle } from '../popup/overlay-style.model.svelte';
   import { serializeInlineStyleLayers } from '../style/inline-style.engine';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
@@ -79,7 +79,11 @@
   } from '../select/select-icons.engine';
   import { selectIconAttribute } from '../select/select-icon-attribute.engine';
   import { connectSelectMouseBoundary } from '../select/select-mouse-boundary.dom';
-  import { connectSelectPopupPress, hasSelectOwnedFocus } from '../select/select-popup-boundary.dom';
+  import {
+    connectSelectPopupPress,
+    hasSelectOwnedFocus,
+    preserveSelectListFocus
+  } from '../select/select-popup-boundary.dom';
   import {
     createSelectEditorAutofocus, selectEditorAutofocus, selectEditorAutofocusAttributes
   } from '../select/select-editor-focus.dom';
@@ -439,7 +443,7 @@
   });
   let menuElement = $state<HTMLDivElement>();
   let shown = $state(false);
-  let popupAlignment: ReturnType<typeof createTreeSelectAlign> | undefined;
+  let popupAlignment: ReturnType<typeof createSelectPopupAlign> | undefined;
   const popupMotion = createPopupCssMotion({
     get visible() { return visible; },
     get name() { return popupName; },
@@ -590,7 +594,7 @@
     }
     const node = popup;
     const anchor = root;
-    const source = untrack(() => createTreeSelectAlign(anchor, node, () => untrack(() => ({
+    const source = untrack(() => createSelectPopupAlign(anchor, node, () => untrack(() => ({
       placement: requestedPlacement,
       popupAlign,
       builtinPlacements,
@@ -809,27 +813,9 @@
     editor?.focus({ preventScroll: true });
     requestOpen(true);
   }
-  function isMenuIconEvent(event: Event) {
-    return event.composedPath().some(node => node instanceof Element
-      && node.classList.contains(`${prefix}-item-option-state`));
-  }
-
-  /** Authored popup controls and scrollbar drags keep their native focus behavior. */
-  function preservesPopupFocus(event: Event) {
-    const path = event.composedPath();
-    const scrollbar = path.some(node => node instanceof Element
-      && node.classList.contains(`${prefix}-dropdown-list-scrollbar`));
-    if (scrollbar || isMenuIconEvent(event)) {
-      return false;
-    }
-
-    return !customPopup || path.some(node => node instanceof Element
-      && (node.classList.contains(`${prefix}-dropdown-list`)
-        || node.classList.contains(`${prefix}-item-empty`)));
-  }
 
   function preservePopupMouseFocus(event: MouseEvent) {
-    if (preservesPopupFocus(event)) event.preventDefault();
+    preserveSelectListFocus(event, prefix, Boolean(customPopup));
   }
 
   function popupMouseDown(event: MouseEvent) {

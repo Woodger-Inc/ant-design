@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { mergeTreeSelectComponentAttributes, treeSelectNativeKeyCancelled } from './tree-select-components.engine';
+import { composeSelectSlotAttributes, selectNativeKeyCancelled } from './select-component-attributes.engine';
 
-describe('TreeSelect component attribute composition', () => {
+describe('Select family component attribute composition', () => {
   it('keeps generated root props and original editor props in opposite precedence', () => {
     const generated = { id: 'generated', style: 'color:blue', disabled: true };
     const own = { id: 'own', class: 'own', style: 'color:red', disabled: false };
 
-    expect(mergeTreeSelectComponentAttributes({}, generated, own, 'root'))
+    expect(composeSelectSlotAttributes({}, generated, own, 'root'))
       .toEqual({ ...own, ...generated });
-    expect(mergeTreeSelectComponentAttributes({}, generated, own, 'input'))
+    expect(composeSelectSlotAttributes({}, generated, own, 'input'))
       .toEqual(own);
     expect(generated).toEqual({ id: 'generated', style: 'color:blue', disabled: true });
     expect(own.style).toBe('color:red');
@@ -25,7 +25,7 @@ describe('TreeSelect component attribute composition', () => {
       calls.push('own');
       next.preventDefault();
     } };
-    const attrs = mergeTreeSelectComponentAttributes(
+    const attrs = composeSelectSlotAttributes(
       { onkeydown: generated.onkeydown },
       generated,
       own,
@@ -39,7 +39,7 @@ describe('TreeSelect component attribute composition', () => {
   });
 
   it('allows explicit undefined to replace generated editor values', () => {
-    const attrs = mergeTreeSelectComponentAttributes({ value: 'query' as string | undefined },
+    const attrs = composeSelectSlotAttributes({ value: 'query' as string | undefined },
       { value: 'query' }, { value: undefined }, 'input');
 
     expect(Object.hasOwn(attrs, 'value')).toBe(true);
@@ -50,7 +50,7 @@ describe('TreeSelect component attribute composition', () => {
     const calls: string[] = [];
     const generated = { onblur: (_event: unknown) => { calls.push('generated'); } };
     const own = { onblur: (_event: unknown) => { calls.push('own'); } };
-    const attrs = mergeTreeSelectComponentAttributes(
+    const attrs = composeSelectSlotAttributes(
       { onblur: generated.onblur },
       generated,
       own,
@@ -67,7 +67,7 @@ describe('TreeSelect component attribute composition', () => {
 
   it('preserves callbacks without a corresponding generated handler', () => {
     let value = '';
-    const attrs = mergeTreeSelectComponentAttributes({ oninput: (text: string) => {
+    const attrs = composeSelectSlotAttributes({ oninput: (text: string) => {
       value = text;
     } },
       {}, undefined, 'input');
@@ -78,14 +78,14 @@ describe('TreeSelect component attribute composition', () => {
   });
 });
 
-describe('TreeSelect native key cancellation', () => {
+describe('Select family native key cancellation', () => {
   it('distinguishes an earlier slot cancellation from a repeated native request', () => {
     const event = new Event('keydown', { cancelable: true });
     event.preventDefault();
     const original = event.preventDefault;
 
-    expect(treeSelectNativeKeyCancelled(event, next => { expect(next).toBe(event); })).toBe(false);
-    expect(treeSelectNativeKeyCancelled(event, next => { next.preventDefault(); })).toBe(true);
+    expect(selectNativeKeyCancelled(event, next => { expect(next).toBe(event); })).toBe(false);
+    expect(selectNativeKeyCancelled(event, next => { next.preventDefault(); })).toBe(true);
     expect(event.preventDefault).toBe(original);
     expect(Object.hasOwn(event, 'preventDefault')).toBe(false);
   });
@@ -95,7 +95,7 @@ describe('TreeSelect native key cancellation', () => {
     event.preventDefault();
     const original = event.preventDefault;
 
-    expect(() => treeSelectNativeKeyCancelled(event, () => {
+    expect(() => selectNativeKeyCancelled(event, () => {
       throw new Error('handler');
     })).toThrow('handler');
     expect(event.preventDefault).toBe(original);

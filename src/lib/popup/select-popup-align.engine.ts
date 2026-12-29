@@ -1,11 +1,8 @@
-import type { PopupSourceAlign } from '../popup/popup-position.engine';
+import type { PopupSourceAlign } from './popup-position.engine';
 import type { PopupOverflow } from '../types';
 
-export { getPopupPlaneProjection as treeSelectAlignProjection } from '../popup/popup-plane.engine';
-export type { PopupPlanePoint as TreeSelectAlignPoint } from '../popup/popup-plane.engine';
-
 /** Ant Design 6.6.8 Select/TreeSelect/Cascader defaults; MIT, vendor/LICENSE.ant-design. */
-export function treeSelectBuiltinPlacements(
+export function selectPopupBuiltinPlacements(
   popupOverflow?: PopupOverflow
 ): Readonly<Record<string, PopupSourceAlign>> {
   const shared = {

@@ -31,7 +31,7 @@
   import { handlePopupClick } from '../popup/popup-ownership.dom';
   import { selectPopupMotionCss, selectPopupMotionName } from '../popup/select-popup-motion.engine';
   import { createPopupCssMotion } from '../popup/popup-css-motion.model.svelte';
-  import { createTreeSelectAlign } from '../tree-select/tree-select-align.dom';
+  import { createSelectPopupAlign } from '../popup/select-popup-align.dom';
   import { createOverlayStyle } from '../popup/overlay-style.model.svelte';
   import { serializeInlineStyleLayers } from '../style/inline-style.engine';
   import { createPopupContainer } from '../popup/popup-container.model.svelte.js';
@@ -88,8 +88,8 @@
   import { getSelectTagOptions } from './select-tags.engine';
   import { getSelectTagOverflow } from './select-tag-overflow.engine';
   import { connectSelectTagOverflow, measureSelectInput, measureSelectSourceInput } from './select-tag-overflow.dom';
-  import { connectTreeSelectComponentOverflow } from '../tree-select/tree-select-component-overflow.dom';
-  import type { TreeSelectComponentOverflowLayout } from '../tree-select/tree-select-component-overflow.engine';
+  import { connectSelectComponentOverflow } from './select-component-overflow.dom';
+  import type { SelectComponentOverflowLayout } from './select-component-overflow.engine';
   import {
     captureSelectEditorPaste, readSelectEditorText, resolveSelectTokenOptions,
     selectUsesNewlineTokens, splitSelectTokens, type SelectEditorPaste
@@ -98,7 +98,7 @@
   import { clearSelectComponentHydration, selectComponentHydrationAttributes, takeSelectComponentHydration } from './select-components-hydration.dom';
   import type { SelectRootRegistration, SelectInputRegistration } from './select-components.types';
   import { mergeSelectComponentAttributes, focusSelectComponent, blurSelectComponent, selectComponentNativeElement, selectComponentInputElement } from './select-components.engine';
-  import { treeSelectNativeKeyCancelled } from '../tree-select/tree-select-components.engine';
+  import { selectNativeKeyCancelled } from './select-component-attributes.engine';
   import SelectIcon from './SelectIcon.svelte';
   import {
     isSelectContent, resolveSelectSuffix, resolveSelectMenuIcon, resolveSelectRemoveIcon, resolveSelectClear,
@@ -106,7 +106,11 @@
   } from './select-icons.engine';
   import { selectIconAttribute } from './select-icon-attribute.engine';
   import { connectSelectMouseBoundary } from './select-mouse-boundary.dom';
-  import { connectSelectPopupPress, hasSelectOwnedFocus } from './select-popup-boundary.dom';
+  import {
+    connectSelectPopupPress,
+    hasSelectOwnedFocus,
+    preserveSelectListFocus
+  } from './select-popup-boundary.dom';
   import { createSelectSearchKeyLock } from './select-search-key-lock.dom';
   import {
     createSelectEditorAutofocus, selectEditorAutofocus, selectEditorAutofocusAttributes
@@ -379,7 +383,7 @@
   let menuElement = $state<HTMLDivElement>();
   let contentElement = $state<HTMLDivElement>();
   let responsiveCount = $state(Number.POSITIVE_INFINITY);
-  let componentOverflow = $state.raw<TreeSelectComponentOverflowLayout>();
+  let componentOverflow = $state.raw<SelectComponentOverflowLayout>();
   let componentInputSuffix = $state<HTMLDivElement>();
   const tagElements = new Map<RawValue, HTMLElement>();
   let shown = $state(false);
@@ -584,7 +588,7 @@
       return;
     }
     const host = contentElement, suffix = componentInputSuffix;
-    const overflow = untrack(() => connectTreeSelectComponentOverflow(host, suffix, () => tags.length,
+    const overflow = untrack(() => connectSelectComponentOverflow(host, suffix, () => tags.length,
       layout => { componentOverflow = layout; }, {
         tag: ':scope > [data-select-tag]', rest: ':scope > [data-select-rest]',
         prefix: ':scope > [class*="-content-item-prefix"]'
@@ -710,7 +714,7 @@
 
     return showSingleQuery ? selectedText || placeholderText : placeholderText;
   });
-  let popupAlignment: ReturnType<typeof createTreeSelectAlign> | undefined;
+  let popupAlignment: ReturnType<typeof createSelectPopupAlign> | undefined;
   const popupMotion = createPopupCssMotion({
     get visible() { return expanded; },
     get name() { return popupName; },
@@ -881,7 +885,7 @@
 
     const popup = list;
     const anchor = reference;
-    const source = untrack(() => createTreeSelectAlign(anchor, popup, () => untrack(() => ({
+    const source = untrack(() => createSelectPopupAlign(anchor, popup, () => untrack(() => ({
       placement: requestedPlacement,
       popupAlign,
       builtinPlacements,
@@ -1820,22 +1824,8 @@
     if (!(wasOpen && !multiple && canSearch)) requestSelectorPressOpen(!wasOpen, openBeforeFocus);
   }
 
-  /** Preserve the editor for menu surfaces, including the empty state. */
-  function preservesPopupFocus(event: Event) {
-    const path = event.composedPath();
-    const scrollbar = path.some(node => node instanceof Element
-      && node.classList.contains(`${prefix}-dropdown-list-scrollbar`));
-    if (scrollbar || isMenuIconEvent(event)) {
-      return false;
-    }
-
-    return !customPopup || path.some(node => node instanceof Element
-      && (node.classList.contains(`${prefix}-dropdown-list`)
-        || node.classList.contains(`${prefix}-item-empty`)));
-  }
-
   function preservePopupMouseFocus(event: MouseEvent) {
-    if (preservesPopupFocus(event)) event.preventDefault();
+    preserveSelectListFocus(event, prefix, Boolean(customPopup));
   }
 
   function popupMouseDown(event: MouseEvent) {
@@ -1846,10 +1836,6 @@
     onMouseDown?.(event);
   }
 
-  function isMenuIconEvent(event: Event) {
-    return event.composedPath().some(node => node instanceof Element
-      && node.classList.contains(`${prefix}-item-option-state`));
-  }
   function menuMouseDown(event: MouseEvent) {
     event.preventDefault();
   }
@@ -2124,7 +2110,7 @@
       return;
     }
 
-    const alreadyPrevented = inputSlot ? treeSelectNativeKeyCancelled(event, onkeydown)
+    const alreadyPrevented = inputSlot ? selectNativeKeyCancelled(event, onkeydown)
       : (onkeydown?.(event), event.defaultPrevented);
     if (componentDestroyed) {
       return;

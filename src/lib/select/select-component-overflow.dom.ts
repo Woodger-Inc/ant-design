@@ -1,12 +1,12 @@
 /** MIT: vendor/LICENSE.rc-overflow, vendor/LICENSE.rc-resize-observer. */
-import { treeSelectComponentOverflow, type TreeSelectComponentOverflowLayout } from './tree-select-component-overflow.engine';
+import { selectComponentOverflow, type SelectComponentOverflowLayout } from './select-component-overflow.engine';
 
 /** Source Overflow uses the suffix measurement after absolute positioning and shrink-to-fit in the next pass. */
-export function connectTreeSelectComponentOverflow(
+export function connectSelectComponentOverflow(
   host: HTMLElement,
   suffix: HTMLElement,
   getCount: () => number,
-  update: (layout: TreeSelectComponentOverflowLayout) => void,
+  update: (layout: SelectComponentOverflowLayout) => void,
   selectors: { tag: string; rest: string; prefix: string } = {
     tag: ':scope > [data-tree-choice-tag]', rest: ':scope > [data-tree-choice-rest]',
     prefix: ':scope > [data-tree-choice-overflow-prefix]'
@@ -17,7 +17,7 @@ export function connectTreeSelectComponentOverflow(
     insetInlineStart: suffix.style.insetInlineStart };
   let disposed = false;
   let frame = 0;
-  let layout: TreeSelectComponentOverflowLayout | undefined;
+  let layout: SelectComponentOverflowLayout | undefined;
   let restWidth = 0;
   let previousRestWidth = 0;
   type Size = {
@@ -83,7 +83,7 @@ export function connectTreeSelectComponentOverflow(
       restNode = rest;
     }
     const widths = tags.map(node => sourceSize(node).sourceWidth);
-    const next = treeSelectComponentOverflow({ containerWidth: host.clientWidth, dataCount: getCount(), widths,
+    const next = selectComponentOverflow({ containerWidth: host.clientWidth, dataCount: getCount(), widths,
       prefixWidth: prefix ? sourceSize(prefix).sourceWidth : 0, suffixWidth: sourceSize(suffix).sourceWidth,
       restWidth, previousRestWidth, previous: layout });
     const style = next.offset === null ? initialStyle

@@ -1,5 +1,6 @@
 /** Ant Design 6.6.8 / rc-select 1.10.1; MIT, vendor/LICENSE.rc-select. */
-export function mergeTreeSelectComponentAttributes<Attributes extends object>(
+// Root handlers run internal logic first. Input handlers give the editor precedence.
+export function composeSelectSlotAttributes<Attributes extends object>(
   target: Attributes,
   generated: object,
   own: object | undefined,
@@ -37,7 +38,7 @@ export function mergeTreeSelectComponentAttributes<Attributes extends object>(
 }
 
 /** Own slot handler could already cancel the event; Native hook cancels separately. */
-export function treeSelectNativeKeyCancelled<EventType extends Event>(
+export function selectNativeKeyCancelled<EventType extends Event>(
   event: EventType,
   callback: ((event: EventType) => void) | null | undefined
 ) {

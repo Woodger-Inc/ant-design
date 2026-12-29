@@ -1,16 +1,16 @@
 /** rc-trigger 3.10.1 useAlign/util; MIT, vendor/LICENSE.rc-trigger. */
-import { treeSelectAlignProjection, type TreeSelectAlignPoint } from './tree-select-align.engine';
-import type { getPopupPosition } from '../popup/popup-position.engine';
-import { clipPopupArea, readPopupCSSZoom } from '../popup/popup-geometry.dom';
+import { getPopupPlaneProjection, type PopupPlanePoint } from './popup-plane.engine';
+import type { getPopupPosition } from './popup-position.engine';
+import { clipPopupArea, readPopupCSSZoom } from './popup-geometry.dom';
 import type { InlineStyleLayer } from '../style/inline-style.engine';
 import {
-  createTreeSelectMotionFrame,
-  type TreeSelectMotionFrameState,
-  type TreeSelectMotionTransitionEnd
-} from './tree-select-motion-frame.dom';
+  createSelectPopupMotionFrame,
+  type SelectPopupMotionFrameState,
+  type SelectPopupMotionTransitionEnd
+} from './select-popup-motion-frame.dom';
 
 type Alignment = ReturnType<typeof getPopupPosition>;
-export interface TreeSelectAlignBorderBox {
+export interface SelectPopupAlignBorderBox {
   readonly size: ResizeObserverSize;
   readonly width: string;
   readonly height: string;
@@ -24,14 +24,14 @@ const projectedProperties = ['left', 'top', 'right', 'bottom', 'position', 'tran
   'transition-behavior'];
 
 /** A disposable CSS surface observes the Source frame without moving real popup contents or refs. */
-export function createTreeSelectAlignSurface(
+export function createSelectPopupAlignSurface(
   popup: HTMLElement,
   getStyle: () => string | undefined,
   getParent: () => HTMLElement | ShadowRoot,
-  getMotion?: () => TreeSelectMotionFrameState | undefined,
-  onTransitionEnd?: (detail: TreeSelectMotionTransitionEnd) => void,
+  getMotion?: () => SelectPopupMotionFrameState | undefined,
+  onTransitionEnd?: (detail: SelectPopupMotionTransitionEnd) => void,
   getConstrainX?: () => boolean,
-  getBorderBox?: () => TreeSelectAlignBorderBox | undefined
+  getBorderBox?: () => SelectPopupAlignBorderBox | undefined
 ) {
   const document = popup.ownerDocument;
   const view = document.defaultView!;
@@ -42,7 +42,7 @@ export function createTreeSelectAlignSurface(
   proxy.setAttribute('aria-hidden', 'true');
   const points = Array.from({ length: 4 }, () => document.createElement('i'));
   proxy.append(...points);
-  const motion = createTreeSelectMotionFrame(popup, getMotion, onTransitionEnd);
+  const motion = createSelectPopupMotionFrame(popup, getMotion, onTransitionEnd);
   let previous: Alignment | undefined;
   let transitionStyle: string | undefined;
   const transitionNames = ['transition-property', 'transition-duration', 'transition-delay',
@@ -216,9 +216,9 @@ export function createTreeSelectAlignSurface(
           x: (rect.x + scrollX) / zoom,
           y: (rect.y + scrollY) / zoom
         };
-      }) as [TreeSelectAlignPoint, TreeSelectAlignPoint, TreeSelectAlignPoint, TreeSelectAlignPoint];
+      }) as [PopupPlanePoint, PopupPlanePoint, PopupPlanePoint, PopupPlanePoint];
       const rect = proxy.getBoundingClientRect();
-      const matrix = treeSelectAlignProjection(corners);
+      const matrix = getPopupPlaneProjection(corners);
       let left = rect.x;
       if (getConstrainX?.()) {
         const viewport = view.visualViewport;

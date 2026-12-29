@@ -13,6 +13,28 @@ export function hasSelectOwnedFocus(selector: Element, popup?: HTMLElement) {
   return Boolean(popupActive && popup?.contains(popupActive));
 }
 
+/** Keep the editor focused on list presses, except for scrollbar drags and option icons.
+ * Controls added by popupRender outside the list keep their native focus behavior.
+ */
+export function preserveSelectListFocus(event: MouseEvent, prefix: string, customPopup: boolean) {
+  const path = event.composedPath();
+  const nativePress = path.some(node => node instanceof Element && (
+    node.classList.contains(`${prefix}-dropdown-list-scrollbar`)
+    || node.classList.contains(`${prefix}-item-option-state`)
+  ));
+  if (nativePress) {
+    return;
+  }
+
+  const listPress = !customPopup || path.some(node => node instanceof Element && (
+    node.classList.contains(`${prefix}-dropdown-list`)
+    || node.classList.contains(`${prefix}-item-empty`)
+  ));
+  if (listPress) {
+    event.preventDefault();
+  }
+}
+
 type PopupPressRegion = 'padding' | 'content';
 
 /** Tracks the popup region through the native blur caused by its mousedown. */

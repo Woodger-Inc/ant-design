@@ -1,23 +1,22 @@
-// Agrees the popup position with anchor and scroll-container measurements. Geometry is updated by
-// triggers, and the publication of the position takes into account the readiness of the motion
-// frame.
+// Shared by Select, AutoComplete, TreeSelect and Cascader. Publish the measured position
+// only when the popup and its motion frame are ready.
 /** rc-trigger 3.10.1 useAlign/useWatch scheduling; MIT, vendor/LICENSE.rc-trigger. */
 import {
   getPopupPlacement, getPopupPosition, type PopupFlipCache, type PopupSourceAlign
-} from '../popup/popup-position.engine';
-import { treeSelectBuiltinPlacements } from './tree-select-align.engine';
+} from './popup-position.engine';
+import { selectPopupBuiltinPlacements } from './select-popup-align.engine';
 import {
-  createTreeSelectAlignSurface, type TreeSelectAlignBorderBox
-} from './tree-select-align-surface.dom';
-import { followsDocumentScroll, getPopupScrollers } from '../popup/popup-geometry.dom';
+  createSelectPopupAlignSurface, type SelectPopupAlignBorderBox
+} from './select-popup-align-surface.dom';
+import { followsDocumentScroll, getPopupScrollers } from './popup-geometry.dom';
 import type { TooltipPlacement } from '../tooltip/tooltip.types';
 import type { TooltipPosition, TooltipRect } from '../tooltip/tooltip.engine';
 import type { PopupOverflow } from '../types';
 import type {
-  TreeSelectMotionFrameState, TreeSelectMotionTransitionEnd
-} from './tree-select-motion-frame.dom';
+  SelectPopupMotionFrameState, SelectPopupMotionTransitionEnd
+} from './select-popup-motion-frame.dom';
 
-export interface TreeSelectAlignOptions {
+export interface SelectPopupAlignOptions {
   placement: 'bottomLeft' | 'bottomRight' | 'topLeft' | 'topRight';
   popupAlign?: PopupSourceAlign;
   builtinPlacements?: Readonly<Record<string, PopupSourceAlign>>;
@@ -28,11 +27,11 @@ export interface TreeSelectAlignOptions {
   inMotion?: boolean;
   renderReady?: boolean;
   constrainX?: boolean;
-  motion?: TreeSelectMotionFrameState;
-  onMotionTransitionEnd?: (event: TreeSelectMotionTransitionEnd) => void;
+  motion?: SelectPopupMotionFrameState;
+  onMotionTransitionEnd?: (event: SelectPopupMotionTransitionEnd) => void;
 }
 
-export interface TreeSelectAlignSnapshot {
+export interface SelectPopupAlignSnapshot {
   alignment?: ReturnType<typeof getPopupPosition>;
   presentationAlignment?: ReturnType<typeof getPopupPosition>;
   scaleX: number;
@@ -41,20 +40,20 @@ export interface TreeSelectAlignSnapshot {
 const clipping = new WeakMap<HTMLElement, { parent: ParentNode | null; nodes: HTMLElement[] }>();
 
 /** The new props affects the numerical position after an event that triggers the measurement. */
-export function createTreeSelectAlign(
+export function createSelectPopupAlign(
   anchor: Element,
   popup: HTMLElement,
-  getOptions: () => TreeSelectAlignOptions,
+  getOptions: () => SelectPopupAlignOptions,
   initialFlips?: PopupFlipCache,
-  initial?: TreeSelectAlignSnapshot
+  initial?: SelectPopupAlignSnapshot
 ) {
   const document = popup.ownerDocument;
   // Rule 2: the calling components connect alignment only for browser popup.
   const view = document.defaultView!;
   let defaultOverflow = getOptions().popupOverflow;
-  let defaults = treeSelectBuiltinPlacements(defaultOverflow);
-  let borderBox: TreeSelectAlignBorderBox | undefined;
-  const surface = createTreeSelectAlignSurface(
+  let defaults = selectPopupBuiltinPlacements(defaultOverflow);
+  let borderBox: SelectPopupAlignBorderBox | undefined;
+  const surface = createSelectPopupAlignSurface(
     popup,
     () => getOptions().style,
     () => getOptions().container,
@@ -167,11 +166,11 @@ export function createTreeSelectAlign(
   view.addEventListener('resize', invalidate, { passive: true });
 
   // Stores the settings of the last passage and resets the flip directions when closed.
-  function refreshPlacementOptions(options: TreeSelectAlignOptions) {
+  function refreshPlacementOptions(options: SelectPopupAlignOptions) {
     if (options.open === false && cache) cache.flips = {};
     if (options.popupOverflow !== defaultOverflow) {
       defaultOverflow = options.popupOverflow;
-      defaults = treeSelectBuiltinPlacements(defaultOverflow);
+      defaults = selectPopupBuiltinPlacements(defaultOverflow);
     }
     const placements = options.builtinPlacements || defaults;
     const align = JSON.stringify(options.popupAlign);
@@ -186,7 +185,7 @@ export function createTreeSelectAlign(
 
   // Updates the cache relative to the current container when the measurement is allowed.
   function refreshGeometry(
-    options: TreeSelectAlignOptions,
+    options: SelectPopupAlignOptions,
     placements: Readonly<Record<string, PopupSourceAlign>>
   ) {
     if (parent !== options.container) {
@@ -262,13 +261,13 @@ export function createTreeSelectAlign(
     position,
     // Returns the style of the last published frame.
     get style() { return presentation?.style; },
-    // The unprojected TreeSelect layout uses the same origin as the measured surface.
+    // The unprojected popup layout uses the same origin as the measured surface.
     get documentPlane() { return presentation?.documentPlane; },
     commitFrame: surface.commit,
     // Reads the directions accumulated during the measurements of the current discovery.
     get flips() { return cache?.flips; },
     // Passes both the measured and published positions when the DOM container changes.
-    snapshot(): TreeSelectAlignSnapshot {
+    snapshot(): SelectPopupAlignSnapshot {
       return { alignment: cache, presentationAlignment, scaleX };
     },
     // Translates the width of the anchor from the DOM-coordinate to the popup coordinates.

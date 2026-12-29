@@ -106,7 +106,7 @@
   import { createPopupCssMotion } from '../popup/popup-css-motion.model.svelte';
   import { useComponentTheme } from '../theme/theme-component.svelte';
   import { useZIndex } from '../popup/z-index-context.svelte';
-  import { createTreeSelectAlign, type TreeSelectAlignSnapshot } from '../tree-select/tree-select-align.dom';
+  import { createSelectPopupAlign, type SelectPopupAlignSnapshot } from '../popup/select-popup-align.dom';
   import { createOverlayStyle } from '../popup/overlay-style.model.svelte';
   import { inlineStyleText } from '../style/inline-style-layers.engine';
   import { serializeInlineStyleLayers } from '../style/inline-style.engine';
@@ -431,8 +431,8 @@
   let alignedPopupPlacement = $state<string>();
   const alignment: {
     open: boolean;
-    current?: ReturnType<typeof createTreeSelectAlign>;
-    snapshot?: TreeSelectAlignSnapshot;
+    current?: ReturnType<typeof createSelectPopupAlign>;
+    snapshot?: SelectPopupAlignSnapshot;
   } = { open: false };
   const popupMotion = createPopupCssMotion({
     get visible() { return popupVisible; },
@@ -736,7 +736,7 @@
     const trigger = anchor;
     const surface = popup;
     const requestedPlacement = () => untrack(() => placement ?? (rtl ? 'bottomRight' : 'bottomLeft'));
-    const source = untrack(() => createTreeSelectAlign(trigger, surface, () => untrack(() => ({
+    const source = untrack(() => createSelectPopupAlign(trigger, surface, () => untrack(() => ({
       placement: placement ?? (rtl ? 'bottomRight' : 'bottomLeft'),
       popupAlign,
       builtinPlacements,

@@ -1,10 +1,10 @@
-// Removes position TreeSelect from the frame CSS motion. The measurements through proxy repeat the
-// clocks of the original surface so that the popup and the arrow move together.
-import type { PopupCssMotionFrame } from '../popup/popup-css-motion.dom';
+// Sample position and transform on a proxy that follows the popup's motion clock.
+// This keeps alignment measurements separate from the live content.
+import type { PopupCssMotionFrame } from './popup-css-motion.dom';
 
-export type TreeSelectMotionFrameState = PopupCssMotionFrame;
+export type SelectPopupMotionFrameState = PopupCssMotionFrame;
 
-export interface TreeSelectMotionTransitionEnd {
+export interface SelectPopupMotionTransitionEnd {
   revision: number;
   propertyName: string;
   elapsedTime: number;
@@ -113,8 +113,8 @@ function nativeTransitions(
 function createMotionFrame(popup: HTMLElement) {
   const document = popup.ownerDocument;
   const view = document.defaultView!;
-  let getState: (() => TreeSelectMotionFrameState | undefined) | undefined;
-  let onTransitionEnd: ((detail: TreeSelectMotionTransitionEnd) => void) | undefined;
+  let getState: (() => SelectPopupMotionFrameState | undefined) | undefined;
+  let onTransitionEnd: ((detail: SelectPopupMotionTransitionEnd) => void) | undefined;
   let leases = 0;
   let release = 0;
   let history: History | undefined;
@@ -387,8 +387,8 @@ function createMotionFrame(popup: HTMLElement) {
     },
     // Keep the frame alive while another consumer needs the same popup.
     retain(
-      state: (() => TreeSelectMotionFrameState | undefined) | undefined,
-      end: ((detail: TreeSelectMotionTransitionEnd) => void) | undefined
+      state: (() => SelectPopupMotionFrameState | undefined) | undefined,
+      end: ((detail: SelectPopupMotionTransitionEnd) => void) | undefined
     ) {
       getState = state;
       onTransitionEnd = end;
@@ -426,10 +426,10 @@ function createMotionFrame(popup: HTMLElement) {
 }
 
 // Reuse the popup's motion frame across updates while its owner retains it.
-export function createTreeSelectMotionFrame(
+export function createSelectPopupMotionFrame(
   popup: HTMLElement,
-  getState?: () => TreeSelectMotionFrameState | undefined,
-  onTransitionEnd?: (detail: TreeSelectMotionTransitionEnd) => void
+  getState?: () => SelectPopupMotionFrameState | undefined,
+  onTransitionEnd?: (detail: SelectPopupMotionTransitionEnd) => void
 ) {
   let frame = frames.get(popup);
   if (!frame) {

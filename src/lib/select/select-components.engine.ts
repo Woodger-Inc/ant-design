@@ -1,6 +1,6 @@
 /** Ant Design 6.6.8 / rc-select 1.10.1; MIT, vendor/LICENSE.ant-design and vendor/LICENSE.rc-select. */
 import type { SelectInputRegistration, SelectRootRegistration } from './select-components.types';
-import { mergeTreeSelectComponentAttributes } from '../tree-select/tree-select-components.engine';
+import { composeSelectSlotAttributes } from './select-component-attributes.engine';
 
 const inputDefaultAttributes = new Map([['defaultvalue', 'value'], ['defaultchecked', 'checked']]);
 
@@ -31,7 +31,7 @@ export function mergeSelectComponentAttributes<Attributes extends object>(
 ): Attributes {
   // cloneElement preserves the own keys and then replaces their values.
   if (slot === 'input') Object.assign(target, own);
-  return mergeTreeSelectComponentAttributes(target, generated, own, slot);
+  return composeSelectSlotAttributes(target, generated, own, slot);
 }
 
 type ComponentRegistration = SelectRootRegistration<HTMLElement> | SelectInputRegistration<HTMLElement>;
