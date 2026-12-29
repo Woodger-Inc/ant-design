@@ -7,6 +7,18 @@ Versioning. [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [Semanti
 
 ## [Unreleased]
 
+## [0.2.13]
+
+### Changed
+
+- `createForm` registers initial fields in one batch. Large forms no longer
+  rebuild the field list for every initial value or validation rule.
+- Virtual lists reuse measured row boundaries while scrolling. They use
+  binary search to find the visible rows and rebuild the index when the
+  data, measurements or layout change.
+- Components use Svelte 5 template declarations and attachments to avoid
+  deprecation warnings. Public imports, props and peer dependencies are unchanged.
+
 ## [0.2.12]
 
 ### Fixed
